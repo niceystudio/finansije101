@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -34,7 +35,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="sr" className={`${dmSans.variable} ${dmSerifDisplay.variable}`}>
-      <body className={dmSans.className}>{children}</body>
+      <body className={dmSans.className}>
+          <Navbar />
+          {children}
+        </body>
     </html>
   );
 }

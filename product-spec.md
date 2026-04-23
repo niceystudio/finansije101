@@ -349,7 +349,7 @@ Svaka kalkulatorska stranica ima istu strukturu:
 3. Kalkulator (interaktivni alat)
 4. SEO tekst ispod kalkulatora (objašnjenje, termini, FAQ)
 
-Nema navigacije sajta na kalkulatorskim stranicama. Nema CTA blokova.
+Navbar se prikazuje na svim stranicama uključujući kalkulatore. Nema CTA blokova.
 
 Disclaimer se prikazuje suptilno ispod kalkulatora: "Rezultati su okvirna procena i ne predstavljaju finansijski savet."
 
