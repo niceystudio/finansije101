@@ -32,7 +32,7 @@ export default function InflacijaMiniDemo() {
         background: 'var(--white)',
         borderRadius: 'var(--radius)',
         boxShadow: 'var(--shadow-sm)',
-        padding: '24px',
+        padding: '40px',
       }}
     >
       {/* Iznos */}

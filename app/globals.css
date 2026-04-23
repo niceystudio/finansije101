@@ -63,7 +63,7 @@ a:hover {
   color: var(--blue-primary);
 }
 
-/* Shared card hover */
+/* ── Shared card hover ─────────────────────────────────────── */
 .card-hover {
   transition: box-shadow 0.2s, transform 0.2s;
 }
@@ -72,7 +72,7 @@ a:hover {
   transform: translateY(-2px);
 }
 
-/* Buttons */
+/* ── Buttons ───────────────────────────────────────────────── */
 .btn-primary {
   display: inline-block;
   padding: 12px 24px;
@@ -106,23 +106,138 @@ a:hover {
   color: var(--blue-dark) !important;
 }
 
+/* ── Animated underline ────────────────────────────────────── */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1.5px;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
 .footer-link {
   color: rgba(255,255,255,0.65);
   text-decoration: none;
   transition: color 0.2s ease;
 }
-
 .footer-link:hover {
   color: #ffffff;
 }
 
+/* ── Homepage: Hronika grid ────────────────────────────────── */
+.hronika-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Homepage: Kalkulator demo grid ────────────────────────── */
+.kalkulator-demo-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ── Homepage: Metrik (grid-lines, no shadow) ──────────────── */
+.metrik-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.metrik-item {
+  padding: 0 40px;
+  border-right: 1px solid rgba(37,39,40,0.1);
+}
+.metrik-item:first-child {
+  padding-left: 0;
+}
+.metrik-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+/* ── Homepage: Teme 2-grid ─────────────────────────────────── */
+.tema-2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Homepage: Blog grid (editorial 2×2 + borders) ────────── */
+.blog-grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid rgba(37,39,40,0.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.blog-card h3 {
+  transition: font-style 0.15s;
+}
+.blog-card:hover h3 {
+  font-style: italic;
+}
+
+.blog-grid-editorial .blog-card {
+  border-right: 1px solid rgba(37,39,40,0.1);
+  border-bottom: 1px solid rgba(37,39,40,0.1);
+}
+.blog-grid-editorial .blog-card:nth-child(2n) {
+  border-right: none;
+}
+.blog-grid-editorial .blog-card:nth-child(n+3) {
+  border-bottom: none;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .kalkulator-demo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 860px) {
+  .hronika-grid,
+  .tema-2-grid,
+  .metrik-grid {
+    grid-template-columns: 1fr;
+  }
+  .kalkulator-demo-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrik-item {
+    padding: 28px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(37,39,40,0.1);
+  }
+  .metrik-item:first-child {
+    padding-top: 0;
+  }
+  .metrik-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr) !important;
   }
 }
 
 @media (max-width: 500px) {
+  .blog-grid-editorial {
+    grid-template-columns: 1fr;
+  }
+  .blog-grid-editorial .blog-card {
+    border-right: none !important;
+  }
+  .blog-grid-editorial .blog-card:last-child {
+    border-bottom: none;
+  }
   .footer-grid {
     grid-template-columns: 1fr !important;
   }
