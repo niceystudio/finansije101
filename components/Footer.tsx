@@ -1,0 +1,134 @@
+import Link from 'next/link'
+
+const kalkulatoriLinks = [
+  { label: 'Kalkulator inflacije', href: '/kalkulatori/inflacija/' },
+  { label: 'Kalkulator oročene štednje', href: '/kalkulatori/orocena-stednja/' },
+  { label: 'Kalkulator penzije', href: '/kalkulatori/penzija/' },
+  { label: 'Kalkulator stambenog kredita', href: '/kalkulatori/stambeni-kredit/' },
+  { label: 'Iznajmljivanje vs kupovina', href: '/kalkulatori/iznajmljivanje-vs-kupovina/' },
+]
+
+const temeLinks = [
+  { label: 'Investiranje', href: '/investiranje/' },
+  { label: 'Inflacija i penzije', href: '/inflacija/' },
+  { label: 'Nekretnine', href: '/nekretnine/' },
+]
+
+const osajtLinks = [
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Finansijska hronika', href: '/hronika/' },
+]
+
+const columnHeaderStyle: React.CSSProperties = {
+  fontSize: '12px',
+  fontWeight: 600,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  color: 'rgba(255,255,255,0.4)',
+  marginBottom: '16px',
+}
+
+function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div>
+      <p style={columnHeaderStyle}>{title}</p>
+      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {links.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="footer-link" style={{ fontSize: '14px' }}>
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer style={{ background: 'var(--grey-dark)' }}>
+      <div
+        style={{
+          maxWidth: '1100px',
+          margin: '0 auto',
+          padding: '48px 24px 0',
+        }}
+      >
+        {/* 4-kolone grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '40px',
+            paddingBottom: '48px',
+          }}
+          className="footer-grid"
+        >
+          {/* Kolona 1: Logo + tagline */}
+          <div>
+            <Link href="/" style={{ textDecoration: 'none' }}>
+              <span
+                style={{
+                  fontFamily: "'DM Serif Display', serif",
+                  fontSize: '22px',
+                  fontWeight: 400,
+                  color: '#ffffff',
+                  letterSpacing: '-0.01em',
+                  display: 'block',
+                  marginBottom: '12px',
+                }}
+              >
+                Finansije<span style={{ color: 'var(--blue-primary)' }}>101</span>
+              </span>
+            </Link>
+            <p
+              style={{
+                fontSize: '14px',
+                color: 'rgba(255,255,255,0.65)',
+                lineHeight: 1.6,
+                maxWidth: '200px',
+              }}
+            >
+              Finansijska pismenost za svakoga.
+            </p>
+          </div>
+
+          {/* Kolona 2: Kalkulatori */}
+          <FooterColumn title="Kalkulatori" links={kalkulatoriLinks} />
+
+          {/* Kolona 3: Teme */}
+          <FooterColumn title="Teme" links={temeLinks} />
+
+          {/* Kolona 4: O sajtu */}
+          <FooterColumn title="O sajtu" links={osajtLinks} />
+        </div>
+
+        {/* Divider */}
+        <div style={{ height: '1px', background: 'rgba(255,255,255,0.08)' }} />
+
+        {/* Donji red: copyright + disclaimer */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '20px 0',
+            gap: '24px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)' }}>
+            © {year} Finansije101
+          </p>
+          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', textAlign: 'right' }}>
+            Sadržaj je edukativnog karaktera i ne predstavlja finansijski savet.
+          </p>
+        </div>
+      </div>
+
+    </footer>
+  )
+}
