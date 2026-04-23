@@ -3,7 +3,7 @@ import InflacijaMiniDemo from '@/components/InflacijaMiniDemo'
 import { Tag, type TagTema } from '@/components/Tag'
 import { HronikaListItem } from '@/components/HronikaListItem'
 import { KalkulatorListItem } from '@/components/KalkulatorListItem'
-import { hronika } from '@/app/hronika/data'
+import { getVesti, formatDateShort, formatDate } from '@/lib/hronika'
 
 // ─── Komponente ──────────────────────────────────────────────────────────────
 
@@ -165,9 +165,11 @@ export default function Homepage() {
       </section>
 
       {/* ── 2. Finansijska hronika preview ── */}
-      {hronika.length > 0 && (() => {
-        const featured = hronika[0]
-        const lista = hronika.slice(1, 5)
+      {(() => {
+        const vesti = getVesti()
+        if (vesti.length === 0) return null
+        const featured = vesti[0]
+        const lista = vesti.slice(1, 5)
         return (
           <section style={{ padding: '64px 24px' }}>
             <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -178,7 +180,7 @@ export default function Homepage() {
               <div className="hronika-grid">
                 {/* Featured vest */}
                 <Link
-                  href={featured.href}
+                  href={`/hronika/${featured.slug}/`}
                   className="card-hover"
                   style={{
                     display: 'block',
@@ -218,12 +220,12 @@ export default function Homepage() {
                         lineHeight: 1.35,
                       }}
                     >
-                      {featured.naslov}
+                      {featured.title}
                     </h3>
                     <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '20px' }}>
                       {featured.opis}
                     </p>
-                    <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{featured.datum}</p>
+                    <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{formatDate(featured.date)}</p>
                   </div>
                 </Link>
 
@@ -239,11 +241,11 @@ export default function Homepage() {
                   >
                     {lista.map((vest, i) => (
                       <HronikaListItem
-                        key={vest.href + i}
+                        key={vest.slug}
                         tag={vest.tag}
-                        naslov={vest.naslov}
-                        datum={vest.datum}
-                        href={vest.href}
+                        naslov={vest.title}
+                        datum={formatDateShort(vest.date)}
+                        href={`/hronika/${vest.slug}/`}
                         hasBorder={i < lista.length - 1}
                       />
                     ))}

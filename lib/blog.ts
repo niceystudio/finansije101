@@ -1,0 +1,123 @@
+import fs from 'fs'
+import path from 'path'
+import type { TagTema } from '@/components/Tag'
+
+const BLOG_DIR = path.join(process.cwd(), 'Content', '1 - Blog')
+
+export type BlogTema = 'investiranje' | 'inflacija' | 'nekretnine'
+
+export interface BlogPost {
+  slug: string
+  title: string
+  tema: BlogTema
+  subtema: string | null
+  tag: TagTema
+  opis: string
+  heroImage: string | null
+  readTime: number
+}
+
+export interface BlogPostWithContent extends BlogPost {
+  rawContent: string
+}
+
+const TEMA_LABEL: Record<BlogTema, string> = {
+  investiranje: 'Investiranje',
+  inflacija: 'Inflacija i penzije',
+  nekretnine: 'Nekretnine',
+}
+export { TEMA_LABEL }
+
+function resolveTag(tema: BlogTema, subtema: string | null, slug: string): TagTema {
+  if (tema === 'nekretnine') return 'Nekretnine'
+  if (tema === 'inflacija') {
+    if (slug.includes('penzij') || slug === 'treci-stub' || slug.includes('koliko-novca')) return 'Penzija'
+    return 'Inflacija'
+  }
+  if (subtema === 'Bitcoin') return 'Bitcoin'
+  return 'Investiranje'
+}
+
+function extractTitle(raw: string): string {
+  const m = raw.match(/^#\s+(.+)$/m)
+  return m ? m[1].trim() : ''
+}
+
+function extractOpis(raw: string): string {
+  const m = raw.match(/^>\s+(.+)$/m)
+  return m ? m[1].trim() : ''
+}
+
+export function extractHeroImage(raw: string): string | null {
+  const m = raw.match(/<!-- DEV:.*?Putanja:\s*([^\s>]+)\s*-->/)
+  return m ? m[1] : null
+}
+
+function estimateReadTime(raw: string): number {
+  const words = raw
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^##\s+SEO blok[\s\S]*$/m, '')
+    .replace(/[#*`[\]>|]/g, '')
+    .split(/\s+/)
+    .filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
+}
+
+interface FileEntry {
+  slug: string
+  filePath: string
+  subtema: string | null
+}
+
+function collectFiles(dir: string, subtema: string | null): FileEntry[] {
+  if (!fs.existsSync(dir)) return []
+  const result: FileEntry[] = []
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      result.push(...collectFiles(full, entry.name))
+    } else if (entry.name.endsWith('.md')) {
+      result.push({ slug: path.basename(entry.name, '.md'), filePath: full, subtema })
+    }
+  }
+  return result
+}
+
+export function getBlogPosts(tema?: BlogTema): BlogPost[] {
+  const temas: BlogTema[] = tema ? [tema] : ['investiranje', 'inflacija', 'nekretnine']
+  const all: BlogPost[] = []
+  for (const t of temas) {
+    for (const { slug, filePath, subtema } of collectFiles(path.join(BLOG_DIR, t), null)) {
+      const raw = fs.readFileSync(filePath, 'utf-8')
+      all.push({
+        slug,
+        title: extractTitle(raw),
+        tema: t,
+        subtema,
+        tag: resolveTag(t, subtema, slug),
+        opis: extractOpis(raw),
+        heroImage: extractHeroImage(raw),
+        readTime: estimateReadTime(raw),
+      })
+    }
+  }
+  return all
+}
+
+export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent | null {
+  const files = collectFiles(path.join(BLOG_DIR, tema), null)
+  const found = files.find((f) => f.slug === slug)
+  if (!found) return null
+  const raw = fs.readFileSync(found.filePath, 'utf-8')
+  return {
+    slug,
+    title: extractTitle(raw),
+    tema,
+    subtema: found.subtema,
+    tag: resolveTag(tema, found.subtema, slug),
+    opis: extractOpis(raw),
+    heroImage: extractHeroImage(raw),
+    readTime: estimateReadTime(raw),
+    rawContent: raw,
+  }
+}
