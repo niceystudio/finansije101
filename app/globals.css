@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand boje */
+  --grey-dark:    #252728;
+  --blue-primary: #6C9EAB;
+  --blue-dark:    #4A7A89;
+  --beige:        #D6C3AA;
+  --beige-light:  #E8DCCF;
+  --bg-light:     #F3F3F3;
+  --white:        #FFFFFF;
+
+  /* Semantičke boje */
+  --green:        #3A7D5C;
+  --green-light:  #EBF5EF;
+  --orange:       #C0622A;
+  --orange-light: #FDF0E8;
+  --red:          #B03A2E;
+
+  /* Tekstualne boje */
+  --text-primary:   #252728;
+  --text-secondary: rgba(37,39,40,0.7);
+  --text-muted:     rgba(37,39,40,0.6);
+
+  /* Senke */
+  --shadow-sm: 0 1px 3px rgba(37,39,40,0.08);
+  --shadow-md: 0 4px 16px rgba(37,39,40,0.10);
+  --shadow-lg: 0 8px 32px rgba(37,39,40,0.12);
+
+  /* Border radius */
+  --radius:    12px;
+  --radius-sm:  8px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+a {
+  color: var(--blue-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--blue-primary);
 }

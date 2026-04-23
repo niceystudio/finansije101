@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Obsidian
+content/.obsidian/
+content/Templates/
+content/assets/
+content/2 - Kalkulatori/
+content/3 - Internet content/
+content/4 - Daily News/
