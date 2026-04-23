@@ -308,6 +308,56 @@ a:hover {
   background: rgba(108,158,171,0.04);
 }
 
+/* ── Kalkulator full-page grid ─────────────────────────────── */
+.kalkulator-full-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── FAQ accordion ─────────────────────────────────────────── */
+.faq-item {
+  border-bottom: 1px solid rgba(37,39,40,0.10);
+  padding: 18px 0;
+}
+.faq-item:last-child {
+  border-bottom: none;
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  user-select: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  font-size: 20px;
+  line-height: 1;
+  color: var(--blue-primary);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: transform 0.2s;
+}
+.faq-item[open] summary::after {
+  content: '×';
+}
+.faq-answer {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding-top: 12px;
+}
+
 /* ── Blog listing grid ─────────────────────────────────────── */
 .blog-listing-grid {
   display: grid;
@@ -340,6 +390,12 @@ a:hover {
 @media (max-width: 1024px) {
   .kalkulator-demo-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .kalkulator-full-grid {
+    grid-template-columns: 1fr;
   }
 }
 
