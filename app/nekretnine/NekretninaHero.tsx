@@ -7,25 +7,25 @@ const KARTICE: {
   {
     naziv: 'Kupovina',
     stavke: [
-      { label: 'Cena po m²',      vrednost: '~2.500 EUR',     nota: 'Beograd prosek' },
-      { label: 'Rast cena',        vrednost: '~8% godišnje',   nota: 'Poslednjih 5 godina' },
-      { label: 'Početni kapital',  vrednost: '20-30% učešća',  nota: 'Za stambeni kredit' },
+      { label: 'Cena po m²',  vrednost: '~2.500 EUR',  nota: 'Beograd prosek' },
+      { label: 'Rast cena',   vrednost: '~8% godišnje', nota: 'Poslednjih 5 godina' },
+      { label: 'Učešće',      vrednost: '20–30%',       nota: 'Za stambeni kredit' },
     ],
   },
   {
     naziv: 'Izdavanje',
     stavke: [
-      { label: 'Prinos od kirije', vrednost: '4-6% godišnje',        nota: 'Bruto prinos' },
-      { label: 'Popunjenost',      vrednost: '~90%',                  nota: 'Prosek Beograd' },
-      { label: 'Troškovi',         vrednost: 'Održavanje + porez',    nota: 'Umanjuju neto prinos' },
+      { label: 'Bruto prinos',  vrednost: '4–6% godišnje' },
+      { label: 'Popunjenost',   vrednost: '~90%',          nota: 'Prosek Beograd' },
+      { label: 'Neto prinos',   vrednost: 'Niži od bruto', nota: 'Nakon troškova i poreza' },
     ],
   },
   {
-    naziv: 'Kirija vs kupovina',
+    naziv: 'Kirija',
     stavke: [
-      { label: 'Breakeven',        vrednost: '15-20 godina',          nota: 'Kada se kupovina isplati' },
-      { label: 'Fleksibilnost',    vrednost: 'Kirija je fleksibilnija', nota: 'Bez vezivanja kapitala' },
-      { label: 'Odluka zavisi od', vrednost: 'Horizonta i kapitala',  nota: 'Nema univerzalnog odgovora' },
+      { label: 'Fleksibilnost', vrednost: 'Visoka',           nota: 'Bez vezivanja kapitala' },
+      { label: 'Breakeven',     vrednost: '15–20 godina',     nota: 'Kada kupovina postaje isplativija' },
+      { label: 'Alternativa',   vrednost: 'Investiraj razliku', nota: 'U ETF ili štednju' },
     ],
   },
 ]
@@ -47,7 +47,7 @@ export default function NekretninaHero() {
       >
         <span style={{ display: 'block', color: '#ffffff' }}>Nekretnine</span>
         <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--blue-primary)' }}>
-          Da li se isplati?
+          isplati se?
         </span>
       </h1>
 
