@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/penzija/kako-se-racuna-penzija-hero.jpg -->
+![[kako se racuna penzija u srbiji.png]]
 
 ---
 
