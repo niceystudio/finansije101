@@ -2,7 +2,7 @@
 
 ---
 
-> Dinarska štednja u top bankama u martu 2026. nudi EKS do 5,81% — pri inflaciji od 2,7%, to je pozitivna realna stopa od oko 3%.
+> Dinarska štednja u top bankama u martu 2026. nudi EKS do 5,81% : pri inflaciji od 2,7%, to je pozitivna realna stopa od oko 3%.
 
 > Addiko banka nudi najviši EKS za EUR štednju (3,43% za 6 meseci). 3Bank vodi za dinarsku štednju (5,81% EKS za 4 meseca).
 
@@ -14,7 +14,7 @@
 
 ---
 
-Banka vam nudi 3% kamate godišnje. Zvuči solidno. Ali inflacija u Srbiji bila je u prvoj polovini 2025. između 3,8% i 4,9%. U tom scenariju, vaš novac formalno raste — ali realno gubi vrednost.
+Banka vam nudi 3% kamate godišnje. Zvuči solidno. Ali inflacija u Srbiji bila je u prvoj polovini 2025. između 3,8% i 4,9%. U tom scenariju, vaš novac formalno raste : ali realno gubi vrednost.
 
 Oročena štednja nije loša opcija. Ali nije ni automatski dobra. Zavisi od toga koju banku birate, koji period oročenja i u kojoj valuti štedite.
 
@@ -22,11 +22,11 @@ Oročena štednja nije loša opcija. Ali nije ni automatski dobra. Zavisi od tog
 
 ## Šta je oročena štednja i kako funkcioniše
 
-Oročena štednja znači da depozit u banci vezujete na određeni vremenski period — 3, 6, 9, 12, 25 ili 36 meseci. Za to vreme banka koristi vaš novac i zauzvrat vam plaća kamatu.
+Oročena štednja znači da depozit u banci vezujete na određeni vremenski period : 3, 6, 9, 12, 25 ili 36 meseci. Za to vreme banka koristi vaš novac i zauzvrat vam plaća kamatu.
 
 Tri pojma koja morate razumeti pre nego što poredite ponude:
 
-**Nominalna kamatna stopa** je osnovna stopa koju banka oglašava — broj koji vidite u reklami.
+**Nominalna kamatna stopa** je osnovna stopa koju banka oglašava : broj koji vidite u reklami.
 
 **EKS (Efektivna Kamatna Stopa)** je precizniji pokazatelj koji uključuje sve troškove i naknade i uzima u obzir period oročenja. Zakonom je propisano da sve banke u Srbiji moraju prikazivati EKS. Uvek poredite EKS, ne nominalnu stopu.
 
@@ -40,13 +40,13 @@ Tri pojma koja morate razumeti pre nego što poredite ponude:
 
 Kada položite novac na oročenu štednju, banka ga odmah stavlja u rad. Banke plasiraju depozite građana kroz:
 
-**Kredite** — najveći deo novca ide na stambene, potrošačke i poslovne kredite. Banka vam plaća 3–5% kamate na štednju, a kredit plasira po 7–12% ili više.
+**Kredite** : najveći deo novca ide na stambene, potrošačke i poslovne kredite. Banka vam plaća 3–5% kamate na štednju, a kredit plasira po 7–12% ili više.
 
-**Državne hartije od vrednosti** — banke kupuju državne obveznice kao siguran plasman.
+**Državne hartije od vrednosti** : banke kupuju državne obveznice kao siguran plasman.
 
-**Međubankarsko tržište** — višak likvidnosti se plasira između banaka.
+**Međubankarsko tržište** : višak likvidnosti se plasira između banaka.
 
-Ključna poenta: banka uvek zarađuje više na vašem novcu nego što vam isplaćuje. To nije ništa loše po sebi — to je poslovni model. Znači, međutim, da oročena štednja nije instrument kojim maksimizujete prinos. Ona je instrument kojim čuvate vrednost i zarađujete predvidiv prinos uz minimalan rizik.
+Ključna poenta: banka uvek zarađuje više na vašem novcu nego što vam isplaćuje. To nije ništa loše po sebi : to je poslovni model. Znači, međutim, da oročena štednja nije instrument kojim maksimizujete prinos. Ona je instrument kojim čuvate vrednost i zarađujete predvidiv prinos uz minimalan rizik.
 
 ---
 
@@ -57,7 +57,7 @@ Podaci zasnovani na ulogu od **10.000 EUR**:
 | Banka | Period (mes.) | EKS (%) | Profit (EUR) | Mesečni profit (EUR) |
 |---|---|---|---|---|
 | ProCredit | 6 | 1,80 | 90 | 15,00 |
-| ProCredit | 12 | — | 180 | 15,00 |
+| ProCredit | 12 | : | 180 | 15,00 |
 | Intesa | 6 | 2,72 | 136 | 22,67 |
 | Intesa | 12 | 2,64 | 264 | 22,00 |
 | Intesa (COMBI) | 12 | 2,98 | 298 | 24,83 |
@@ -79,7 +79,7 @@ Podaci zasnovani na ulogu od **10.000 EUR**:
 2. **NLB nova sredstva, 6 meseci:** 26,42 EUR/mes (EKS 3,17%)
 3. **UniCredit, 6 meseci:** 26,08 EUR/mes (EKS 3,13%)
 
-<!-- DEV: Ovde ubaciti <StedjaBankeChart /> komponentu — horizontal bar chart mesečni profit po banci za 6 meseci EUR, sortirano, istaknuti top 3 -->
+<!-- DEV: Ovde ubaciti <StedjaBankeChart /> komponentu : horizontal bar chart mesečni profit po banci za 6 meseci EUR, sortirano, istaknuti top 3 -->
 
 ---
 
@@ -106,9 +106,9 @@ Podaci zasnovani na ulogu od **1.000.000 RSD**:
 2. **Addiko, 6 meseci:** 4.191,67 RSD/mes (EKS 5,03%)
 3. **AIK, 12 meseci:** 3.958,33 RSD/mes (EKS 4,75%)
 
-<!-- DEV: Ovde ubaciti <StedjaDinarChart /> komponentu — horizontal bar chart mesečni profit po banci za 12 meseci RSD, sortirano -->
+<!-- DEV: Ovde ubaciti <StedjaDinarChart /> komponentu : horizontal bar chart mesečni profit po banci za 12 meseci RSD, sortirano -->
 
-<!-- DEV: Interni link → /kalkulatori/orocena-stednja — inline CTA widget -->
+<!-- DEV: Interni link → /kalkulatori/orocena-stednja : inline CTA widget -->
 
 ---
 
@@ -116,7 +116,7 @@ Podaci zasnovani na ulogu od **1.000.000 RSD**:
 
 Kada banka kaže "kamatna stopa 4%", taj broj ne govori celu priču. EKS (Efektivna Kamatna Stopa) je standardizovani pokazatelj koji uzima u obzir visinu kamatne stope, period oročenja, način obračuna kamate i sve eventualne naknade.
 
-**Primer iz tabele:** Addiko nudi 5,03% EKS na dinarsku štednju za 6 meseci, dok UniCredit za isti period nudi 2,24% EKS. Na ulogu od 1.000.000 RSD, ta razlika znači **13.950 RSD više profita** za 6 meseci — samo od izbora banke.
+**Primer iz tabele:** Addiko nudi 5,03% EKS na dinarsku štednju za 6 meseci, dok UniCredit za isti period nudi 2,24% EKS. Na ulogu od 1.000.000 RSD, ta razlika znači **13.950 RSD više profita** za 6 meseci : samo od izbora banke.
 
 ---
 
@@ -134,15 +134,15 @@ Godišnja inflacija u Srbiji za 2025: **2,7%** (decembar 2025)
 | Poštanska | 3,20% | 2,7% | **+0,50%** |
 | Intesa (niža ponuda) | 2,43% | 2,7% | **–0,27%** |
 
-Zaključak: dinarska štednja u top bankama trenutno nudi pozitivnu realnu stopu — vaš novac zaista raste iznad inflacije. To nije uvek bio slučaj. U periodu 2022–2023, kada je inflacija bila i do 15%, praktično nijedna bankarska štednja u Srbiji nije čuvala realnu vrednost novca.
+Zaključak: dinarska štednja u top bankama trenutno nudi pozitivnu realnu stopu : vaš novac zaista raste iznad inflacije. To nije uvek bio slučaj. U periodu 2022–2023, kada je inflacija bila i do 15%, praktično nijedna bankarska štednja u Srbiji nije čuvala realnu vrednost novca.
 
-<!-- DEV: Ovde ubaciti <EKSvsInflacijaChart /> komponentu — grouped bar chart: EKS vs inflacija po bankama za 12-mesečne dinarske depozite -->
+<!-- DEV: Ovde ubaciti <EKSvsInflacijaChart /> komponentu : grouped bar chart: EKS vs inflacija po bankama za 12-mesečne dinarske depozite -->
 
 ---
 
 ## Na šta obratiti pažnju pre nego što oročite novac
 
-**Prevremeni raskid:** ako podignete novac pre isteka perioda, u većini slučajeva gubite prinos — ne i glavnicu. Pre potpisivanja, pitajte banku precizno šta se dešava.
+**Prevremeni raskid:** ako podignete novac pre isteka perioda, u većini slučajeva gubite prinos : ne i glavnicu. Pre potpisivanja, pitajte banku precizno šta se dešava.
 
 **Osiguranje depozita:** sva sredstva su osigurana do **50.000 EUR** po deponentu po banci, od strane Agencije za osiguranje depozita. Iznad tog iznosa, razmotrite raspored između više banaka.
 
@@ -158,7 +158,7 @@ Zaključak: dinarska štednja u top bankama trenutno nudi pozitivnu realnu stopu
 
 **Da li je bolje štedeti u evrima ili dinarima?**
 
-Dinarska štednja trenutno nudi više EKS stope od evrske. Međutim, nosi kursni rizik — ako dinar oslabi u odnosu na euro, realni prinos u evrima može biti niži. Za dugoročnu štednju, mnogi stanovnici Srbije preferiraju euro kao stabilniju valutu.
+Dinarska štednja trenutno nudi više EKS stope od evrske. Međutim, nosi kursni rizik : ako dinar oslabi u odnosu na euro, realni prinos u evrima može biti niži. Za dugoročnu štednju, mnogi stanovnici Srbije preferiraju euro kao stabilniju valutu.
 
 **Šta je bolje: kratkoročno ili dugoročno oročenje?**
 
@@ -176,9 +176,9 @@ Da. Uslovi za "nova sredstva" upravo podrazumevaju transfer iz druge banke. Otva
 
 ## Zaključak
 
-Oročena štednja u Srbiji u martu 2026. nudi pozitivne realne prinose u dinarima za one koji biraju pažljivo — čak 2% iznad inflacije kod top ponuda. To je značajna promena u odnosu na period 2022–2023 kada kamata nije pratila inflaciju ni blizu.
+Oročena štednja u Srbiji u martu 2026. nudi pozitivne realne prinose u dinarima za one koji biraju pažljivo : čak 2% iznad inflacije kod top ponuda. To je značajna promena u odnosu na period 2022–2023 kada kamata nije pratila inflaciju ni blizu.
 
-Za kratkoročne rezerve i hitni fond, oročena štednja je solidan i logičan izbor. Za dugoročno uvećanje imovine, ona je tek polazna tačka — prinos od 2% iznad inflacije čuva vrednost, ali ne gradi bogatstvo.
+Za kratkoročne rezerve i hitni fond, oročena štednja je solidan i logičan izbor. Za dugoročno uvećanje imovine, ona je tek polazna tačka : prinos od 2% iznad inflacije čuva vrednost, ali ne gradi bogatstvo.
 
 ---
 
@@ -212,7 +212,7 @@ Za kratkoročne rezerve i hitni fond, oročena štednja je solidan i logičan iz
   "mainEntity": [
     { "@type": "Question", "name": "Koja banka ima najveću kamatu na štednju u Srbiji?", "acceptedAnswer": { "@type": "Answer", "text": "U martu 2026, za dinarsku štednju 3Bank nudi EKS 5,81% (4 meseca), a za evrsku štednju Addiko nudi EKS 3,43% (6 meseci). Uvek poredite EKS, ne nominalnu stopu." } },
     { "@type": "Question", "name": "Da li je bolje štedeti u evrima ili dinarima?", "acceptedAnswer": { "@type": "Answer", "text": "Dinarska štednja nudi više EKS stope, ali nosi kursni rizik. Za dugoročnu štednju mnogi biraju euro, za kratkoročne rezerve dinar može biti isplativiji." } },
-    { "@type": "Question", "name": "Šta se dešava ako podignem novac pre isteka oročenja?", "acceptedAnswer": { "@type": "Answer", "text": "U većini slučajeva gubite prinos, ali ne i glavnicu. Tačni uslovi variraju po banci — uvek proverite pre potpisivanja." } }
+    { "@type": "Question", "name": "Šta se dešava ako podignem novac pre isteka oročenja?", "acceptedAnswer": { "@type": "Answer", "text": "U većini slučajeva gubite prinos, ali ne i glavnicu. Tačni uslovi variraju po banci : uvek proverite pre potpisivanja." } }
   ]
 }
 ```

@@ -2,9 +2,9 @@
 
 ---
 
-> Bitcoin je pao skoro 24% u prvom kvartalu 2026. — najlošiji kvartal od 2018. godine.
+> Bitcoin je pao skoro 24% u prvom kvartalu 2026. : najlošiji kvartal od 2018. godine.
 
-> Isti osećaj "zakasnio sam" ponavlja se od 2013, 2017, 2021. — i svaki put narativ izgleda isto.
+> Isti osećaj "zakasnio sam" ponavlja se od 2013, 2017, 2021. : i svaki put narativ izgleda isto.
 
 > Ključno pitanje nije kada ući, već da li imate strategiju i vremenski horizont koji to podržava.
 
@@ -60,7 +60,7 @@ Konkretni brojevi:
 
 Krajem 2017. Bitcoin je dostigao oko 20.000 dolara. Sledila je korekcija do oko 3.000 dolara početkom 2018. Mnogi su tada pisali da je "Bitcoin gotov". Krajem 2020. i tokom 2021. Bitcoin je prešao 60.000, a u novembru 2021. dostigao je istorijski vrh od oko 69.000 dolara. Do kraja 2022. cena je pala ispod 16.000 dolara. Tokom 2024. i 2025. Bitcoin je ponovo pravio nove rekorde, prelazeći 100.000 dolara po prvi put u istoriji.
 
-<!-- DEV: Ovde ubaciti <BitcoinCyclesChart /> komponentu — line chart sa godišnjim cenama 2013–2025, označeni vrhovi i dna svakog ciklusa. Podaci: CoinGecko public API ili statički JSON. -->
+<!-- DEV: Ovde ubaciti <BitcoinCyclesChart /> komponentu : line chart sa godišnjim cenama 2013–2025, označeni vrhovi i dna svakog ciklusa. Podaci: CoinGecko public API ili statički JSON. -->
 
 <img src="/assets/bitcoin%20kroz%20vreme.png" alt="Bitcoin kroz vreme i istorijski ciklusi" />
 

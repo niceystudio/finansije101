@@ -4,9 +4,9 @@
 
 > Stan od 100.000 EUR koji se izdaje donosi realan neto prinos od 3–5% godišnje. Isti iznos uložen u globalni ETF istorijski donosi 7–10% godišnje.
 
-> Nekretnine su stabilnije i opipljivije. ETF je likvidniji i efikasniji. Razlika nije u tome šta je "bolje" — već šta odgovara vašim ciljevima.
+> Nekretnine su stabilnije i opipljivije. ETF je likvidniji i efikasniji. Razlika nije u tome šta je "bolje" : već šta odgovara vašim ciljevima.
 
-> Jedna ključna razlika koju većina ne uzima u obzir: nekretninu ne možete prodati za sat vremena. ETF — možete.
+> Jedna ključna razlika koju većina ne uzima u obzir: nekretninu ne možete prodati za sat vremena. ETF : možete.
 
 ---
 
@@ -16,13 +16,13 @@
 
 Ako imate veći iznos novca, jedno pitanje se skoro uvek pojavi: da li kupiti stan ili investirati u fondove?
 
-U Srbiji, odgovor je često automatski: "Stan je sigurniji." Nekretnine su duboko ukorenjene u srpsku finansijsku kulturu — opipljive su, razumljive i imaju decenijama pozitivnu reputaciju.
+U Srbiji, odgovor je često automatski: "Stan je sigurniji." Nekretnine su duboko ukorenjene u srpsku finansijsku kulturu : opipljive su, razumljive i imaju decenijama pozitivnu reputaciju.
 
 Ali kada se stvari stave na papir i uporede dugoročno, razlika nije tako jednostavna.
 
 ---
 
-## Scenario: imate 100.000 EUR — dve opcije
+## Scenario: imate 100.000 EUR : dve opcije
 
 **Opcija 1:** kupujete stan, izdajete ga i naplaćujete kiriju  
 **Opcija 2:** ulažete u globalni indeksni ETF i ne radite ništa
@@ -39,7 +39,7 @@ Realan neto prinos od izdavanja (nakon troškova): 3–5% godišnje
 
 100.000 EUR → nakon 20 godina: **180.000 – 265.000 EUR** (samo od kirije, bez rasta cene)
 
-Uz prosečan godišnji rast cene nekretnine od 3%: vrednost stana dostiže oko 180.000 EUR. Ukupno, kombinacijom kirije i rasta cene, povrat je solidan — ali zahteva aktivno upravljanje tokom 20 godina.
+Uz prosečan godišnji rast cene nekretnine od 3%: vrednost stana dostiže oko 180.000 EUR. Ukupno, kombinacijom kirije i rasta cene, povrat je solidan : ali zahteva aktivno upravljanje tokom 20 godina.
 
 **ETF:**
 
@@ -47,9 +47,9 @@ Istorijski prinos globalnog tržišta: 7–10% godišnje
 
 100.000 EUR → nakon 20 godina: **387.000 – 672.000 EUR**
 
-<!-- DEV: Ovde ubaciti <ReturnComparChart /> komponentu — line chart, dve linije: nekretnina vs ETF, 20 godina -->
+<!-- DEV: Ovde ubaciti <ReturnComparChart /> komponentu : line chart, dve linije: nekretnina vs ETF, 20 godina -->
 
-Razlika u prinosu je značajna. Ali ETF ima veću volatilnost — put do tih brojeva nije linearan ni miran.
+Razlika u prinosu je značajna. Ali ETF ima veću volatilnost : put do tih brojeva nije linearan ni miran.
 
 ---
 
@@ -59,7 +59,7 @@ Ovo je faktor koji se najčešće zanemaruje pri poređenju.
 
 **Nekretnine:** prodaja traje mesecima, zavisno od tržišta. Cena pri hitnoj prodaji je gotovo uvek niža. Ne možete prodati "pola stana" ako vam treba deo novca.
 
-**ETF:** možete prodati u bilo kom trenutku tokom radnog dana berze. Delimična prodaja je moguća — prodajete tačno onoliko akcija koliko vam treba. Novac je na računu za 1–2 radna dana.
+**ETF:** možete prodati u bilo kom trenutku tokom radnog dana berze. Delimična prodaja je moguća : prodajete tačno onoliko akcija koliko vam treba. Novac je na računu za 1–2 radna dana.
 
 U finansijskim krizama ili ličnim vanrednim situacijama, razlika u likvidnosti može biti presudna.
 
@@ -74,7 +74,7 @@ Nekretnine nisu pasivna investicija. U praksi:
 - Praćenje tržišta kirija i prilagođavanje cene
 - Porez na imovinu, administrativni poslovi
 
-Procenjuje se da vlasnik izdatog stana troši između 5 i 10 sati mesečno na upravljanje — a u problematičnim periodima znatno više.
+Procenjuje se da vlasnik izdatog stana troši između 5 i 10 sati mesečno na upravljanje : a u problematičnim periodima znatno više.
 
 **ETF:** nema upravljanja, nema zakupaca, nema održavanja. Jednom mesečno kupite akcije i nastavite sa životom.
 
@@ -82,7 +82,7 @@ Procenjuje se da vlasnik izdatog stana troši između 5 i 10 sati mesečno na up
 
 ## Vrsta rizika (ne njegovo odsustvo)
 
-Ni nekretnine ni ETF nisu "bez rizika" — oni samo nose različite vrste rizika.
+Ni nekretnine ni ETF nisu "bez rizika" : oni samo nose različite vrste rizika.
 
 **Rizici nekretnina:** lokalni pad potražnje za kirijom, period bez zakupca, neočekivani troškovi renoviranja, lokalni pad cena, promena zakona o izdavanju.
 
@@ -94,11 +94,11 @@ Ključna razlika: rizici nekretnina su lokalni i često nepredvidivi. Rizici ETF
 
 ## Psihologija: zašto većina bira nekretnine
 
-U Srbiji postoji snažan kulturni obrazac: "Nekretnina je najsigurnija investicija." Iza toga stoje razumni razlozi — nekretnina je opipljiva, možete je koristiti, lakše se razume od finansijskih instrumenata.
+U Srbiji postoji snažan kulturni obrazac: "Nekretnina je najsigurnija investicija." Iza toga stoje razumni razlozi : nekretnina je opipljiva, možete je koristiti, lakše se razume od finansijskih instrumenata.
 
 ETF je apstraktan. Broj na ekranu ne deluje isto kao ključevi od stana.
 
-Ovo nije iracionalno — psihološki komfor je legitiman faktor u finansijskim odlukama. Ali ne bi trebalo da bude jedini.
+Ovo nije iracionalno : psihološki komfor je legitiman faktor u finansijskim odlukama. Ali ne bi trebalo da bude jedini.
 
 ---
 
@@ -124,9 +124,9 @@ Ovo nije iracionalno — psihološki komfor je legitiman faktor u finansijskim o
 
 ## Zaključak
 
-Nekretnine i ETF nisu direktni protivnici — to su dva različita pristupa čuvanju i uvećavanju vrednosti.
+Nekretnine i ETF nisu direktni protivnici : to su dva različita pristupa čuvanju i uvećavanju vrednosti.
 
-Nekretnine su stabilnije, sporije i zahtevaju angažman. ETF je volatilniji, efikasniji i gotovo potpuno pasivan. Ne postoji universalno bolja opcija — postoji ona koja odgovara vašem načinu razmišljanja, vremenskom horizontu i životnoj situaciji.
+Nekretnine su stabilnije, sporije i zahtevaju angažman. ETF je volatilniji, efikasniji i gotovo potpuno pasivan. Ne postoji universalno bolja opcija : postoji ona koja odgovara vašem načinu razmišljanja, vremenskom horizontu i životnoj situaciji.
 
 Mnogi investitori koji su razmišljali o ovom pitanju zaključuju da kombinacija ima smisla: nekretnina za stabilnost i mesečni prihod, ETF za dugoročni rast.
 

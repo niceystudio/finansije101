@@ -207,7 +207,7 @@ Najveća greška nije pogrešan instrument. Najveća greška je odlaganje odluke
 
 Počnite sa onim što razumete. Hitni fond u banci, ostatak na dugi rok. Kalkulator ispod pokazuje šta konkretno vaš novac radi kroz vreme pri različitim scenarijima.
 
-<!-- DEV: Interni link → /kalkulatori/kalkulator-inflacije — CTA dugme -->
+<!-- DEV: Interni link → /kalkulatori/kalkulator-inflacije : CTA dugme -->
 
 ---
 

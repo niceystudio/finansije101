@@ -4,7 +4,7 @@
 
 > Bruto prinos od izdavanja stana u Srbiji izgleda 5–7%. Neto prinos, nakon troškova, pada na 3–5%. A rast cena nije garantovan u svakom periodu ni lokaciji.
 
-> Nekretnine su često dobra investicija — ali nisu automatski dobra. Isplativost zavisi od konkretne računice, ne od opšteg uverenja.
+> Nekretnine su često dobra investicija : ali nisu automatski dobra. Isplativost zavisi od konkretne računice, ne od opšteg uverenja.
 
 > Između "nekretnine uvek rastu" i "nekretnine su loša investicija" postoji prostor za analizu.
 
@@ -16,15 +16,15 @@
 
 U Srbiji, ulaganje u nekretnine je gotovo podrazumevana odluka. "Stan je najsigurnija investicija." "Cene uvek rastu." "Ne možeš izgubiti."
 
-Ove ideje su duboko ukorenjene i delimično opravdane — nekretnine su u Srbiji u proseku godinama rasle iznad inflacije. Ali kada se pogledaju konkretne brojke, slika postaje složenija od narativa.
+Ove ideje su duboko ukorenjene i delimično opravdane : nekretnine su u Srbiji u proseku godinama rasle iznad inflacije. Ali kada se pogledaju konkretne brojke, slika postaje složenija od narativa.
 
 ---
 
 ## Zašto su nekretnine toliko popularne u Srbiji
 
-Razlog nije samo finansijski. Nekretnine imaju fizičku vrednost, osećaj sigurnosti i dugoročnu percepciju stabilnosti. Za razliku od akcija ili fondova — stan možete da vidite, koristite i kontrolišete.
+Razlog nije samo finansijski. Nekretnine imaju fizičku vrednost, osećaj sigurnosti i dugoročnu percepciju stabilnosti. Za razliku od akcija ili fondova : stan možete da vidite, koristite i kontrolišete.
 
-Uz to, generacije Srba koje su prošle kroz inflaciju 90-ih razvile su dubok instinkt da je fizička imovina sigurnija od papirnog novca. Taj instinkt nije iracionalan — ali u savremenim tržišnim uslovima zahteva preispitivanje.
+Uz to, generacije Srba koje su prošle kroz inflaciju 90-ih razvile su dubok instinkt da je fizička imovina sigurnija od papirnog novca. Taj instinkt nije iracionalan : ali u savremenim tržišnim uslovima zahteva preispitivanje.
 
 ---
 
@@ -36,7 +36,7 @@ Postoje dva osnovna izvora prinosa:
 
 **Izdavanje:** redovan mesečni prihod od kirije.
 
-U praksi, mnogi investitori fokusiraju se samo na jedno od ova dva. Realan ukupan prinos je kombinacija — i oba dela treba analizirati odvojeno.
+U praksi, mnogi investitori fokusiraju se samo na jedno od ova dva. Realan ukupan prinos je kombinacija : i oba dela treba analizirati odvojeno.
 
 ---
 
@@ -64,7 +64,7 @@ To je značajno manje nego što većina investitora polazi od.
 
 ## Da li cene nekretnina uvek rastu
 
-Jedan od najčešćih stavova je "nekretnine uvek idu gore". Istorijski, dugoročno, cene u Srbiji su rasle — posebno u Beogradu i Novom Sadu. Ali "uvek" i "linearno" su dve različite stvari.
+Jedan od najčešćih stavova je "nekretnine uvek idu gore". Istorijski, dugoročno, cene u Srbiji su rasle : posebno u Beogradu i Novom Sadu. Ali "uvek" i "linearno" su dve različite stvari.
 
 Na rast cena utiču kamatne stope, ponuda i tražnja, ekonomska situacija i demografija. Postoje periodi stagnacije, čak i u razvijenim gradovima. U nekim manjim gradovima Srbije, realne cene stanova u pojedinim periodima nisu pratile inflaciju.
 
@@ -76,7 +76,7 @@ Zaključak: rast nije garantovan u svakom periodu ni na svakoj lokaciji.
 
 Jedna od najvećih grešaka je posmatranje nekretnina kao jedne kategorije.
 
-**Beograd:** visoka tražnja, stabilno izdavanje, visoka cena kvadrata. Neto prinos od izdavanja često između 3% i 4% — ali pouzdanost je veća.
+**Beograd:** visoka tražnja, stabilno izdavanje, visoka cena kvadrata. Neto prinos od izdavanja često između 3% i 4% : ali pouzdanost je veća.
 
 **Manji gradovi:** niža cena kvadrata, ali i manja tražnja. Potencijalno viši prinos na papiru, ali realan rizik dugotrajno praznog stana koji eliminiše prednost.
 
@@ -94,10 +94,10 @@ Najčešća greška pri proceni isplativosti nekretnina je ignorisanje troškova
 - Troškovi redovnog i vanrednog održavanja
 - Renoviranje između zakupaca (ponekad i 5.000–10.000 EUR)
 - Agencijske provizije
-- Vreme — aktivno upravljanje ima svoju cenu
+- Vreme : aktivno upravljanje ima svoju cenu
 - Troškovi kupovine i prodaje (takse, porez na prenos, advokat)
 
-Troškovi kupovine i prodaje nekretnine u Srbiji (porez na prenos apsolutnih prava, takse, agencija) mogu iznositi 3–5% vrednosti nekretnine — što direktno smanjuje ukupni prinos.
+Troškovi kupovine i prodaje nekretnine u Srbiji (porez na prenos apsolutnih prava, takse, agencija) mogu iznositi 3–5% vrednosti nekretnine : što direktno smanjuje ukupni prinos.
 
 ---
 
@@ -111,13 +111,13 @@ Troškovi kupovine i prodaje nekretnine u Srbiji (porez na prenos apsolutnih pra
 | Angažman | Aktivan | Minimalan |
 | Ulazni kapital | Visok (50.000+ EUR) | Nizak (od 50 EUR) |
 
-Razlika nije samo u prinosu — ona je i u načinu života koji dolazi uz investiciju.
+Razlika nije samo u prinosu : ona je i u načinu života koji dolazi uz investiciju.
 
 ---
 
 ## Ulaganje na kredit: poseban rizik
 
-Kupovina na kredit menja celu računicu. Koristite tuđi novac, što povećava potencijalnu zaradu — ali i rizik. Kamatna stopa može porasti, obaveza otplate ostaje bez obzira na tržišne uslove, a ideja da "kirija pokriva kredit" u većini scenarija nije tačna.
+Kupovina na kredit menja celu računicu. Koristite tuđi novac, što povećava potencijalnu zaradu : ali i rizik. Kamatna stopa može porasti, obaveza otplate ostaje bez obzira na tržišne uslove, a ideja da "kirija pokriva kredit" u većini scenarija nije tačna.
 
 <!-- DEV: Interni link → /blog/nekretnine/stan-na-kredit-investicija -->
 
@@ -141,9 +141,9 @@ Kupovina na kredit menja celu računicu. Koristite tuđi novac, što povećava p
 
 ## Zaključak
 
-Nekretnine nisu loša investicija. Ali nisu ni automatski dobra. Njihova isplativost zavisi od cene ulaska, lokacije, načina korišćenja i realnih — ne optimističnih — troškova.
+Nekretnine nisu loša investicija. Ali nisu ni automatski dobra. Njihova isplativost zavisi od cene ulaska, lokacije, načina korišćenja i realnih : ne optimističnih : troškova.
 
-Najveći problem nije u nekretninama. Već u pretpostavci da su uvek isplative bez analize. U praksi, svaka investicija — nekretninska ili finansijska — zahteva računicu.
+Najveći problem nije u nekretninama. Već u pretpostavci da su uvek isplative bez analize. U praksi, svaka investicija : nekretninska ili finansijska : zahteva računicu.
 
 ---
 

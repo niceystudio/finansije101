@@ -2,11 +2,11 @@
 
 ---
 
-> U tipičnom scenariju — rata 700 EUR, kirija 500 EUR — investitor mesečno doplaćuje iz svog džepa i to pre nego što se uračunaju troškovi održavanja i prazni meseci.
+> U tipičnom scenariju : rata 700 EUR, kirija 500 EUR : investitor mesečno doplaćuje iz svog džepa i to pre nego što se uračunaju troškovi održavanja i prazni meseci.
 
-> Profit od ove strategije u većini slučajeva ne dolazi od kirije — dolazi od rasta vrednosti nekretnine kroz vreme.
+> Profit od ove strategije u većini slučajeva ne dolazi od kirije : dolazi od rasta vrednosti nekretnine kroz vreme.
 
-> Ovo nije pasivna strategija niti "besplatan stan" — to je leveraged ulaganje u nekretnine sa svim rizicima koje to nosi.
+> Ovo nije pasivna strategija niti "besplatan stan" : to je leveraged ulaganje u nekretnine sa svim rizicima koje to nosi.
 
 ---
 
@@ -18,7 +18,7 @@
 
 Ovo je jedna od najčešćih ideja kada je reč o investiranju u nekretnine u Srbiji. Na prvi pogled deluje logično: neko drugi plaća vašu imovinu, vi na kraju dobijate stan.
 
-Ali kada se uključe sve brojke, slika postaje složenija — i za mnoge iznenađujuća.
+Ali kada se uključe sve brojke, slika postaje složenija : i za mnoge iznenađujuća.
 
 ---
 
@@ -36,7 +36,7 @@ Ova logika ima smisla samo ako kirija zaista pokriva sve troškove. A u praksi, 
 
 Prema podacima Narodne banke Srbije, kamatne stope na stambene kredite u poslednjim godinama kretale su se okvirno između 4% i 6%.
 
-**Realan primer (Scenario A — tipičan slučaj):**
+**Realan primer (Scenario A : tipičan slučaj):**
 
 - Cena stana: 150.000 EUR
 - Učešće: 30.000 EUR
@@ -73,7 +73,7 @@ Primer:
 
 Na prvi pogled: "na nuli sam." Ali:
 
-Troškovi i dalje postoje — i dalje postoji realni minus od 100–200 EUR mesečno.
+Troškovi i dalje postoje : i dalje postoji realni minus od 100–200 EUR mesečno.
 
 Zaključak: čak i kada se rata i kirija poklope, investicija retko postaje potpuno "samoodrživa".
 
@@ -88,7 +88,7 @@ Investitori koji veruju da "kirija pokriva kredit" obično prave ove greške:
 - Ne računaju kamatu kao realan trošak vlasništva
 - Pretpostavljaju stalnu popunjenost i stabilne zakupce
 
-**Najvažnije: ne postoji "besplatan stan".** To je leveraged ulaganje u nekretnine — koristite bankin novac, uz trošak i uz rizik.
+**Najvažnije: ne postoji "besplatan stan".** To je leveraged ulaganje u nekretnine : koristite bankin novac, uz trošak i uz rizik.
 
 ---
 
@@ -98,9 +98,9 @@ Kupovina stana na kredit za izdavanje nije "dobijanje stana za džabe". To je:
 
 **Leveraged ulaganje u rast vrednosti nekretnine.**
 
-Koristite tuđi novac (banke) da biste se izložili tržištu nekretnina. Profit u većini slučajeva ne dolazi od kirije — dolazi od rasta cene stana kroz vreme.
+Koristite tuđi novac (banke) da biste se izložili tržištu nekretnina. Profit u većini slučajeva ne dolazi od kirije : dolazi od rasta cene stana kroz vreme.
 
-Primer: stan od 150.000 EUR koji raste po 3% godišnje, za 20 godina vredi oko 270.000 EUR. Razlika od 120.000 EUR je potencijalna zarada — ali samo ako ste u stanju da pokrivate mesečni minus iz kirije tokom 20 godina.
+Primer: stan od 150.000 EUR koji raste po 3% godišnje, za 20 godina vredi oko 270.000 EUR. Razlika od 120.000 EUR je potencijalna zarada : ali samo ako ste u stanju da pokrivate mesečni minus iz kirije tokom 20 godina.
 
 ---
 
@@ -133,7 +133,7 @@ Primer: stan od 150.000 EUR koji raste po 3% godišnje, za 20 godina vredi oko 2
 
 ## Zaključak
 
-Kupovina stana na kredit za izdavanje može biti dobra strategija — ali nije jednostavna, nije pasivna i nije bez rizika.
+Kupovina stana na kredit za izdavanje može biti dobra strategija : ali nije jednostavna, nije pasivna i nije bez rizika.
 
 U većini tipičnih scenarija, postoji negativan cash flow koji investitor mora da pokriva iz sopstvenog džepa. Potencijalna zarada dolazi primarno kroz rast vrednosti nekretnine, ne kroz kiriju.
 

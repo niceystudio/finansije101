@@ -2,9 +2,9 @@
 
 ---
 
-> 100 EUR mesečno kroz 30 godina u dobrovoljnom penzijskom fondu (prinos 4–5%) daje oko 70.000–85.000 EUR — uz poresku olakšicu na uplate.
+> 100 EUR mesečno kroz 30 godina u dobrovoljnom penzijskom fondu (prinos 4–5%) daje oko 70.000–85.000 EUR : uz poresku olakšicu na uplate.
 
-> Treći stub nije zamena za državnu penziju, niti za ETF investiranje — to je disciplinovana, regulisana srednja opcija.
+> Treći stub nije zamena za državnu penziju, niti za ETF investiranje : to je disciplinovana, regulisana srednja opcija.
 
 > Za nekoga ko ne želi rizik ETF-a ali zna da državna penzija neće biti dovoljna, treći stub je logičan most između te dve krajnosti.
 
@@ -14,7 +14,7 @@
 
 ---
 
-Većina ljudi u Srbiji se oslanja na državnu penziju. Ne zato što su sigurni da će biti dovoljna — već zato što o tome ne razmišljaju previše unapred. Penzija deluje kao nešto daleko, nešto što će se "nekako rešiti".
+Većina ljudi u Srbiji se oslanja na državnu penziju. Ne zato što su sigurni da će biti dovoljna : već zato što o tome ne razmišljaju previše unapred. Penzija deluje kao nešto daleko, nešto što će se "nekako rešiti".
 
 Ali kada pokušate da izračunate koliko to zapravo iznosi, slika postaje jasna: prosečna penzija u Srbiji iznosi oko 440–450 EUR mesečno. Za većinu zaposlenih, to je znatno ispod životnog standarda koji imaju tokom radnog veka.
 
@@ -26,21 +26,21 @@ Zato postoji treći stub.
 
 Penzijski sistem u Srbiji zasniva se na tzv. PAYG modelu (pay-as-you-go). To znači: trenutno zaposleni uplaćuju doprinose iz kojih se isplaćuju penzije trenutnim penzionerima.
 
-Vaša buduća penzija ne zavisi samo od vas — zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni izazov koji se ne može ignorisati.
+Vaša buduća penzija ne zavisi samo od vas : zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni izazov koji se ne može ignorisati.
 
 ---
 
 ## Gde nastaje problem
 
-Sistem postoji i funkcioniše — ali visina penzija je ograničena. Prosečna stopa zamene (odnos penzije i prethodne plate) u Srbiji iznosi 54–58%, što je ispod EU proseka od 60–70%.
+Sistem postoji i funkcioniše : ali visina penzija je ograničena. Prosečna stopa zamene (odnos penzije i prethodne plate) u Srbiji iznosi 54–58%, što je ispod EU proseka od 60–70%.
 
-Za nekoga ko je zarađivao ispod proseka, ili ko ima kraći staž, stopa zamene je znatno niža. Osloniti se isključivo na državnu penziju za očuvanje životnog standarda — nije siguran plan za većinu zaposlenih.
+Za nekoga ko je zarađivao ispod proseka, ili ko ima kraći staž, stopa zamene je znatno niža. Osloniti se isključivo na državnu penziju za očuvanje životnog standarda : nije siguran plan za većinu zaposlenih.
 
 ---
 
 ## Šta je treći stub
 
-**Treći stub** je dobrovoljna penzijska štednja — sistem u kome vi sami izdvajate novac koji se ulaže kroz privatne fondove i akumulira do penzije.
+**Treći stub** je dobrovoljna penzijska štednja : sistem u kome vi sami izdvajate novac koji se ulaže kroz privatne fondove i akumulira do penzije.
 
 Za razliku od državnog sistema (prvi stub) i obaveznog privatnog osiguranja (drugi stub, koji u Srbiji nije razvijen kao u nekim drugim zemljama):
 
@@ -77,29 +77,29 @@ Treći stub privlači određen profil investitora:
 >
 > Žele automatsku, disciplinovanu štednju bez aktivnog upravljanja.
 
-Ovo su legitimni razlozi. Treći stub nije za sve — ali za određen profil osobe, to je pravi alat.
+Ovo su legitimni razlozi. Treći stub nije za sve : ali za određen profil osobe, to je pravi alat.
 
 ---
 
 ## Prednosti trećeg stuba
 
-**Poreska olakšica** — direktna ušteda na porezu na dohodak na godišnjem nivou.
+**Poreska olakšica** : direktna ušteda na porezu na dohodak na godišnjem nivou.
 
-**Disciplina** — automatska mesečna uplata eliminiše procrastinaciju i impulzivnu potrošnju.
+**Disciplina** : automatska mesečna uplata eliminiše procrastinaciju i impulzivnu potrošnju.
 
-**Regulisanost** — fondovi su pod nadzorom Narodne banke Srbije, sa propisanim standardima zaštite.
+**Regulisanost** : fondovi su pod nadzorom Narodne banke Srbije, sa propisanim standardima zaštite.
 
-**Jednostavnost** — nema potrebe za otvaranjem brokerskog naloga, deviznim transferima ni praćenjem tržišta.
+**Jednostavnost** : nema potrebe za otvaranjem brokerskog naloga, deviznim transferima ni praćenjem tržišta.
 
 ---
 
 ## Ograničenja i mane
 
-**Niži prinos** — u poređenju sa globalnim ETF-ovima, prinosi dobrovoljnih penzijskih fondova su tipično skromniji. Fondovi često ulažu konzervativnije (više obveznica, manje akcija).
+**Niži prinos** : u poređenju sa globalnim ETF-ovima, prinosi dobrovoljnih penzijskih fondova su tipično skromniji. Fondovi često ulažu konzervativnije (više obveznica, manje akcija).
 
-**Naknade** — fondovi imaju troškove upravljanja koji smanjuju neto prinos.
+**Naknade** : fondovi imaju troškove upravljanja koji smanjuju neto prinos.
 
-**Manja fleksibilnost** — novac je namenjen penziji; prevremeno povlačenje nosi poreske posledice.
+**Manja fleksibilnost** : novac je namenjen penziji; prevremeno povlačenje nosi poreske posledice.
 
 ---
 
@@ -113,7 +113,7 @@ Ovo su legitimni razlozi. Treći stub nije za sve — ali za određen profil oso
 
 Rezultat: oko **70.000–85.000 EUR**
 
-Ovo nije životna penzija — ali je značajan finansijski jastuk koji dopunjuje državnu penziju.
+Ovo nije životna penzija : ali je značajan finansijski jastuk koji dopunjuje državnu penziju.
 
 Važno: uzeti u obzir inflaciju. Za 30 godina, 70.000 EUR neće imati istu kupovnu moć kao danas. Zato je ključno posmatrati prinos u realnim, ne nominalnim terminima.
 
@@ -154,9 +154,9 @@ Za mnoge ljude, kombinacija je najrealniji odgovor: treći stub za disciplinu i 
 
 ## Zaključak
 
-Treći stub nije zamena za državni sistem niti za direktno investiranje. To je alat — regulisan, poresko povoljan i jednostavan — koji ima jasno mesto u finansijskom planiranju određenog tipa investitora.
+Treći stub nije zamena za državni sistem niti za direktno investiranje. To je alat : regulisan, poresko povoljan i jednostavan : koji ima jasno mesto u finansijskom planiranju određenog tipa investitora.
 
-Njegova vrednost zavisi od toga kako ga koristite, šta očekujete i sa čim ga kombinujete. Najvažnije je da imate plan — jer bez plana, penzija postaje pretpostavka.
+Njegova vrednost zavisi od toga kako ga koristite, šta očekujete i sa čim ga kombinujete. Najvažnije je da imate plan : jer bez plana, penzija postaje pretpostavka.
 
 ---
 

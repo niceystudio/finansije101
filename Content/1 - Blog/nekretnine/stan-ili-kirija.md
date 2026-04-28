@@ -2,11 +2,11 @@
 
 ---
 
-> Stan od 150.000 EUR na kredit vas na kraju košta oko 240.000 EUR — razlika od 90.000 EUR odlazi banci kao kamata.
+> Stan od 150.000 EUR na kredit vas na kraju košta oko 240.000 EUR : razlika od 90.000 EUR odlazi banci kao kamata.
 
 > Ako umesto učešća uložite 30.000 EUR u ETF i mesečno investirate razliku između kirije i rate, za 20 godina možete akumulirati oko 258.000 EUR.
 
-> Kupovina stana nije pogrešna odluka. Ali nije ni automatski najboja — razlika dolazi iz računice, ne iz osećaja.
+> Kupovina stana nije pogrešna odluka. Ali nije ni automatski najboja : razlika dolazi iz računice, ne iz osećaja.
 
 ---
 
@@ -17,7 +17,7 @@
 "Kirija je bacanje para."
 "Otplati kredit i stan je tvoj."
 
-Ovo su najčešće rečenice koje se čuju kada se priča o kupovini stana. Zbog toga većina ljudi u Srbiji automatski teži ka kupovini — bez toga da sedi i napravi realnu računicu.
+Ovo su najčešće rečenice koje se čuju kada se priča o kupovini stana. Zbog toga većina ljudi u Srbiji automatski teži ka kupovini : bez toga da sedi i napravi realnu računicu.
 
 U ovom tekstu ćemo uraditi upravo to.
 
@@ -33,7 +33,7 @@ U praksi, odluka o kupovini stana retko je matematička. Najčešći razlozi:
 >
 > "Nekretnine uvek rastu."
 
-Ovi argumenti imaju osnovu — ali bez konkretnih brojeva, odluka se donosi na osnovu osećaja, a ne analize.
+Ovi argumenti imaju osnovu : ali bez konkretnih brojeva, odluka se donosi na osnovu osećaja, a ne analize.
 
 ---
 
@@ -101,7 +101,7 @@ Primer:
 - Bez kredita i bez dugoročne finansijske obaveze
 - Fleksibilnost da prodate deo u bilo kom trenutku
 
-Razlika nije dramatična — ali je računica sasvim drugačija od pretpostavke da "kirija baca pare".
+Razlika nije dramatična : ali je računica sasvim drugačija od pretpostavke da "kirija baca pare".
 
 ---
 
@@ -116,9 +116,9 @@ Razlika nije dramatična — ali je računica sasvim drugačija od pretpostavke 
 
 ## Psihološki faktor
 
-Kupovina stana nije samo finansijska odluka — za mnoge je to pitanje identiteta, sigurnosti i stabilnosti. Osećaj da "imati krov nad glavom koji je moj" ima realnu vrednost koja se ne može svesti na broj.
+Kupovina stana nije samo finansijska odluka : za mnoge je to pitanje identiteta, sigurnosti i stabilnosti. Osećaj da "imati krov nad glavom koji je moj" ima realnu vrednost koja se ne može svesti na broj.
 
-Zbog toga mnogi biraju stan čak i kada finansijska računica ne ide u prilog. To nije nužno pogrešno — ali treba biti svestan tradeoffa.
+Zbog toga mnogi biraju stan čak i kada finansijska računica ne ide u prilog. To nije nužno pogrešno : ali treba biti svestan tradeoffa.
 
 ---
 
@@ -140,9 +140,9 @@ Zbog toga mnogi biraju stan čak i kada finansijska računica ne ide u prilog. T
 
 ## Zaključak
 
-Kupovina stana nije pogrešna odluka. Ali nije ni automatski najmudrija. Razlika između kupovine i kirije ne dolazi iz osećaja — dolazi iz kamate, vremena i načina upravljanja novcem.
+Kupovina stana nije pogrešna odluka. Ali nije ni automatski najmudrija. Razlika između kupovine i kirije ne dolazi iz osećaja : dolazi iz kamate, vremena i načina upravljanja novcem.
 
-Za nekoga je stan najbolja finansijska odluka. Za nekoga je to ETF. Najvažnije je da odluka bude svesna — doneta na osnovu realnih brojeva, a ne samo na osnovu kulturnog obrasca.
+Za nekoga je stan najbolja finansijska odluka. Za nekoga je to ETF. Najvažnije je da odluka bude svesna : doneta na osnovu realnih brojeva, a ne samo na osnovu kulturnog obrasca.
 
 ---
 

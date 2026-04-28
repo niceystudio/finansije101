@@ -46,7 +46,7 @@ Postoje dva osnovna mehanizma koja je važno razumeti, jer imaju različite uzro
 
 Praktična posledica za svakog od nas: čak i kada ne trošiš, ne špekulišeš i radiš sve "ispravno", inflacija tiho erodira vrednost onoga što si zaradio i uštedeo.
 
-<!-- DEV: Ovde ubaciti <InflacijaSrbijaChart /> komponentu — linijski grafikon godišnjih stopa inflacije u Srbiji 2015–2025, sa oznakom za peak 2022. Izvor: RZS / IPC -->
+<!-- DEV: Ovde ubaciti <InflacijaSrbijaChart /> komponentu : linijski grafikon godišnjih stopa inflacije u Srbiji 2015–2025, sa oznakom za peak 2022. Izvor: RZS / IPC -->
 
 ---
 
@@ -91,7 +91,7 @@ Trend pada na kraju godine je pozitivan, ali tabela otkriva i jednu anomaliju vr
 
 Ono što nije promenljivo: kumulativni efekat višegodišnje inflacije ostaje prisutan. Cene iz 2022–2023. nisu se vratile na prethodne nivoe. One su tu, trajno.
 
-<!-- DEV: Ovde ubaciti <InflacijaMesecniChart /> komponentu — bar chart po mesecima za 2025, jasno označen pad u drugoj polovini. -->
+<!-- DEV: Ovde ubaciti <InflacijaMesecniChart /> komponentu : bar chart po mesecima za 2025, jasno označen pad u drugoj polovini. -->
 
 ---
 
@@ -118,7 +118,7 @@ I to pri inflaciji od 4%. Srpska prosečna godišnja inflacija u periodu 2015–
 
 Inflacija ne pita da li ste mudri, oprezni ili vredni. Radi tiho, svaki dan.
 
-<!-- DEV: Interni link ka /kalkulatori/kalkulator-inflacije — inline CTA widget -->
+<!-- DEV: Interni link ka /kalkulatori/kalkulator-inflacije : inline CTA widget -->
 
 ---
 
@@ -140,7 +140,7 @@ Razmislite o tome ovako: u istom gradu, u isto vreme, dve osobe sa istim primanj
 
 Ključna poenta: ako živite u zakupu u Novom Sadu ili Beogradu, vaša lična inflacija višestruko premašuje nacionalni prosek. Zvanična cifra od 2,7% na kraju 2025. nije vaša inflacija, ona je inflacija nekog drugog, izmerena kao prosek svih.
 
-<!-- DEV: Ovde ubaciti <KategorijeInflacijeChart /> komponentu — grouped bar chart, kumulativni rast cena po kategorijama 2015–2025, istaknuti outlieri: nekretnine i energija vs. elektronika. -->
+<!-- DEV: Ovde ubaciti <KategorijeInflacijeChart /> komponentu : grouped bar chart, kumulativni rast cena po kategorijama 2015–2025, istaknuti outlieri: nekretnine i energija vs. elektronika. -->
 
 ---
 
@@ -174,7 +174,7 @@ Konkretan primer: agresivno podizanje kamatnih stopa Feda 2022–2023. doprinelo
 
 SAD su, kratko rečeno, najglasnija karika u globalnom inflacijskom lancu. Šta se dešava tamo, stiže ovde, samo sa zakašnjenjem od nekoliko meseci.
 
-<!-- DEV: Ovde ubaciti <USAInflacijaChart /> komponentu — linijski grafikon godišnjih stopa inflacije u SAD 2000–2026, istaknut peak 2022. Izvor: usinflationcalculator.com -->
+<!-- DEV: Ovde ubaciti <USAInflacijaChart /> komponentu : linijski grafikon godišnjih stopa inflacije u SAD 2000–2026, istaknut peak 2022. Izvor: usinflationcalculator.com -->
 
 ---
 
@@ -218,7 +218,7 @@ Razumevanje inflacije nije dovoljno, važno je znati i šta se može uraditi. Sv
 
 Milion dinara koji danas stoji na tekućem računu za deset godina neće biti milion dinara. Hoće li biti 675.000 ili 820.000 zavisi od toga šta ćete uraditi i kada. Kalkulator ispod pokazuje vaš konkretan scenario za bilo koji iznos i vremenski horizont.
 
-<!-- DEV: Interni link → /kalkulatori/kalkulator-inflacije — CTA dugme "Izračunaj koliko tvoj novac gubi vrednost" -->
+<!-- DEV: Interni link → /kalkulatori/kalkulator-inflacije : CTA dugme "Izračunaj koliko tvoj novac gubi vrednost" -->
 
 *Ovaj tekst je edukativnog karaktera i ne predstavlja finansijski savet.*
 

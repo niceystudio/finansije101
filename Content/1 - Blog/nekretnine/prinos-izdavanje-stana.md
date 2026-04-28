@@ -4,9 +4,9 @@
 
 > Bruto prinos od izdavanja stana u Srbiji najčešće izgleda oko 5–7%. Kada se uračunaju svi troškovi, realan neto prinos pada na 3–5%.
 
-> Na stanu od 120.000 EUR sa kirijom od 500 EUR mesečno, godišnji troškovi lako dosežu 2.000 EUR — što realni prinos spušta na oko 3,3%.
+> Na stanu od 120.000 EUR sa kirijom od 500 EUR mesečno, godišnji troškovi lako dosežu 2.000 EUR : što realni prinos spušta na oko 3,3%.
 
-> Razlika između bruto i neto prinosa nije anomalija — to je pravilo koje većina investitora ne vidi pre kupovine.
+> Razlika između bruto i neto prinosa nije anomalija : to je pravilo koje većina investitora ne vidi pre kupovine.
 
 ---
 
@@ -57,7 +57,7 @@ Bruto prinos nije ono što zadržavate. Realna računica mora uključiti sve tro
 - Prazni meseci: 1 mesec bez zakupca godišnje je konzervativna, ali realna pretpostavka
 - Agencijska provizija: ako koristite agenciju, tipično jedan do dva meseca kirije
 
-**Realan primer — ključna računica:**
+**Realan primer : ključna računica:**
 
 | Stavka | Iznos |
 |---|---|
@@ -99,7 +99,7 @@ Zaključak: u ovom scenariju, investitor svakog meseca u proseku doplaćuje iz s
 
 Većina ljudi računa bruto prinos, ignoriše troškove i pretpostavlja stalnu popunjenost. Zato očekivanja često budu 6–7%, a realnost 3–5%.
 
-Ovo nije slučajno — bruto prinos je taj koji se ističe u razgovorima i marketingu nekretnina. Neto prinos zahteva sednuti i napraviti računicu.
+Ovo nije slučajno : bruto prinos je taj koji se ističe u razgovorima i marketingu nekretnina. Neto prinos zahteva sednuti i napraviti računicu.
 
 ---
 
@@ -124,7 +124,7 @@ Prinos od izdavanja nije isti svuda.
 | Likvidnost | Vrlo niska | Visoka |
 | Angažman | Aktivan | Minimalan |
 
-Razlika nije samo u prinosu — razlika je i u likvidnosti, fleksibilnosti i vremenu koje ulažete.
+Razlika nije samo u prinosu : razlika je i u likvidnosti, fleksibilnosti i vremenu koje ulažete.
 
 ---
 
@@ -146,7 +146,7 @@ Razlika nije samo u prinosu — razlika je i u likvidnosti, fleksibilnosti i vre
 
 Izdavanje stana može biti dobra investicija. Ali nije pasivna, nije bez rizika i nije toliko profitabilna koliko deluje na prvi pogled.
 
-Kada se uključe svi troškovi, prinos od 5–7% (bruto) postaje 3–5% (neto). To i dalje može biti solidna investicija — ali je bitno da odluku donosite na osnovu realnih, a ne optimističnih cifara.
+Kada se uključe svi troškovi, prinos od 5–7% (bruto) postaje 3–5% (neto). To i dalje može biti solidna investicija : ali je bitno da odluku donosite na osnovu realnih, a ne optimističnih cifara.
 
 ---
 

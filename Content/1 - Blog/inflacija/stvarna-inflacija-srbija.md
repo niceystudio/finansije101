@@ -2,11 +2,11 @@
 
 ---
 
-> Zvanična inflacija u Srbiji 2022. dostigla je 11,9% — ali mnogi su osećali da je mnogo veća.
+> Zvanična inflacija u Srbiji 2022. dostigla je 11,9% : ali mnogi su osećali da je mnogo veća.
 
 > Razlog: zvanična cifra meri prosečnu potrošačku korpu, a ne vaše konkretne troškove.
 
-> Ko troši više na hranu, kiriju i gorivo — njegova lična inflacija konzistentno premašuje nacionalni prosek.
+> Ko troši više na hranu, kiriju i gorivo : njegova lična inflacija konzistentno premašuje nacionalni prosek.
 
 ---
 
@@ -16,7 +16,7 @@
 
 "Inflacija je 3%, ali meni deluje kao 20%."
 
-Ovu rečenicu izgovori gotovo svako ko prati cene u prodavnici. I nije pogrešna — bar ne u tom ličnom osećaju. Problem je što zvanična inflacija i vaša lična inflacija mere dve različite stvari.
+Ovu rečenicu izgovori gotovo svako ko prati cene u prodavnici. I nije pogrešna : bar ne u tom ličnom osećaju. Problem je što zvanična inflacija i vaša lična inflacija mere dve različite stvari.
 
 Ovaj tekst objašnjava zašto ta razlika postoji, šta je zapravo uzrokuje i kako da dobijete realniju sliku sopstvene inflacije.
 
@@ -24,9 +24,9 @@ Ovaj tekst objašnjava zašto ta razlika postoji, šta je zapravo uzrokuje i kak
 
 ## Šta je inflacija i kako se računa u Srbiji
 
-Inflacija predstavlja rast cena kroz vreme. Isti iznos novca vremenom kupuje manje — to je suština.
+Inflacija predstavlja rast cena kroz vreme. Isti iznos novca vremenom kupuje manje : to je suština.
 
-U Srbiji inflaciju meri Republički zavod za statistiku (RZS) kroz Indeks potrošačkih cena (CPI). Metodologija funkcioniše ovako: definiše se tzv. "potrošačka korpa" — lista proizvoda i usluga koje prosečno domaćinstvo kupuje svakodnevno. Zatim se prate promene cena tih stavki i računa se prosečna promena.
+U Srbiji inflaciju meri Republički zavod za statistiku (RZS) kroz Indeks potrošačkih cena (CPI). Metodologija funkcioniše ovako: definiše se tzv. "potrošačka korpa" : lista proizvoda i usluga koje prosečno domaćinstvo kupuje svakodnevno. Zatim se prate promene cena tih stavki i računa se prosečna promena.
 
 Korpa uključuje hranu i piće, stanovanje, transport, zdravstvo i usluge. Svaka kategorija ima određenu težinu u ukupnom indeksu, u skladu sa prosečnom strukturom potrošnje.
 
@@ -43,15 +43,15 @@ Srbija je prošla kroz jedan od najoštrijh inflatornih perioda u novijoj istori
 - **2024:** prosečno 7–8% (trend opadanja)
 - **2025:** kretala se oko 3–4%, u skladu sa ciljanim rasponom Narodne banke Srbije
 
-Važno razumeti: ovo su godišnje stope rasta cena, ne ukupna promena kroz ceo period. Inflacija se sabira kroz vreme — i tu leži deo zašto osećaj "sve je skuplje" traje i kada godišnja stopa padne.
+Važno razumeti: ovo su godišnje stope rasta cena, ne ukupna promena kroz ceo period. Inflacija se sabira kroz vreme : i tu leži deo zašto osećaj "sve je skuplje" traje i kada godišnja stopa padne.
 
 ---
 
 ## Zašto vaša inflacija nije ista kao zvanična
 
-Niko ne troši novac "prosečno". Svako domaćinstvo ima svoju strukturu troškova — i upravo ta struktura određuje vašu ličnu inflaciju.
+Niko ne troši novac "prosečno". Svako domaćinstvo ima svoju strukturu troškova : i upravo ta struktura određuje vašu ličnu inflaciju.
 
-Ako većinu novca trošite na hranu, kiriju i gorivo — kategorije koje su bile u centru inflacije 2022–2023 — vaša lična inflacija bila je znatno viša od zvanične. Ako trošite više na tehnologiju i digitalne usluge, čije cene su u istom periodu stagnirale ili čak padale, vaša inflacija bila je bliža proseku ili ispod njega.
+Ako većinu novca trošite na hranu, kiriju i gorivo : kategorije koje su bile u centru inflacije 2022–2023 : vaša lična inflacija bila je znatno viša od zvanične. Ako trošite više na tehnologiju i digitalne usluge, čije cene su u istom periodu stagnirale ili čak padale, vaša inflacija bila je bliža proseku ili ispod njega.
 
 Konkretni primeri iz srpskog tržišta:
 
@@ -67,9 +67,9 @@ Zato isti broj koji objavljuje RZS može biti tačan na nivou cele ekonomije, a 
 
 Postoji psihološki mehanizam koji sistematski iskrivljuje naš osećaj inflacije.
 
-Lakše primećujemo poskupljenja nego pojeftinjenja. Ako cena hleba poraste 20%, to registrujemo odmah i pamtimo. Ako cena televizora padne 15%, to retko percipiramo kao "pojeftinjenje koje kompenzuje" — jednostavno kupimo televizor i nastavimo dalje.
+Lakše primećujemo poskupljenja nego pojeftinjenja. Ako cena hleba poraste 20%, to registrujemo odmah i pamtimo. Ako cena televizora padne 15%, to retko percipiramo kao "pojeftinjenje koje kompenzuje" : jednostavno kupimo televizor i nastavimo dalje.
 
-Osim toga, fokusiramo se na troškove koji su česti, neophodni i teško izbeživi — hrana, gorivo, kirija. Oni imaju i veći psihološki efekat jer ih plaćamo redovno, ponekad svakodnevno. Retko pratimo celu strukturu potrošnje i sabjeremo ukupnu sliku.
+Osim toga, fokusiramo se na troškove koji su česti, neophodni i teško izbeživi : hrana, gorivo, kirija. Oni imaju i veći psihološki efekat jer ih plaćamo redovno, ponekad svakodnevno. Retko pratimo celu strukturu potrošnje i sabjeremo ukupnu sliku.
 
 ---
 
@@ -77,13 +77,13 @@ Osim toga, fokusiramo se na troškove koji su česti, neophodni i teško izbeži
 
 Ovo je jedan od najčešćih nesporazuma, i ima precizno objašnjenje.
 
-Inflacija se uvek meri u odnosu na prethodnu godinu, ne u odnosu na neku baznu godinu pre nekoliko godina. To znači da kada inflacija "padne na 3%", cene i dalje rastu — samo sporije. Ne vraćaju se na prethodne nivoe.
+Inflacija se uvek meri u odnosu na prethodnu godinu, ne u odnosu na neku baznu godinu pre nekoliko godina. To znači da kada inflacija "padne na 3%", cene i dalje rastu : samo sporije. Ne vraćaju se na prethodne nivoe.
 
 Primer:
 
 | Godina | Godišnja inflacija | Cena (baza 100) |
 |---|---|---|
-| Godina 0 | — | 100 |
+| Godina 0 | : | 100 |
 | Godina 1 | 5% | 105 |
 | Godina 2 | 12% | 117,6 |
 | Godina 3 | 3% | 121,1 |
@@ -96,9 +96,9 @@ Cene se ne vraćaju na stari nivo kada inflacija padne. One su tu, trajno.
 
 ## Kumulativna inflacija: kako cene stvarno izgledaju kroz vreme
 
-Osećaj skupoće nije godišnji — on je zbir. Kada sagledavate koliko vam novac "vredi", mozak intuitivo poredi sa onim što pamti iz prošlosti, ne sa prošlom godinom.
+Osećaj skupoće nije godišnji : on je zbir. Kada sagledavate koliko vam novac "vredi", mozak intuitivo poredi sa onim što pamti iz prošlosti, ne sa prošlom godinom.
 
-Ako uzmemo period 2019–2025, kumulativna inflacija u Srbiji iznosi više od 40%. To znači da nešto što je 2019. koštalo 1.000 dinara danas košta oko 1.400 dinara — a u kategorijama poput stanovanja ili hrane, ta razlika je još veća.
+Ako uzmemo period 2019–2025, kumulativna inflacija u Srbiji iznosi više od 40%. To znači da nešto što je 2019. koštalo 1.000 dinara danas košta oko 1.400 dinara : a u kategorijama poput stanovanja ili hrane, ta razlika je još veća.
 
 Inflacija se sabira i ne vraća. To je matematika, ne politika.
 
@@ -108,7 +108,7 @@ Inflacija se sabira i ne vraća. To je matematika, ne politika.
 
 Zvanična inflacija nije pogrešna. Ali nije ni univerzalna.
 
-To je statistički prosek koji precizno meri ono za šta je i dizajniran: prosečnu promenu cena za prosečno domaćinstvo. Vaša realnost može biti drugačija — i to je očekivano i normalno.
+To je statistički prosek koji precizno meri ono za šta je i dizajniran: prosečnu promenu cena za prosečno domaćinstvo. Vaša realnost može biti drugačija : i to je očekivano i normalno.
 
 Sistem ne laže. Samo meri nešto što možda nije ono što vi osećate.
 
@@ -118,7 +118,7 @@ Sistem ne laže. Samo meri nešto što možda nije ono što vi osećate.
 
 Da biste dobili realniju sliku sopstvene inflacije, ne trebate komplikovan alat. Potrebna su vam tri koraka:
 
-Pogledajte na šta trošite novac i odredite glavne kategorije — hrana, stanovanje, prevoz, zdravlje, zabava. Procenite koliki procenat mesečnih troškova ide na svaku od njih. Zatim pratite kako su se cene u tim kategorijama promenile u poslednjih godinu dana.
+Pogledajte na šta trošite novac i odredite glavne kategorije : hrana, stanovanje, prevoz, zdravlje, zabava. Procenite koliki procenat mesečnih troškova ide na svaku od njih. Zatim pratite kako su se cene u tim kategorijama promenile u poslednjih godinu dana.
 
 Ako 40% vašeg budžeta odlazi na hranu, kretanje cena hrane ima četiri puta veći uticaj na vašu ličnu inflaciju nego što bi imalo za nekog ko na hranu troši 10%.
 
@@ -130,7 +130,7 @@ Ako 40% vašeg budžeta odlazi na hranu, kretanje cena hrane ima četiri puta ve
 
 Inflacija nije ista za sve. Lični osećaj je rezultat vaših troškova, vaše lokacije i vaše strukture potrošnje. Razlika između zvanične cifre i onoga što osećate nije greška ni jedne ni druge strane.
 
-Najvažnije je da razumete šta ti brojevi znače — i kako utiču konkretno na vaš novac. Jer inflacija kojom se ne upravlja, čak i kada je "niska", tiho i neprestano smanjuje vrednost onoga što ste zaradili i uštedeli.
+Najvažnije je da razumete šta ti brojevi znače : i kako utiču konkretno na vaš novac. Jer inflacija kojom se ne upravlja, čak i kada je "niska", tiho i neprestano smanjuje vrednost onoga što ste zaradili i uštedeli.
 
 ---
 

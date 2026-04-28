@@ -4,9 +4,9 @@
 
 > Za srednji životni standard u penziji (oko 1.500 EUR mesečno u budućim cenama), prema pravilu od 4%, potreban kapital je oko 450.000 EUR.
 
-> Inflacija od 3% za 20 godina znači da današnjih 800 EUR mesečno mora biti zamenjeno sa oko 1.450 EUR mesečno — isti standard, duplo više para.
+> Inflacija od 3% za 20 godina znači da današnjih 800 EUR mesečno mora biti zamenjeno sa oko 1.450 EUR mesečno : isti standard, duplo više para.
 
-> Što ranije počnete, manji je mesečni izdatak koji je potreban. Razlika između početka sa 30 i sa 45 godina — pri istim uslovima — iznosi više od 80.000 EUR do penzije.
+> Što ranije počnete, manji je mesečni izdatak koji je potreban. Razlika između početka sa 30 i sa 45 godina : pri istim uslovima : iznosi više od 80.000 EUR do penzije.
 
 ---
 
@@ -14,9 +14,9 @@
 
 ---
 
-100.000 EUR zvuči kao mnogo novca. Ali pitanje nije koliko to vredi danas. Pitanje je koliko će to vredeti za 20 ili 30 godina — i koliko dugo treba da izdrži.
+100.000 EUR zvuči kao mnogo novca. Ali pitanje nije koliko to vredi danas. Pitanje je koliko će to vredeti za 20 ili 30 godina : i koliko dugo treba da izdrži.
 
-Većina ljudi razmišlja o penziji u današnjim cenama. Problem je što penzija dolazi u budućnosti, a u budućnosti novac vredi manje. Ovo nije filosofija — to je matematika inflacije.
+Većina ljudi razmišlja o penziji u današnjim cenama. Problem je što penzija dolazi u budućnosti, a u budućnosti novac vredi manje. Ovo nije filosofija : to je matematika inflacije.
 
 ---
 
@@ -81,7 +81,7 @@ To znači: morate finansirati dve do tri decenije života bez aktivnog prihoda. 
 
 ## Koliki kapital je potreban: pravilo od 4%
 
-Finansijsko planiranje penzije često koristi tzv. **pravilo od 4%** — prema kome godišnje možete povući 4% portfelja bez da ga iscrpite tokom 30 godina.
+Finansijsko planiranje penzije često koristi tzv. **pravilo od 4%** : prema kome godišnje možete povući 4% portfelja bez da ga iscrpite tokom 30 godina.
 
 Formula: **godišnji troškovi ÷ 0,04 = potreban kapital**
 
@@ -103,7 +103,7 @@ Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno (oko 440–450 EUR). T
 
 Za nekoga ko je zarađivao ispod proseka, ili ko ima manje od 35–40 godina staža, penzija će biti znatno niža od proseka.
 
-Demografska realnost: odnos zaposlenih i penzionera u Srbiji postaje sve nepovoljniji. To stvara sistemski pritisak na visinu budućih penzija — i razlog je zašto se sve više govori o neophodnosti privatne štednje i investiranja.
+Demografska realnost: odnos zaposlenih i penzionera u Srbiji postaje sve nepovoljniji. To stvara sistemski pritisak na visinu budućih penzija : i razlog je zašto se sve više govori o neophodnosti privatne štednje i investiranja.
 
 ---
 
@@ -120,7 +120,7 @@ Odgovor zavisi od toga koliko rano počnete. Ovo je jedan od retkih finansijskih
 | 45 godini | ~1.300 EUR |
 | 55 godini | ~3.500 EUR |
 
-Razlika između početka sa 25 i 35 godina — isti cilj, deset godina ranije — iznosi skoro 300 EUR mesečno manje tokom cele karijere.
+Razlika između početka sa 25 i 35 godina : isti cilj, deset godina ranije : iznosi skoro 300 EUR mesečno manje tokom cele karijere.
 
 <!-- DEV: Interni link → /kalkulatori/penzijski-kalkulator -->
 
@@ -141,7 +141,7 @@ Za většinu, kombinacija trećeg stuba (disciplina i poreska olakšica) i ETF u
 
 ## Zaključak
 
-Penzija nije nešto o čemu treba razmišljati "posle". To je matematički problem koji treba rešiti unapred — jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
+Penzija nije nešto o čemu treba razmišljati "posle". To je matematički problem koji treba rešiti unapred : jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
 
 Razlika između sigurne i nesigurne penzije retko dolazi od sreće ili visokih prihoda. Dolazi od planiranja koje je počelo dovoljno rano.
 
