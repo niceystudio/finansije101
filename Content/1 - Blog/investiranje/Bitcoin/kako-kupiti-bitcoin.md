@@ -16,7 +16,7 @@
 
 ---
 
-Odlučili ste da kupite Bitcoin. Ili bar da istražite kako to izgleda u praksi. I odmah nailazite na pitanja na koja niko ne odgovara jasno: gde kupiti, koliko košta, da li je legalno, šta se dešava posle kupovine.
+Odlučili ste da kupite Bitcoin. Ili bar da istražite kako to izgleda u praksi. I odmah nailazite na pitanja na koja niko ne daje jasne odgovore: gde kupiti, koliko košta, da li je legalno, šta se dešava posle kupovine.
 
 Dok sam istraživao opcije dostupne iz Srbije, prošao sam kroz sve tri glavne rute. Svaka ima svoju logiku, svoje troškove i svoju ciljnu publiku. Ovaj tekst prolazi kroz sve tri, bez preporuke jedne opcije, ali sa jasnim poređenjem da sami izaberete.
 
@@ -46,9 +46,9 @@ Svaka od ove tri opcije ima smisla zavisno od toga gde se nalazite na putu: potp
 
 Domaće menjačnice su najjednostavniji način za prvi kontakt sa Bitcoinom iz Srbije. Ceo proces je na srpskom jeziku, nema međunarodnih transfera i podrška je lokalna.
 
-Jedan od najpoznatijih primera je **ECD** (ecd.rs). Proces izgleda ovako: registrujete nalog, prođete verifikaciju identiteta sa ličnom kartom ili pasošem, uplatite dinare ili evre, i kupite Bitcoin po prikazanoj ceni. Ceo postupak može da se završi istog dana.
+Jedan od najpoznatijih primera je **ECD** (ecd.rs). Proces izgleda ovako: kreirate  nalog, prođete verifikaciju identiteta sa ličnom kartom ili pasošem, uplatite dinare ili evre, i kupite Bitcoin po prikazanoj ceni. Dinari se uplaćuju preko tekućeg računa. Ceo postupak može da se završi istog dana.
 
-Troškovi su glavna stvar na koju treba obratiti pažnju. Okvirno se kreću između 3,7% i 4,7% zavisno od korisničke zone i načina plaćanja. Na prvi pogled to ne deluje mnogo, ali na ulog od 1.000 EUR to je 37–47 EUR samo na ulazu. Na duži rok i sa redovnim ulaganjem, ta razlika se akumulira.
+Troškovi su glavna stvar na koju treba obratiti pažnju. Okvirno se kreću između 3,7% i 4,7% zavisno od korisničke zone i načina plaćanja. Na prvi pogled to ne deluje mnogo, ali na ulog od 1.000 EUR to je 37–47 EUR samo kod kupovine. Na duži rok i sa redovnim ulaganjem, ta razlika se akumulira.
 
 Domaće menjačnice su čest i razuman prvi korak. Jednostavnost ima vrednost, posebno dok se upoznajete sa celim procesom. Ali ako planirate da ulažete redovno i u većim iznosima, vredi istražiti jeftinije opcije.
 
@@ -80,16 +80,17 @@ Glavna mana stranih platformi za korisnike iz Srbije je jezik (uglavnom engleski
 
 P2P znači kupovina direktno od druge osobe, bez centralne institucije kao posrednika. Ovo je konceptualno najbliže originalnoj ideji Bitcoina: direktan prenos vrednosti između dve strane.
 
-U praksi, pronalazite prodavca (kroz specijalizovanu platformu, forum ili lični kontakt), dogovarate cenu i način plaćanja, vršite uplatu i prodavac otpušta Bitcoin na vašu adresu.
+U praksi, pronalazite prodavca (kroz specijalizovanu platformu, forum ili lični kontakt), dogovarate cenu i način plaćanja, vršite uplatu i prodavac šalje Bitcoin na vašu adresu.
 
 ![[p2p na ulici.png]]
 
 <p style="margin-top:-0.75em;"><em>Izvor: ChatGPT p.s. dvoje su se tako smuvali</em></p>
 
-Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez platforme koja štiti transakciju, zavisite od poverenja između strana. Nema "poništi" dugme, nema korisničke podrške, nema garancije.
+Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez platforme koja štiti transakciju, zavisite od poverenja između strana. Nema "poništi" dugme, nema korisničke podrške, nema garancije. Zato je uvek preporuka da to radite na javnom mestu, kao npr tržni centar, ulica ili menjačnica.
 
 <!-- BLOCK: CHECKLIST -->
 **P2P ima smisla samo ako**
+
 - imate iskustvo sa Bitcoin transakcijama
 - razumete kako funkcioniše wallet i privatni ključevi
 - koristite proverene platforme sa escrow zaštitom
@@ -99,11 +100,11 @@ Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez pla
 
 ## Gde se čuva Bitcoin nakon kupovine
 
-Ovo je pitanje koje mnogi početniku preskoče, a zapravo je jednako važno kao i sama kupovina.
+Ovo je pitanje koje mnogi početnici preskoče, a zapravo je jednako važno kao i sama kupovina.
 
-**Na platformi (custodial)** znači da Bitcoin ostaje u vašem nalogu na menjačnici. Jednostavno je, pristupate mu kao bankovnom računu. Ali postoji suštinska razlika od banke: ako platforma propadne, vaša sredstva mogu nestati. To nije teorija. FTX, jedna od najvećih svetskih menjačnica, bankrotirala je u novembru 2022. Milioni korisnika su ostali bez pristupa svojim sredstvima, a mnogi nikad nisu povratili uloženo.
+**Na platformi (custodial)** znači da Bitcoin ostaje u vašem nalogu na menjačnici. Jednostavno je, pristupate mu kao bankovnom računu. Ali postoji suštinska razlika od banke: ako platforma propadne, vaša sredstva mogu nestati. To nije teorija. FTX, jedna od najvećih svetskih menjačnica, bankrotirala je u novembru 2022. Milioni korisnika su ostali bez pristupa svojim sredstvima, a mnogi nikad nisu povratili uloženo (jesu kasnije, ali pitanje u kom obliku i iznosu)
 
-**U sopstvenom walletu (self-custody)** znači da prebacujete Bitcoin na adresu gde samo vi imate pristup. Vi kontrolišete privatne ključeve, niko drugi nema mogućnost da pomeri vaš Bitcoin.
+**U sopstvenom walletu (self-custody)** znači da prebacujete Bitcoin na adresu gde samo vi imate pristup. Vi kontrolišete privatne ključeve, niko drugi nema mogućnost da pomeri vaš Bitcoin. Tu ste gazda svog novca, i imate samo jedan zadatak: Da ne izgubite seed phrase..
 
 Postoje dva tipa walleta. **Mobilni (softverski) waleti** su aplikacije na telefonu, praktične za manje iznose i svakodnevnu upotrebu. **Hardverski waleti** su fizički uređaji (najpoznatiji su Ledger i Trezor) koji čuvaju privatne ključeve offline, potpuno izolovane od interneta. Za veće iznose, hardverski wallet je standard.
 
@@ -127,25 +128,25 @@ Porez se plaća tek kada prodate. Dok držite Bitcoin bez prodaje, nema poreske 
 
 Možete početi sa malim iznosima: 50 EUR, 100 EUR ili čak manje. Ne morate kupiti ceo Bitcoin. Bitcoin je deljiv na 100 miliona manjih jedinica (satoshi), i minimalni iznos kupovine na većini platformi je svega nekoliko evra.
 
-Jedina stvar na koju treba obratiti pažnju je odnos između iznosa koji ulažete i troška kupovine. Ako platforma naplaćuje 4% i kupujete za 50 EUR, 2 EUR odlazi na naknade. Ako kupujete za 1.000 EUR, 40 EUR odlazi. Procenat je isti, ali apsolutni iznos postaje relevantniji sa rastom ulaganja, i to je razlog zašto mnogi vremenom prelaze na jeftinije platforme.
+Jedina stvar na koju treba obratiti pažnju je odnos između iznosa koji ulažete i troška kupovine. Ako platforma naplaćuje 4% i kupujete za 50 EUR, 2 EUR odlazi na naknade. Ako kupujete za 1.000 EUR, 40 EUR odlazi. Procenat je isti, ali ti iznosi postaju relevantniji sa rastom ulaganja, i to je razlog zašto mnogi vremenom prelaze na jeftinije platforme.
 
 ---
 
 ## Najčešće greške
 
-Najčešća greška je kupovina bez ikakvog razumevanja šta je Bitcoin i kako funkcioniše. Rezultat je predvidiv: prvi pad cene od 20% izazove paniku i prodaju u najgorem trenutku. Razumevanje volatilnosti pre kupovine nije opciono, to je minimum.
+Najčešća greška je kupovina bez ikakvog razumevanja šta je Bitcoin i kako funkcioniše. Rezultat je predvidiv: prvi pad cene od 20% izazove paniku i ljudi prodaju u najgorem trenutku. Razumevanje volatilnosti pre kupovine nije opciono, to je minimum.
 
 Druga greška je držanje celokupnog iznosa na jednoj platformi bez kontrole nad privatnim ključevima. FTX primer iz 2022. je pokazao da čak i najveće platforme mogu propasti preko noći. Za manje iznose, custodial čuvanje je prihvatljivo. Za veće iznose, self-custody je neophodan.
 
 Treća greška je nepažnja pri slanju. Bitcoin transakcije su nepovratne. Nema "poništi" dugmeta, nema korisničke podrške koja može da vrati pogrešno poslat novac. Uvek proverite adresu pre slanja, i pri prvom transferu pošaljite mali testni iznos.
 
-Četvrta greška je ignorisanje poreskih obaveza. Dobit od prodaje Bitcoina se oporezuje u Srbiji. Ovo nije stvar koja se može ignorisati bez posledica.
+Četvrta greška je ignorisanje poreskih obaveza. Dobit od prodaje Bitcoina se oporezuje u Srbiji.
 
 ---
 
 ## Zaključak
 
-Kupovina Bitcoina u Srbiji danas nije komplikovana. Postoje opcije za svaki nivo iskustva: domaće menjačnice za jednostavnost, strane platforme za niže troškove, P2P za maksimalnu kontrolu.
+Kupovina Bitcoina u Srbiji danas nije komplikovana. Postoje opcije za svaki nivo iskustva: domaće menjačnice za jednostavnost, strane platforme za niže troškove, P2P za maksimalnu kontrolu i najniži trošak.
 
 Najvažnije je da izaberete način koji razumete i koji odgovara vašoj situaciji. Jer kod Bitcoina, kupovina je samo prvi korak. Ono što radite posle, gde čuvate, kako upravljate pristupom, jednako je važno kao i sama odluka da počnete.
 
