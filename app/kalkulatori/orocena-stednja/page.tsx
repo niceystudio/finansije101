@@ -1,1 +1,116 @@
-﻿export default function Page() { return <div>Coming soon</div> }
+import OrocenaStedjnjaKalkulator from './OrocenaStedjnjaKalkulator'
+
+export const metadata = {
+  title: 'Kalkulator oročene štednje: poređenje svih banaka | Finansije101',
+  description:
+    'Uporedi ponude banaka za oročenu štednju i izračunaj profit, mesečni prinos i ukupnu isplatu. Poređenje po EKS za RSD i EUR štednju.',
+}
+
+const FAQ = [
+  {
+    q: 'Šta je EKS i zašto je važniji od nominalne kamate?',
+    a: 'EKS (efektivna kamatna stopa) uzima u obzir sve troškove i učestalost obračuna kamate, pa daje realnu sliku godišnjeg prinosa. Dve banke mogu reklamirati istu nominalnu stopu, a EKS im se razlikuje. Uvek poredite po EKS-u.',
+  },
+  {
+    q: 'Da li je bolja štednja u RSD ili EUR?',
+    a: 'Dinarska štednja obično nosi višu kamatnu stopu, ali je izložena valutnom riziku: ako dinar oslabi, realni prinos pada. Devizna štednja ima niži nominalni prinos, ali čuva vrednost u evrima. Izbor zavisi od valute u kojoj planirate buduće troškove.',
+  },
+  {
+    q: 'Mogu li da podignem novac pre isteka roka?',
+    a: 'Prevremeni raskid oročenja u Srbiji najčešće znači nula kamate: izgubićete sav ostvareni prinos i dobiti natrag samo glavnicu. Neke banke imaju blage uslove za raskid, ali pravilo je: oročavajte samo novac koji sigurno nećete trebati u tom periodu.',
+  },
+  {
+    q: 'Šta je razlika između profita i ukupne isplate?',
+    a: 'Profit je iznos kamate koju ćete zaraditi na oročeni depozit. Ukupna isplata je zbir vaše uplaćene glavnice i zarađene kamate, dakle novac koji ćete dobiti na kraju perioda oročenja.',
+  },
+  {
+    q: 'Da li oročena štednja prati inflaciju?',
+    a: 'Obično ne. Srpska prosečna inflacija u periodu 2015-2024 iznosi oko 5,3% godišnje, a kamate na deviznu štednju su 2-3%, a na dinarsku 3-5%. To znači da realna kupovna moć vaše štednje u većini perioda opada. Oročena štednja je sigurna i likvidna, ali nije zaštita od inflacije na dugi rok.',
+  },
+]
+
+export default function Page() {
+  return (
+    <main>
+      {/* Header */}
+      <div style={{ padding: '48px 24px 32px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h1 style={{ marginBottom: '12px' }}>Oročena štednja: poređenje svih banaka</h1>
+          <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.6 }}>
+            Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu za tvoju štednju.
+          </p>
+        </div>
+      </div>
+
+      {/* Kalkulator */}
+      <div style={{ padding: '0 24px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <OrocenaStedjnjaKalkulator />
+        </div>
+      </div>
+
+      {/* SEO sadržaj */}
+      <div style={{ padding: '72px 24px 80px' }}>
+        <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
+
+          <h2>Kako koristiti kalkulator</h2>
+          <p>
+            Izaberite valutu (EUR ili RSD), unesite iznos koji planirate da oročite i odaberite period. Kalkulator automatski filtrira ponude banaka za tu kombinaciju, sortira ih po EKS-u i prikazuje top 3 kao istaknute kartice, a sve ostale u preglednoj tabeli.
+          </p>
+          <p>
+            Tabela prikazuje profit, mesečni profit i ukupnu isplatu za svaku banku pri iznosu koji ste uneli. Najveća kamatna stopa je automatski označena zelenom bojom.
+          </p>
+
+          <h2>Šta je EKS i zašto je važan</h2>
+          <p>
+            EKS je efektivna kamatna stopa. Za razliku od nominalne stope koju banke ističu u reklamama, EKS uzima u obzir sve troškove i način obračuna kamate. Dve banke mogu imati isti nominalni procenat, a različit EKS, što znači različitu zaradu na isti iznos.
+          </p>
+          <div
+            style={{
+              background: 'var(--beige-light)',
+              borderLeft: '3px solid var(--beige)',
+              padding: '16px 20px',
+              borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
+              fontSize: '14px',
+              color: 'var(--text-secondary)',
+              lineHeight: 1.7,
+              margin: '20px 0',
+            }}
+          >
+            Uvek poredite banke po EKS-u, a ne po nominalnoj stopi. To je jedini pošten poredak.
+          </div>
+
+          <h2>Dinarska ili devizna štednja</h2>
+          <p>
+            Dinarska oročena štednja nosi višu kamatnu stopu (tipično 3-5% EKS), ali je izložena valutnom riziku. Ako dinar oslabi prema evru, realni prinos pada, a ukoliko imate planove vezane za evro, štednja u dinarima može doneti manje nego što broj pokazuje.
+          </p>
+          <p>
+            Devizna štednja u evrima ima niži prinos (2-3% EKS), ali nudi stabilnost za one koji buduće troškove planiraju u evrima: nekretnine, školovanje, putovanja. Izbor valute trebalo bi da prati valutu u kojoj planirate trošiti.
+          </p>
+
+          <h2>Šta znače profit, mesečni profit i ukupna isplata</h2>
+          <p>
+            <strong>Profit</strong> je čista zarada od kamate na kraju oročenja. <strong>Mesečni profit</strong> nije stvarna isplata, već orijentaciona podela ukupne zarade po mesecima, korisna za intuitivno poređenje ponuda. <strong>Ukupna isplata</strong> je iznos koji ćete primiti na kraju perioda: vaša uplaćena glavnica plus zarađena kamata.
+          </p>
+
+          <h2>Ograničenja oročene štednje</h2>
+          <p>
+            Novac oročen u banci nije dostupan do isteka roka. Prevremeni raskid u Srbiji tipično znači gubitak sve kamate. Realni prinos posle inflacije često je nizak ili negativan. Oročena štednja ima smisla za kratak horizont, hitni fond koji ne sme biti izložen riziku, ili konzervativni deo finansijskog plana. Za dugoročni cilj od 10 ili više godina, ETF fondovi istorijski nude znatno veći prinos.
+          </p>
+
+          {/* FAQ */}
+          <h2>Često postavljana pitanja</h2>
+          <div>
+            {FAQ.map((item) => (
+              <details key={item.q} className="faq-item">
+                <summary>{item.q}</summary>
+                <div className="faq-answer">{item.a}</div>
+              </details>
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </main>
+  )
+}
