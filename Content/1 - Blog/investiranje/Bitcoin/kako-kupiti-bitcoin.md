@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. -->
+![[kako kupiti bitcoin 2026.png]]
 
 ---
 
@@ -50,6 +50,8 @@ Troškovi su glavna stvar na koju treba obratiti pažnju. Okvirno se kreću izme
 
 Domaće menjačnice su čest i razuman prvi korak. Jednostavnost ima vrednost, posebno dok se upoznajete sa celim procesom. Ali ako planirate da ulažete redovno i u većim iznosima, vredi istražiti jeftinije opcije.
 
+![[ecd menjacnica.png]]
+
 ---
 
 ## Opcija 2: Strane platforme
@@ -64,6 +66,8 @@ Neke platforme nude i **P2P sekciju unutar same platforme**, gde kupujete od dru
 
 Glavna mana stranih platformi za korisnike iz Srbije je jezik (uglavnom engleski) i potreba da se razume interfejs pre prvog koraka. Ali za redovne investitore koji planiraju DCA strategiju, niže naknade brzo kompenzuju početnu krivulju učenja.
 
+![[Binance HP.png]]
+
 ---
 
 ## Opcija 3: P2P kupovina
@@ -71,6 +75,8 @@ Glavna mana stranih platformi za korisnike iz Srbije je jezik (uglavnom engleski
 P2P znači kupovina direktno od druge osobe, bez centralne institucije kao posrednika. Ovo je konceptualno najbliže originalnoj ideji Bitcoina: direktan prenos vrednosti između dve strane.
 
 U praksi, pronalazite prodavca (kroz specijalizovanu platformu, forum ili lični kontakt), dogovarate cenu i način plaćanja, vršite uplatu i prodavac otpušta Bitcoin na vašu adresu.
+
+![[p2p na ulici.png]]
 
 Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez platforme koja štiti transakciju, zavisite od poverenja između strana. Nema "poništi" dugme, nema korisničke podrške, nema garancije.
 
@@ -80,8 +86,6 @@ Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez pla
 - razumete kako funkcioniše wallet i privatni ključevi
 - koristite proverene platforme sa escrow zaštitom
 - znate kako da proverite reputaciju prodavca
-
-Za početnike, P2P bez zaštite platforme nije preporučljiv. Rizik jednostavno nije opravdan dok ne razumete sistem dovoljno dobro.
 
 ---
 

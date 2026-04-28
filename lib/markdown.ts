@@ -27,7 +27,7 @@ export function preprocessBlogContent(raw: string): string {
   // Strip BLOCK marker comments (keep the content after them)
   content = content.replace(/<!--\s*BLOCK:[\s\S]*?-->/g, '')
 
-  return content.trim()
+  return preprocessObsidian(content).trim()
 }
 
 export async function renderMarkdown(content: string): Promise<string> {

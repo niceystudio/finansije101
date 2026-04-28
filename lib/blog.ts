@@ -63,6 +63,13 @@ function extractFirstInlineImage(raw: string): string | null {
   const htmlImg = raw.match(/<img[^>]+src="([^"]+)"/i)
   if (htmlImg) return htmlImg[1]
 
+  const obsidianImg = raw.match(/!\[\[([^\]]+)\]\]/)
+  if (obsidianImg) {
+    const trimmed = obsidianImg[1].trim()
+    const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
+    return `/assets/${encoded}`
+  }
+
   const markdownImg = raw.match(/!\[[^\]]*]\(([^)]+)\)/)
   if (markdownImg) return markdownImg[1]
 
