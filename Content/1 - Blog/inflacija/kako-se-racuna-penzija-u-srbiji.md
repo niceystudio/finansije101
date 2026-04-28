@@ -128,7 +128,7 @@ Prosečna neto zarada u istom periodu iznosi oko 90.000–95.000 RSD. To znači 
 
 Dva konteksta koja ova cifra ne govori:
 
-Prvo, prosek penzija je podignut gore od strane onih koji su imali visoke plate i dugačak staž. Medijalna penzija : ona koju prima "tipičan" penzioner : je niža od proseka.
+Prvo, prosek penzija je podignut gore od strane onih koji su imali visoke plate i dugačak staž. Medijalna penzija : ona koju prima "tipičan" penzioner: je niža od proseka.
 
 Drugo, EU prosek stope zamene iznosi 60–70%, a neke zemlje (Italija, Grčka) imaju stope iznad 70%. Srbija je ispod tog nivoa, sa demografskim trendom koji nije povoljan.
 
@@ -160,13 +160,13 @@ Srbija ima sistem dobrovoljnih penzijskih fondova koji funkcionišu kao individu
 
 Za one koji žele veću kontrolu i potencijalno veći prinos, kombinacija indeksnih fondova (poput VWCE ETF-a) i redovnog ulaganja kroz DCA strategiju istorijski nudi bolje prinose od konzervativnih penzijskih fondova.
 
-Razlika između osobe koja počne da ulaže 100 EUR mesečno sa 30 godina i one koja počne sa 45 godina : pri prosečnom prinosu od 7% godišnje : iznosi više od 80.000 EUR do 65. godine.
+Razlika između osobe koja počne da ulaže 100 EUR mesečno sa 30 godina i one koja počne sa 45 godina: pri prosečnom prinosu od 7% godišnje: iznosi više od 80.000 EUR do 65. godine.
 
 ---
 
 ## Zaključak
 
-Državna penzija u Srbiji nije dovoljna za većinu zaposlenih da u penziji zadrže životni standard koji imaju tokom radnog veka. To nije mišljenje : to je matematika PIO sistema i demografska realnost.
+Državna penzija u Srbiji nije dovoljna za većinu zaposlenih da u penziji zadrže životni standard koji imaju tokom radnog veka. To nije mišljenje: to je matematika PIO sistema i demografska realnost.
 
 Dobra vest je da postoji prostor za akciju, ali samo ako se deluje dovoljno rano. Svaka godina odlaganja smanjuje mogući efekat privatne štednje i investiranja. Svaka neprijavljena godina staža trajno smanjuje buduću penziju.
 

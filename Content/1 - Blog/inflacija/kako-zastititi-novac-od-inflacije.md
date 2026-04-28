@@ -2,16 +2,17 @@
 
 ---
 
-> Pri prosečnoj godišnjoj inflaciji od 4%, million dinara na tekućem računu za deset godina vredi realno oko 675.000 RSD : broj ostaje isti, vrednost ne.
+> Pri prosečnoj godišnjoj inflaciji od 4%, million dinara na tekućem računu za deset godina vredi realno oko 675.000 RSD: broj ostaje isti, ali sa tim iznosom možete manje da kupite.
 
-> Postoji 6 konkretnih opcija zaštite, od garantovane štednje do hard assets : svaka sa drugačijim rizikom, prinosom i vremenskim horizontom.
+> Postoji 6 konkretnih opcija zaštite, od garantovane štednje do hard asseta: svaka sa drugačijim rizikom, prinosom i vremenskim horizontom.
 
 > Najveća greška nije loš izbor opcije. Najveća greška je ne izabrati ništa.
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/inflacija-zastita-hero.jpg -->
-
+![[inflacija za 10 godina.png]]
+> [!Foto]  
+> Izvor: AI
 ---
 
 Većina ljudi zna da novac na računu gubi vrednost. Ali i dalje ne radi ništa.
@@ -26,19 +27,18 @@ Ovaj tekst ne traži od vas da postanete investitori. Traži samo da razumete ko
 
 Ne raditi ništa zvuči neutralno. U finansijama, nije.
 
-Uzmimo konkretan primer. Imate 1.000.000 RSD na tekućem računu. Pri prosečnoj godišnjoj inflaciji od 4%, za deset godina taj novac ima realnu kupovnu moć od oko 675.000 RSD. Broj na ekranu ostaje isti. Vrednost iza tog broja ne.
+Uzmimo konkretan primer. Imate 10.000 € na tekućem računu. Pri prosečnoj godišnjoj inflaciji od 4%, za deset godina taj novac ima realnu kupovnu moć od oko 6.750 €. Broj na ekranu ostaje isti. Vrednost iza tog broja ne.
 
-To znači da je "stajanje u mestu" u stvari tihi gubitak od oko 32% u deceniji : bez ijednog lošeg ulaganja, bez ijedne pogrešne odluke. Samo od inflacije.
+To znači da je "stajanje u mestu" u stvari tihi gubitak od oko 32% u deceniji: bez ijednog lošeg ulaganja, bez ijedne pogrešne odluke. Samo od inflacije.
 
-I to pri inflaciji od 4%. Srpska prosečna inflacija u periodu 2015–2024. bila je oko 5,3% godišnje prema podacima RZS. Pri toj stopi, isti milion za deset godina ima kupovnu moć od oko 596.000 RSD.
 
-<!-- DEV: Ovde ubaciti <InflacijaKalkulator /> inline widget ili link komponentu ka /kalkulatori/kalkulator-inflacije -->
+![[pad vrednosti evra.png]]
 
 ---
 
 ## Kako birati pravu opciju za sebe
 
-Pre nego što poredite prinose i rizike, postavite sebi tri pitanja. Odgovori na njih suzuju listu opcija koje su realno primenjive za vašu situaciju.
+Pre nego što poredite prinose i rizike, postavite sebi 3 pitanja. Odgovori na njih suzuju listu opcija koje su realno primenjive za vašu situaciju.
 
 **Kada vam taj novac može zatrebati?** Ako postoji šansa da vam zatreba za godinu dana, opcije sa visokim rizikom i niskom likvidnošću nisu za vas. Ako je horizont 10 ili više godina, kratkoročne oscilacije postaju manje relevantne i možete sebi priuštiti više rizika u zamenu za viši potencijalni prinos.
 
@@ -58,7 +58,7 @@ Oročena štednja je polazna tačka za svakoga ko želi da zaštiti vrednost nov
 
 Konkretan primer: 500.000 RSD oročenih na 12 meseci pri kamatnoj stopi od 5,5% donosi oko 27.500 RSD kamate. To nije bogatstvo, ali je realna zaštita vrednosti uz nulti rizik gubitka glavnice.
 
-Najveći strah koji ljudi imaju je: "šta ako mi zatreba novac pre isteka?" Odgovor je jednostavan: oročite samo onaj deo koji sigurno nećete trebati. Ako ipak podignete novac pre isteka, u većini slučajeva gubite samo prinos : novac se vraća u celosti. Srpske banke ne naplaćuju penale na prevremeni raskid oročenja.
+Najveći strah koji ljudi imaju je: "šta ako mi zatreba novac pre isteka?" Odgovor je jednostavan: oročite samo onaj deo koji sigurno nećete trebati. Ako ipak podignete novac pre isteka, u većini slučajeva gubite samo prinos: novac se vraća u celosti. Srpske banke ne naplaćuju penale na prevremeni raskid oročenja.
 
 **Kada ima smisla:** za hitni fond, kratkoročne rezerve i novac koji sa sigurnošću nećete trebati pre isteka oročenja.
 
@@ -69,18 +69,17 @@ Najveći strah koji ljudi imaju je: "šta ako mi zatreba novac pre isteka?" Odgo
 - Jednostavno: otвориš, zaboraviš, naplatilo se
 - Prinos jedva prati inflaciju, ne uvećava imovinu
 - Prevremeni raskid znači gubitak kamate, glavnica se vraća u celosti
-
-<!-- DEV: Interni link → /ponude/orocena-stednja -->
-
+[![[orocena-ponuda-cta.png]]](http://localhost:3001/kalkulatori/orocena-stednja)
 ---
 
 ## Opcija 2: Investicioni fondovi
 
 **Profil:** nizak do umeren rizik, potencijalno viši prinos od štednje, pristupačan ulaz.
 
-Investicioni fondovi prikupljaju novac od velikog broja ulagača i investiraju ga u diversifikovani portfelj akcija, obveznica ili kombinacije oba. Vi kupujete udeo u fondu i time automatski postajete izloženi stotinama različitih kompanija i tržišta : bez potrebe da sami birate šta kupiti.
+Investicioni fondovi prikupljaju novac od velikog broja ulagača i investiraju ga u diversifikovani portfolio akcija, obveznica ili kombinacije oba. Vi kupujete udeo u fondu i time automatski postajete izloženi stotinama različitih kompanija i tržišta: bez potrebe da sami birate šta kupujete.
 
-Ključna prednost u odnosu na direktno investiranje: stručni tim fonda donosi investicione odluke umesto vas. Ključni nedostatak: taj tim naplaćuje naknadu za upravljanje, koja direktno smanjuje vaš realni prinos.
+Ključna prednost u odnosu na direktno investiranje: stručni tim fonda donosi investicione odluke umesto vas. 
+Ključni nedostatak: taj tim naplaćuje naknadu za upravljanje, koja direktno smanjuje vaš realni prinos.
 
 U Srbiji postoji više registrovanih investicionih fondova dostupnih domaćim ulagačima, pod nadzorom Komisije za hartije od vrednosti (KHoV). Fondovi se dele po riziku: konzervativni novčani fondovi (prinos blizak štednji, vrlo nizak rizik), mešoviti fondovi (kombinacija obveznica i akcija, umeren rizik) i akcionarski fondovi (viši potencijalni prinos, viša volatilnost).
 
@@ -197,7 +196,9 @@ Većina ljudi koji ozbiljno razmišljaju o zaštiti vrednosti svog novca kombinu
 
 Nije potrebno raditi sve odjednom. Nije potrebno raditi sve savršeno. Potrebno je početi.
 
-Strah od pogrešne odluke je razumljiv. Ali najskuplja odluka je ona koja se nikad ne donese : jer dok razmišljate, inflacija ne čeka.
+Strah od pogrešne odluke je razumljiv. Ali najskuplja odluka je ona koja se nikad ne donese: jer dok razmišljate, inflacija ne čeka.
+
+![[slimming euro.png]]
 
 ---
 
