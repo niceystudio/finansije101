@@ -2,7 +2,7 @@
 
 ---
 
-> Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno : to je stopa zamene od 54–58% prosečne neto plate, ispod EU proseka od 60–70%.
+> Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno: to je stopa zamene od 54–58% prosečne neto plate, ispod EU proseka od 60–70%.
 
 > Razlika od 10 godina staža kod iste plate znači skoro 14.000 RSD manje mesečno: za čitav ostatak života.
 
@@ -43,13 +43,13 @@ Formula za penziju u Srbiji svodi se na tri promenljive:
 
 **1. Visina zarade tokom radnog veka**
 
-Nije bitna samo poslednja plata : bitna je prosečna zarada u odnosu na prosek Srbije tokom celokupnog radnog staža. Ko je imao višu zaradu od proseka, akumulira više bodova. Ko je bio ispod proseka, akumulira manje.
+Nije bitna samo poslednja plata: bitna je prosečna zarada u odnosu na prosek Srbije tokom celokupnog radnog staža. Ko je imao višu zaradu od proseka, akumulira više bodova. Ko je bio ispod proseka, akumulira manje.
 
 Ovo je ključna razlika od intuitivnog razumevanja penzije. Mnogi misle da se penzija računa na osnovu poslednje plate ili plate pri odlasku. To nije tačno.
 
 **2. Ukupan penzijski staž**
 
-Svaka godina staža doprinosi ukupnom broju bodova. Minimalni uslov za starosnu penziju je 15 godina staža : ali sa 15 godina, penzija je izuzetno niska. Za smislenu penziju potrebno je minimum 35–40 godina staža.
+Svaka godina staža doprinosi ukupnom broju bodova. Minimalni uslov za starosnu penziju je 15 godina staža: ali sa 15 godina, penzija je izuzetno niska. Za smislenu penziju potrebno je minimum 35–40 godina staža.
 
 **3. Starost pri penzionisanju**
 
