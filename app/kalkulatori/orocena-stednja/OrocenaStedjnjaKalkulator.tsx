@@ -182,13 +182,13 @@ export default function OrocenaStedjnjaKalkulator() {
               </span>
             )}
             <input
-              type="number"
-              min={cfg.min}
-              max={cfg.max}
-              step={cfg.step}
-              value={iznos}
+              type="text"
+              inputMode="numeric"
+              value={iznos.toLocaleString('sr-RS')}
               onChange={(e) => {
-                const v = Number(e.target.value)
+                const raw = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '')
+                if (raw === '') return
+                const v = Number(raw)
                 if (!isNaN(v)) setIznos(Math.min(Math.max(v, cfg.min), cfg.max))
               }}
               style={{
@@ -304,9 +304,21 @@ export default function OrocenaStedjnjaKalkulator() {
         {/* Kompletna tabela */}
         {rezultati.length > 0 && (
           <div style={{ ...panelBase, overflow: 'hidden' }}>
-            <p style={{ ...microLabel, padding: '14px 16px', borderBottom: '1px solid rgba(37,39,40,0.08)', marginBottom: 0 }}>
-              Sve ponude
-            </p>
+            <div style={{ padding: '14px 16px', borderBottom: '1px solid rgba(37,39,40,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <p style={{ ...microLabel, marginBottom: 0 }}>Sve ponude</p>
+              <span style={{
+                fontSize: '12px',
+                fontWeight: 600,
+                color: 'var(--blue-dark)',
+                background: 'rgba(108,158,171,0.12)',
+                border: '1px solid rgba(108,158,171,0.35)',
+                borderRadius: '20px',
+                padding: '3px 10px',
+                letterSpacing: '0.03em',
+              }}>
+                Ažurirano: Maj 2026.
+              </span>
+            </div>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
                 <thead>
@@ -361,10 +373,7 @@ export default function OrocenaStedjnjaKalkulator() {
             </div>
 
             {/* Footer tabele */}
-            <div style={{ padding: '10px 16px', borderTop: '1px solid rgba(37,39,40,0.07)', background: 'var(--bg-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                Podaci ažurirani: {ponudeData.lastUpdated}
-              </p>
+            <div style={{ padding: '10px 16px', borderTop: '1px solid rgba(37,39,40,0.07)', background: 'var(--bg-light)' }}>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                 Rezultati su indikativni. Prevremeni raskid oročenja rezultuje nultom kamatom.
               </p>

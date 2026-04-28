@@ -39,23 +39,6 @@ export default function Page() {
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.6 }}>
             Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu za tvoju štednju.
           </p>
-          <div style={{ marginTop: '16px' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '12px',
-              fontWeight: 600,
-              color: 'var(--blue-dark)',
-              background: 'rgba(108,158,171,0.12)',
-              border: '1px solid rgba(108,158,171,0.35)',
-              borderRadius: '20px',
-              padding: '4px 12px',
-              letterSpacing: '0.03em',
-            }}>
-              Ažurirano: Maj 2026.
-            </span>
-          </div>
         </div>
       </div>
 
