@@ -48,9 +48,35 @@ function extractOpis(raw: string): string {
   return m ? m[1].trim() : ''
 }
 
-export function extractHeroImage(raw: string): string | null {
+function publicAssetExists(assetPath: string | null): assetPath is string {
+  if (!assetPath) return false
+  const relativePath = assetPath.replace(/^\/+/, '')
+  return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
+}
+
+function extractDeclaredHeroImage(raw: string): string | null {
   const m = raw.match(/<!-- DEV:.*?Putanja:\s*([^\s>]+)\s*-->/)
   return m ? m[1] : null
+}
+
+function extractFirstInlineImage(raw: string): string | null {
+  const htmlImg = raw.match(/<img[^>]+src="([^"]+)"/i)
+  if (htmlImg) return htmlImg[1]
+
+  const markdownImg = raw.match(/!\[[^\]]*]\(([^)]+)\)/)
+  if (markdownImg) return markdownImg[1]
+
+  return null
+}
+
+export function extractHeroImage(raw: string): string | null {
+  const inlineHero = extractFirstInlineImage(raw)
+  if (publicAssetExists(inlineHero)) return inlineHero
+
+  const declaredHero = extractDeclaredHeroImage(raw)
+  if (publicAssetExists(declaredHero)) return declaredHero
+
+  return declaredHero
 }
 
 function estimateReadTime(raw: string): number {

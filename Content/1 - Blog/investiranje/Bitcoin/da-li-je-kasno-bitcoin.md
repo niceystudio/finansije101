@@ -10,7 +10,10 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu — fotografija Bitcoin kovana/telefon, tamna pozadina. Putanja: /images/blog/bitcoin-kasno-hero.jpg -->
+
+<img src="/assets/bitcoin%20da%20li%20je%20kasno.png" alt="Da li je kasno za ulaganje u Bitcoin" />
+
+<p style="margin-top:-0.75em;"><em>Izvor: ChatGPT</em></p>
 
 ---
 
@@ -58,6 +61,10 @@ Konkretni brojevi:
 Krajem 2017. Bitcoin je dostigao oko 20.000 dolara. Sledila je korekcija do oko 3.000 dolara početkom 2018. Mnogi su tada pisali da je "Bitcoin gotov". Krajem 2020. i tokom 2021. Bitcoin je prešao 60.000, a u novembru 2021. dostigao je istorijski vrh od oko 69.000 dolara. Do kraja 2022. cena je pala ispod 16.000 dolara. Tokom 2024. i 2025. Bitcoin je ponovo pravio nove rekorde, prelazeći 100.000 dolara po prvi put u istoriji.
 
 <!-- DEV: Ovde ubaciti <BitcoinCyclesChart /> komponentu — line chart sa godišnjim cenama 2013–2025, označeni vrhovi i dna svakog ciklusa. Podaci: CoinGecko public API ili statički JSON. -->
+
+<img src="/assets/bitcoin%20kroz%20vreme.png" alt="Bitcoin kroz vreme i istorijski ciklusi" />
+
+<p style="margin-top:-0.75em;"><em>Izvor: ChatGPT</em></p>
 
 U svakom od ovih ciklusa, veliki broj ljudi je bio siguran da je zakasnio. U svakom od njih, ko je gledao dugoročno, bio je u drugačijoj poziciji od onoga ko je paničio kratkoročno.
 

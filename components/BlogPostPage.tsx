@@ -8,7 +8,8 @@ import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 
 function heroExists(heroPath: string | null): boolean {
   if (!heroPath) return false
-  return fs.existsSync(path.join(process.cwd(), 'public', heroPath))
+  const relativePath = heroPath.replace(/^\/+/, '')
+  return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
 }
 
 interface Props {
