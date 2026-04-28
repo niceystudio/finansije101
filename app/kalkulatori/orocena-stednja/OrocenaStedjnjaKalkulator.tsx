@@ -263,29 +263,33 @@ export default function OrocenaStedjnjaKalkulator() {
                 style={{
                   ...panelBase,
                   padding: '20px',
-                  border: i === 0 ? '1.5px solid var(--blue-primary)' : '1px solid rgba(37,39,40,0.08)',
+                  background: i === 0 ? 'var(--green-light)' : 'var(--white)',
+                  border: i === 0 ? '1.5px solid var(--green)' : '1px solid rgba(37,39,40,0.08)',
                   boxShadow: i === 0 ? 'var(--shadow-md)' : 'var(--shadow-sm)',
                 }}
               >
-                {i === 0 && (
-                  <p style={{ fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--blue-dark)', marginBottom: '6px' }}>
+                {i === 0 ? (
+                  <p style={{ fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--green)', marginBottom: '6px' }}>
                     Najbolja ponuda
                   </p>
+                ) : (
+                  <div style={{ height: '22px' }} />
                 )}
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: 'var(--text-primary)', marginBottom: '10px', lineHeight: 1.3 }}>
                   {r.banka}
                 </p>
-                <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', fontWeight: 400, color: 'var(--green)', lineHeight: 1, marginBottom: '16px' }}>
+                <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', fontWeight: 400, color: 'var(--green)', lineHeight: 1, marginBottom: '4px' }}>
                   {fmtEks(r.eks)}
                 </p>
+                <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '16px' }}>godišnje</p>
                 <div style={{ borderTop: '1px solid rgba(37,39,40,0.08)', paddingTop: '14px' }}>
                   <div style={{ marginBottom: '10px' }}>
-                    <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '3px' }}>Profit</p>
-                    <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--green)' }}>{fmtIznosSmall(r.profit, valuta)}</p>
+                    <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px' }}>Ukupna isplata</p>
+                    <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '24px', fontWeight: 400, color: 'var(--grey-dark)', lineHeight: 1.1 }}>{fmtIznosSmall(r.ukupnaIsplata, valuta)}</p>
                   </div>
                   <div>
-                    <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '3px' }}>Ukupna isplata</p>
-                    <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)' }}>{fmtIznosSmall(r.ukupnaIsplata, valuta)}</p>
+                    <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '3px' }}>Profit</p>
+                    <p style={{ fontSize: '13px', color: 'var(--green)' }}>{fmtIznosSmall(r.profit, valuta)}</p>
                   </div>
                 </div>
               </div>
@@ -322,6 +326,9 @@ export default function OrocenaStedjnjaKalkulator() {
                         }}
                       >
                         {col}
+                        {col === 'EKS' && (
+                          <span style={{ display: 'block', fontSize: '11px', fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>godišnje</span>
+                        )}
                       </th>
                     ))}
                   </tr>

@@ -35,10 +35,27 @@ export default function Page() {
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px' }}>Oročena štednja: poređenje svih banaka</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--grey-dark)' }}>Oročena štednja: poređenje svih banaka</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.6 }}>
             Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu za tvoju štednju.
           </p>
+          <div style={{ marginTop: '16px' }}>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '12px',
+              fontWeight: 600,
+              color: 'var(--blue-dark)',
+              background: 'rgba(108,158,171,0.12)',
+              border: '1px solid rgba(108,158,171,0.35)',
+              borderRadius: '20px',
+              padding: '4px 12px',
+              letterSpacing: '0.03em',
+            }}>
+              Ažurirano: Maj 2026.
+            </span>
+          </div>
         </div>
       </div>
 
