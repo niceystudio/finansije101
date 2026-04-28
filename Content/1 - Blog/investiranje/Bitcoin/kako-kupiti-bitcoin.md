@@ -12,6 +12,8 @@
 
 ![[kako kupiti bitcoin 2026.png]]
 
+<p style="margin-top:-0.75em;"><em>Izvor: ChatGPT</em></p>
+
 ---
 
 Odlučili ste da kupite Bitcoin. Ili bar da istražite kako to izgleda u praksi. I odmah nailazite na pitanja na koja niko ne odgovara jasno: gde kupiti, koliko košta, da li je legalno, šta se dešava posle kupovine.
@@ -52,6 +54,8 @@ Domaće menjačnice su čest i razuman prvi korak. Jednostavnost ima vrednost, p
 
 ![[ecd menjacnica.png]]
 
+<p style="margin-top:-0.75em;"><em>Izvor: ecd.rs</em></p>
+
 ---
 
 ## Opcija 2: Strane platforme
@@ -68,6 +72,8 @@ Glavna mana stranih platformi za korisnike iz Srbije je jezik (uglavnom engleski
 
 ![[Binance HP.png]]
 
+<p style="margin-top:-0.75em;"><em>Izvor: binance.com</em></p>
+
 ---
 
 ## Opcija 3: P2P kupovina
@@ -77,6 +83,8 @@ P2P znači kupovina direktno od druge osobe, bez centralne institucije kao posre
 U praksi, pronalazite prodavca (kroz specijalizovanu platformu, forum ili lični kontakt), dogovarate cenu i način plaćanja, vršite uplatu i prodavac otpušta Bitcoin na vašu adresu.
 
 ![[p2p na ulici.png]]
+
+<p style="margin-top:-0.75em;"><em>Izvor: ChatGPT p.s. dvoje su se tako smuvali</em></p>
 
 Prednost je fleksibilnost i potencijalno niži troškovi. Mana je rizik. Bez platforme koja štiti transakciju, zavisite od poverenja između strana. Nema "poništi" dugme, nema korisničke podrške, nema garancije.
 

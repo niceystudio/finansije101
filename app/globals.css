@@ -182,13 +182,6 @@ a:hover {
   overflow: hidden;
 }
 
-.blog-card h3 {
-  transition: font-style 0.15s;
-}
-.blog-card:hover h3 {
-  font-style: italic;
-}
-
 .blog-grid-editorial .blog-card {
   border-right: 1px solid rgba(37,39,40,0.1);
   border-bottom: 1px solid rgba(37,39,40,0.1);
