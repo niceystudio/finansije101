@@ -191,23 +191,17 @@ export default function Homepage() {
                     overflow: 'hidden',
                   }}
                 >
-                  {/* Placeholder slika 16:9 */}
-                  <div style={{ position: 'relative', width: '100%', paddingBottom: '56.25%', background: 'var(--beige-light)' }}>
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: 0, left: 0, right: 0, bottom: 0,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '12px',
-                        color: 'var(--text-muted)',
-                        letterSpacing: '0.04em',
-                      }}
-                    >
-                      Slika vesti
-                    </span>
-                  </div>
+                  {/* Hero slika 16:9 */}
+                  {featured.heroImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={featured.heroImage}
+                      alt={featured.title}
+                      style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }}
+                    />
+                  ) : (
+                    <div style={{ width: '100%', aspectRatio: '16/9', background: 'var(--beige-light)' }} />
+                  )}
 
                   <div style={{ padding: '24px 28px 28px' }}>
                     <Tag tema={featured.tag} />

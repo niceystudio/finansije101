@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 :root {
   /* Brand boje */
   --grey-dark:    #252728;
@@ -10,7 +15,7 @@
   --bg-light:     #F3F3F3;
   --white:        #FFFFFF;
 
-  /* Semantičke boje */
+  /* SemantiÄŤke boje */
   --green:        #3A7D5C;
   --green-light:  #EBF5EF;
   --orange:       #C0622A;
@@ -63,7 +68,7 @@ a:hover {
   color: var(--blue-primary);
 }
 
-/* ── Shared card hover ─────────────────────────────────────── */
+/* â”€â”€ Shared card hover â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .card-hover {
   transition: box-shadow 0.2s, transform 0.2s;
 }
@@ -72,7 +77,7 @@ a:hover {
   transform: translateY(-2px);
 }
 
-/* ── Buttons ───────────────────────────────────────────────── */
+/* â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .btn-primary {
   display: inline-block;
   padding: 12px 24px;
@@ -106,7 +111,7 @@ a:hover {
   color: var(--blue-dark) !important;
 }
 
-/* ── Animated underline ────────────────────────────────────── */
+/* â”€â”€ Animated underline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -118,7 +123,7 @@ a:hover {
   background-size: 100% 1.5px;
 }
 
-/* ── Footer ────────────────────────────────────────────────── */
+/* â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .footer-link {
   color: rgba(255,255,255,0.65);
   text-decoration: none;
@@ -128,14 +133,14 @@ a:hover {
   color: #ffffff;
 }
 
-/* ── Homepage: Hronika grid ────────────────────────────────── */
+/* â”€â”€ Homepage: Hronika grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .hronika-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* ── Homepage: Kalkulator demo grid ────────────────────────── */
+/* â”€â”€ Homepage: Kalkulator demo grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .kalkulator-demo-grid {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -143,7 +148,7 @@ a:hover {
   align-items: start;
 }
 
-/* ── Homepage: Metrik (grid-lines, no shadow) ──────────────── */
+/* â”€â”€ Homepage: Metrik (grid-lines, no shadow) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .metrik-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -161,14 +166,14 @@ a:hover {
   padding-right: 0;
 }
 
-/* ── Homepage: Teme 2-grid ─────────────────────────────────── */
+/* â”€â”€ Homepage: Teme 2-grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .tema-2-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* ── Homepage: Blog grid (editorial 2×2 + borders) ────────── */
+/* â”€â”€ Homepage: Blog grid (editorial 2Ă—2 + borders) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .blog-grid-editorial {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -195,12 +200,12 @@ a:hover {
   border-bottom: none;
 }
 
-/* ── Feed item hover (hronika listing) ────────────────────── */
+/* â”€â”€ Feed item hover (hronika listing) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .feed-item:hover h2 {
   color: var(--blue-dark);
 }
 
-/* ── Article prose ─────────────────────────────────────────── */
+/* â”€â”€ Article prose â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .prose {
   font-size: 16px;
   color: var(--text-secondary);
@@ -308,7 +313,7 @@ a:hover {
   background: rgba(108,158,171,0.04);
 }
 
-/* ── Kalkulator full-page grid ─────────────────────────────── */
+/* â”€â”€ Kalkulator full-page grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .kalkulator-full-grid {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -316,7 +321,7 @@ a:hover {
   align-items: start;
 }
 
-/* ── FAQ accordion ─────────────────────────────────────────── */
+/* â”€â”€ FAQ accordion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .faq-item {
   border-bottom: 1px solid rgba(37,39,40,0.10);
   padding: 18px 0;
@@ -349,7 +354,7 @@ a:hover {
   transition: transform 0.2s;
 }
 .faq-item[open] summary::after {
-  content: '×';
+  content: 'Ă—';
 }
 .faq-answer {
   font-size: 14px;
@@ -358,14 +363,21 @@ a:hover {
   padding-top: 12px;
 }
 
-/* ── Blog listing grid ─────────────────────────────────────── */
+/* â”€â”€ Blog listing grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .blog-listing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
-/* ── Blog listing tabs ──────────────────────────────────────── */
+/* ── Hub blog grid (2-col, used on tema hub stranicama) ────────────────────── */
+.hub-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* â”€â”€ Blog listing tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .blog-tab {
   padding: 8px 20px;
   border-radius: 100px;
@@ -386,7 +398,7 @@ a:hover {
   background: var(--white);
 }
 
-/* ── Responsive ────────────────────────────────────────────── */
+/* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 1024px) {
   .kalkulator-demo-grid {
     grid-template-columns: 1fr 1fr;
@@ -407,6 +419,12 @@ a:hover {
 
 @media (max-width: 600px) {
   .blog-listing-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-blog-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-metrics-grid {
     grid-template-columns: 1fr;
   }
 }

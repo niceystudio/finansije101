@@ -12,6 +12,7 @@ export interface Vest {
   tags: string[]
   tag: TagTema    // primary display tag
   opis: string    // meta_description used as short description
+  heroImage: string | null
 }
 
 export interface VestWithContent extends Vest {
@@ -47,9 +48,19 @@ function collectMdFiles(dir: string): string[] {
   return result
 }
 
+function extractHeroImage(content: string): string | null {
+  const match = content.match(/!\[\[([^\]]+)\]\]/)
+  if (!match) return null
+  const filename = match[1].trim()
+  const publicPath = path.join(process.cwd(), 'public', 'images', filename)
+  if (!fs.existsSync(publicPath)) return null
+  const encoded = filename.split('/').map(encodeURIComponent).join('/')
+  return `/images/${encoded}`
+}
+
 function parseVest(filePath: string): Vest | null {
   const raw = fs.readFileSync(filePath, 'utf-8')
-  const { data } = matter(raw)
+  const { data, content } = matter(raw)
   if (!data.slug || !data.title || !data.date) return null
   const tags: string[] = Array.isArray(data.tags)
     ? data.tags.map(String)
@@ -61,6 +72,7 @@ function parseVest(filePath: string): Vest | null {
     tags,
     tag: resolveTag(tags),
     opis: String(data.meta_description ?? ''),
+    heroImage: extractHeroImage(content),
   }
 }
 
@@ -86,6 +98,7 @@ export function getVest(slug: string): VestWithContent | null {
       tags,
       tag: resolveTag(tags),
       opis: String(data.meta_description ?? ''),
+      heroImage: extractHeroImage(content),
       content,
     }
   }
