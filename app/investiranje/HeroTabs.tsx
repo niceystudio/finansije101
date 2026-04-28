@@ -1,193 +1,171 @@
-'use client'
+import { TooltipIcon } from './TooltipIcon'
 
-import { useState } from 'react'
-import Link from 'next/link'
-import { Tag } from '@/components/Tag'
-import type { BlogPost } from '@/lib/blog'
+type Stavka = { label: string; vrednost: string; boja?: string; tooltip?: string }
 
-type Tab = 'etf' | 'orocena-stednja' | 'bitcoin'
-
-const TABS: { id: Tab; label: string; anchorId: string }[] = [
-  { id: 'etf',             label: 'ETF',             anchorId: 'etf' },
-  { id: 'orocena-stednja', label: 'Oročena štednja', anchorId: 'stednja-u-banci' },
-  { id: 'bitcoin',         label: 'Bitcoin',          anchorId: 'bitcoin' },
+const KARTICE: {
+  naziv: string
+  borderColor: string
+  stavke: Stavka[]
+}[] = [
+  {
+    naziv: 'ETF',
+    borderColor: 'rgba(255,255,255,0.1)',
+    stavke: [
+      { label: 'Prinos',     vrednost: '~9% godišnje' },
+      { label: 'Rizik',      vrednost: 'Srednji' },
+      { label: 'Likvidnost', vrednost: 'Visoka (prodaješ kada hoćeš)' },
+      { label: 'Osiguranje', vrednost: 'Nije osigurano' },
+      { label: 'Za koga',    vrednost: 'Dugoročni investitori, 10+ godina' },
+    ],
+  },
+  {
+    naziv: 'Oročena štednja',
+    borderColor: 'rgba(255,255,255,0.1)',
+    stavke: [
+      { label: 'Prinos',     vrednost: '~3% godišnje' },
+      { label: 'Rizik',      vrednost: 'Nikakav' },
+      { label: 'Likvidnost', vrednost: 'Niska (vezano na period)' },
+      { label: 'Osiguranje', vrednost: 'Do 50.000 EUR po banci' },
+      { label: 'Za koga',    vrednost: 'Konzervativni štediše, kratak rok' },
+    ],
+  },
+  {
+    naziv: 'Bitcoin',
+    borderColor: 'rgba(192,98,42,0.4)',
+    stavke: [
+      {
+        label: 'Prinos',
+        vrednost: '76% CAGR istorijski',
+        tooltip:
+          'CAGR (Compound Annual Growth Rate) je prosečni godišnji rast kroz period. Bitcoin: ~60–90% CAGR na 10 godina zavisno od tačnog datuma merenja. S&P 500 za poređenje: ~10–14% godišnje.',
+      },
+      { label: 'Rizik',      vrednost: 'Visok', boja: 'var(--orange)' },
+      { label: 'Likvidnost', vrednost: 'Visoka' },
+      { label: 'Osiguranje', vrednost: 'Nije osigurano' },
+      { label: 'Za koga',    vrednost: 'Tolerantni na rizik, mali deo portfolia' },
+    ],
+  },
 ]
 
-type Metrika = { vrednost: string; label: string; boja?: string }
-
-const METRICS: Record<Tab, Metrika[]> = {
-  'etf': [
-    { vrednost: '9% godišnje', label: 'Istorijski prinos VWCE ETF-a' },
-    { vrednost: '3.700+',      label: 'Kompanija u jednom fondu' },
-    { vrednost: '0,22%',       label: 'Godišnja naknada fonda' },
-  ],
-  'orocena-stednja': [
-    { vrednost: '~3%',          label: 'Prosečna kamata u srpskim bankama' },
-    { vrednost: '50.000 EUR',   label: 'Osigurani depozit po banci' },
-    { vrednost: '100% sigurno', label: 'Zagarantovan prinos' },
-  ],
-  'bitcoin': [
-    { vrednost: '76% CAGR',  label: 'Prosečan godišnji rast 2015-2025', boja: 'var(--orange)' },
-    { vrednost: '−72%',      label: 'Najveći jednogodišnji pad',         boja: 'var(--orange)' },
-    { vrednost: 'Visok rizik', label: 'Oscilacije i do ±90%',           boja: 'var(--orange)' },
-  ],
-}
-
-interface Props {
-  featuredPost: BlogPost | undefined
-}
-
-export default function HeroTabs({ featuredPost }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>('etf')
-
-  function handleTab(tab: Tab, anchorId: string) {
-    setActiveTab(tab)
-    // small delay so the re-render completes before scroll
-    setTimeout(() => {
-      document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth' })
-    }, 50)
-  }
-
-  const metrics = METRICS[activeTab]
-
+export default function HeroKartice() {
   return (
-    <section style={{ background: 'var(--grey-dark)', padding: '56px 24px 52px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+    <section style={{ background: 'var(--grey-dark)', padding: '96px 24px 80px' }}>
 
-        {/* H1 + opis */}
-        <h1 style={{ color: '#ffffff', marginBottom: '16px' }}>Investiranje</h1>
-        <p
-          style={{
-            fontSize: '17px',
-            color: 'rgba(255,255,255,0.65)',
-            lineHeight: 1.65,
-            maxWidth: '520px',
-            marginBottom: '40px',
-          }}
-        >
-          Naučite kako da uložite i sačuvate vrednost svog novca: od oročene štednje do ETF fondova i bitcoina.
-        </p>
+      {/* H1 */}
+      <h1
+        style={{
+          fontFamily: "'DM Serif Display', serif",
+          fontSize: 'clamp(52px, 8vw, 96px)',
+          fontWeight: 400,
+          lineHeight: 0.95,
+          textAlign: 'center',
+          marginBottom: '28px',
+        }}
+      >
+        <span style={{ display: 'block', color: '#ffffff' }}>Investiranje</span>
+        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--blue-primary)' }}>
+          pametno.
+        </span>
+      </h1>
 
-        {/* Tab traka */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '0',
-            borderBottom: '1px solid rgba(255,255,255,0.12)',
-            marginBottom: '28px',
-          }}
-        >
-          {TABS.map((tab) => {
-            const active = activeTab === tab.id
-            return (
-              <button
-                key={tab.id}
-                onClick={() => handleTab(tab.id, tab.anchorId)}
-                style={{
-                  padding: '10px 20px',
-                  border: 'none',
-                  borderBottom: active ? '2px solid var(--blue-primary)' : '2px solid transparent',
-                  marginBottom: '-1px',
-                  background: 'transparent',
-                  color: active ? '#ffffff' : 'rgba(255,255,255,0.5)',
-                  fontSize: '14px',
-                  fontWeight: active ? 600 : 400,
-                  fontFamily: 'inherit',
-                  cursor: 'pointer',
-                  transition: 'color 0.15s, border-color 0.15s',
-                  letterSpacing: '0.01em',
-                }}
-              >
-                {tab.label}
-              </button>
-            )
-          })}
-        </div>
+      {/* Opis */}
+      <p
+        style={{
+          fontSize: '18px',
+          color: 'rgba(255,255,255,0.65)',
+          lineHeight: 1.7,
+          maxWidth: '520px',
+          margin: '0 auto 56px',
+          textAlign: 'center',
+        }}
+      >
+        Naučite kako da uložite i sačuvate vrednost svog novca: od oročene štednje do ETF fondova i bitcoina.
+      </p>
 
-        {/* Metrik kartice */}
-        <div
-          key={activeTab}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '12px',
-            marginBottom: '36px',
-            animation: 'fadeIn 0.2s ease',
-          }}
-          className="hero-metrics-grid"
-        >
-          {metrics.map((m) => (
-            <div
-              key={m.label}
-              style={{
-                background: 'rgba(255,255,255,0.07)',
-                borderRadius: 'var(--radius-sm)',
-                padding: '20px 22px',
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "'DM Serif Display', serif",
-                  fontSize: 'clamp(18px, 2.2vw, 24px)',
-                  fontWeight: 400,
-                  color: m.boja ?? '#ffffff',
-                  lineHeight: 1.1,
-                  marginBottom: '6px',
-                }}
-              >
-                {m.vrednost}
-              </p>
-              <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.45 }}>
-                {m.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Featured CTA kartica */}
-        {featuredPost && (
-          <Link
-            href={`/investiranje/${featuredPost.slug}/`}
-            className="card-hover"
+      {/* Kartice za poređenje */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: '16px',
+          maxWidth: '900px',
+          margin: '0 auto',
+        }}
+        className="hero-cards-grid"
+      >
+        {KARTICE.map((kartica) => (
+          <div
+            key={kartica.naziv}
+            className="hero-card"
             style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '24px',
-              background: 'var(--white)',
+              background: 'rgba(255,255,255,0.06)',
+              border: `1px solid ${kartica.borderColor}`,
               borderRadius: 'var(--radius)',
-              padding: '24px 28px',
-              textDecoration: 'none',
-              maxWidth: '680px',
+              padding: '24px',
             }}
           >
-            <div style={{ flex: 1 }}>
-              <div style={{ marginBottom: '10px' }}>
-                <Tag tema={featuredPost.tag} />
-              </div>
-              <h3
-                style={{
-                  fontFamily: "'DM Serif Display', serif",
-                  fontSize: '20px',
-                  fontWeight: 400,
-                  color: 'var(--text-primary)',
-                  lineHeight: 1.35,
-                  marginBottom: '8px',
-                }}
-              >
-                {featuredPost.title}
-              </h3>
-              {featuredPost.opis && (
-                <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                  {featuredPost.opis}
-                </p>
-              )}
-            </div>
-            <span style={{ fontSize: '22px', color: 'var(--blue-primary)', flexShrink: 0 }}>→</span>
-          </Link>
-        )}
+            {/* Naziv */}
+            <p
+              style={{
+                fontFamily: "'DM Serif Display', serif",
+                fontSize: '22px',
+                fontWeight: 400,
+                color: '#ffffff',
+                marginBottom: '20px',
+              }}
+            >
+              {kartica.naziv}
+            </p>
 
+            {/* Stavke */}
+            <div>
+              {kartica.stavke.map((s, i) => (
+                <div
+                  key={s.label}
+                  style={{
+                    borderTop: i > 0 ? '1px solid rgba(255,255,255,0.08)' : 'none',
+                    paddingTop: i > 0 ? '12px' : '0',
+                    paddingBottom: '12px',
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      letterSpacing: '0.07em',
+                      textTransform: 'uppercase',
+                      color: 'rgba(255,255,255,0.45)',
+                      marginBottom: '3px',
+                    }}
+                  >
+                    {s.label}
+                  </p>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 500,
+                        color: s.boja ?? '#ffffff',
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {s.vrednost}
+                    </span>
+                    {s.tooltip && <TooltipIcon tekst={s.tooltip} />}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
+
     </section>
   )
 }

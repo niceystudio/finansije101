@@ -370,11 +370,59 @@ a:hover {
   gap: 24px;
 }
 
-/* ── Hub blog grid (2-col, used on tema hub stranicama) ────────────────────── */
-.hub-blog-grid {
+/* ── Kalkulator kartica (investiranje hub) ──────────────────────────────────── */
+.kalk-kartica {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+  cursor: pointer;
+}
+.kalk-kartica:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--blue-primary) !important;
+}
+
+/* ── Hero comparison cards ──────────────────────────────────────────────────── */
+.hero-card {
+  transition: background 0.2s, transform 0.2s;
+  cursor: default;
+}
+.hero-card:hover {
+  background: rgba(255,255,255,0.10) !important;
+  transform: translateY(-2px);
+}
+
+/* ── Hub kategorija 2-kol grid (kalkulator | blog lista) ───────────────────── */
+.kategorija-2kol {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Kompaktna blog lista (investiranje hub) ────────────────────────────────── */
+.blog-lista-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  text-decoration: none;
+}
+.blog-lista-naslov {
+  color: var(--text-primary);
+}
+
+/* Animated underline na "Otvori kalkulator →" tekstu pri hover na kartici */
+.kalk-link-text {
+  background-image: linear-gradient(var(--blue-dark), var(--blue-dark));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1.5px;
+  transition: background-size 0.3s ease;
+}
+.kalk-kartica:hover .kalk-link-text {
+  background-size: 100% 1.5px;
 }
 
 /* â”€â”€ Blog listing tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -421,10 +469,10 @@ a:hover {
   .blog-listing-grid {
     grid-template-columns: 1fr;
   }
-  .hub-blog-grid {
+  .kategorija-2kol {
     grid-template-columns: 1fr;
   }
-  .hero-metrics-grid {
+  .hero-cards-grid {
     grid-template-columns: 1fr;
   }
 }

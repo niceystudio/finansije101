@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import HeroTabs from './HeroTabs'
-import { BlogCard } from '@/components/BlogCard'
-import { getBlogPosts, type BlogPost } from '@/lib/blog'
+import HeroKartice from './HeroTabs'
+import { getBlogPosts } from '@/lib/blog'
+import type { BlogPost } from '@/lib/blog'
 
 export const metadata = {
   title: 'Investiranje | Finansije101',
@@ -21,22 +21,22 @@ const microLabel: React.CSSProperties = {
 
 function KategorijaHeader({ broj, naziv, opis }: { broj: string; naziv: string; opis: string }) {
   return (
-    <div style={{ marginBottom: '32px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-        <p style={microLabel}>{naziv}</p>
-        <span style={microLabel}>{broj}</span>
+    <div style={{ marginBottom: '28px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
+        <h2
+          style={{
+            fontSize: 'clamp(22px, 3vw, 28px)',
+            fontWeight: 400,
+            color: 'var(--text-primary)',
+            lineHeight: 1.25,
+          }}
+        >
+          {naziv}
+        </h2>
+        <span style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)', flexShrink: 0 }}>
+          {broj}
+        </span>
       </div>
-      <h2
-        style={{
-          fontSize: 'clamp(22px, 3vw, 28px)',
-          fontWeight: 400,
-          color: 'var(--text-primary)',
-          marginBottom: '10px',
-          lineHeight: 1.25,
-        }}
-      >
-        {naziv}
-      </h2>
       <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '560px' }}>
         {opis}
       </p>
@@ -44,38 +44,122 @@ function KategorijaHeader({ broj, naziv, opis }: { broj: string; naziv: string; 
   )
 }
 
-function KalkulatorCard({ href, naziv }: { href: string; naziv: string }) {
+function KalkulatorKartica({
+  href,
+  naziv,
+  opis,
+}: {
+  href: string
+  naziv: string
+  opis: string
+}) {
   return (
     <Link
       href={href}
+      className="kalk-kartica"
       style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginTop: '20px',
-        padding: '18px 20px',
         background: 'var(--beige-light)',
-        borderLeft: '3px solid var(--blue-primary)',
-        borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
-        textDecoration: 'none',
-        transition: 'background 0.15s',
+        borderLeft: '3px solid var(--beige)',
+        borderRadius: 'var(--radius)',
+        boxShadow: 'var(--shadow-sm)',
+        padding: '24px',
+        alignSelf: 'start',
       }}
     >
+      <p style={{ ...microLabel, color: 'var(--blue-dark)', marginBottom: '14px' }}>Kalkulator</p>
+      <p
+        style={{
+          fontFamily: "'DM Serif Display', serif",
+          fontSize: '22px',
+          fontWeight: 400,
+          color: 'var(--text-primary)',
+          lineHeight: 1.25,
+          marginBottom: '10px',
+        }}
+      >
+        {naziv}
+      </p>
+      <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '20px' }}>
+        {opis}
+      </p>
+      <span
+        className="kalk-link-text"
+        style={{
+          fontSize: '14px',
+          fontWeight: 500,
+          color: 'var(--blue-dark)',
+        }}
+      >
+        Otvori kalkulator →
+      </span>
+    </Link>
+  )
+}
+
+function BlogLista({
+  posts,
+  sviHref,
+  sviLabel,
+}: {
+  posts: BlogPost[]
+  sviHref: string
+  sviLabel: string
+}) {
+  if (posts.length === 0) return null
+  const visible = posts.slice(0, 4)
+  return (
+    <div>
       <div>
-        <p style={{ ...microLabel, marginBottom: '4px' }}>Kalkulator</p>
-        <p
+        {visible.map((post, i) => (
+          <Link
+            key={post.slug}
+            href={`/investiranje/${post.slug}/`}
+            className="blog-lista-item"
+            style={{
+              borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none',
+            }}
+          >
+            <span
+              className="blog-lista-naslov"
+              style={{
+                fontFamily: "'DM Serif Display', serif",
+                fontSize: '17px',
+                fontWeight: 400,
+                lineHeight: 1.35,
+                flex: 1,
+              }}
+            >
+              {post.title}
+            </span>
+            <span
+              style={{
+                fontSize: '12px',
+                color: 'var(--text-muted)',
+                flexShrink: 0,
+                whiteSpace: 'nowrap',
+                paddingTop: '3px',
+              }}
+            >
+              {post.readTime} min
+            </span>
+          </Link>
+        ))}
+      </div>
+      <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(37,39,40,0.08)' }}>
+        <Link
+          href={sviHref}
+          className="link-underline"
           style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: '17px',
-            fontWeight: 400,
-            color: 'var(--text-primary)',
+            fontSize: '14px',
+            fontWeight: 500,
+            color: 'var(--blue-dark)',
+            textDecoration: 'none',
           }}
         >
-          {naziv}
-        </p>
+          {sviLabel}
+        </Link>
       </div>
-      <span style={{ fontSize: '18px', color: 'var(--blue-primary)', flexShrink: 0 }}>→</span>
-    </Link>
+    </div>
   )
 }
 
@@ -83,69 +167,79 @@ function Divider() {
   return <hr style={{ border: 'none', borderTop: '1px solid rgba(37,39,40,0.10)', margin: '56px 0' }} />
 }
 
-function BlogGrid({ posts }: { posts: BlogPost[] }) {
-  if (posts.length === 0) return null
-  return (
-    <div className="hub-blog-grid">
-      {posts.map((post) => (
-        <BlogCard key={post.slug} post={post} href={`/investiranje/${post.slug}/`} />
-      ))}
-    </div>
-  )
-}
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function InvestiranjeHub() {
   const allPosts = getBlogPosts('investiranje')
-  const featuredPost = allPosts.find((p) => p.subtema === null)
   const etfPosts = allPosts.filter((p) => p.subtema === 'ETF')
   const bitcoinPosts = allPosts.filter((p) => p.subtema === 'Bitcoin')
   const stednjaPosts = allPosts.filter((p) => p.subtema === 'Štednja u banci')
 
   return (
     <main>
-      {/* ── Hero sa tabovima ── */}
-      <HeroTabs featuredPost={featuredPost} />
+      <HeroKartice />
 
-      {/* ── Kategorije ── */}
       <section style={{ padding: '56px 24px 80px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
 
-          {/* 01 / ETF */}
+          {/* ── 01 / ETF ── */}
           <div id="etf">
             <KategorijaHeader
               broj="01 / ETF"
               naziv="ETF"
               opis="Ulaganje u globalne fondove kojima trgujete na berzi: jednostavan način da diversifikujete svoj novac."
             />
-            <BlogGrid posts={etfPosts} />
-            <KalkulatorCard href="/kalkulatori/investiranje/" naziv="Investicioni kalkulator" />
+            <div className="kategorija-2kol">
+              <KalkulatorKartica
+                href="/kalkulatori/investiranje/"
+                naziv="Investicioni kalkulator"
+                opis="Izračunaj kako raste tvoje ulaganje uz složeni kamatni račun."
+              />
+              <BlogLista
+                posts={etfPosts}
+                sviHref="/blog/?tab=investiranje"
+                sviLabel="Svi tekstovi o ETF-u →"
+              />
+            </div>
           </div>
 
           <Divider />
 
-          {/* 02 / BITCOIN */}
+          {/* ── 02 / BITCOIN ── */}
           <div id="bitcoin">
             <KategorijaHeader
               broj="02 / BITCOIN"
               naziv="Bitcoin"
               opis="Digitalna valuta koja je za 15 godina postala globalna investiciona klasa."
             />
-            <BlogGrid posts={bitcoinPosts} />
+            <BlogLista
+              posts={bitcoinPosts}
+              sviHref="/blog/?tab=investiranje"
+              sviLabel="Svi tekstovi o Bitcoinu →"
+            />
           </div>
 
           <Divider />
 
-          {/* 03 / ŠTEDNJA */}
+          {/* ── 03 / ŠTEDNJA ── */}
           <div id="stednja-u-banci">
             <KategorijaHeader
               broj="03 / ŠTEDNJA"
               naziv="Štednja u banci"
               opis="Najsigurnija opcija za čuvanje novca: oročeni depoziti, kamatne stope i šta možete da očekujete."
             />
-            <BlogGrid posts={stednjaPosts} />
-            <KalkulatorCard href="/kalkulatori/orocena-stednja/" naziv="Kalkulator oročene štednje" />
+            <div className="kategorija-2kol">
+              <KalkulatorKartica
+                href="/kalkulatori/orocena-stednja/"
+                naziv="Kalkulator oročene štednje"
+                opis="Izračunaj kamate i konačan iznos na oročeni depozit."
+              />
+              <BlogLista
+                posts={stednjaPosts}
+                sviHref="/blog/?tab=investiranje"
+                sviLabel="Svi tekstovi o štednji →"
+              />
+            </div>
           </div>
 
         </div>
