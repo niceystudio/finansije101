@@ -62,7 +62,7 @@ Struktura: 4 stavke u glavnoj navigaciji.
 1. **Kalkulatori** (link ka /kalkulatori/)
 2. **Teme** (dropdown)
    - Investiranje → /investiranje/
-   - Inflacija i penzije → /inflacija/
+   - Inflacija → /inflacija/
    - Nekretnine → /nekretnine/
 3. **Blog** (link ka /blog/)
 4. **Hronika** (link ka /hronika/)
@@ -209,7 +209,7 @@ Organizovano u 3 kategorije + 1 tekst na nivou hub-a:
 
 URL: `/inflacija/`
 
-- Heading: "Inflacija i penzije"
+- Heading: "Inflacija"
 - Opis: "Razumite kako inflacija utiče na vaš novac danas i na vašu penziju sutra."
 - Kalkulatori: Kalkulator inflacije, Kalkulator penzije
 - Blog tekstovi:

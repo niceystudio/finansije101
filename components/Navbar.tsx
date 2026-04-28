@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 
 const temeLinks = [
   { label: 'Investiranje', href: '/investiranje/' },
-  { label: 'Inflacija i penzije', href: '/inflacija/' },
+  { label: 'Inflacija', href: '/inflacija/' },
   { label: 'Nekretnine', href: '/nekretnine/' },
 ]
 
