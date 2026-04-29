@@ -418,6 +418,38 @@ a:hover {
   background-size: 100% 1.5px;
 }
 
+/* ── Kalkulatori index grid + kartice ───────────────────────────────────────── */
+.kalkulatori-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.kalk-index-kartica {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+.kalk-index-kartica:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-primary);
+  background: var(--card-hover-bg, var(--white));
+}
+.kalk-cta-text {
+  color: var(--blue-dark);
+  transition: color 0.2s ease;
+}
+.kalk-index-kartica:hover .kalk-cta-text {
+  color: var(--blue-primary);
+}
+
 /* â”€â”€ Blog listing tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .blog-tab {
   padding: 8px 20px;
@@ -463,6 +495,9 @@ a:hover {
     grid-template-columns: 1fr;
   }
   .kategorija-2kol {
+    grid-template-columns: 1fr;
+  }
+  .kalkulatori-grid {
     grid-template-columns: 1fr;
   }
   .hero-cards-grid {

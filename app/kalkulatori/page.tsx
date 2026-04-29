@@ -1,1 +1,177 @@
-﻿export default function Page() { return <div>Coming soon</div> }
+import Link from 'next/link'
+
+export const metadata = {
+  title: 'Kalkulatori | Finansije101',
+  description:
+    'Besplatni finansijski kalkulatori za investiranje, penziju, inflaciju i nekretnine. Donosite bolje odluke o novcu.',
+}
+
+const GRUPE: {
+  label: string
+  hoverBg: string
+  kalkulatori: { naziv: string; opis: string; href: string }[]
+}[] = [
+  {
+    label: 'Investiranje',
+    hoverBg: 'rgba(108,158,171,0.06)',
+    kalkulatori: [
+      {
+        naziv: 'Investicioni kalkulator',
+        opis: 'Izračunajte kako vaše ulaganje raste uz složeni kamatni račun.',
+        href: '/kalkulatori/investiranje/',
+      },
+      {
+        naziv: 'Kalkulator oročene štednje',
+        opis: 'Uporedite kamatne stope i izračunajte prinos na štednju.',
+        href: '/kalkulatori/orocena-stednja/',
+      },
+    ],
+  },
+  {
+    label: 'Inflacija i penzije',
+    hoverBg: 'rgba(192,98,42,0.04)',
+    kalkulatori: [
+      {
+        naziv: 'Kalkulator inflacije',
+        opis: 'Izračunajte koliko vrednosti vaš novac gubi svake godine.',
+        href: '/kalkulatori/inflacija/',
+      },
+      {
+        naziv: 'Kalkulator penzije',
+        opis: 'Saznajte koliku penziju možete da očekujete na osnovu vaših primanja.',
+        href: '/kalkulatori/penzija/',
+      },
+    ],
+  },
+  {
+    label: 'Nekretnine',
+    hoverBg: 'rgba(214,195,170,0.12)',
+    kalkulatori: [
+      {
+        naziv: 'Kalkulator stambenog kredita',
+        opis: 'Izračunajte mesečnu ratu i ukupnu cenu stambenog kredita.',
+        href: '/kalkulatori/stambeni-kredit/',
+      },
+      {
+        naziv: 'Iznajmljivanje vs kupovina',
+        opis: 'Otkrijte šta se više isplati: kupiti stan ili nastaviti sa kirijom.',
+        href: '/kalkulatori/iznajmljivanje-vs-kupovina/',
+      },
+    ],
+  },
+]
+
+export default function KalkulatoriPage() {
+  return (
+    <main>
+      {/* ── Hero ── */}
+      <div style={{ background: 'var(--bg-light)', padding: '72px 24px 64px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h1
+            style={{
+              fontFamily: "'DM Serif Display', serif",
+              fontSize: 'clamp(36px, 5vw, 56px)',
+              fontWeight: 400,
+              color: 'var(--grey-dark)',
+              lineHeight: 1.1,
+              marginBottom: '16px',
+            }}
+          >
+            Kalkulatori
+          </h1>
+          <p
+            style={{
+              fontSize: '18px',
+              color: 'var(--text-secondary)',
+              lineHeight: 1.6,
+              maxWidth: '600px',
+            }}
+          >
+            Besplatni finansijski alati koji vam pomažu da donosite bolje odluke o novcu.
+          </p>
+        </div>
+      </div>
+
+      {/* ── Grupe ── */}
+      <div style={{ padding: '32px 24px 96px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+          {GRUPE.map((grupa) => (
+            <div key={grupa.label}>
+              {/* Grupa header */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '16px',
+                  marginBottom: '24px',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: 'var(--text-muted)',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {grupa.label}
+                </span>
+                <div style={{ flex: 1, height: '1px', background: 'rgba(37,39,40,0.10)' }} />
+              </div>
+
+              {/* Kartice */}
+              <div className="kalkulatori-grid">
+                {grupa.kalkulatori.map((k) => (
+                  <Link
+                    key={k.href}
+                    href={k.href}
+                    className="kalk-index-kartica"
+                    style={{ '--card-hover-bg': grupa.hoverBg } as React.CSSProperties}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "'DM Serif Display', serif",
+                        fontSize: '22px',
+                        fontWeight: 400,
+                        color: 'var(--text-primary)',
+                        lineHeight: 1.25,
+                        marginBottom: '10px',
+                        display: 'block',
+                      }}
+                    >
+                      {k.naziv}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '14px',
+                        color: 'var(--text-secondary)',
+                        lineHeight: 1.6,
+                        display: 'block',
+                        flex: 1,
+                      }}
+                    >
+                      {k.opis}
+                    </span>
+                    <span
+                      className="kalk-cta-text"
+                      style={{
+                        fontSize: '14px',
+                        fontWeight: 500,
+                        display: 'block',
+                        marginTop: '20px',
+                      }}
+                    >
+                      Otvori kalkulator →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  )
+}

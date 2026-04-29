@@ -48,8 +48,15 @@ function extractOpis(raw: string): string {
   return m ? m[1].trim() : ''
 }
 
-function publicAssetExists(assetPath: string | null): assetPath is string {
+function assetExists(assetPath: string | null): assetPath is string {
   if (!assetPath) return false
+  // /api/assets/filename → check Content/assets/
+  const apiMatch = assetPath.match(/^\/api\/assets\/(.+)$/)
+  if (apiMatch) {
+    const filename = decodeURIComponent(apiMatch[1])
+    return fs.existsSync(path.join(process.cwd(), 'Content', 'assets', filename))
+  }
+  // Legacy /assets/ paths → check public/
   const relativePath = assetPath.replace(/^\/+/, '')
   return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
 }
@@ -63,11 +70,20 @@ function extractFirstInlineImage(raw: string): string | null {
   const htmlImg = raw.match(/<img[^>]+src="([^"]+)"/i)
   if (htmlImg) return htmlImg[1]
 
+  // Linked Obsidian image [![[filename]]](url)
+  const linkedObsidian = raw.match(/\[!\[\[([^\]]+)\]\]\]\([^)]+\)/)
+  if (linkedObsidian) {
+    const trimmed = linkedObsidian[1].trim()
+    const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
+    return `/api/assets/${encoded}`
+  }
+
+  // Plain Obsidian image ![[filename]]
   const obsidianImg = raw.match(/!\[\[([^\]]+)\]\]/)
   if (obsidianImg) {
     const trimmed = obsidianImg[1].trim()
     const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-    return `/assets/${encoded}`
+    return `/api/assets/${encoded}`
   }
 
   const markdownImg = raw.match(/!\[[^\]]*]\(([^)]+)\)/)
@@ -78,10 +94,10 @@ function extractFirstInlineImage(raw: string): string | null {
 
 export function extractHeroImage(raw: string): string | null {
   const inlineHero = extractFirstInlineImage(raw)
-  if (publicAssetExists(inlineHero)) return inlineHero
+  if (assetExists(inlineHero)) return inlineHero
 
   const declaredHero = extractDeclaredHeroImage(raw)
-  if (publicAssetExists(declaredHero)) return declaredHero
+  if (assetExists(declaredHero)) return declaredHero
 
   return declaredHero
 }
