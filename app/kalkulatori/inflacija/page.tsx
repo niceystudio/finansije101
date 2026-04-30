@@ -8,11 +8,11 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <main>
+    <main style={{ paddingTop: '32px' }}>
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px' }}>Kalkulator inflacije</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--grey-dark)', lineHeight: 1.1 }}>Kalkulator inflacije</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '560px', lineHeight: 1.6 }}>
             Unesi iznos, period i stopu inflacije da vidiš koliko će tvoj novac realno vredeti u budućnosti.
           </p>
@@ -26,25 +26,38 @@ export default function Page() {
         </div>
       </div>
 
-      {/* Disclaimer */}
-      <div style={{ padding: '16px 24px 0' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p
+      {/* Scroll indicator */}
+      <div style={{ textAlign: 'center', marginTop: '48px', marginBottom: '48px' }}>
+        <a
+          href="#seo"
+          style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+        >
+          <span
             style={{
               fontSize: '13px',
+              fontWeight: 500,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
               color: 'var(--text-muted)',
-              background: 'var(--bg-light)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '12px 16px',
             }}
           >
-            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-          </p>
-        </div>
+            Saznajte više o kalkulatoru
+          </span>
+          <span
+            style={{
+              fontSize: '20px',
+              color: 'var(--blue-primary)',
+              animation: 'bounce 1.5s ease-in-out infinite',
+              display: 'block',
+            }}
+          >
+            ↓
+          </span>
+        </a>
       </div>
 
       {/* SEO sadržaj */}
-      <div style={{ padding: '64px 24px 80px' }}>
+      <div id="seo" style={{ padding: '64px 24px 80px' }}>
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2>Šta je inflacija i zašto je važna</h2>
           <p>

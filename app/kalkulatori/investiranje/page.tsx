@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <main>
+    <main style={{ paddingTop: '32px' }}>
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

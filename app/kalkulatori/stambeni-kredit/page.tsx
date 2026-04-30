@@ -35,7 +35,7 @@ const FAQ = [
 
 export default function Page() {
   return (
-    <main>
+    <main style={{ paddingTop: '32px' }}>
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -49,14 +49,29 @@ export default function Page() {
       </div>
 
       {/* Kalkulator */}
-      <div style={{ padding: '0 24px 64px' }}>
+      <div style={{ padding: '0 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <StambeniKreditKalkulator />
         </div>
       </div>
 
+      {/* Scroll indicator */}
+      <div style={{ textAlign: 'center', marginTop: '48px', marginBottom: '48px' }}>
+        <a
+          href="#seo"
+          style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+        >
+          <span style={{ fontSize: '13px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            Saznajte više o kalkulatoru
+          </span>
+          <span style={{ fontSize: '20px', color: 'var(--blue-primary)', animation: 'bounce 1.5s ease-in-out infinite', display: 'block' }}>
+            ↓
+          </span>
+        </a>
+      </div>
+
       {/* SEO sadržaj */}
-      <div style={{ padding: '0 24px 80px' }}>
+      <div id="seo" style={{ padding: '64px 24px 80px' }}>
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
 
           <h2>Šta ovaj kalkulator računa</h2>

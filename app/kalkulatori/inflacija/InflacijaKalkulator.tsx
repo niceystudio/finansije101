@@ -173,26 +173,28 @@ export default function InflacijaKalkulator() {
         <div style={{ marginBottom: '24px' }}>
           <span style={microLabel}>Iznos koji čuvaš</span>
           <div style={{ position: 'relative' }}>
-            <span
-              style={{
-                position: 'absolute',
-                left: '14px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                fontSize: '14px',
-                color: 'var(--text-muted)',
-                pointerEvents: 'none',
-                fontWeight: 500,
-              }}
-            >
-              {valuta === 'EUR' ? '€' : '₽'}
-            </span>
+            {valuta === 'EUR' && (
+              <span
+                style={{
+                  position: 'absolute',
+                  left: '14px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  fontSize: '14px',
+                  color: 'var(--text-muted)',
+                  pointerEvents: 'none',
+                  fontWeight: 500,
+                }}
+              >
+                €
+              </span>
+            )}
             <input
               type="number"
               min={1}
               value={iznos}
               onChange={(e) => setIznos(Math.max(1, Number(e.target.value) || 1))}
-              style={inputStyle}
+              style={{ ...inputStyle, paddingLeft: valuta === 'RSD' ? '14px' : '36px' }}
             />
           </div>
           <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
@@ -397,6 +399,11 @@ export default function InflacijaKalkulator() {
             ? `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, gubite ${(100 - preostalo).toFixed(0)}% kupovne moći. Realna vrednost postaje značajno manja.`
             : `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
         </div>
+
+        {/* Disclaimer */}
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)', background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '12px 16px' }}>
+          Rezultati su okvirna procena i ne predstavljaju finansijski savet.
+        </p>
       </div>
     </div>
   )
