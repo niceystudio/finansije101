@@ -6,7 +6,6 @@
     "sync:assets": "node scripts/sync-content-assets.mjs",
     "predev": "npm run sync:assets",
     "dev": "next dev",
-    "prebuild": "npm run sync:assets",
     "build": "next build",
     "prestart": "npm run sync:assets",
     "start": "next start",

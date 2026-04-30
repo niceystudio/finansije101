@@ -107,6 +107,7 @@ const blogPostovi = [
 ]
 
 const ostaliKalkulatori = [
+  { naslov: 'Investicioni kalkulator', opis: 'Izračunajte kako vaše ulaganje raste kroz vreme.', href: '/kalkulatori/investiranje/' },
   { naslov: 'Kalkulator oročene štednje', opis: 'Uporedite kamatne stope i izračunajte prinos na štednju.', href: '/kalkulatori/orocena-stednja/' },
   { naslov: 'Kalkulator penzije', opis: 'Saznajte koliku penziju možete da očekujete na osnovu vaših primanja.', href: '/kalkulatori/penzija/' },
   { naslov: 'Kalkulator stambenog kredita', opis: 'Izračunajte mesečnu ratu i ukupnu cenu stambenog kredita.', href: '/kalkulatori/stambeni-kredit/' },
