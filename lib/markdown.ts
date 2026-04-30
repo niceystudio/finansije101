@@ -35,6 +35,9 @@ export function preprocessBlogContent(raw: string): string {
   // Strip all remaining DEV comments
   content = content.replace(/<!--\s*DEV:[\s\S]*?-->/g, '')
 
+  // Convert CHART markers to HTML placeholders before remark processes the content
+  content = content.replace(/<!--\s*CHART:([\w-]+)\s*-->/g, '<div data-chart="$1" class="chart-placeholder"></div>')
+
   // Strip BLOCK marker comments (keep the content after them)
   content = content.replace(/<!--\s*BLOCK:[\s\S]*?-->/g, '')
 

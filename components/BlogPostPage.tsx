@@ -5,6 +5,34 @@ import Link from 'next/link'
 import { Tag } from './Tag'
 import { getBlogPost, type BlogTema } from '@/lib/blog'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
+import InflacijaKategorijeChart from './InflacijaKategorijeChart'
+
+type ContentPart = { type: 'html'; content: string } | { type: 'chart'; id: string }
+
+const CHART_COMPONENTS: Record<string, React.ComponentType> = {
+  'inflacija-kategorije': InflacijaKategorijeChart,
+}
+
+function parseContentParts(html: string): ContentPart[] {
+  const parts: ContentPart[] = []
+  const regex = /<div data-chart="([\w-]+)" class="chart-placeholder"><\/div>/g
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+
+  while ((match = regex.exec(html)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push({ type: 'html', content: html.slice(lastIndex, match.index) })
+    }
+    parts.push({ type: 'chart', id: match[1] })
+    lastIndex = match.index + match[0].length
+  }
+
+  if (lastIndex < html.length) {
+    parts.push({ type: 'html', content: html.slice(lastIndex) })
+  }
+
+  return parts.length > 0 ? parts : [{ type: 'html', content: html }]
+}
 
 function heroExists(heroPath: string | null): boolean {
   if (!heroPath) return false
@@ -57,11 +85,15 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
 
       {/* Article content */}
       <article style={{ padding: '32px 24px 80px' }}>
-        <div
-          className="prose"
-          style={{ maxWidth: '760px', margin: '0 auto' }}
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
+        <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
+          {parseContentParts(html).map((part, i) => {
+            if (part.type === 'html') {
+              return <div key={i} dangerouslySetInnerHTML={{ __html: part.content }} />
+            }
+            const ChartComp = CHART_COMPONENTS[part.id]
+            return ChartComp ? <ChartComp key={i} /> : null
+          })}
+        </div>
 
         {/* Disclaimer */}
         <div

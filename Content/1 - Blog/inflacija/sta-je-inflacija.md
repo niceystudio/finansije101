@@ -2,25 +2,25 @@
 
 ---
 
-> Milion dinara na tekućem računu za 10 godina ima realnu kupovnu moć od oko 675.000 RSD. Bez ijednog pogrešnog poteza.
+> Milion dinara (oko 8.500 EUR) na tekućem računu za 10 godina ima realnu kupovnu moć od oko 675.000 RSD (oko 5.750 EUR). Bez ijednog pogrešnog poteza.
 
-> Zvanična inflacija u Srbiji 2022. dostigla je dvocifrene vrednosti. Cene iz tog perioda nisu se vratile. One su tu, trajno.
+> Inflacija u Srbiji je 2022. i 2023. bila dvocifrena. U 2025. godini zvanično je pala na prosečnih 3,8%, što zvuči kao pobeda. Ali cene iz perioda visoке inflacije nisu se vratile. One su trajno ugrađene u svakodnevni život: u cenu hleba, kirije, struje, kafe.
 
-> Inflacija nije ista za sve: ko živi u zakupu u Beogradu ili Novom Sadu, njegova lična inflacija višestruko premašuje nacionalni prosek.
+> Inflacija nije ista za sve: ko živi kao podstanar u Beogradu ili Novom Sadu, njegova lična inflacija višestruko premašuje nacionalni prosek.
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/sta-je-inflacija-hero.jpg -->
+![[inflacija novcici prozor.png]]
 
 ---
 
 Imate 1.000.000 dinara na računu. Niste ih trošili, niste špekulisali, niste radili ništa pogrešno. A ipak: svake godine taj milion vredi sve manje.
 
-Ne zato što neko krade vaš novac. Već zato što inflacija radi nešto mnogo suptilnije: ne smanjuje broj na računu, smanjuje to koliko taj broj može da kupi.
+Ne zato što neko krade vaš novac, već inflacija radi nešto mnogo suptilnije: ne smanjuje broj na računu, smanjuje to koliko taj broj može da kupi.
 
 To je razlika koja izgleda apstraktno dok ne sedite u prodavnici i shvatite da vam isti novac više ne kupuje iste stvari. Ili dok ne uporedite kiriju koju ste plaćali pre pet godina sa onom koju plaćate danas.
 
-Ovaj tekst objašnjava šta inflacija zapravo jeste, kako se meri, šta konkretno radi sa vašim novcem i šta možete da uradite u vezi s tim.
+Ovaj tekst objašnjava **šta inflacija zapravo jeste**, kako se meri, šta konkretno radi sa vašim novcem i šta možete da uradite u vezi s tim.
 
 ---
 
@@ -30,8 +30,6 @@ Inflacija je opšti rast cena dobara i usluga tokom vremena. Kada cene rastu, sv
 
 Najjednostavniji primer: kilogram hleba koji je pre deset godina koštao 60 dinara, danas košta 120 dinara. Vaš novac nije nestao, ali njegova kupovna moć je prepolovljena.
 
-Važna distinkcija: inflacija nije isto što i skupoća. Skupoća znači da je nešto skupo. Inflacija znači da sve postaje skuplje, postepeno, kontinuirano i neprimetno dok se ne osvrneš unazad.
-
 Ekonomisti mere inflaciju kroz **Indeks potrošačkih cena (IPC ili CPI)**. To je prosek promena cena korpe proizvoda i usluga koje prosečno domaćinstvo kupuje svakodnevno: hrana, gorivo, stanarina, zdravstvo, obrazovanje. Kada se IPC poveća, ekonomisti kažu da imamo inflaciju. Kada se smanji, govorimo o deflaciji.
 
 ---
@@ -40,11 +38,11 @@ Ekonomisti mere inflaciju kroz **Indeks potrošačkih cena (IPC ili CPI)**. To j
 
 Postoje dva osnovna mehanizma koja je važno razumeti, jer imaju različite uzroke i različite posledice.
 
-**Inflacija cena** nastaje kada potražnja za nečim raste brže od ponude, ili kada troškovi proizvodnje rastu. Primer iz srpske svakodnevice: cene hrane 2022. su skočile jer su troškovi energije, đubriva i transporta porasli nakon energetske krize u Evropi. Ponuda žita i suncokreta nije nestala, ali je postalo skuplje proizvesti je i doneti do polica. Ovaj tip inflacije je često privreman: tržišta se vremenom uravnoteže.
+**Inflacija** cena nastaje kada potražnja za nečim raste brže od ponude, ili kada troškovi proizvodnje rastu. Primer iz srpske svakodnevice: cene hrane 2022. su skočile jer su troškovi energije, đubriva i transporta porasli nakon energetske krize u Evropi. Ponuda žita i suncokreta nije nestala, ali je postalo skuplje proizvesti je i doneti do polica. U 2025. godini kafa, čaj i kakao su bili skuplji za 23,6%, a električna energija za domaćinstvo za 9,6% u odnosu na prethodnu godinu: isti mehanizam, drugačiji proizvodi. Ovaj tip inflacije je često privreman, tržišta se vremenom uravnoteže, ali cene koje su jednom porasle retko se vraćaju.
 
-**Monetarna inflacija** nastaje kada centralne banke povećavaju količinu novca u opticaju. Više novca prati istu količinu robe i prirodno, cene rastu. Ovo je strukturalna, dugoročna pojava koja se ne rešava sama od sebe. Primer: u periodu 2020–2021, centralne banke širom sveta su ubrizgale ogromne količine novca u ekonomije da bi amortizovale posledice pandemije. Jedan od rezultata bila je inflaciona talasna iz 2022–2023.
+**Monetarna inflacija** nastaje kada centralne banke povećavaju količinu novca u opticaju. Više novca prati istu količinu robe i prirodno, cene rastu. Ovo je strukturalna, dugoročna pojava koja se ne rešava sama od sebe. Primer: u periodu 2020–2021, centralne banke širom sveta su ubrizgale ogromne količine novca u ekonomije da bi amortizovale posledice pandemije. Jedan od rezultata bila je inflaciona talasna iz 2022–2023. Prosečna godišnja inflacija u Srbiji tokom 2025. godine iznosila je 3,8%, što je pad u odnosu na dvocifrene vrednosti iz 2022. Ali niža stopa inflacije ne znači da su cene pale: one samo ne rastu više brzo kao što su ranije rasle.
 
-Praktična posledica za svakog od nas: čak i kada ne trošiš, ne špekulišeš i radiš sve "ispravno", inflacija tiho erodira vrednost onoga što si zaradio i uštedeo.
+<!-- CHART:inflacija-kategorije -->
 
 <!-- DEV: Ovde ubaciti <InflacijaSrbijaChart /> komponentu : linijski grafikon godišnjih stopa inflacije u Srbiji 2015–2025, sa oznakom za peak 2022. Izvor: RZS / IPC -->
 
@@ -60,7 +58,7 @@ Ta tri broja koja mesečno izlaze imaju konkretno značenje:
 - **Godišnja stopa inflacije:** promena cena u odnosu na isti mesec prethodne godine; najčešće citiran broj u medijima
 - **Stopa od početka godine:** kumulativna promena od januara; govori koliko su cene ukupno porasle tokom kalendarske godine
 
-Važno je razumeti šta ta zvanična cifra ne govori. RZS meri "prosečno domaćinstvo", a prosek uvek skriva priče koje se razlikuju od domaćinstva do domaćinstva. Porodica od četvoro u Novom Sadu koja plaća kiriju ima strukturu troškova koja se fundamentalno razlikuje od umirovljenika u manjoj sredini koji živi u svom stanu i nema kredit. Ista inflacija, potpuno drugačiji uticaj. Vaša lična inflacija može biti znatno viša od onoga što čitate u vestima, i to nije greška merenja, to je priroda proseka.
+Važno je razumeti šta ta zvanična cifra ne govori. RZS meri "prosečno domaćinstvo", a prosek uvek skriva priče koje se razlikuju od domaćinstva do domaćinstva. Porodica od četvoro u Novom Sadu koja plaća kiriju ima strukturu troškova koja se fundamentalno razlikuje od penzionera u manjoj sredini koji živi u svom stanu i nema kredit. Ista inflacija, potpuno drugačiji uticaj. Vaša lična inflacija može biti znatno viša od onoga što čitate u vestima, i to nije greška merenja, to je priroda proseka.
 
 ---
 
@@ -99,48 +97,42 @@ Ono što nije promenljivo: kumulativni efekat višegodišnje inflacije ostaje pr
 
 Ovo je deo koji većina ljudi razume tek kada je šteta već učinjena.
 
-Zamislite konkretnu situaciju: roditelji su vam ostavili 1.000.000 dinara. Stavili ste ih na tekući račun. Nema kamate. Novac "čeka" dok ne odlučite šta ćete s njim. Godinama prolaze. Ništa se nije "desilo", broj na računu je isti.
+Zamislite konkretnu situaciju: roditelji su vam ostavili 8.500 evra. Stavili ste ih na tekući račun. Nema kamate. Novac čeka dok ne odlučite šta ćete s njim. Godinama prolaze. Broj na računu je isti.
 
 Ali nešto se desilo. Samo ne tamo gde ste gledali.
 
-Pri prosečnoj godišnjoj inflaciji od 4%, kupovna moć tog miliona izgleda ovako:
+Pri prosečnoj godišnjoj inflaciji od 4%, kupovna moć tih 8.500 evra izgleda ovako:
 
-| Nakon | Realna vrednost (u dinarima od danas) |
-|---|---|
-| 1 godine | ~961.538 RSD |
-| 3 godine | ~888.996 RSD |
-| 5 godina | ~821.927 RSD |
-| 10 godina | ~675.564 RSD |
+| Nakon     | Realna vrednost (u dinarima od danas) |
+| --------- | ------------------------------------- |
+| 1 godine  | ~8.173 EUR                            |
+| 3 godine  | ~7.557 EUR                            |
+| 5 godina  | ~6.984 EUR                            |
+| 10 godina | ~5.743 EUR                            |
 
-Za deset godina mirnog "čekanja" izgubili ste **324.000 dinara kupovne moći**. Ne sa računa. Iz stvarnog sveta: ta razlika je godišnja pretplata na privatno zdravstveno osiguranje, ili troškovi školarine za jedno dete tokom cele školske godine, ili meseci stanarine.
+Za deset godina mirnog čekanja izgubili ste skoro 2.800 evra kupovne moći. Ne sa računa. Iz stvarnog sveta: godišnja pretplata na privatno zdravstveno osiguranje, školarina za jedno dete tokom cele školske godine, ili nekoliko meseci stanarine.
 
-I to pri inflaciji od 4%. Srpska prosečna godišnja inflacija u periodu 2015–2024. bila je oko **5,3%** prema podacima RZS. Pri toj stopi, isti milion za deset godina ima kupovnu moć od oko 596.000 RSD, što znači gubitak od više od 400.000 dinara bez ijednog pogrešnog poteza.
+A prosečna godišnja inflacija evrozone u periodu 2015–2024. nije bila blaga. Pri stopi od 5,3%, isti iznos za deset godina ima kupovnu moć od oko 5.065 evra. Gubitak od više od 3.400 evra bez ijednog pogrešnog poteza.
 
-Inflacija ne pita da li ste mudri, oprezni ili vredni. Radi tiho, svaki dan.
-
-<!-- DEV: Interni link ka /kalkulatori/kalkulator-inflacije : inline CTA widget -->
+![[pad vrednosti eura 10 godina.png]]
 
 ---
 
 ## Inflacija nije ista za sve kategorije
 
-Zvanična cifra je prosek. A proseci uvek sakrivaju ko plaća više, a ko manje.
+| Kategorija                            | Trend cena (poslednjih 10 god.) | Napomena                                               |
+| ------------------------------------- | ------------------------------- | ------------------------------------------------------ |
+| Televizori, elektronika               | Stagnacija ili pad              | Tehnološki napredak snižava cenu po funkciji           |
+| Odeća i obuća (masovni segment)       | Blaga inflacija                 | Globalni lanci snabdevanja drže cene stabilnim         |
+| Hrana (osnovna)                       | Visoka inflacija                | Posebno izražena 2022–2023.                            |
+| Energija (struja, gas, gorivo)        | Visoka i volatilna inflacija    | Osetljivo na geopolitiku i regulativu                  |
+| Zdravstvene usluge                    | Kontinuiran rast iznad proseka  | Privatne usluge posebno                                |
+| Stanovanje: zakup (Beograd, Novi Sad) | Ekstremna inflacija             | Zakupi u Novom Sadu udvostručeni u periodu 2020–2024.  |
+| Nekretnine: kupovina (Novi Sad)       | Ekstremna inflacija             | Cene kvadrata porasle za 80–120% u poslednjih 7 godina |
 
-Razmislite o tome ovako: u istom gradu, u isto vreme, dve osobe sa istim primanjima mogu živeti u potpuno različitoj inflacijskoj realnosti. Vlasnik stana koji se greje gasom i ima sopstveni auto osetiće drugačije pritiske od stanara koji živi u zakupu i koristi javni prevoz. Penzioner koji retko ide privatnom lekaru i živi od fiksnih primanja ima drugačiju "korpu" od mlade porodice sa decom u privatnom vrtiću.
+Ključna poenta: ako živite u zakupu u Novom Sadu ili Beogradu, vaša lična inflacija višestruko premašuje nacionalni prosek.
 
-| Kategorija | Trend cena (poslednjih 10 god.) | Napomena |
-|---|---|---|
-| Televizori, elektronika | Stagnacija ili pad | Tehnološki napredak snižava cenu po funkciji |
-| Odeća i obuća (masovni segment) | Blaga inflacija | Globalni lanci snabdevanja drže cene stabilnim |
-| Hrana (osnovna) | Visoka inflacija | Posebno izražena 2022–2023. |
-| Energija (struja, gas, gorivo) | Visoka i volatilna inflacija | Osetljivo na geopolitiku i regulativu |
-| Zdravstvene usluge | Kontinuiran rast iznad proseka | Privatne usluge posebno |
-| Stanovanje: zakup (Beograd, Novi Sad) | Ekstremna inflacija | Zakupi u Novom Sadu udvostručeni u periodu 2020–2024. |
-| Nekretnine: kupovina (Novi Sad) | Ekstremna inflacija | Cene kvadrata porasle za 80–120% u poslednjih 7 godina |
-
-Ključna poenta: ako živite u zakupu u Novom Sadu ili Beogradu, vaša lična inflacija višestruko premašuje nacionalni prosek. Zvanična cifra od 2,7% na kraju 2025. nije vaša inflacija, ona je inflacija nekog drugog, izmerena kao prosek svih.
-
-<!-- DEV: Ovde ubaciti <KategorijeInflacijeChart /> komponentu : grouped bar chart, kumulativni rast cena po kategorijama 2015–2025, istaknuti outlieri: nekretnine i energija vs. elektronika. -->
+![[inflacija kategorije.png]]
 
 ---
 
@@ -160,15 +152,22 @@ Od 2024. godine, sa smirivanjem inflacije i relativno visokim kamatnim stopama, 
 
 Štednja u banci nije loša odluka. Ali ona nije ni zaštita od inflacije po defaultu, to je tek polazna tačka.
 
+<div style="background:#E8DCCF;border-left:3px solid #D6C3AA;border-radius:12px;max-width:680px;margin:32px auto 0;padding:48px 24px;text-align:center;">
+  <span class="material-symbols-outlined" style="font-size:28px;color:var(--text-muted);display:block;margin-bottom:16px;">savings</span>
+  <h3 style="font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:var(--grey-dark);margin-bottom:12px;line-height:1.2;">Koliko zaista zaradiš na štednji?</h3>
+  <p style="font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu, šta zapravo zaradiš i koliko od toga "pojede" inflacija.</p>
+  <a href="/kalkulatori/orocena-stednja/" class="cta-btn-primary">Uporedi banke i izračunaj prinos</a>
+</div>
+
 <!-- DEV: Interni link → /ponude/orocena-stednja -->
 
 ---
 
 ## Inflacija i globalna ekonomija: zašto nas dolar i Fed tiču
 
-Mnogi čitaoci se pitaju zašto srpski ekonomski komentatori prate inflaciju u SAD. Odgovor nije akademski, on direktno utiče na vaš džep.
+Mnogi čitaoci se pitaju zašto srpski ekonomski stručnjaci prate inflaciju u SAD. Odgovor nije akademski, on direktno utiče na vaš džep.
 
-Srbija je mala, uvozno zavisna ekonomija. Veliki deo robe koja završi na srpskim policama (od elektronike do goriva do hrane) dolazi kroz lance snabdevanja denominovane u dolarima ili evrima. Kada Federalne rezerve, američka centralna banka, podižu kamatne stope da bi obuzdala inflaciju, to ojačava dolar. Jači dolar znači skuplje uvozne inpute za srpske uvoznike i skuplje repromaterijale za srpske proizvođače, što se, uz određeno kašnjenje, preliva u rast cena u domaćim prodavnicama.
+Srbija je mala, uvozno zavisna ekonomija. Veliki deo robe koja završi na srpskim policama (od elektronike do goriva i hrane) dolazi kroz lance snabdevanja denominovane u dolarima ili evrima. Kada Federalne rezerve, američka centralna banka, podižu kamatne stope da bi obuzdali inflaciju, to ojačava dolar. Jači dolar znači skuplje uvozne inpute za srpske uvoznike i skuplje repromaterijale za srpske proizvođače, što se, uz određeno kašnjenje, preliva u rast cena u domaćim prodavnicama.
 
 Konkretan primer: agresivno podizanje kamatnih stopa Feda 2022–2023. doprinelo je globalnom jačanju dolara, što je povećalo troškove uvoza za Srbiju i posredno pojačalo domaće inflacijske pritiske. Inflacija od 15,1% u Srbiji 2022. nije nastala samo iz domaćih uzroka.
 
@@ -217,6 +216,13 @@ Inflacija nije apstraktan ekonomski pojam koji se tiče samo finansijskih analit
 Razumevanje inflacije nije dovoljno, važno je znati i šta se može uraditi. Svako domaćinstvo ima različite okolnosti, ali jedno je zajedničko: vreme je ključni faktor. Što pre počnete da upravljate kupovnom moći svog novca, to imate više opcija i manji pritisak.
 
 Milion dinara koji danas stoji na tekućem računu za deset godina neće biti milion dinara. Hoće li biti 675.000 ili 820.000 zavisi od toga šta ćete uraditi i kada. Kalkulator ispod pokazuje vaš konkretan scenario za bilo koji iznos i vremenski horizont.
+
+<div style="background:#E8DCCF;border-left:3px solid #D6C3AA;border-radius:12px;max-width:680px;margin:32px auto 0;padding:48px 24px;text-align:center;">
+  <span class="material-symbols-outlined" style="font-size:28px;color:var(--text-muted);display:block;margin-bottom:16px;">calculate</span>
+  <h3 style="font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:var(--grey-dark);margin-bottom:12px;line-height:1.2;">Koliko gubi vrednost vaš novac?</h3>
+  <p style="font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">Unesite iznos, period i stopu inflacije i za nekoliko sekundi vidite realnu kupovnu moć vašeg novca u budućnosti.</p>
+  <a href="/kalkulatori/inflacija/" class="cta-btn-primary">Izračunaj koliko novac gubi vrednost</a>
+</div>
 
 <!-- DEV: Interni link → /kalkulatori/kalkulator-inflacije : CTA dugme "Izračunaj koliko tvoj novac gubi vrednost" -->
 
