@@ -48,6 +48,12 @@ html {
   color: var(--text-primary);
   background: var(--bg-light);
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
 body {
@@ -482,12 +488,34 @@ a:hover {
   .kalkulator-full-grid {
     grid-template-columns: 1fr;
   }
+  .inv-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .inv-results-panel {
+    padding: 16px !important;
+  }
 }
 
 @media (max-width: 1024px) {
   .blog-listing-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* ── CTA blok u blog tekstovima ─────────────────────────────────────────────── */
+.cta-btn-primary {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--blue-primary);
+  color: #ffffff !important;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background 0.2s ease;
+}
+.cta-btn-primary:hover {
+  background: var(--blue-dark);
 }
 
 @media (max-width: 600px) {

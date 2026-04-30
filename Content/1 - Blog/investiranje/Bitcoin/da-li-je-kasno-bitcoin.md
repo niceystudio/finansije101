@@ -2,11 +2,11 @@
 
 ---
 
-> Bitcoin je pao skoro 24% u prvom kvartalu 2026. : najlošiji kvartal od 2018. godine.
+> Bitcoin je pao skoro 24% u prvom kvartalu 2026: najlošiji kvartal od 2018. godine.
 
-> Isti osećaj "zakasnio sam" ponavlja se od 2013, 2017, 2021. : i svaki put narativ izgleda isto.
+> Isti osećaj "zakasnio sam" ponavlja se od 2013, 2017, 2021: i svaki put narativ izgleda isto.
 
-> Ključno pitanje nije kada ući, već da li imate strategiju i vremenski horizont koji to podržava.
+> Ključno pitanje nije kada kupiti, već da li imate plan i strategiju
 
 ---
 

@@ -28,8 +28,70 @@ ChartJS.register(
 const PRESETS = [
   { naziv: 'Oročena štednja', stopa: 3, opis: 'Srpske banke' },
   { naziv: 'ETF VWCE', stopa: 9, opis: 'Globalni indeks' },
-  { naziv: 'Bitcoin', stopa: 76, opis: 'CAGR 2015-2025', upozorenje: 'Oscilacije: -72% do +959%' },
+  {
+    naziv: 'Bitcoin',
+    stopa: 27,
+    opis: 'Power Law projekcija (10g prosek)',
+    upozorenje: true,
+    tooltip: 'Bitcoin Power Law model projektuje prosečni godišnji rast od ~27% na 10-godišnjem horizontu. Istorijski CAGR 2015-2025 bio je ~76%, ali uz ekstremne oscilacije. Power Law daje konzervativniju dugoročnu procenu.',
+  },
 ]
+
+function PresetTooltip({ tekst }: { tekst: string }) {
+  const [visible, setVisible] = useState(false)
+  return (
+    <span
+      style={{ position: 'relative', display: 'inline-flex', flexShrink: 0, verticalAlign: 'middle', marginLeft: '3px' }}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
+    >
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '13px',
+          height: '13px',
+          borderRadius: '50%',
+          border: '1px solid rgba(37,39,40,0.3)',
+          fontSize: '8px',
+          fontWeight: 700,
+          color: 'var(--text-muted)',
+          cursor: 'default',
+          userSelect: 'none',
+          lineHeight: 1,
+        }}
+      >
+        ?
+      </span>
+      {visible && (
+        <span
+          style={{
+            position: 'absolute',
+            bottom: 'calc(100% + 8px)',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: '#3c3e40',
+            color: 'rgba(255,255,255,0.85)',
+            padding: '10px 14px',
+            borderRadius: '8px',
+            boxShadow: '0 8px 32px rgba(37,39,40,0.28)',
+            width: '220px',
+            fontSize: '11px',
+            lineHeight: 1.55,
+            fontWeight: 400,
+            pointerEvents: 'none',
+            zIndex: 30,
+            whiteSpace: 'normal',
+            textAlign: 'left',
+          }}
+        >
+          {tekst}
+        </span>
+      )}
+    </span>
+  )
+}
 
 function fmtBroj(n: number): string {
   return Math.round(n).toLocaleString('sr-Latn-RS')
@@ -336,7 +398,9 @@ export default function InvesticioniKalkulator() {
                 >
                   <span
                     style={{
-                      display: 'block',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       fontSize: '14px',
                       fontWeight: 600,
                       color: isBitcoin
@@ -347,13 +411,14 @@ export default function InvesticioniKalkulator() {
                     }}
                   >
                     {p.stopa}%
+                    {'tooltip' in p && p.tooltip && <PresetTooltip tekst={p.tooltip} />}
                   </span>
                   <span style={{ display: 'block', fontSize: '10px', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.3 }}>
                     {p.naziv}
                   </span>
-                  {p.upozorenje && (
-                    <span style={{ display: 'block', fontSize: '9px', color: 'var(--orange)', marginTop: '4px', lineHeight: 1.3 }}>
-                      {p.upozorenje}
+                  {'opis' in p && p.opis && (
+                    <span style={{ display: 'block', fontSize: '9px', color: isBitcoin ? 'var(--orange)' : 'var(--text-muted)', marginTop: '4px', lineHeight: 1.3 }}>
+                      {p.opis}
                     </span>
                   )}
                 </button>
@@ -432,6 +497,7 @@ export default function InvesticioniKalkulator() {
       {/* Results */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <div
+          className="inv-results-panel"
           style={{
             background: 'var(--white)',
             borderRadius: 'var(--radius)',
@@ -468,6 +534,7 @@ export default function InvesticioniKalkulator() {
 
           {/* Stat kartice */}
           <div
+            className="inv-stats-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: inflacijaOn ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)',
@@ -483,9 +550,16 @@ export default function InvesticioniKalkulator() {
           </div>
 
           {/* Chart */}
-          <div style={{ height: '220px' }}>
-            <Chart type="bar" data={chartData as any} options={chartOptions as any} />
+          <div style={{ overflowX: 'auto' }}>
+            <div style={{ height: '220px', minWidth: '300px' }}>
+              <Chart type="bar" data={chartData as any} options={chartOptions as any} />
+            </div>
           </div>
+
+          {/* Disclaimer */}
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '12px 16px', marginTop: '16px' }}>
+            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
+          </p>
         </div>
       </div>
     </div>

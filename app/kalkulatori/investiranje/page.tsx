@@ -12,7 +12,7 @@ export default function Page() {
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px' }}>Investicioni kalkulator</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(36px, 5vw, 52px)', fontWeight: 400, color: 'var(--grey-dark)', lineHeight: 1.1 }}>Investicioni kalkulator</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '560px', lineHeight: 1.6 }}>
             Unesi početno ulaganje, mesečne uplate i stopu prinosa i vidi kako tvoj novac raste uz složeni kamatni račun.
           </p>
@@ -26,25 +26,38 @@ export default function Page() {
         </div>
       </div>
 
-      {/* Disclaimer */}
-      <div style={{ padding: '16px 24px 0' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p
+      {/* Scroll indicator */}
+      <div style={{ textAlign: 'center', marginTop: '48px', marginBottom: '48px' }}>
+        <a
+          href="#seo"
+          style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
+        >
+          <span
             style={{
               fontSize: '13px',
+              fontWeight: 500,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
               color: 'var(--text-muted)',
-              background: 'var(--bg-light)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '12px 16px',
             }}
           >
-            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-          </p>
-        </div>
+            Saznajte više o kalkulatoru
+          </span>
+          <span
+            style={{
+              fontSize: '20px',
+              color: 'var(--blue-primary)',
+              animation: 'bounce 1.5s ease-in-out infinite',
+              display: 'block',
+            }}
+          >
+            ↓
+          </span>
+        </a>
       </div>
 
       {/* SEO sadržaj */}
-      <div style={{ padding: '64px 24px 80px' }}>
+      <div id="seo" style={{ padding: '64px 24px 80px' }}>
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2>Kako radi investicioni kalkulator</h2>
           <p>
@@ -102,8 +115,8 @@ export default function Page() {
             10 ili više godina.
           </p>
           <p>
-            <strong>Bitcoin (~76% CAGR)</strong>: Prosečni godišnji rast za period 2015-2025, ali uz ekstremne
-            oscilacije: od -72% u 2018. do +959% u 2017. Istorijski prinos ne znači garanciju budućih rezultata.
+            <strong>Bitcoin (~27% Power Law)</strong>: Stopa zasnovana na Bitcoin Power Law modelu koji projektuje
+            dugoročni prosečni godišnji rast na 10-godišnjem horizontu konzervativnije od istorijskog CAGR-a od ~76%.
             Bitcoin je visokorisični instrument koji u jednoj godini može izgubiti dve trećine vrednosti.
           </p>
 

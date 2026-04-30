@@ -2,21 +2,21 @@
 
 ---
 
-> Za srednji životni standard u penziji (oko 1.500 EUR mesečno u budućim cenama), prema pravilu od 4%, potreban kapital je oko 450.000 EUR.
+> Da biste sebi isplaćivali **1.500 EUR mesečno** tokom penzije, potrebno vam je oko **450.000 EUR ukupnog kapitala** u trenutku odlaska u penziju.
 
-> Inflacija od 3% za 20 godina znači da današnjih 800 EUR mesečno mora biti zamenjeno sa oko 1.450 EUR mesečno : isti standard, duplo više para.
+> Odakle ta cifra? Prema takozvanom pravilu od 4%, svake godine možete potrošiti 4% svog ukupnog kapitala, a da vam novac traje 30 i više godina. Računica je sledeća: 1.500 EUR mesečno znači 18.000 EUR godišnje. Podelite to sa 0,04 i dobijate 450.000 EUR.
 
-> Što ranije počnete, manji je mesečni izdatak koji je potreban. Razlika između početka sa 30 i sa 45 godina : pri istim uslovima : iznosi više od 80.000 EUR do penzije.
-
----
-
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/penzije/koliko-novca-za-penziju-hero.jpg -->
+>Napomena: cifra od 1.500 EUR odnosi se na buduće cene, ne na današnje. Zbog inflacije, 1.500 EUR za 20 ili 30 godina neće imati istu kupovnu moć kao danas.
 
 ---
 
-100.000 EUR zvuči kao mnogo novca. Ali pitanje nije koliko to vredi danas. Pitanje je koliko će to vredeti za 20 ili 30 godina : i koliko dugo treba da izdrži.
+![[koliko novca za penziju.png]]
+> Izvor: AI
+---
 
-Većina ljudi razmišlja o penziji u današnjim cenama. Problem je što penzija dolazi u budućnosti, a u budućnosti novac vredi manje. Ovo nije filosofija : to je matematika inflacije.
+450.000 EUR zvuči kao velika suma. I jeste. Ali pravo pitanje nije koliko to vredi danas, nego koliko će vredeti za 20 ili 30 godina, kada cene budu potpuno drugačije.
+
+Većina ljudi penziju planira u današnjim cenama. To je greška. Penzija dolazi u budućnosti, a budućnost je skuplja. Ne zato što je to neka apstraktna ideja, nego zato što inflacija radi svoj posao svake godine, bez izuzetka.
 
 ---
 
@@ -24,7 +24,9 @@ Većina ljudi razmišlja o penziji u današnjim cenama. Problem je što penzija 
 
 Najčešća greška je jednostavna: razmišljanje u današnjim cenama bez uzimanja inflacije u obzir.
 
-"Biće mi dovoljno 800 EUR mesečno." To može biti tačno danas. Za 20 godina, taj isti životni standard košta znatno više.
+>"Biće mi dovoljno 800 EUR mesečno." 
+
+To može biti tačno danas. Za 20 godina, taj isti životni standard košta znatno više.
 
 Pored toga, ljudi redovno:
 
@@ -75,13 +77,13 @@ Primer:
 - Prosečni životni vek u Srbiji: oko 75–77 godina (muškarci), 79–80 (žene)
 - Realističan horizont planiranja: 20–25 godina, uz marginu do 30
 
-To znači: morate finansirati dve do tri decenije života bez aktivnog prihoda. Oslanjanje na "state uvek doneće što treba" bez sopstvenog kapitala je rizičan plan.
+To je period od dvadeset, možda trideset godina života koji treba finansirati bez redovne plate. Državna penzija pokriva osnove, ali retko pokriva standard. Razliku morate pokriti sami.
 
 ---
 
 ## Koliki kapital je potreban: pravilo od 4%
 
-Finansijsko planiranje penzije često koristi tzv. **pravilo od 4%** : prema kome godišnje možete povući 4% portfelja bez da ga iscrpite tokom 30 godina.
+Finansijsko planiranje penzije često koristi tzv. **pravilo od 4%**: prema kome godišnje možete potrošiti 4% ukupno uloženog kapitala, a da vam novac traje 30 i više godina.
 
 Formula: **godišnji troškovi ÷ 0,04 = potreban kapital**
 
@@ -103,7 +105,7 @@ Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno (oko 440–450 EUR). T
 
 Za nekoga ko je zarađivao ispod proseka, ili ko ima manje od 35–40 godina staža, penzija će biti znatno niža od proseka.
 
-Demografska realnost: odnos zaposlenih i penzionera u Srbiji postaje sve nepovoljniji. To stvara sistemski pritisak na visinu budućih penzija : i razlog je zašto se sve više govori o neophodnosti privatne štednje i investiranja.
+Demografska realnost: odnos zaposlenih i penzionera u Srbiji postaje sve nepovoljniji. To stvara sistemski pritisak na visinu budućih penzija: i razlog je zašto se sve više govori o neophodnosti privatne štednje i investiranja.
 
 ---
 
@@ -120,7 +122,14 @@ Odgovor zavisi od toga koliko rano počnete. Ovo je jedan od retkih finansijskih
 | 45 godini | ~1.300 EUR |
 | 55 godini | ~3.500 EUR |
 
-Razlika između početka sa 25 i 35 godina : isti cilj, deset godina ranije : iznosi skoro 300 EUR mesečno manje tokom cele karijere.
+Razlika između početka sa 25 i 35 godina: isti cilj, deset godina ranije : iznosi skoro 300 EUR mesečno manje tokom cele karijere.
+
+<div style="background:#E8DCCF;border-left:3px solid #D6C3AA;border-radius:12px;max-width:680px;margin:32px auto 0;padding:48px 24px;text-align:center;">
+  <span class="material-symbols-outlined" style="font-size:28px;color:var(--text-muted);display:block;margin-bottom:16px;">calculate</span>
+  <h3 style="font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:var(--grey-dark);margin-bottom:12px;line-height:1.2;">Kolika će biti vaša penzija?</h3>
+  <p style="font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">Unesite svoja primanja i godine staža i dobijte okvirnu procenu za nekoliko sekundi.</p>
+  <a href="/kalkulatori/penzija/" class="cta-btn-primary">Izračunaj penziju</a>
+</div>
 
 <!-- DEV: Interni link → /kalkulatori/penzijski-kalkulator -->
 
@@ -135,13 +144,12 @@ Postoji više opcija, od konzervativnih do agresivnijih:
 - **Indeksni ETF fondovi:** istorijski najviši prinos, ali zahteva razumevanje i toleranciju na volatilnost
 - **Nekretnine:** fizička imovina sa prihodom od kirije, ali visok ulazni kapital i aktivno upravljanje
 
-Za většinu, kombinacija trećeg stuba (disciplina i poreska olakšica) i ETF ulaganja (veći prinos) je realistično rešenje.
-
 ---
 
 ## Zaključak
 
-Penzija nije nešto o čemu treba razmišljati "posle". To je matematički problem koji treba rešiti unapred : jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
+Penzija nije nešto o čemu treba razmišljati "posle". 
+To je matematički problem koji treba rešiti unapred: jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
 
 Razlika između sigurne i nesigurne penzije retko dolazi od sreće ili visokih prihoda. Dolazi od planiranja koje je počelo dovoljno rano.
 
