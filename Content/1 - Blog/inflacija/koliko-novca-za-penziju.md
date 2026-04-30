@@ -11,8 +11,8 @@
 ---
 
 ![[koliko novca za penziju.png]]
-> Izvor: AI
----
+> Izvor: AI generisana fotografija
+
 
 450.000 EUR zvuči kao velika suma. I jeste. Ali pravo pitanje nije koliko to vredi danas, nego koliko će vredeti za 20 ili 30 godina, kada cene budu potpuno drugačije.
 
@@ -144,12 +144,13 @@ Postoji više opcija, od konzervativnih do agresivnijih:
 - **Indeksni ETF fondovi:** istorijski najviši prinos, ali zahteva razumevanje i toleranciju na volatilnost
 - **Nekretnine:** fizička imovina sa prihodom od kirije, ali visok ulazni kapital i aktivno upravljanje
 
+Za většinu, kombinacija trećeg stuba (disciplina i poreska olakšica) i ETF ulaganja (veći prinos) je realistično rešenje.
+
 ---
 
 ## Zaključak
 
-Penzija nije nešto o čemu treba razmišljati "posle". 
-To je matematički problem koji treba rešiti unapred: jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
+Penzija nije nešto o čemu treba razmišljati "posle". To je matematički problem koji treba rešiti unapred : jer svaka godina odlaganja povećava mesečni iznos koji je potreban.
 
 Razlika između sigurne i nesigurne penzije retko dolazi od sreće ili visokih prihoda. Dolazi od planiranja koje je počelo dovoljno rano.
 
