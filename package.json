@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "sync:assets": "node scripts/sync-content-assets.mjs",
+    "prebuild": "npm run sync:assets",
     "predev": "npm run sync:assets",
     "dev": "next dev",
     "build": "next build",
