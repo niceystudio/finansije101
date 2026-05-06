@@ -75,7 +75,7 @@ function extractFirstInlineImage(raw: string): string | null {
   if (linkedObsidian) {
     const trimmed = linkedObsidian[1].trim()
     const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-    return `/api/assets/${encoded}`
+    return `/assets/${encoded}`
   }
 
   // Plain Obsidian image ![[filename]]
@@ -83,7 +83,7 @@ function extractFirstInlineImage(raw: string): string | null {
   if (obsidianImg) {
     const trimmed = obsidianImg[1].trim()
     const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-    return `/api/assets/${encoded}`
+    return `/assets/${encoded}`
   }
 
   const markdownImg = raw.match(/!\[[^\]]*]\(([^)]+)\)/)

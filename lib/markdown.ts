@@ -9,13 +9,13 @@ export function preprocessObsidian(content: string): string {
       const trimmed = filename.trim()
       const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
       const href = url.replace(/https?:\/\/localhost:\d+/, '')
-      return `<a href="${href}"><img src="/api/assets/${encoded}" alt="${trimmed}" /></a>`
+      return `<a href="${href}"><img src="/assets/${encoded}" alt="${trimmed}" /></a>`
     })
     // Plain Obsidian images ![[filename]]
     .replace(/!\[\[([^\]]+)\]\]/g, (_m, filename) => {
       const trimmed = filename.trim()
       const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-      return `<img src="/api/assets/${encoded}" alt="${trimmed}" />`
+      return `<img src="/assets/${encoded}" alt="${trimmed}" />`
     })
     // Strip Obsidian callout type lines (> [!Foto], > [!Note], etc.)
     .replace(/^>\s*\[![^\]]*\]\s*$/gm, '')
