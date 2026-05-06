@@ -11,7 +11,6 @@
 ---
 
 ![[penzioner srbija treci stub.png]]
--->
 
 ---
 
@@ -28,7 +27,7 @@ Penzijski sistem u Srbiji zasniva se na PAYG modelu (pay-as-you-go): trenutno za
 Vaša buduća penzija ne zavisi samo od vas. Zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni problem koji nema jednostavno rešenje.
 
 ![[penzioni sistem srbija infografik.png]]
--->
+
 
 ---
 
@@ -119,7 +118,7 @@ Ovo su legitimni razlozi. Treći stub nije za sve: ali za određen profil osobe,
 Ovo nisu penzije: to su finansijski jastuci koji dopunjuju državnu penziju.
 
 ![[Pasted image 20260506200134.png]]
--->
+
 
 Važna napomena: ove cifre su nominalne. Za 30 godina, 70.000 EUR neće imati istu kupovnu moć kao danas. Realni prinos (posle inflacije) je relevantna brojka, a ona je tipično 1–2 procentna poena niža od nominalnog.
 
@@ -140,7 +139,6 @@ Važna napomena: ove cifre su nominalne. Za 30 godina, 70.000 EUR neće imati is
 U praksi: treći stub je stabilniji i jednostavniji, ETF je potencijalno efikasniji na dugom roku. Mnogi koji ozbiljno planiraju penziju kombinuju oba.
 
 ![[penzija etf ulaganje.png]]
--->
 
 ---
 
