@@ -47,7 +47,16 @@ function syncDir(source, target) {
 }
 
 if (!fs.existsSync(sourceDir)) {
-  console.error(`Source assets folder not found: ${sourceDir}`)
+  if (fs.existsSync(targetDir)) {
+    console.log(
+      `Source assets folder not found: ${sourceDir}. Using existing ${path.relative(projectRoot, targetDir)}.`
+    )
+    process.exit(0)
+  }
+
+  console.error(
+    `Source assets folder not found: ${sourceDir}, and fallback folder ${path.relative(projectRoot, targetDir)} is also missing.`
+  )
   process.exit(1)
 }
 
