@@ -28,7 +28,6 @@ Vaša buduća penzija ne zavisi samo od vas. Zavisi i od toga koliko zaposlenih 
 
 ![[penzioni sistem srbija infografik.png]]
 
-
 ---
 
 ## Gde nastaje problem
@@ -118,7 +117,6 @@ Ovo su legitimni razlozi. Treći stub nije za sve: ali za određen profil osobe,
 Ovo nisu penzije: to su finansijski jastuci koji dopunjuju državnu penziju.
 
 ![[Pasted image 20260506200134.png]]
-
 
 Važna napomena: ove cifre su nominalne. Za 30 godina, 70.000 EUR neće imati istu kupovnu moć kao danas. Realni prinos (posle inflacije) je relevantna brojka, a ona je tipično 1–2 procentna poena niža od nominalnog.
 
