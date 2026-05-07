@@ -3,7 +3,7 @@ import path from 'path'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Tag } from './Tag'
-import { getBlogPost, type BlogTema } from '@/lib/blog'
+import { extractDeclaredHeroImage, getBlogPost, type BlogTema } from '@/lib/blog'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
 
@@ -36,7 +36,7 @@ function parseContentParts(html: string): ContentPart[] {
 
 function heroExists(heroPath: string | null): boolean {
   if (!heroPath) return false
-  const relativePath = heroPath.replace(/^\/+/, '')
+  const relativePath = decodeURIComponent(heroPath.replace(/^\/+/, ''))
   return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
 }
 
@@ -53,7 +53,8 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
 
   const preprocessed = preprocessBlogContent(post.rawContent)
   const html = await renderMarkdown(preprocessed)
-  const showHero = heroExists(post.heroImage)
+  const declaredHeroImage = extractDeclaredHeroImage(post.rawContent)
+  const showHero = heroExists(declaredHeroImage)
 
   return (
     <main>
@@ -75,7 +76,7 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
           <div style={{ maxWidth: '760px', margin: '0 auto' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={post.heroImage!}
+              src={declaredHeroImage!}
               alt={post.title}
               style={{ width: '100%', borderRadius: 'var(--radius)', display: 'block' }}
             />

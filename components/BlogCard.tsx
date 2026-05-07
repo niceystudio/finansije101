@@ -1,22 +1,12 @@
 import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
-import { Tag, type TagTema } from './Tag'
+import { Tag } from './Tag'
 import type { BlogPost } from '@/lib/blog'
-
-const TAG_BG: Record<TagTema, string> = {
-  Investiranje: 'rgba(108,158,171,0.12)',
-  Bitcoin: 'var(--orange-light)',
-  Inflacija: 'var(--orange-light)',
-  Penzija: 'var(--green-light)',
-  Nekretnine: 'var(--beige-light)',
-  Berza: 'rgba(108,158,171,0.12)',
-  Ekonomija: 'rgba(37,39,40,0.06)',
-}
 
 function heroExists(heroPath: string | null): boolean {
   if (!heroPath) return false
-  const relativePath = heroPath.replace(/^\/+/, '')
+  const relativePath = decodeURIComponent(heroPath.replace(/^\/+/, ''))
   return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
 }
 
@@ -54,7 +44,7 @@ export function BlogCard({ post, href }: Props) {
           style={{
             width: '100%',
             paddingBottom: '56.25%',
-            background: TAG_BG[post.tag],
+            background: 'rgba(37,39,40,0.03)',
           }}
         />
       )}

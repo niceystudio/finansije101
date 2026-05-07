@@ -1,5 +1,4 @@
 # Kako zaštititi novac od inflacije u Srbiji: 6 opcija od najsigurnije do najagresivnije
-
 ---
 
 > Pri prosečnoj godišnjoj inflaciji od 4%, million dinara na tekućem računu za deset godina vredi realno oko 675.000 RSD: broj ostaje isti, ali sa tim iznosom možete manje da kupite.
@@ -9,11 +8,7 @@
 > Najveća greška nije loš izbor opcije. Najveća greška je ne izabrati ništa.
 
 ---
-
 ![[inflacija za 10 godina.png]]
-> [!Foto]  
-> Izvor: AI
----
 
 Većina ljudi zna da novac na računu gubi vrednost. Ali i dalje ne radi ništa.
 

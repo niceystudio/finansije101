@@ -57,39 +57,53 @@ function assetExists(assetPath: string | null): assetPath is string {
     return fs.existsSync(path.join(process.cwd(), 'Content', 'assets', filename))
   }
   // Legacy /assets/ paths → check public/
-  const relativePath = assetPath.replace(/^\/+/, '')
+  const relativePath = decodeURIComponent(assetPath.replace(/^\/+/, ''))
   return fs.existsSync(path.join(process.cwd(), 'public', relativePath))
 }
 
-function extractDeclaredHeroImage(raw: string): string | null {
+export function extractDeclaredHeroImage(raw: string): string | null {
   const m = raw.match(/<!-- DEV:.*?Putanja:\s*([^\s>]+)\s*-->/)
   return m ? m[1] : null
 }
 
 function extractFirstInlineImage(raw: string): string | null {
-  const htmlImg = raw.match(/<img[^>]+src="([^"]+)"/i)
-  if (htmlImg) return htmlImg[1]
+  const candidates: Array<{ index: number; src: string }> = []
 
-  // Linked Obsidian image [![[filename]]](url)
-  const linkedObsidian = raw.match(/\[!\[\[([^\]]+)\]\]\]\([^)]+\)/)
-  if (linkedObsidian) {
-    const trimmed = linkedObsidian[1].trim()
-    const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-    return `/assets/${encoded}`
+  const htmlImg = /<img[^>]+src="([^"]+)"/gi
+  for (const match of raw.matchAll(htmlImg)) {
+    candidates.push({ index: match.index ?? Number.MAX_SAFE_INTEGER, src: match[1] })
   }
 
-  // Plain Obsidian image ![[filename]]
-  const obsidianImg = raw.match(/!\[\[([^\]]+)\]\]/)
-  if (obsidianImg) {
-    const trimmed = obsidianImg[1].trim()
+  const linkedObsidian = /\[!\[\[([^\]]+)\]\]\]\([^)]+\)/g
+  for (const match of raw.matchAll(linkedObsidian)) {
+    const trimmed = match[1].trim()
     const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
-    return `/assets/${encoded}`
+    candidates.push({
+      index: match.index ?? Number.MAX_SAFE_INTEGER,
+      src: `/assets/${encoded}`,
+    })
   }
 
-  const markdownImg = raw.match(/!\[[^\]]*]\(([^)]+)\)/)
-  if (markdownImg) return markdownImg[1]
+  const obsidianImg = /!\[\[([^\]]+)\]\]/g
+  for (const match of raw.matchAll(obsidianImg)) {
+    const isLinkedObsidian = raw.slice(Math.max(0, (match.index ?? 0) - 2), match.index) === '[!'
+    if (isLinkedObsidian) continue
 
-  return null
+    const trimmed = match[1].trim()
+    const encoded = trimmed.split('/').map(encodeURIComponent).join('/')
+    candidates.push({
+      index: match.index ?? Number.MAX_SAFE_INTEGER,
+      src: `/assets/${encoded}`,
+    })
+  }
+
+  const markdownImg = /!\[[^\]]*]\(([^)]+)\)/g
+  for (const match of raw.matchAll(markdownImg)) {
+    candidates.push({ index: match.index ?? Number.MAX_SAFE_INTEGER, src: match[1] })
+  }
+
+  candidates.sort((a, b) => a.index - b.index)
+  return candidates[0]?.src ?? null
 }
 
 export function extractHeroImage(raw: string): string | null {
