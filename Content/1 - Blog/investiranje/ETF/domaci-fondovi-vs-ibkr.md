@@ -2,15 +2,15 @@
 
 ---
 
-> Na ulog od 10.000 EUR kroz 20 godina, razlika između domaćeg fonda sa 2% naknade i ETF-a sa 0,22% naknade iznosi oko 10.800 EUR. Samo od troškova.
+> Na ulog od 10.000 EUR kroz 20 godina, razlika između domaćeg fonda sa 2% naknade i ETF-a sa 0,22% naknade iznosi oko 10.800 EUR. Samo kad su troškovi u pitanju.
 
-> Domaći fondovi naplaćuju 1,5–3% godišnje. VWCE ETF kroz IBKR naplaćuje 0,22% godišnje.
+> Domaći fondovi naplaćuju 1,5–3% godišnje. ETF (VWCE) kroz IBKR naplaćuje 0,22% godišnje.
 
-> Najveća greška nije pogrešan fond. Najveća greška je da ne počneš. Ali druga najskuplja je ostati u skupoj opciji predugo.
+> Odluka nije konačna. U svakom trenutku možete prebaciti portfolio: iz domaćeg fonda na IBKR, ili obrnuto.
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. -->
+![[domaci fond vs ibkr.png]]
 
 ---
 
@@ -26,9 +26,9 @@ Na ulogu od 10.000 EUR kroz 20 godina, razlika između domaćeg fonda sa 2% nakn
 
 Ako želite da investirate, izbor se u suštini svodi na dve opcije.
 
-**Domaći investicioni fondovi** su dostupni kroz banke i upravljačke kompanije. Lako se otvaraju, nema tehničkih prepreka, nema slanja novca u inostranstvo. Za nekoga ko prvi put ulaže, ovo je ogroman plus.
+**Domaći investicioni fondovi** su dostupni kroz banke i upravljačke kompanije. Lako se otvaraju, nema tehničkih prepreka, nema slanja novca u inostranstvo. Za nekoga ko prvi put ulaže, ovo je značajna prednost.
 
-**Strani ETF-ovi kroz brokera (IBKR)** zahtevaju više koraka: otvaranje naloga, devizni transfer, kupovina na berzi. Ali nude znatno niže troškove i direktan pristup globalnom tržištu.
+**Strani ETF-ovi** zahtevaju više koraka: otvaranje naloga(kod domaćeg ili stranog brokera), SEPA transfer u evrima, kupovina na berzi. Ali nude znatno niže troškove i direktan pristup globalnom tržištu.
 
 Na papiru, obe opcije omogućavaju ulaganje. U praksi, razlika na dugi rok je ogromna.
 
@@ -38,7 +38,7 @@ Na papiru, obe opcije omogućavaju ulaganje. U praksi, razlika na dugi rok je og
 
 Problem nije u samim fondovima. Problem je u troškovima koji se ne vide.
 
-Većina domaćih fondova u Srbiji ima godišnju naknadu za upravljanje između 1,5% i 3%. Na prvi pogled, 2% godišnje ne deluje mnogo. Ali naknade se ne obračunavaju samo na uloženi iznos, obračunavaju se na ceo fond, uključujući i akumulirani prinos. Što je portfolio veći, veća je apsolutna naknada svake godine.
+Većina domaćih fondova u Srbiji ima godišnju naknadu za upravljanje između 1,5% i 3%. Na prvi pogled, 2% godišnje ne deluje mnogo. Ali naknade se ne obračunavaju samo na uloženi iznos: obračunavaju se na ceo fond, uključujući i akumulirani prinos. Što je portfolio veći, veća je apsolutna naknada svake godine.
 
 A evo zašto ih većina investitora ne primeti: naknade nisu prikazane kao zasebna stavka. Nema računa koji dobijate. Fond jednostavno raste sporije nego što bi rastao bez naknada. Deluje kao da tržište stagnira. A zapravo, deo prinosa tiho odlazi na troškove.
 
@@ -61,7 +61,7 @@ To je 10.800 EUR koje niste izgubili na tržištu. Koje niste potrošili. Koje s
 
 Ako uz to uključite mesečno investiranje, razlika postaje još veća jer više kapitala znači više apsolutnih naknada svake godine.
 
-<!-- DEV: Ovde ubaciti <NaknadeComparChart /> komponentu (line chart, dve linije kroz 20 godina: domaći fond vs ETF) -->
+![[razlika u naknadama ibkr domaci dond.png]]
 
 ---
 
@@ -87,7 +87,13 @@ Niže naknade, veći izbor, puna kontrola i transparentnost u realnom vremenu. T
 
 Najveći problem nije platforma. Platforma je funkcionalna i regulisana. Najveći problem je psihološka prepreka na početku.
 
-Ljudi najčešće zapnu na tri mesta. Prvo je otvaranje naloga: upitnik o finansijskom iskustvu deluje zastrašujuće ako ga vidite prvi put, ali u praksi se popunjava za 15–20 minuta. Drugo je slanje novca: devizni transfer iz srpske banke zahteva da u svrhu plaćanja napišete "kupovina hartija od vrednosti" i priložite IBKR instrukcije za uplatu koje generišete unutar platforme. Treće je strah od greške: osećaj da radite nešto komplikovano i da možete nešto da pokvarite.
+Ljudi najčešće zapnu na tri mesta:
+
+**1. Otvaranje naloga.** Upitnik o finansijskom iskustvu deluje zastrašujuće ako ga vidite prvi put, ali u praksi se popunjava za 15 do 20 minuta.
+
+**2. Slanje novca.** Od 5. maja 2026. Srbija je deo SEPA sistema, što znači da se evri šalju kao standardni SEPA transfer, brže i jeftinije nego pre. U svrhu plaćanja upisujete "kupovina hartija od vrednosti" i koristite IBKR instrukcije za uplatu koje generišete unutar platforme. Naknada zavisi od vaše banke: najpovoljnije opcije su Banka Inteza (od oko 150 dinara elektronski), ProKredit (5 EUR fiksno) i Srpska banka (600 dinara fiksno). Skuplje opcije poput NLB ili Rajfajzen banke mogu naplatiti i 800 do 1.000 dinara po transferu, što na mesečnom ulogu od 100 EUR čini merljiv trošak. Pre nego što počnete sa mesečnim uplatama, proverite tarifnik svoje banke.
+
+**3. Strah od greške.** Osećaj da radite nešto komplikovano i da možete nešto da pokvarite. Platforma ima jasne korake i svaka uplata se potvrđuje pre izvršenja.
 
 Svaka od ove tri prepreke ima rešenje. Detaljan korak po korak vodič:
 
@@ -95,13 +101,38 @@ Svaka od ove tri prepreke ima rešenje. Detaljan korak po korak vodič:
 
 ---
 
+## Koliko košta mesečno slanje na IBKR
+
+Od maja 2026. slanje evra iz Srbije funkcioniše kroz SEPA sistem. Naknade se drastično razlikuju po bankama, što postaje relevantan faktor za DCA investitore koji šalju fiksni iznos svaki mesec.
+
+<!-- BLOCK: POREĐENJE -->
+**Orijentacione naknade za SEPA odliv (slanje evra na IBKR)**
+
+| Banka | Naknada za odliv | Napomena |
+|---|---|---|
+| Banka Inteza | od ~150 din (elektronski) | Najpovoljnija opcija |
+| ProKredit banka | 5 EUR fiksno | Fiksna, predvidiva |
+| Srpska banka | 600 din fiksno | Prijem bez naknade |
+| Halkbank | 550 din (elektronski) | |
+| Poštanska štedionica | 500 din fiksno | |
+| Alta banka | 0,45% (min 720 din) | Skuplje za manje iznose |
+| Rajfajzen banka | 0,50% (min 750 din) | |
+| NLB Komercijalna | 0,56% (min 800 din) | Najskuplja opcija |
+
+Za nekoga ko ulaže 100 EUR mesečno, razlika između najpovoljnije i najskuplje banke iznosi i do 650 dinara mesečno, odnosno oko 7.800 dinara godišnje. Na duži rok, i taj trošak se sabira.
+
+Prijem sredstava na IBKR strani je bez naknade ili minimalan.
+
+---
+
 ## Kada ima smisla ostati u domaćem fondu
 
 <!-- BLOCK: CHECKLIST -->
-**Domaći fond ima smisla ako**
+**Domaći fond ima smisla ako:**
+
 - tek počinjete i jednostavnost je važnija od optimizacije
-- ne želite da se bavite deviznim transferima
-- ulažete manje iznose gde trošak SWIFT transfera čini mesečno slanje nepraktičnim
+- ne želite da se bavite transferima i stranim platformama
+- ulažete manje iznose gde naknada za SEPA transfer čini mesečno slanje nepraktičnim u odnosu na uloženi iznos
 - psihološki vam je lakše sa lokalnim posrednikom dok ne steknete iskustvo
 
 U tom slučaju: bolje je početi u domaćem fondu nego ne početi uopšte. Početak uvek pobeđuje optimizaciju.
@@ -111,17 +142,19 @@ U tom slučaju: bolje je početi u domaćem fondu nego ne početi uopšte. Poče
 ## Kada ima smisla preći na IBKR
 
 <!-- BLOCK: CHECKLIST -->
-**IBKR ima smisla ako**
-- ulažete dugoročno, 10+ godina
+**IBKR ima smisla ako:**
+
+- ulažete dugoročno, 10 ili više godina
 - planirate veće iznose gde naknade postaju merljivo skuplje
 - razumete osnove i niste više u fazi "prvog koraka"
 - želite direktan pristup globalnim indeksnim ETF-ovima
+- imate nalog u banci sa povoljnim SEPA naknadama
 
 ---
 
 ## Kako većina investitora zapravo napreduje
 
-Realan obrazac koji se ponavlja nije greška, to je prirodna putanja.
+Realan obrazac koji se ponavlja nije greška: to je prirodna putanja.
 
 <!-- BLOCK: SCENARIO -->
 **Tipična putanja investitora iz Srbije**
@@ -152,6 +185,8 @@ Ne postoji savršena opcija. Postoji faza.
 
 Na početku, jednostavnost pobeđuje. Bolje je početi u domaćem fondu sa 2% naknade nego ne početi uopšte. Ali što duže ostajete u skupoj opciji sa rastućim portfoliom, to je oportunitetni trošak veći.
 
+Od maja 2026. slanje evra na IBKR je postalo jednostavnije kroz SEPA sistem. Jedino što ostaje na vama je da proverite tarifnik svoje banke i odaberete najpovoljniju opciju za mesečne uplate.
+
 Najskuplja odluka nije pogrešan fond. Najskuplja je ona koja se nikad ne donese. Ali druga najskuplja je ostati u skupoj opciji duže nego što je potrebno.
 
 <!-- DEV: CTA kalkulator -->
@@ -166,14 +201,14 @@ Najskuplja odluka nije pogrešan fond. Najskuplja je ona koja se nikad ne donese
 
 **Fokus keyword:** domaći fondovi vs IBKR
 
-**Canonical URL:** https://finansije101.rs/blog/investiranje/domaci-fondovi-vs-ibkr
+**Canonical URL:** https://finansije101.rs/investiranje/domaci-fondovi-vs-ibkr
 
 **OG tagovi:**
 ```html
 <meta property="og:title" content="Domaći fondovi vs. IBKR: koliko te košta pogrešan izbor" />
 <meta property="og:description" content="Poređenje domaćih investicionih fondova i ETF-ova kroz IBKR: naknade, prinos i realni primer koji pokazuje koliko vas košta pogrešan izbor." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://finansije101.rs/blog/investiranje/domaci-fondovi-vs-ibkr" />
+<meta property="og:url" content="https://finansije101.rs/investiranje/domaci-fondovi-vs-ibkr" />
 <meta property="og:image" content="https://finansije101.rs/images/og/domaci-fondovi-vs-ibkr.jpg" />
 <meta property="og:locale" content="sr_RS" />
 ```
@@ -185,9 +220,9 @@ Najskuplja odluka nije pogrešan fond. Najskuplja je ona koja se nikad ne donese
   "@type": "Article",
   "headline": "Domaći fondovi vs. IBKR: koliko te košta pogrešan izbor",
   "description": "Poređenje domaćih investicionih fondova i ETF-ova kroz IBKR sa realnim primerima, naknadama i smernicama za investitore iz Srbije.",
-  "url": "https://finansije101.rs/blog/investiranje/domaci-fondovi-vs-ibkr",
-  "datePublished": "2026-04-17",
-  "dateModified": "2026-04-17",
+  "url": "https://finansije101.rs/investiranje/domaci-fondovi-vs-ibkr",
+  "datePublished": "2026-05-08",
+  "dateModified": "2026-05-08",
   "author": {
     "@type": "Person",
     "name": "Goran Nikolić"
@@ -203,7 +238,7 @@ Najskuplja odluka nije pogrešan fond. Najskuplja je ona koja se nikad ne donese
   "inLanguage": "sr-RS",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://finansije101.rs/blog/investiranje/domaci-fondovi-vs-ibkr"
+    "@id": "https://finansije101.rs/investiranje/domaci-fondovi-vs-ibkr"
   }
 }
 ```
