@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "validate:assets": "node scripts/validate-content-assets.mjs",
     "sync:assets": "node scripts/sync-content-assets.mjs",
-    "prebuild": "npm run sync:assets",
-    "predev": "npm run sync:assets",
+    "prebuild": "npm run validate:assets && npm run sync:assets",
+    "predev": "npm run validate:assets && npm run sync:assets",
     "dev": "next dev",
     "build": "next build",
-    "prestart": "npm run sync:assets",
+    "prestart": "npm run validate:assets && npm run sync:assets",
     "start": "next start",
     "lint": "eslint"
   },

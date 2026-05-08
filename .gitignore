@@ -42,7 +42,6 @@ next-env.d.ts
 # Obsidian / local content workspace
 Content/.obsidian/
 Content/Templates/
-Content/assets/
 Content/2 - Kalkulatori/
 Content/3 - Internet content/
 Content/4 - Daily News/
