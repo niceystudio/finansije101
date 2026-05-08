@@ -3,6 +3,15 @@
 import { useState, useMemo } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
+  calcFieldWrapStyle,
+  calcHeroPanelStyle,
+  calcInputStyle,
+  calcMicroLabelStyle,
+  calcTableCellStyle,
+  calcTableHeaderStyle,
+} from '@/components/calculators/CalculatorPrimitives'
+import { createDoughnutChartOptions } from '@/components/calculators/chartTheme'
+import {
   Chart as ChartJS,
   ArcElement,
   DoughnutController,
@@ -56,31 +65,9 @@ function todayISO(): string {
 
 // ── Shared styles ─────────────────────────────────────────────────────────────
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase' as const,
-  color: 'var(--text-muted)',
-  display: 'block',
-  marginBottom: '6px',
-}
-
-const inputBase: React.CSSProperties = {
-  width: '100%',
-  padding: '11px 14px',
-  border: '1.5px solid rgba(37,39,40,0.15)',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)',
-  fontSize: '15px',
-  color: 'var(--text-primary)',
-  fontFamily: 'inherit',
-  outline: 'none',
-  boxSizing: 'border-box' as const,
-  transition: 'border-color 0.2s',
-}
-
-const fieldWrap: React.CSSProperties = { marginBottom: '20px' }
+const microLabel = calcMicroLabelStyle
+const inputBase: React.CSSProperties = { ...calcInputStyle, boxSizing: 'border-box' as const }
+const fieldWrap: React.CSSProperties = calcFieldWrapStyle
 
 const TERMS = [10, 15, 20, 25, 30]
 const ROWS = 12
@@ -229,26 +216,10 @@ export default function StambeniKreditKalkulator() {
     }],
   }
 
-  const donutOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
+  const donutOptions = createDoughnutChartOptions({
     cutout: '68%',
-    animation: { duration: 400, easing: 'easeOutQuart' as const },
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: { font: { family: 'DM Sans, sans-serif', size: 12 }, color: 'rgba(37,39,40,0.6)', boxWidth: 14, padding: 16 },
-      },
-      tooltip: {
-        backgroundColor: '#252728',
-        titleColor: '#E8DCCF',
-        bodyColor: 'rgba(255,255,255,0.85)',
-        padding: 10,
-        cornerRadius: 8,
-        callbacks: { label: (ctx: any) => ` ${ctx.label}: ${fmtEur(ctx.raw)}` },
-      },
-    },
-  }
+    tooltipCallbacks: { label: (ctx: any) => ` ${ctx.label}: ${fmtEur(ctx.raw)}` },
+  })
 
   const interestSharePct = calc.totalPaid > 0
     ? Math.round((calc.totalInterest / (calc.monthlyPI * calc.paymentCount || 1)) * 100)
@@ -257,25 +228,8 @@ export default function StambeniKreditKalkulator() {
   const totalPages = Math.ceil(calc.schedule.length / ROWS)
   const visibleRows = calc.schedule.slice(page * ROWS, (page + 1) * ROWS)
 
-  const thStyle: React.CSSProperties = {
-    padding: '10px 14px',
-    textAlign: 'left' as const,
-    fontSize: '11px',
-    fontWeight: 600,
-    textTransform: 'uppercase' as const,
-    letterSpacing: '0.06em',
-    color: 'var(--text-muted)',
-    whiteSpace: 'nowrap' as const,
-    background: 'var(--bg-light)',
-  }
-
-  const tdStyle: React.CSSProperties = {
-    padding: '11px 14px',
-    fontSize: '13px',
-    color: 'var(--text-primary)',
-    whiteSpace: 'nowrap' as const,
-    borderBottom: '1px solid rgba(37,39,40,0.07)',
-  }
+  const thStyle: React.CSSProperties = calcTableHeaderStyle
+  const tdStyle: React.CSSProperties = calcTableCellStyle
 
   const tabBtn = (active: boolean): React.CSSProperties => ({
     padding: '9px 20px',
@@ -295,7 +249,7 @@ export default function StambeniKreditKalkulator() {
     <div className="kalkulator-full-grid">
 
       {/* ── Levi panel: inputi ── */}
-      <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '24px' }}>
+      <div style={{ ...calcHeroPanelStyle, padding: '24px' }}>
 
         {/* Cena nekretnine */}
         <EurField
@@ -428,7 +382,7 @@ export default function StambeniKreditKalkulator() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
         {/* Hero */}
-        <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '28px', textAlign: 'center' }}>
+        <div style={{ ...calcHeroPanelStyle, padding: '28px', textAlign: 'center' }}>
           <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px' }}>
             Mesečna rata
           </p>
@@ -451,7 +405,7 @@ export default function StambeniKreditKalkulator() {
         </div>
 
         {/* Tabovi */}
-        <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+        <div style={{ ...calcHeroPanelStyle, overflow: 'hidden', padding: 0 }}>
           {/* Tab bar */}
           <div style={{ padding: '8px', background: 'var(--bg-light)', display: 'flex', gap: '4px', borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
             <button style={tabBtn(activeTab === 'procena')} onClick={() => setActiveTab('procena')}>Procena kredita</button>

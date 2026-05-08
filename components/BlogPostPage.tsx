@@ -59,7 +59,7 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
   return (
     <main>
       {/* Article meta */}
-      <div style={{ padding: '40px 24px 0' }}>
+      <div style={{ padding: '48px 24px 0' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Tag tema={post.tag} />
@@ -72,7 +72,7 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
 
       {/* Hero image */}
       {showHero && (
-        <div style={{ padding: '24px 24px 0' }}>
+        <div style={{ padding: '28px 24px 0' }}>
           <div style={{ maxWidth: '760px', margin: '0 auto' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -85,7 +85,7 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
       )}
 
       {/* Article content */}
-      <article style={{ padding: '32px 24px 80px' }}>
+      <article style={{ padding: '40px 24px 88px' }}>
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           {parseContentParts(html).map((part, i) => {
             if (part.type === 'html') {
@@ -101,12 +101,13 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
           style={{
             maxWidth: '760px',
             margin: '48px auto 0',
-            padding: '14px 18px',
-            background: 'var(--bg-light)',
-            borderRadius: 'var(--radius-sm)',
+            padding: '16px 20px',
+            background: 'var(--surface-inset)',
+            borderLeft: '3px solid var(--brand-gold)',
+            borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
             fontSize: '13px',
             color: 'var(--text-muted)',
-            lineHeight: 1.6,
+            lineHeight: 1.7,
           }}
         >
           Sadržaj je informativnog karaktera i ne predstavlja finansijski savet.

@@ -63,7 +63,7 @@ export default function InflacijaHero() {
         }}
       >
         <span style={{ display: 'block', color: '#ffffff' }}>Tvoj novac</span>
-        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--blue-primary)' }}>
+        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           gubi vrednost.
         </span>
       </h1>

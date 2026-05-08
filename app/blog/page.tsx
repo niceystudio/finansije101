@@ -10,7 +10,7 @@ const TEME: { slug: BlogTema; label: string }[] = [
 
 const microLabel: React.CSSProperties = {
   fontSize: '12px',
-  fontWeight: 600,
+  fontWeight: 700,
   letterSpacing: '0.08em',
   textTransform: 'uppercase',
   color: 'var(--text-muted)',

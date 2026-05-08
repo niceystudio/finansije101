@@ -46,7 +46,7 @@ export default function NekretninaHero() {
         }}
       >
         <span style={{ display: 'block', color: '#ffffff' }}>Nekretnine</span>
-        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--blue-primary)' }}>
+        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           isplati se?
         </span>
       </h1>

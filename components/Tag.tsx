@@ -8,13 +8,13 @@ export type TagTema =
   | 'Bitcoin'
 
 export const tagStil: Record<TagTema, { bg: string; color: string }> = {
-  Investiranje: { bg: 'rgba(108,158,171,0.15)', color: 'var(--blue-dark)' },
-  Inflacija:    { bg: 'var(--orange-light)',     color: 'var(--orange)' },
-  Nekretnine:   { bg: 'var(--beige-light)',      color: '#7A5C3A' },
-  Penzija:      { bg: 'var(--green-light)',      color: 'var(--green)' },
-  Berza:        { bg: 'rgba(108,158,171,0.15)',  color: 'var(--blue-dark)' },
-  Ekonomija:    { bg: 'rgba(37,39,40,0.06)',     color: 'var(--text-muted)' },
-  Bitcoin:      { bg: 'var(--orange-light)',      color: 'var(--orange)' },
+  Investiranje: { bg: 'var(--info-soft)', color: 'var(--info)' },
+  Inflacija: { bg: 'var(--warning-soft)', color: 'var(--warning)' },
+  Nekretnine: { bg: 'rgba(184,150,98,0.18)', color: 'var(--brand-gold-dark)' },
+  Penzija: { bg: 'var(--success-soft)', color: 'var(--success)' },
+  Berza: { bg: 'var(--info-soft)', color: 'var(--info)' },
+  Ekonomija: { bg: 'rgba(35,35,35,0.06)', color: 'var(--text-muted)' },
+  Bitcoin: { bg: 'var(--warning-soft)', color: 'var(--warning)' },
 }
 
 export function Tag({ tema }: { tema: TagTema }) {
@@ -26,8 +26,8 @@ export function Tag({ tema }: { tema: TagTema }) {
         padding: '3px 10px',
         borderRadius: '4px',
         fontSize: '11px',
-        fontWeight: 600,
-        letterSpacing: '0.05em',
+        fontWeight: 700,
+        letterSpacing: '0.08em',
         textTransform: 'uppercase',
         background: s.bg,
         color: s.color,

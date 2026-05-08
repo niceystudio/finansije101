@@ -63,7 +63,7 @@ export default function HeroKartice() {
         }}
       >
         <span style={{ display: 'block', color: '#ffffff' }}>Investiranje</span>
-        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--blue-primary)' }}>
+        <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           pametno.
         </span>
       </h1>

@@ -1,0 +1,203 @@
+import type { CSSProperties, ReactNode } from 'react'
+
+type Tone = 'default' | 'info' | 'success' | 'warning' | 'danger'
+
+export const calcMicroLabelStyle: CSSProperties = {
+  fontSize: '12px',
+  fontWeight: 700,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  color: 'var(--text-muted)',
+  display: 'block',
+  marginBottom: '8px',
+}
+
+export const calcInputStyle: CSSProperties = {
+  width: '100%',
+  padding: '11px 14px',
+  border: '1.5px solid rgba(35,35,35,0.14)',
+  borderRadius: 'var(--radius-sm)',
+  background: 'var(--surface-inset)',
+  fontSize: '15px',
+  color: 'var(--text-primary)',
+  fontFamily: 'inherit',
+  outline: 'none',
+  boxSizing: 'border-box',
+  transition: 'border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base)',
+}
+
+export const calcCompactInputStyle: CSSProperties = {
+  ...calcInputStyle,
+  padding: '6px 28px 6px 10px',
+  fontSize: '14px',
+  fontWeight: 700,
+  textAlign: 'right',
+}
+
+export const calcFieldWrapStyle: CSSProperties = {
+  marginBottom: '20px',
+}
+
+export const calcPanelStyle: CSSProperties = {
+  background: 'var(--surface-card)',
+  border: '1px solid var(--border-subtle)',
+  borderRadius: 'var(--radius-lg)',
+  boxShadow: 'var(--shadow-sm)',
+  padding: '24px',
+}
+
+export const calcHeroPanelStyle: CSSProperties = {
+  ...calcPanelStyle,
+  padding: '28px',
+}
+
+export const calcSoftPanelStyle: CSSProperties = {
+  background: 'var(--surface-soft)',
+  border: '1px solid rgba(184,150,98,0.18)',
+  borderRadius: 'var(--radius-md)',
+  padding: '14px 16px',
+}
+
+const calloutTones: Record<Tone, CSSProperties> = {
+  default: {
+    background: 'var(--surface-inset)',
+    border: '1px solid var(--border-subtle)',
+    color: 'var(--text-primary)',
+  },
+  info: {
+    background: 'var(--info-soft)',
+    border: '1px solid rgba(79,112,138,0.2)',
+    color: 'var(--text-primary)',
+  },
+  success: {
+    background: 'var(--success-soft)',
+    border: '1px solid rgba(79,122,90,0.22)',
+    color: 'var(--text-primary)',
+  },
+  warning: {
+    background: 'var(--warning-soft)',
+    border: '1px solid rgba(184,107,61,0.22)',
+    color: 'var(--text-primary)',
+  },
+  danger: {
+    background: 'var(--danger-soft)',
+    border: '1px solid rgba(166,74,60,0.22)',
+    color: 'var(--text-primary)',
+  },
+}
+
+export const calcTableHeaderStyle: CSSProperties = {
+  padding: '10px 14px',
+  textAlign: 'left',
+  fontSize: '11px',
+  fontWeight: 700,
+  textTransform: 'uppercase',
+  letterSpacing: '0.06em',
+  color: 'var(--text-muted)',
+  whiteSpace: 'nowrap',
+  background: 'var(--surface-inset)',
+}
+
+export const calcTableCellStyle: CSSProperties = {
+  padding: '11px 14px',
+  fontSize: '13px',
+  color: 'var(--text-primary)',
+  whiteSpace: 'nowrap',
+  borderBottom: '1px solid var(--border-subtle)',
+}
+
+export function getRangeStyle(value: number, min: number, max: number): CSSProperties {
+  const progress = max === min ? 0 : ((value - min) / (max - min)) * 100
+  return { ['--range-progress' as string]: `${Math.max(0, Math.min(100, progress))}%` }
+}
+
+export function CalculatorPanel({
+  children,
+  style,
+}: {
+  children: ReactNode
+  style?: CSSProperties
+}) {
+  return <div style={{ ...calcPanelStyle, ...style }}>{children}</div>
+}
+
+export function CalculatorSectionLabel({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  return <span style={{ ...calcMicroLabelStyle, ...style }}>{children}</span>
+}
+
+export function CalculatorStatCard({
+  label,
+  value,
+  note,
+  color,
+  background,
+  valueSize,
+}: {
+  label: ReactNode
+  value: ReactNode
+  note?: ReactNode
+  color?: string
+  background?: string
+  valueSize?: string
+}) {
+  return (
+    <div
+      style={{
+        background: background ?? 'var(--surface-inset)',
+        borderRadius: 'var(--radius-md)',
+        border: '1px solid var(--border-subtle)',
+        padding: '16px',
+      }}
+    >
+      <p
+        style={{
+          fontSize: '11px',
+          fontWeight: 700,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: 'var(--text-muted)',
+          marginBottom: '8px',
+        }}
+      >
+        {label}
+      </p>
+      <p
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: valueSize ?? 'clamp(20px, 2.5vw, 28px)',
+          fontWeight: 400,
+          color: color ?? 'var(--text-primary)',
+          lineHeight: 1.08,
+          marginBottom: note ? '6px' : 0,
+        }}
+      >
+        {value}
+      </p>
+      {note ? <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.45 }}>{note}</p> : null}
+    </div>
+  )
+}
+
+export function CalculatorCallout({
+  children,
+  tone = 'default',
+  style,
+}: {
+  children: ReactNode
+  tone?: Tone
+  style?: CSSProperties
+}) {
+  return (
+    <div
+      style={{
+        borderRadius: 'var(--radius-md)',
+        padding: '14px 16px',
+        lineHeight: 1.55,
+        ...calloutTones[tone],
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  )
+}

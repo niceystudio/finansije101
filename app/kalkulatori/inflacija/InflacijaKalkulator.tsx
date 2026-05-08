@@ -1,6 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import {
+  CalculatorCallout,
+  CalculatorStatCard,
+  calcCompactInputStyle,
+  calcHeroPanelStyle,
+  calcInputStyle,
+  calcMicroLabelStyle,
+  getRangeStyle,
+} from '@/components/calculators/CalculatorPrimitives'
 
 type Valuta = 'RSD' | 'EUR'
 
@@ -13,28 +22,6 @@ const PRESETS: { stopa: number; label: string }[] = [
   { stopa: 10, label: 'Krizna' },
 ]
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
-  color: 'var(--text-muted)',
-  display: 'block',
-  marginBottom: '8px',
-}
-
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '11px 14px 11px 36px',
-  border: '1.5px solid rgba(37,39,40,0.15)',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)',
-  fontSize: '15px',
-  color: 'var(--text-primary)',
-  fontFamily: 'inherit',
-  outline: 'none',
-}
-
 function fmtBroj(n: number): string {
   return Math.round(n).toLocaleString('sr-Latn-RS')
 }
@@ -45,11 +32,8 @@ function barBoja(pct: number): string {
   return 'var(--red)'
 }
 
-function godLabel(g: number): string {
-  if (g === 1) return '1 godina'
-  if (g < 5) return `${g} godine`
-  return `${g} godina`
-}
+const microLabel = calcMicroLabelStyle
+const inputStyle = calcInputStyle
 
 interface StatKarticaProps {
   label: string
@@ -60,42 +44,20 @@ interface StatKarticaProps {
 
 function StatKartica({ label, vrednost, opis, boja }: StatKarticaProps) {
   return (
-    <div
-      style={{
-        background: 'var(--bg-light)',
-        borderRadius: 'var(--radius-sm)',
-        padding: '16px',
-      }}
-    >
-      <p
-        style={{
-          fontSize: '11px',
-          fontWeight: 600,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: 'var(--text-muted)',
-          marginBottom: '8px',
-        }}
-      >
-        {label}
-      </p>
-      <p
-        style={{
-          fontFamily: "'DM Serif Display', serif",
-          fontSize: 'clamp(20px, 2.5vw, 26px)',
-          fontWeight: 400,
-          color: boja,
-          lineHeight: 1.1,
-          marginBottom: opis ? '6px' : 0,
-        }}
-      >
-        {vrednost}
-      </p>
-      {opis && (
-        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.4 }}>{opis}</p>
-      )}
-    </div>
+    <CalculatorStatCard
+      label={label}
+      value={vrednost}
+      note={opis}
+      color={boja}
+      valueSize="clamp(20px, 2.5vw, 26px)"
+    />
   )
+}
+
+function godLabel(g: number): string {
+  if (g === 1) return '1 godina'
+  if (g < 5) return `${g} godine`
+  return `${g} godina`
 }
 
 export default function InflacijaKalkulator() {
@@ -126,42 +88,20 @@ export default function InflacijaKalkulator() {
       {/* ── Inputs panel ── */}
       <div
         style={{
-          background: 'var(--white)',
-          borderRadius: 'var(--radius)',
-          boxShadow: 'var(--shadow-sm)',
+          ...calcHeroPanelStyle,
           padding: '28px',
         }}
       >
         {/* Valuta toggle */}
         <div style={{ marginBottom: '24px' }}>
           <span style={microLabel}>Valuta</span>
-          <div
-            style={{
-              display: 'flex',
-              background: 'var(--beige-light)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '4px',
-              gap: '4px',
-            }}
-          >
+          <div className="calc-segmented">
             {(['RSD', 'EUR'] as Valuta[]).map((v) => (
               <button
                 key={v}
                 onClick={() => handleValuta(v)}
-                style={{
-                  flex: 1,
-                  padding: '8px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  fontFamily: 'inherit',
-                  background: valuta === v ? 'var(--white)' : 'transparent',
-                  color: 'var(--text-primary)',
-                  boxShadow: valuta === v ? 'var(--shadow-sm)' : 'none',
-                  transition: 'background 0.2s, box-shadow 0.2s',
-                }}
+                aria-pressed={valuta === v}
+                className={valuta === v ? 'is-active' : undefined}
               >
                 {v}
               </button>
@@ -216,7 +156,8 @@ export default function InflacijaKalkulator() {
             max={40}
             value={period}
             onChange={(e) => setPeriod(Number(e.target.value))}
-            style={{ width: '100%', accentColor: 'var(--blue-primary)', cursor: 'pointer' }}
+            className="range-slider"
+            style={{ ...getRangeStyle(period, 1, 40), width: '100%', cursor: 'pointer' }}
           />
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '4px' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>1 god.</span>
@@ -236,19 +177,7 @@ export default function InflacijaKalkulator() {
                 step={0.1}
                 value={inflacija}
                 onChange={(e) => setInflacija(Math.max(0.1, Math.min(50, Number(e.target.value) || 0.1)))}
-                style={{
-                  width: '100%',
-                  padding: '6px 24px 6px 10px',
-                  border: '1.5px solid rgba(37,39,40,0.15)',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--bg-light)',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  color: 'var(--text-primary)',
-                  fontFamily: 'inherit',
-                  outline: 'none',
-                  textAlign: 'right',
-                }}
+                style={{ ...calcCompactInputStyle, width: '100%', paddingRight: '24px' }}
               />
               <span
                 style={{
@@ -310,9 +239,7 @@ export default function InflacijaKalkulator() {
         {/* Stat kartice 2×2 */}
         <div
           style={{
-            background: 'var(--white)',
-            borderRadius: 'var(--radius)',
-            boxShadow: 'var(--shadow-sm)',
+            ...calcHeroPanelStyle,
             padding: '28px',
           }}
         >
@@ -383,27 +310,18 @@ export default function InflacijaKalkulator() {
         </div>
 
         {/* Kontekst */}
-        <div
-          style={{
-            background: 'var(--beige-light)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '16px 20px',
-            fontSize: '13px',
-            color: 'var(--text-secondary)',
-            lineHeight: 1.6,
-          }}
-        >
+        <CalculatorCallout tone="warning" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
           {preostalo > 80
             ? `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
             : preostalo >= 55
             ? `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, gubite ${(100 - preostalo).toFixed(0)}% kupovne moći. Realna vrednost postaje značajno manja.`
             : `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
-        </div>
+        </CalculatorCallout>
 
         {/* Disclaimer */}
-        <p style={{ fontSize: '13px', color: 'var(--text-muted)', background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '12px 16px' }}>
+        <CalculatorCallout style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
           Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-        </p>
+        </CalculatorCallout>
       </div>
     </div>
   )

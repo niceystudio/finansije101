@@ -16,19 +16,19 @@ function DropdownItem({ href, label }: { href: string; label: string }) {
       href={href}
       style={{
         display: 'block',
-        padding: '10px 16px',
+        padding: '12px 18px',
         fontSize: '14px',
         fontWeight: 500,
         color: 'var(--text-primary)',
         borderLeft: '3px solid transparent',
-        transition: 'border-color 0.2s, background 0.2s, transform 0.15s, color 0.2s',
+        transition: 'border-color var(--transition-base), background var(--transition-base), transform var(--transition-fast), color var(--transition-base)',
       }}
       onMouseEnter={(e) => {
         const el = e.currentTarget
-        el.style.borderLeftColor = 'var(--blue-primary)'
-        el.style.background = 'rgba(108,158,171,0.05)'
+        el.style.borderLeftColor = 'var(--brand-gold)'
+        el.style.background = 'rgba(184,150,98,0.08)'
         el.style.transform = 'translateX(2px)'
-        el.style.color = 'var(--blue-dark)'
+        el.style.color = 'var(--brand-navy)'
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget
@@ -75,27 +75,28 @@ export default function Navbar() {
   const navLinkStyle = (active: boolean): React.CSSProperties => ({
     fontSize: '14px',
     fontWeight: 500,
-    color: active ? 'var(--blue-dark)' : 'var(--text-primary)',
-    transition: 'color 0.2s ease',
-    padding: '4px 0',
+    color: active ? 'var(--brand-navy)' : 'var(--text-primary)',
+    transition: 'color var(--transition-base)',
+    padding: '6px 0',
     textDecoration: 'none',
   })
 
   const mobileNavLinkStyle = (active: boolean): React.CSSProperties => ({
     display: 'block',
-    padding: '16px 24px',
+    padding: '18px 24px',
     fontSize: '15px',
     fontWeight: 500,
-    color: active ? 'var(--blue-dark)' : 'var(--text-primary)',
-    borderBottom: '1px solid rgba(37,39,40,0.08)',
+    color: active ? 'var(--brand-navy)' : 'var(--text-primary)',
+    borderBottom: '1px solid var(--border-subtle)',
     textDecoration: 'none',
   })
 
   return (
     <header
       style={{
-        background: 'var(--white)',
-        borderBottom: '1px solid rgba(37,39,40,0.08)',
+        background: 'rgba(251,248,243,0.92)',
+        borderBottom: '1px solid var(--border-subtle)',
+        backdropFilter: 'blur(12px)',
         position: 'sticky',
         top: 0,
         zIndex: 50,
@@ -105,7 +106,7 @@ export default function Navbar() {
         style={{
           maxWidth: '1100px',
           margin: '0 auto',
-          height: '60px',
+          height: '68px',
           padding: '0 24px',
           display: 'flex',
           alignItems: 'center',
@@ -117,13 +118,13 @@ export default function Navbar() {
           <span
             style={{
               fontFamily: "'DM Serif Display', serif",
-              fontSize: '22px',
+              fontSize: '24px',
               fontWeight: 400,
               color: 'var(--text-primary)',
-              letterSpacing: '-0.01em',
+              letterSpacing: '-0.02em',
             }}
           >
-            Finansije<span style={{ color: 'var(--blue-primary)' }}>101</span>
+            Finansije<span style={{ color: 'var(--brand-gold)' }}>101</span>
           </span>
         </Link>
 
@@ -133,10 +134,10 @@ export default function Navbar() {
           <Link
             href="/kalkulatori/"
             style={navLinkStyle(isActive('/kalkulatori/'))}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue-dark)')}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
               (e.currentTarget.style.color = isActive('/kalkulatori/')
-                ? 'var(--blue-dark)'
+                ? 'var(--brand-navy)'
                 : 'var(--text-primary)')
             }
           >
@@ -169,12 +170,13 @@ export default function Navbar() {
                 top: 'calc(100% + 8px)',
                 left: '50%',
                 transform: 'translateX(-50%)',
-                background: 'var(--white)',
-                borderRadius: 'var(--radius)',
-                boxShadow: 'var(--shadow-md)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--shadow-sm)',
                 minWidth: '200px',
                 padding: '8px 0',
-                transition: 'opacity 0.2s ease, visibility 0.2s ease',
+                transition: 'opacity var(--transition-base), visibility var(--transition-base)',
                 zIndex: 100,
                 overflow: 'hidden',
               }}
@@ -183,7 +185,7 @@ export default function Navbar() {
                 style={{
                   padding: '8px 16px 4px',
                   fontSize: '12px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   color: 'var(--text-muted)',
@@ -201,10 +203,10 @@ export default function Navbar() {
           <Link
             href="/blog/"
             style={navLinkStyle(isActive('/blog/'))}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue-dark)')}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
               (e.currentTarget.style.color = isActive('/blog/')
-                ? 'var(--blue-dark)'
+                ? 'var(--brand-navy)'
                 : 'var(--text-primary)')
             }
           >
@@ -215,10 +217,10 @@ export default function Navbar() {
           <Link
             href="/hronika/"
             style={navLinkStyle(isActive('/hronika/'))}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue-dark)')}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
               (e.currentTarget.style.color = isActive('/hronika/')
-                ? 'var(--blue-dark)'
+                ? 'var(--brand-navy)'
                 : 'var(--text-primary)')
             }
           >
@@ -256,7 +258,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           className="md:hidden"
-          style={{ background: 'var(--white)', borderTop: '1px solid rgba(37,39,40,0.08)' }}
+          style={{ background: 'var(--surface-card)', borderTop: '1px solid var(--border-subtle)' }}
         >
           {/* Kalkulatori — plain link */}
           <Link
@@ -268,7 +270,7 @@ export default function Navbar() {
           </Link>
 
           {/* Teme — accordion */}
-          <div style={{ borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
+          <div style={{ borderBottom: '1px solid var(--border-subtle)' }}>
             <button
               onClick={() => setMobileTemeOpen(!mobileTemeOpen)}
               style={{

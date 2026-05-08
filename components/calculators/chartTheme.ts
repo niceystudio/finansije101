@@ -1,0 +1,102 @@
+export function createCartesianChartOptions({
+  stacked = false,
+  legend = true,
+  xMaxTicks = 8,
+  yMaxTicks = 5,
+  interactionMode,
+  tooltipCallbacks,
+  yTickCallback,
+}: {
+  stacked?: boolean
+  legend?: boolean
+  xMaxTicks?: number
+  yMaxTicks?: number
+  interactionMode?: 'index' | 'nearest' | 'dataset' | 'point' | 'x' | 'y'
+  tooltipCallbacks?: Record<string, unknown>
+  yTickCallback?: (value: unknown) => string
+} = {}) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 400, easing: 'easeOutQuart' as const },
+    ...(interactionMode ? { interaction: { mode: interactionMode, intersect: false } } : {}),
+    plugins: {
+      legend: legend
+        ? {
+            position: 'bottom' as const,
+            labels: {
+              font: { family: 'DM Sans, sans-serif', size: 12 },
+              color: 'rgba(35,35,35,0.6)',
+              boxWidth: 20,
+              padding: 16,
+            },
+          }
+        : { display: false },
+      tooltip: {
+        backgroundColor: '#252728',
+        titleColor: '#E8DCCF',
+        bodyColor: 'rgba(255,255,255,0.85)',
+        padding: 12,
+        cornerRadius: 8,
+        callbacks: tooltipCallbacks ?? {},
+      },
+    },
+    scales: {
+      x: {
+        stacked,
+        grid: { display: false },
+        border: { display: false },
+        ticks: {
+          maxTicksLimit: xMaxTicks,
+          color: 'var(--chart-axis)',
+          font: { size: 11, family: 'DM Sans, sans-serif' },
+        },
+      },
+      y: {
+        stacked,
+        grid: { color: 'var(--chart-grid)' },
+        border: { display: false },
+        ticks: {
+          maxTicksLimit: yMaxTicks,
+          color: 'var(--chart-axis)',
+          font: { size: 11, family: 'DM Sans, sans-serif' },
+          ...(yTickCallback ? { callback: yTickCallback } : {}),
+        },
+      },
+    },
+  }
+}
+
+export function createDoughnutChartOptions({
+  cutout = '68%',
+  tooltipCallbacks,
+}: {
+  cutout?: string
+  tooltipCallbacks?: Record<string, unknown>
+} = {}) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout,
+    animation: { duration: 400, easing: 'easeOutQuart' as const },
+    plugins: {
+      legend: {
+        position: 'bottom' as const,
+        labels: {
+          font: { family: 'DM Sans, sans-serif', size: 12 },
+          color: 'rgba(35,35,35,0.6)',
+          boxWidth: 14,
+          padding: 16,
+        },
+      },
+      tooltip: {
+        backgroundColor: '#252728',
+        titleColor: '#E8DCCF',
+        bodyColor: 'rgba(255,255,255,0.85)',
+        padding: 10,
+        cornerRadius: 8,
+        callbacks: tooltipCallbacks ?? {},
+      },
+    },
+  }
+}

@@ -3,6 +3,14 @@
 import { useState, useMemo } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
+  calcCompactInputStyle,
+  calcHeroPanelStyle,
+  calcInputStyle,
+  calcMicroLabelStyle,
+  calcSoftPanelStyle,
+} from '@/components/calculators/CalculatorPrimitives'
+import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
@@ -107,42 +115,6 @@ function fmtY(n: number): string {
   return `€${Math.round(n)}`
 }
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
-  color: 'var(--text-muted)',
-  display: 'block',
-  marginBottom: '8px',
-}
-
-const inputBase: React.CSSProperties = {
-  width: '100%',
-  padding: '11px 14px 11px 36px',
-  border: '1.5px solid rgba(37,39,40,0.15)',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)',
-  fontSize: '15px',
-  color: 'var(--text-primary)',
-  fontFamily: 'inherit',
-  outline: 'none',
-}
-
-const smallInput: React.CSSProperties = {
-  width: '100%',
-  padding: '6px 28px 6px 10px',
-  border: '1.5px solid rgba(37,39,40,0.15)',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)',
-  fontSize: '14px',
-  fontWeight: 600,
-  color: 'var(--text-primary)',
-  fontFamily: 'inherit',
-  outline: 'none',
-  textAlign: 'right' as const,
-}
-
 interface YearData {
   contributions: number
   gains: number
@@ -238,32 +210,27 @@ export default function InvesticioniKalkulator() {
   }
 
   const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    animation: { duration: 400, easing: 'easeOutQuart' as const },
-    scales: {
-      x: {
-        stacked: true,
-        grid: { display: false },
-        ticks: {
-          maxTicksLimit: 8,
-          color: 'rgba(37,39,40,0.45)',
-          font: { size: 11, family: 'DM Sans, sans-serif' },
+    ...createCartesianChartOptions({
+      stacked: true,
+      legend: false,
+      yTickCallback: (value) => fmtY(Number(value)),
+      tooltipCallbacks: {
+        title: (items: { label: string }[]) => `Godina ${items[0]?.label}`,
+        label: (item: { dataset: { label: string }; raw: number }) => {
+          if (item.dataset.label === 'Ukupne uplate') return `  Uplate: ${fmtEur(item.raw)}`
+          if (item.dataset.label === 'Prinos') return `  Prinos: ${fmtEur(item.raw)}`
+          if (item.dataset.label === 'Realna vrednost') return `  Realna vrednost: ${fmtEur(item.raw)}`
+          return ''
         },
-        border: { display: false },
-      },
-      y: {
-        stacked: true,
-        grid: { color: 'rgba(37,39,40,0.06)' },
-        ticks: {
-          maxTicksLimit: 5,
-          color: 'rgba(37,39,40,0.45)',
-          font: { size: 11, family: 'DM Sans, sans-serif' },
-          callback: (value: string | number) => fmtY(Number(value)),
+        afterBody: (items: { dataIndex: number }[]) => {
+          const idx = items[0]?.dataIndex
+          if (idx === undefined) return []
+          const d = yearlyData[idx]
+          if (!d) return []
+          return [``, `  Bilans: ${fmtEur(d.balance)}`]
         },
-        border: { display: false },
       },
-    },
+    }),
     plugins: {
       legend: { display: false },
       tooltip: {
@@ -277,13 +244,13 @@ export default function InvesticioniKalkulator() {
         padding: 12,
         callbacks: {
           title: (items: { label: string }[]) => `Godina ${items[0]?.label}`,
-          label: (item: { dataset: { label: string }; raw: number; dataIndex: number }) => {
+          label: (item: { dataset: { label: string }; raw: number }) => {
             if (item.dataset.label === 'Ukupne uplate') return `  Uplate: ${fmtEur(item.raw)}`
             if (item.dataset.label === 'Prinos') return `  Prinos: ${fmtEur(item.raw)}`
             if (item.dataset.label === 'Realna vrednost') return `  Realna vrednost: ${fmtEur(item.raw)}`
             return ''
           },
-          afterBody: (items: { dataIndex: number; dataset: { label: string } }[]) => {
+          afterBody: (items: { dataIndex: number }[]) => {
             const idx = items[0]?.dataIndex
             if (idx === undefined) return []
             const d = yearlyData[idx]
@@ -300,15 +267,13 @@ export default function InvesticioniKalkulator() {
       {/* Inputs */}
       <div
         style={{
-          background: 'var(--white)',
-          borderRadius: 'var(--radius)',
-          boxShadow: 'var(--shadow-sm)',
+          ...calcHeroPanelStyle,
           padding: '28px',
         }}
       >
         {/* Početno ulaganje */}
         <div style={{ marginBottom: '20px' }}>
-          <span style={microLabel}>Početno ulaganje</span>
+          <span style={calcMicroLabelStyle}>Početno ulaganje</span>
           <div style={{ position: 'relative' }}>
             <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
               €
@@ -319,14 +284,14 @@ export default function InvesticioniKalkulator() {
               step={100}
               value={initial}
               onChange={(e) => setInitial(Math.max(0, Number(e.target.value) || 0))}
-              style={inputBase}
+              style={{ ...calcInputStyle, paddingLeft: '36px' }}
             />
           </div>
         </div>
 
         {/* Mesečna uplata */}
         <div style={{ marginBottom: '20px' }}>
-          <span style={microLabel}>Mesečna uplata (opciono)</span>
+          <span style={calcMicroLabelStyle}>Mesečna uplata (opciono)</span>
           <div style={{ position: 'relative' }}>
             <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
               €
@@ -337,14 +302,14 @@ export default function InvesticioniKalkulator() {
               step={50}
               value={monthly}
               onChange={(e) => setMonthly(Math.max(0, Number(e.target.value) || 0))}
-              style={inputBase}
+              style={{ ...calcInputStyle, paddingLeft: '36px' }}
             />
           </div>
         </div>
 
         {/* Broj godina */}
         <div style={{ marginBottom: '20px' }}>
-          <span style={microLabel}>Broj godina</span>
+          <span style={calcMicroLabelStyle}>Broj godina</span>
           <input
             type="number"
             min={1}
@@ -352,14 +317,14 @@ export default function InvesticioniKalkulator() {
             step={1}
             value={years}
             onChange={(e) => setYears(Math.min(50, Math.max(1, Number(e.target.value) || 1)))}
-            style={{ ...inputBase, paddingLeft: '14px' }}
+            style={calcInputStyle}
           />
         </div>
 
         {/* Godišnja stopa prinosa */}
         <div style={{ marginBottom: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={microLabel}>Godišnja stopa prinosa</span>
+            <span style={calcMicroLabelStyle}>Godišnja stopa prinosa</span>
             <div style={{ position: 'relative', width: '80px' }}>
               <input
                 type="number"
@@ -368,7 +333,7 @@ export default function InvesticioniKalkulator() {
                 step={0.1}
                 value={rate}
                 onChange={(e) => setRate(Math.min(200, Math.max(0, Number(e.target.value) || 0)))}
-                style={smallInput}
+                style={calcCompactInputStyle}
               />
               <span style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
                 %
@@ -430,9 +395,7 @@ export default function InvesticioniKalkulator() {
         {/* Inflacija toggle */}
         <div
           style={{
-            background: 'var(--beige-light)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '14px 16px',
+            ...calcSoftPanelStyle,
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -483,7 +446,7 @@ export default function InvesticioniKalkulator() {
                   step={0.1}
                   value={inflRate}
                   onChange={(e) => setInflRate(Math.min(50, Math.max(0, Number(e.target.value) || 0)))}
-                  style={{ ...smallInput, background: 'var(--white)' }}
+                  style={{ ...calcCompactInputStyle, background: 'var(--white)' }}
                 />
                 <span style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
                   %
@@ -499,9 +462,7 @@ export default function InvesticioniKalkulator() {
         <div
           className="inv-results-panel"
           style={{
-            background: 'var(--white)',
-            borderRadius: 'var(--radius)',
-            boxShadow: 'var(--shadow-sm)',
+            ...calcHeroPanelStyle,
             padding: '28px',
           }}
         >

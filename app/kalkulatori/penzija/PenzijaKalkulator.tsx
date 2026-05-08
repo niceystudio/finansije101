@@ -3,6 +3,15 @@
 import { useState, useMemo } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
+  CalculatorStatCard,
+  calcFieldWrapStyle,
+  calcHeroPanelStyle,
+  calcInputStyle,
+  calcMicroLabelStyle,
+  getRangeStyle,
+} from '@/components/calculators/CalculatorPrimitives'
+import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
@@ -33,31 +42,9 @@ function fmtShort(n: number): string {
   return Math.round(n) + ' RSD'
 }
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase' as const,
-  color: 'var(--text-muted)',
-  display: 'block',
-  marginBottom: '6px',
-}
-
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '11px 14px',
-  border: '1.5px solid rgba(37,39,40,0.15)',
-  borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)',
-  fontSize: '15px',
-  color: 'var(--text-primary)',
-  fontFamily: 'inherit',
-  outline: 'none',
-  boxSizing: 'border-box' as const,
-  transition: 'border-color 0.2s, box-shadow 0.2s',
-}
-
-const fieldWrap: React.CSSProperties = { marginBottom: '20px' }
+const microLabel = calcMicroLabelStyle
+const inputStyle: React.CSSProperties = { ...calcInputStyle, boxSizing: 'border-box' as const }
+const fieldWrap: React.CSSProperties = calcFieldWrapStyle
 
 const STEPS = ['Ti danas', 'Tvoja karijera', 'Projekcija', 'Rezultati']
 
@@ -108,7 +95,8 @@ function SliderInput({
       <input
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        style={{ width: '100%', accentColor: 'var(--blue-primary)', marginBottom: '6px' }}
+        className="range-slider"
+        style={{ ...getRangeStyle(value, min, max), width: '100%', marginBottom: '6px' }}
       />
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)' }}>
         <span>{min}{suffix}</span>
@@ -125,10 +113,7 @@ function StatKartica({
   label: string; value: string; color: string; bg?: string
 }) {
   return (
-    <div style={{ background: bg ?? 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '16px' }}>
-      <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '8px' }}>{label}</p>
-      <p style={{ fontSize: '20px', fontWeight: 600, color, lineHeight: 1.2 }}>{value}</p>
-    </div>
+    <CalculatorStatCard label={label} value={value} color={color} background={bg} valueSize="20px" />
   )
 }
 
@@ -223,56 +208,15 @@ export default function PenzijaKalkulator() {
     ],
   }
 
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    animation: { duration: 400, easing: 'easeOutQuart' as const },
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: {
-          font: { family: 'DM Sans, sans-serif', size: 12 },
-          color: 'rgba(37,39,40,0.6)',
-          boxWidth: 24,
-          padding: 16,
-        },
-      },
-      tooltip: {
-        backgroundColor: '#252728',
-        titleColor: '#E8DCCF',
-        bodyColor: 'rgba(255,255,255,0.85)',
-        padding: 12,
-        cornerRadius: 8,
-        callbacks: {
-          label: (ctx: any) => ` ${ctx.dataset.label}: ${Math.round(ctx.raw).toLocaleString('sr-RS')} RSD`,
-        },
-      },
+  const chartOptions = createCartesianChartOptions({
+    yMaxTicks: 5,
+    yTickCallback: (v) => fmtShort(Number(v)),
+    tooltipCallbacks: {
+      label: (ctx: any) => ` ${ctx.dataset.label}: ${Math.round(ctx.raw).toLocaleString('sr-RS')} RSD`,
     },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { color: 'rgba(37,39,40,0.45)', font: { size: 11, family: 'DM Sans, sans-serif' } },
-      },
-      y: {
-        grid: { color: 'rgba(37,39,40,0.06)' },
-        border: { display: false },
-        ticks: {
-          maxTicksLimit: 5,
-          color: 'rgba(37,39,40,0.45)',
-          font: { size: 11, family: 'DM Sans, sans-serif' },
-          callback: (v: any) => fmtShort(v),
-        },
-      },
-    },
-  }
+  })
 
-  const panelBase: React.CSSProperties = {
-    background: 'var(--white)',
-    borderRadius: 'var(--radius)',
-    boxShadow: 'var(--shadow-sm)',
-    padding: '32px',
-  }
+  const panelBase: React.CSSProperties = { ...calcHeroPanelStyle, padding: '32px' }
 
   const btnPrimary: React.CSSProperties = {
     padding: '12px 28px',

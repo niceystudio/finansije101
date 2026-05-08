@@ -3,6 +3,14 @@
 import { useState, useMemo } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
+  calcFieldWrapStyle,
+  calcHeroPanelStyle,
+  calcInputStyle,
+  calcMicroLabelStyle,
+  getRangeStyle,
+} from '@/components/calculators/CalculatorPrimitives'
+import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
@@ -37,21 +45,9 @@ function stripFmt(s: string): string {
 
 // ── Styles ────────────────────────────────────────────────────────────────────
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em',
-  textTransform: 'uppercase' as const, color: 'var(--text-muted)',
-  display: 'block', marginBottom: '6px',
-}
-
-const inputBase: React.CSSProperties = {
-  width: '100%', padding: '11px 14px',
-  border: '1.5px solid rgba(37,39,40,0.15)', borderRadius: 'var(--radius-sm)',
-  background: 'var(--bg-light)', fontSize: '15px', color: 'var(--text-primary)',
-  fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' as const,
-  transition: 'border-color 0.2s',
-}
-
-const fieldWrap: React.CSSProperties = { marginBottom: '18px' }
+const microLabel = calcMicroLabelStyle
+const inputBase: React.CSSProperties = { ...calcInputStyle, boxSizing: 'border-box' as const }
+const fieldWrap: React.CSSProperties = calcFieldWrapStyle
 
 const sectionLabel: React.CSSProperties = {
   fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em',
@@ -87,7 +83,8 @@ function SliderInput({
       </div>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        style={{ width: '100%', accentColor: 'var(--blue-primary)', marginBottom: '4px' }}
+        className="range-slider"
+        style={{ ...getRangeStyle(value, min, max), width: '100%', marginBottom: '4px' }}
       />
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)' }}>
         <span>{min}{suffix}</span><span>{max}{suffix}</span>
@@ -270,41 +267,15 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     ],
   }
 
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    animation: { duration: 400, easing: 'easeOutQuart' as const },
-    interaction: { mode: 'index' as const, intersect: false },
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: { font: { family: 'DM Sans, sans-serif', size: 12 }, color: 'rgba(37,39,40,0.6)', boxWidth: 20, padding: 16 },
-      },
-      tooltip: {
-        backgroundColor: '#252728',
-        titleColor: '#E8DCCF',
-        bodyColor: 'rgba(255,255,255,0.85)',
-        padding: 12,
-        cornerRadius: 8,
-        callbacks: {
-          title: (items: any[]) => `Godina ${items[0]?.label}`,
-          label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtEur(ctx.raw)}`,
-        },
-      },
+  const chartOptions = createCartesianChartOptions({
+    interactionMode: 'index',
+    xMaxTicks: 10,
+    yTickCallback: (v) => fmtShort(Number(v)),
+    tooltipCallbacks: {
+      title: (items: any[]) => `Godina ${items[0]?.label}`,
+      label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtEur(ctx.raw)}`,
     },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { maxTicksLimit: 10, color: 'rgba(37,39,40,0.45)', font: { size: 11, family: 'DM Sans, sans-serif' } },
-      },
-      y: {
-        grid: { color: 'rgba(37,39,40,0.06)' },
-        border: { display: false },
-        ticks: { maxTicksLimit: 5, color: 'rgba(37,39,40,0.45)', font: { size: 11, family: 'DM Sans, sans-serif' }, callback: (v: any) => fmtShort(v) },
-      },
-    },
-  }
+  })
 
   const btnTermStyle = (active: boolean): React.CSSProperties => ({
     padding: '8px 12px',
@@ -330,7 +301,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     <div className="kalkulator-full-grid">
 
       {/* ── Levi panel ── */}
-      <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '24px' }}>
+      <div style={{ ...calcHeroPanelStyle, padding: '24px' }}>
 
         {/* Iznajmljivanje */}
         <span style={sectionLabel}>Iznajmljivanje</span>
@@ -467,7 +438,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         </div>
 
         {/* Horizont tabovi */}
-        <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+        <div style={{ ...calcHeroPanelStyle, overflow: 'hidden', padding: 0 }}>
           <div style={{ padding: '8px', background: 'var(--bg-light)', display: 'flex', gap: '4px', borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
             {([10, 20, 30] as const).map((h) => (
               <button key={h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
@@ -502,7 +473,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         </div>
 
         {/* Chart */}
-        <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '24px' }}>
+        <div style={{ ...calcHeroPanelStyle, padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
             <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
               Neto imovina kroz vreme
@@ -525,7 +496,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         </div>
 
         {/* Breakdown tabela */}
-        <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
+        <div style={{ ...calcHeroPanelStyle, overflow: 'hidden', padding: 0 }}>
           <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', padding: '14px 20px', borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
             Breakdown za {horizon} godina
           </p>

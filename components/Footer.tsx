@@ -21,7 +21,7 @@ const osajtLinks = [
 
 const columnHeaderStyle: React.CSSProperties = {
   fontSize: '12px',
-  fontWeight: 600,
+  fontWeight: 700,
   letterSpacing: '0.08em',
   textTransform: 'uppercase',
   color: 'rgba(255,255,255,0.4)',
@@ -73,15 +73,15 @@ export default function Footer() {
               <span
                 style={{
                   fontFamily: "'DM Serif Display', serif",
-                  fontSize: '22px',
+                  fontSize: '24px',
                   fontWeight: 400,
                   color: '#ffffff',
-                  letterSpacing: '-0.01em',
+                  letterSpacing: '-0.02em',
                   display: 'block',
                   marginBottom: '12px',
                 }}
               >
-                Finansije<span style={{ color: 'var(--blue-primary)' }}>101</span>
+                Finansije<span style={{ color: 'var(--brand-gold)' }}>101</span>
               </span>
             </Link>
             <p

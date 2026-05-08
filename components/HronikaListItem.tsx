@@ -15,24 +15,37 @@ export function HronikaListItem({ tag, naslov, datum, href, hasBorder }: Props) 
   return (
     <Link
       href={href}
+      className="feed-item"
       style={{
         display: 'block',
-        padding: '18px 24px',
+        padding: '20px 24px',
         textDecoration: 'none',
-        borderBottom: hasBorder ? '1px solid rgba(37,39,40,0.07)' : 'none',
-        transition: 'background 0.2s',
+        borderBottom: hasBorder ? '1px solid var(--border-subtle)' : 'none',
+        transition: 'background var(--transition-base)',
       }}
-      onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(37,39,40,0.02)')}
+      onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(184,150,98,0.05)')}
       onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '18px' }}>
         <div>
           <Tag tema={tag} />
-          <p style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', marginTop: '8px', lineHeight: 1.4 }}>
+          <p
+            style={{
+              fontSize: '15px',
+              fontWeight: 600,
+              color: 'var(--text-primary)',
+              marginTop: '10px',
+              lineHeight: 1.45,
+              marginBottom: 0,
+            }}
+          >
             {naslov}
           </p>
         </div>
-        <span style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap', marginTop: '2px' }}>
+        <span
+          className="micro-label"
+          style={{ whiteSpace: 'nowrap', marginTop: '2px', flexShrink: 0 }}
+        >
           {datum}
         </span>
       </div>

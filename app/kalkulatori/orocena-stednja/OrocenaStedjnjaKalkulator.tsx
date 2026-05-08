@@ -2,6 +2,12 @@
 
 import { useState, useMemo } from 'react'
 import ponudeData from '@/data/banke-ponude.json'
+import {
+  CalculatorCallout,
+  calcHeroPanelStyle,
+  calcMicroLabelStyle,
+  getRangeStyle,
+} from '@/components/calculators/CalculatorPrimitives'
 
 type Valuta = 'EUR' | 'RSD'
 
@@ -47,20 +53,10 @@ function periodLabel(p: number): string {
   return map[p] ?? `${p} mes.`
 }
 
-const microLabel: React.CSSProperties = {
-  fontSize: '12px',
-  fontWeight: 600,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
-  color: 'var(--text-muted)',
-  display: 'block',
-  marginBottom: '8px',
-}
+const microLabel = calcMicroLabelStyle
 
 const panelBase: React.CSSProperties = {
-  background: 'var(--white)',
-  borderRadius: 'var(--radius)',
-  boxShadow: 'var(--shadow-sm)',
+  ...calcHeroPanelStyle,
 }
 
 export default function OrocenaStedjnjaKalkulator() {
@@ -120,33 +116,13 @@ export default function OrocenaStedjnjaKalkulator() {
         {/* Valuta toggle */}
         <div style={{ marginBottom: '28px' }}>
           <span style={microLabel}>Valuta</span>
-          <div
-            style={{
-              display: 'flex',
-              background: 'var(--bg-light)',
-              borderRadius: 'var(--radius-sm)',
-              padding: '3px',
-              gap: '3px',
-            }}
-          >
+          <div className="calc-segmented">
             {(['EUR', 'RSD'] as Valuta[]).map((v) => (
               <button
                 key={v}
                 onClick={() => handleValutaChange(v)}
-                style={{
-                  flex: 1,
-                  padding: '9px 0',
-                  borderRadius: '6px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  fontFamily: 'inherit',
-                  background: valuta === v ? 'var(--white)' : 'transparent',
-                  color: valuta === v ? 'var(--text-primary)' : 'var(--text-muted)',
-                  boxShadow: valuta === v ? 'var(--shadow-sm)' : 'none',
-                  transition: 'all 0.2s',
-                }}
+                aria-pressed={valuta === v}
+                className={valuta === v ? 'is-active' : undefined}
               >
                 {v}
               </button>
@@ -169,7 +145,8 @@ export default function OrocenaStedjnjaKalkulator() {
             step={cfg.step}
             value={iznos}
             onChange={(e) => setIznos(Number(e.target.value))}
-            style={{ width: '100%', accentColor: 'var(--blue-primary)', marginBottom: '10px' }}
+            className="range-slider"
+            style={{ ...getRangeStyle(iznos, cfg.min, cfg.max), width: '100%', marginBottom: '10px' }}
           />
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)', marginBottom: '12px' }}>
             <span>{valuta === 'EUR' ? `€${fmtBroj(cfg.min)}` : `${fmtBroj(cfg.min)} RSD`}</span>
@@ -215,25 +192,15 @@ export default function OrocenaStedjnjaKalkulator() {
         {/* Period */}
         <div>
           <span style={microLabel}>Period oročenja</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="calc-chip-group">
             {aktivniPeriodi.map((p) => {
               const aktivan = period === p
               return (
                 <button
                   key={p}
                   onClick={() => setPeriod(p)}
-                  style={{
-                    padding: '9px 18px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: `1.5px solid ${aktivan ? 'var(--blue-primary)' : 'rgba(37,39,40,0.15)'}`,
-                    background: aktivan ? 'rgba(108,158,171,0.08)' : 'var(--white)',
-                    color: aktivan ? 'var(--blue-dark)' : 'var(--text-primary)',
-                    fontSize: '14px',
-                    fontWeight: aktivan ? 600 : 400,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    transition: 'all 0.2s',
-                  }}
+                  aria-pressed={aktivan}
+                  className={`calc-chip-btn${aktivan ? ' is-active' : ''}`}
                 >
                   {periodLabel(p)}
                 </button>
@@ -296,9 +263,9 @@ export default function OrocenaStedjnjaKalkulator() {
             ))}
           </div>
         ) : (
-          <div style={{ ...panelBase, padding: '32px', textAlign: 'center', color: 'var(--text-muted)', marginBottom: '20px' }}>
+          <CalculatorCallout style={{ ...panelBase, padding: '32px', textAlign: 'center', color: 'var(--text-muted)', marginBottom: '20px' }}>
             Nema ponuda za izabranu valutu i period.
-          </div>
+          </CalculatorCallout>
         )}
 
         {/* Kompletna tabela */}

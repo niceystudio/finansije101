@@ -21,12 +21,9 @@ export function BlogCard({ post, href }: Props) {
   return (
     <Link
       href={href}
-      className="card-hover blog-card"
+      className="card card-interactive blog-card"
       style={{
         display: 'block',
-        background: 'var(--white)',
-        borderRadius: 'var(--radius)',
-        boxShadow: 'var(--shadow-sm)',
         overflow: 'hidden',
         textDecoration: 'none',
       }}
@@ -44,23 +41,23 @@ export function BlogCard({ post, href }: Props) {
           style={{
             width: '100%',
             paddingBottom: '56.25%',
-            background: 'rgba(37,39,40,0.03)',
+            background: 'var(--surface-inset)',
           }}
         />
       )}
 
-      <div style={{ padding: '20px' }}>
+      <div style={{ padding: '22px' }}>
         <div style={{ marginBottom: '10px' }}>
           <Tag tema={post.tag} />
         </div>
         <h3
           style={{
             fontFamily: "'DM Serif Display', serif",
-            fontSize: '18px',
+            fontSize: '20px',
             fontWeight: 400,
             color: 'var(--text-primary)',
-            lineHeight: 1.35,
-            marginBottom: '8px',
+            lineHeight: 1.3,
+            marginBottom: '10px',
           }}
         >
           {post.title}
@@ -68,10 +65,10 @@ export function BlogCard({ post, href }: Props) {
         {post.opis && (
           <p
             style={{
-              fontSize: '14px',
+              fontSize: '15px',
               color: 'var(--text-secondary)',
-              lineHeight: 1.6,
-              marginBottom: '16px',
+              lineHeight: 1.7,
+              marginBottom: '18px',
               display: '-webkit-box',
               WebkitLineClamp: 3,
               WebkitBoxOrient: 'vertical',
