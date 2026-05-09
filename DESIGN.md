@@ -1,676 +1,549 @@
-# Finansije101 — Design System
+# Finansije101 - Design System
 
-> Referentni dokument za vizuelni identitet i UI standarde sajta. Sve buduće stranice, komponente i kalkulatori grade se na osnovu ovih pravila. Izvor istine je `investicioni-kalkulator.html`.
+> Referentni dokument za stvarno implementirano vizuelno stanje sajta. Ovo je radni opis onoga sto je trenutno u kodu, ne istorijski plan.
 
 ---
 
-## 1. Tipografija
+## 1. Status
+
+Trenutno stanje u repou odgovara rollout-u kroz tri sloja:
+
+- `Faza 1`: globalni editorial token sistem, baza tipografije, card/button/input/prose stilovi, navbar/footer/blog shell
+- `Faza 2`: shared kalkulator i data UI sloj za svih 6 glavnih kalkulatora
+- `Faza 3`: homepage i hronika reusable editorial patterns
+
+Primarni izvor istine za globalni vizuelni sistem je:
+
+- [app/globals.css](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/app/globals.css:1)
+
+Primarni izvor istine za reusable editorial komponente je:
+
+- [components/EditorialSectionHeader.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialSectionHeader.tsx:1)
+- [components/EditorialFeaturedCard.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialMetricBlock.tsx:1)
+- [components/EditorialTopicCard.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialTopicCard.tsx:1)
+- [components/EditorialMetaRow.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialMetaRow.tsx:1)
+- [components/EditorialDisclaimer.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialDisclaimer.tsx:1)
+- [components/EditorialPanelLink.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/EditorialPanelLink.tsx:1)
+
+Primarni izvor istine za shared kalkulator UI je:
+
+- [components/calculators/CalculatorPrimitives.tsx](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/calculators/CalculatorPrimitives.tsx:1)
+- [components/calculators/chartTheme.ts](/abs/path/c:/Users/Nicey/Documents/Finansije101%20Vault/finansije101/components/calculators/chartTheme.ts:1)
+
+---
+
+## 2. Vizuelni pravac
+
+Sajt vise nije zasnovan na starom hladnom plavo-sivom sistemu kao primarnom vizuelnom identitetu. Trenutni pravac je:
+
+- topao editorial izgled
+- ivory/paper povrsine
+- charcoal tekst
+- muted gold akcenti
+- deep navy za CTA i interaktivne akcije
+- serif + sans kombinacija sa jasnom hijerarhijom
+
+Kljucevi dizajna:
+
+- sadrzaj treba da deluje mirno, premium i urednicki
+- utility i kalkulator povrsine treba da deluju precizno, ali ne tehnokratski
+- blog, hronika i kalkulatori moraju delovati kao isti proizvod
+
+---
+
+## 3. Tipografija
 
 ### Fontovi
 
-| Uloga | Font | Google Fonts import |
+| Uloga | Token | Font |
 |---|---|---|
-| Display / naslovi | DM Serif Display | `DM+Serif+Display:ital@0;1` |
-| Body / UI | DM Sans | `DM+Sans:wght@300;400;500;600` |
+| Display / naslovi | `--font-display` | DM Serif Display |
+| Body / UI | `--font-body` | DM Sans |
+| Mono | `--font-mono` | sistemski mono stack |
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-```
+Fontovi su povezani kroz `app/layout.tsx`, a ne kroz stari direktni HTML import obrazac.
 
-### Kada koristiti koji font
+### Implementirana skala
 
-**DM Serif Display** ide na:
-- H1 naslovi stranica i sekcija
-- Ključne brojke (konačni bilans, metrik kartice na homepageu)
-- Pull quotes i istaknuti citati
-- Hero tagline tekst
-
-**DM Sans** ide na:
-- Sve ostalo: labele, body tekst, navigacija, dugmad, inputi, tabele, tooltipovi, breadcrumbi, footer
-
-### Skala veličina
-
-| Upotreba | Veličina | Težina | Font |
-|---|---|---|---|
-| H1 stranice | `clamp(28px, 4vw, 40px)` | 400 | DM Serif Display |
-| H2 sekcije | `26px` | 400 | DM Serif Display |
-| H3 podsekcije | `20px` | 400 | DM Serif Display |
-| Konačni bilans (hero broj) | `clamp(32px, 5vw, 48px)` | 400 | DM Serif Display |
-| Stat kartica vrednost | `20px` | 600 | DM Sans |
-| Body tekst | `15–16px` | 400 | DM Sans |
-| Label (UI) | `13px` | 500 | DM Sans |
-| Micro label (uppercase) | `12–13px` | 600 | DM Sans |
-| Helper / note tekst | `12px` | 400 | DM Sans |
-| Tooltip tekst | `12px` | 400/600 | DM Sans |
-
-### Micro label standard
-
-Svi uppercase labeli (nazivi sekcija, panel headeri, oznake kategorija) prate isti obrazac:
-
-```css
-font-size: 12–13px;
-font-weight: 600;
-letter-spacing: 0.08em;
-text-transform: uppercase;
-color: var(--text-muted);
-```
-
----
-
-## 2. Paleta boja
-
-### Primarne boje
-
-```css
-:root {
-  --grey-dark:    #252728;   /* Primarni tekst, najvažniji brojevi */
-  --blue-primary: #6C9EAB;   /* Brand akcenat, focus stanje, hover border */
-  --blue-dark:    #4A7A89;   /* Linkovi, sekundarne plave vrednosti */
-  --beige:        #D6C3AA;   /* Hover stanje na beige površinama, grafikon: uplate */
-  --beige-light:  #E8DCCF;   /* Toggle pozadina, highlight blokovi */
-  --bg-light:     #F3F3F3;   /* Pozadina stranice, input pozadina */
-  --white:        #FFFFFF;   /* Kartice, paneli, header */
-}
-```
-
-### Semantičke boje
-
-```css
-:root {
-  --green:        #3A7D5C;   /* Pozitivno: prinos, zarada, rast */
-  --green-light:  #EBF5EF;   /* Pozadina za zelene stat kartice */
-  --orange:       #C0622A;   /* Upozorenje: rizik, inflacija, bitcoin */
-  --orange-light: #FDF0E8;   /* Pozadina za narandžaste elemente */
-  --red:          #B03A2E;   /* Greška, gubitak, negativan prinos */
-}
-```
-
-### Tekstualne boje
-
-```css
-:root {
-  --text-primary:   #252728;              /* Naslovi, važan sadržaj */
-  --text-secondary: rgba(37,39,40,0.7);  /* Body tekst, opisi */
-  --text-muted:     rgba(37,39,40,0.6);  /* Labele, helper tekst, placeholderi */
-}
-```
-
-### Pravila upotrebe boja
-
-| Kontekst | Boja |
+| Uloga | Token / vrednost |
 |---|---|
-| Najvažnija cifra na stranici (konačni bilans, hero metrika) | `--grey-dark` |
-| Zarada od prinosa, pozitivne vrednosti | `--green` |
-| Realni prinos, inflacija, rizik, bitcoin | `--orange` |
-| Gubitak, negativan prinos | `--red` |
-| Uplate / contributions u grafikonu | `--beige` |
-| Prinos / gains u grafikonu | `--blue-primary` |
-| Linkovi u tekstu i breadcrumbu | `--blue-dark` |
-| Toggle i interaktivni UI elementi | `--beige-light` pozadina, `--blue-primary` aktivan |
-| Hover border na kartici | `--blue-primary` |
-
----
-
-## 3. Senke
-
-```css
---shadow-sm: 0 1px 3px rgba(37,39,40,0.08);   /* Kartice, paneli (default) */
---shadow-md: 0 4px 16px rgba(37,39,40,0.10);  /* Elevated elementi */
---shadow-lg: 0 8px 32px rgba(37,39,40,0.12);  /* Tooltipovi, modali */
-```
-
-Kartice i paneli koriste `--shadow-sm` kao default. `--shadow-md` se koristi za elemente koji "lebde" iznad sadržaja. `--shadow-lg` isključivo za tooltip i overlay elemente.
-
----
-
-## 4. Border radius
-
-```css
---radius:    12px;   /* Kartice, paneli, modali */
---radius-sm:  8px;   /* Inputi, dugmad, preset kartice, stat kartice, tooltipovi */
-```
-
-Divider linije nemaju radius. Inline highlight blokovi (`seo-highlight`) koriste `--radius-sm` samo na desnoj strani (`border-radius: 0 8px 8px 0`).
-
----
-
-## 5. Spacing sistem
-
-Spacing se bazira na 8px rešetki.
-
-| Token | Vrednost | Upotreba |
-|---|---|---|
-| `4px` | 0.5× | Micro razmaci (između ikonice i teksta) |
-| `8px` | 1× | Gap između preset kartica, gap u legendama |
-| `12px` | 1.5× | Padding u tooltip-u, gap u stat karticama |
-| `16px` | 2× | Padding u info blokovima, gap u kartice redu |
-| `20px` | 2.5× | Padding u panelima, razmak između polja |
-| `24px` | 3× | Glavni padding panela, gap u gridu |
-| `32px` | 4× | Padding vrha main sekcije |
-| `40px` | 5× | Header padding vrh |
-| `48px` | 6× | Razmak između SEO sekcija |
-| `64px` | 8× | Bottom padding main wrap-a |
-
-Maksimalna širina sadržaja: **1100px**, centrirano sa `margin: 0 auto`.
-
----
-
-## 6. Komponente
-
-### 6.1 Panel / Kartica
-
-Osnovna površina za grupisanje sadržaja.
-
-```css
-background: var(--white);
-border-radius: var(--radius);       /* 12px */
-box-shadow: var(--shadow-sm);
-overflow: hidden;
-```
-
-Unutrašnji padding: `24px` sa svih strana.
-
----
-
-### 6.2 Input polje
-
-```css
-/* Osnovno stanje */
-padding: 11px 14px;
-border: 1.5px solid rgba(37,39,40,0.15);
-border-radius: var(--radius-sm);   /* 8px */
-background: var(--bg-light);
-font-family: 'DM Sans', sans-serif;
-font-size: 15px;
-color: var(--text-primary);
-transition: border-color 0.2s, box-shadow 0.2s;
-
-/* Focus stanje */
-border-color: var(--blue-primary);
-box-shadow: 0 0 0 3px rgba(108,158,171,0.15);
-background: var(--white);
-outline: none;
-```
-
-Prefix (€) i suffix (%, god.) su apsolutno pozicionirani unutar `.input-wrap`, `font-size: 14px`, `color: var(--text-muted)`.
-
-Label iznad polja: `font-size: 13px`, `font-weight: 500`, `color: var(--text-secondary)`, `margin-bottom: 7px`.
-
-Helper tekst ispod polja: `font-size: 12px`, `color: var(--text-muted)`, `margin-top: 8px`, `line-height: 1.5`.
-
----
-
-### 6.3 Dugme (primary)
-
-```css
-/* Stil koji se primenjuje na primarne CTA dugmadi */
-background: var(--blue-primary);
-color: var(--white);
-border: none;
-border-radius: var(--radius-sm);
-padding: 12px 24px;
-font-family: 'DM Sans', sans-serif;
-font-size: 14px;
-font-weight: 600;
-cursor: pointer;
-transition: background 0.2s, transform 0.15s;
-
-/* Hover */
-background: var(--blue-dark);
-transform: translateY(-1px);
-```
-
----
-
-### 6.4 Preset / Reference kartica
-
-Kartica koja se može kliknuti da postavi vrednost u input. Koristi se u kalkulatorima za referentne scenarije.
-
-```css
-/* Default */
-border: 1.5px solid rgba(37,39,40,0.12);
-border-radius: var(--radius-sm);
-padding: 11px 14px;
-background: var(--white);
-display: flex;
-justify-content: space-between;
-align-items: center;
-cursor: pointer;
-transition: border-color 0.2s, background 0.2s, transform 0.15s;
-
-/* Hover */
-border-color: var(--blue-primary);
-background: rgba(108,158,171,0.05);
-transform: translateX(2px);
-
-/* Aktivan (selektovan) */
-border-color: var(--blue-primary);
-background: rgba(108,158,171,0.08);
-```
-
-Naziv: `13px / 500 / --text-primary`. Meta opis: `11px / --text-muted`. Vrednost desno: `16px / 600 / --grey-dark`. Za rizične vrednosti (bitcoin): vrednost u `--orange`.
-
----
-
-### 6.5 Stat kartica
-
-Mala kartica koja prikazuje jednu ključnu vrednost uz label.
-
-```css
-background: var(--bg-light);
-border-radius: var(--radius-sm);
-padding: 16px;
-```
-
-Label: `11px / 600 / uppercase / letter-spacing: 0.06em / --text-muted`.
-Vrednost: `20px / 600 / DM Sans`.
-
-Varijante boje vrednosti po kontekstu:
-- Neutralna: `--text-primary`
-- Pozitivna (prinos): `--green`
-- Upozorenje (inflacija, rizik): `--orange`
-- Info (uplate): `--blue-dark`
-
----
-
-### 6.6 Toggle switch
-
-Koristi se za binarne opcije (npr. uključi/isključi inflaciju).
-
-```css
-/* Track */
-width: 44px; height: 24px;
-border-radius: 24px;
-background: rgba(37,39,40,0.2);   /* isključen */
-background: var(--blue-primary);  /* uključen */
-transition: background 0.25s;
-
-/* Thumb */
-width: 18px; height: 18px;
-border-radius: 50%;
-background: white;
-box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-transition: transform 0.25s;
-transform: translateX(20px);  /* uključen */
-```
-
-Toggle red ima pozadinu `--beige-light`, hover prelazi na `--beige`. Padding: `14px 16px`. Border radius: `--radius-sm`.
-
----
-
-### 6.7 Divider
-
-```css
-height: 1px;
-background: rgba(37,39,40,0.08);
-margin: 20px 0;
-```
-
----
-
-### 6.8 Breadcrumb
-
-```css
-background: var(--white);
-border-bottom: 1px solid rgba(37,39,40,0.08);
-padding: 12px 24px;
-font-size: 13px;
-color: var(--text-muted);
-```
-
-Linkovi: `--blue-dark`, bez dekoracije. Separator `›` sa marginom `0 6px`.
-
----
-
-### 6.9 Blog kartica
-
-Kartica za prikaz blog teksta u listingu i hub stranicama.
-
-```css
-background: var(--white);
-border-radius: var(--radius);
-box-shadow: var(--shadow-sm);
-overflow: hidden;
-transition: box-shadow 0.2s, transform 0.2s;
-
-/* Hover */
-box-shadow: var(--shadow-md);
-transform: translateY(-2px);
-```
-
-Struktura: slika (gore, 16:9) → tag badge → naslov (DM Serif Display, 18px) → kratki opis (DM Sans, 14px, --text-secondary) → meta (datum, vreme čitanja, 12px, --text-muted).
-
----
-
-### 6.10 Tag / Badge
-
-Oznaka kategorije teksta ili teme.
-
-```css
-display: inline-block;
-padding: 3px 10px;
-border-radius: 4px;
-font-size: 11px;
-font-weight: 600;
-letter-spacing: 0.05em;
-text-transform: uppercase;
-```
-
-Varijante po temi:
-- Investiranje: `background: rgba(108,158,171,0.15)`, `color: var(--blue-dark)`
-- Inflacija: `background: var(--orange-light)`, `color: var(--orange)`
-- Nekretnine: `background: var(--beige-light)`, `color: #7A5C3A`
-- Penzija: `background: var(--green-light)`, `color: var(--green)`
-
----
-
-### 6.11 Highlight blok (info box)
-
-Istaknuti blok unutar SEO sadržaja, za ključne napomene.
-
-```css
-background: var(--beige-light);
-border-left: 3px solid var(--beige);
-padding: 16px 20px;
-border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-font-size: 14px;
-color: var(--text-secondary);
-line-height: 1.7;
-margin: 20px 0;
-```
-
----
-
-### 6.12 Formula / code blok
-
-Za prikaz formula i tehničkih objašnjenja u SEO sekcijama.
-
-```css
-background: var(--grey-dark);
-color: var(--beige-light);
-padding: 16px 20px;
-border-radius: var(--radius-sm);
-font-family: 'Courier New', monospace;
-font-size: 13px;
-line-height: 1.8;
-overflow-x: auto;
-margin: 16px 0;
-```
-
----
-
-### 6.13 FAQ Accordion
-
-```css
-/* Item */
-border-bottom: 1px solid rgba(37,39,40,0.10);
-padding: 18px 0;
-
-/* Pitanje */
-font-size: 15px;
-font-weight: 500;
-color: var(--text-primary);
-cursor: pointer;
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
-gap: 12px;
-
-/* Ikonica + / × */
-font-size: 18px;
-color: var(--blue-primary);
-transition: transform 0.25s;
-/* Otvoreno stanje: transform: rotate(45deg) */
-
-/* Odgovor */
-font-size: 14px;
-color: var(--text-secondary);
-line-height: 1.7;
-max-height: 0; overflow: hidden;
-transition: max-height 0.3s ease;
-/* Otvoreno: max-height: 400px; padding-top: 10px */
-```
-
----
-
-### 6.14 Tooltip
-
-Za grafikon i interaktivne elemente.
-
-```css
-background: var(--grey-dark);
-color: white;
-padding: 12px 16px;
-border-radius: var(--radius-sm);
-font-size: 12px;
-min-width: 180px;
-box-shadow: var(--shadow-lg);
-pointer-events: none;
-```
-
-Naslov (godina): `13px / 600 / color: var(--beige-light)`. Labele: `rgba(255,255,255,0.65)`. Vrednosti: `600`. Pozitivne vrednosti: `#7EC8A0`. Narandžaste vrednosti: `#F0A876`.
-
----
-
-### 6.15 Komparativna tabela (ponude banaka)
-
-```css
-/* Tabela */
-width: 100%;
-border-collapse: collapse;
-font-size: 14px;
-
-/* Header red */
-background: var(--bg-light);
-font-size: 11px;
-font-weight: 600;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-color: var(--text-muted);
-padding: 10px 16px;
-text-align: left;
-
-/* Data red */
-border-bottom: 1px solid rgba(37,39,40,0.07);
-padding: 14px 16px;
-color: var(--text-primary);
-
-/* Hover red */
-background: rgba(108,158,171,0.04);
-
-/* Istaknuta vrednost (najveća kamatna stopa) */
-font-weight: 600;
-color: var(--green);
-```
-
----
-
-## 7. Grafikon (Chart.js)
-
-### Stacked bar grafikon (investicioni kalkulator)
-
-```js
-// Uplate segment
-backgroundColor: 'rgba(214,195,170,0.85)'   // --beige sa opacity
-
-// Prinos segment
-backgroundColor: 'rgba(108,158,171,0.85)'   // --blue-primary sa opacity
-
-// Bar border radius
-borderRadius: { topLeft: 3, topRight: 3 }
-```
-
-### Linija realnog prinosa (inflacija)
-
-```js
-borderColor: '#C0622A'        // --orange
-borderWidth: 2
-borderDash: [5, 3]            // isprekidana linija
-pointRadius: 0
-pointHoverRadius: 4
-```
-
-### Ose
-
-```js
-// X osa
-grid: { display: false }
-border: { display: false }
-ticks: { color: 'rgba(37,39,40,0.45)', font: { family: 'DM Sans', size: 11 } }
-
-// Y osa
-grid: { color: 'rgba(37,39,40,0.06)' }
-border: { display: false }
-ticks: { color: 'rgba(37,39,40,0.45)', font: { family: 'DM Sans', size: 11 } }
-```
-
-### Animacija
-
-```js
-animation: { duration: 400, easing: 'easeOutQuart' }
-```
-
----
-
-## 8. Animacije i tranzicije
-
-### Principi
-
-Animacije su funkcionalne, ne dekorativne. Svaka animacija ima konkretnu svrhu: potvrda interakcije, otkrivanje sadržaja, focus state.
-
-### Standardne tranzicije
-
-| Tip | Vrednost |
+| H1 / page hero | `--text-3xl: clamp(34px, 5vw, 56px)` |
+| Large display | `--text-display: clamp(42px, 7vw, 72px)` |
+| H2 | `--text-2xl: 28px` |
+| H3 | `--text-xl: 22px` |
+| Large UI text | `--text-lg: 18px` |
+| Body default | `--text-md: 16px` |
+| UI compact | `--text-base: 15px` |
+| Small UI | `--text-sm: 13px` |
+| Micro label | `--text-xs: 12px` |
+
+### Line-height tokeni
+
+| Token | Vrednost |
 |---|---|
-| Boja, pozadina, border | `0.2s ease` |
-| Transform (hover pomak) | `0.15s ease` |
-| Toggle switch | `0.25s ease` |
-| FAQ accordion | `0.3s ease` |
-| Grafikon | `400ms easeOutQuart` |
-| Tooltip opacity | `0.15s ease` |
+| `--leading-tight` | `1.05` |
+| `--leading-heading` | `1.12` |
+| `--leading-ui` | `1.4` |
+| `--leading-body` | `1.65` |
+| `--leading-article` | `1.75` |
 
-### Hover pomaci
+### Pravila
 
-- Preset kartica hover: `translateX(2px)` (horizontalni pomak udesno)
-- Blog kartica hover: `translateY(-2px)` (vertikalni lift)
-- Primarno dugme hover: `translateY(-1px)`
+- `DM Serif Display` ide na glavne naslovne nivoe, hero brojke i urednicki akcentovane vrednosti.
+- `DM Sans` ide na body, navigaciju, inpute, dugmad, tabele, meta redove i kalkulator UI.
+- `micro-label` je standardizovan kroz klasu `.micro-label` i shared primitive stil.
 
-### slideDown animacija (reveal)
+### Micro-label standard
 
-Koristi se kada se element prikazuje po korisničkoj akciji (npr. polje za stopu inflacije).
+Implementirano stanje:
 
 ```css
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
+.micro-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
-animation: slideDown 0.2s ease;
+```
+
+Napomena:
+
+- raniji dokument je pominjao `600`
+- trenutno implementirano stanje koristi `700`
+
+---
+
+## 4. Token sistem
+
+### Brand tokeni
+
+```css
+--brand-ivory: #f6f0e8;
+--brand-paper: #fbf8f3;
+--brand-charcoal: #232323;
+--brand-gold: #b89662;
+--brand-gold-dark: #8f7048;
+--brand-navy: #26384d;
+--brand-navy-hover: #1d2c3d;
+```
+
+### Surface tokeni
+
+```css
+--surface-page: #f6f0e8;
+--surface-paper: #fbf8f3;
+--surface-card: #ffffff;
+--surface-soft: #eee2d2;
+--surface-muted: #e7d8c3;
+--surface-inset: #f2e9dd;
+```
+
+### Text tokeni
+
+```css
+--text-primary: #232323;
+--text-secondary: rgba(35, 35, 35, 0.72);
+--text-muted: rgba(35, 35, 35, 0.54);
+--text-inverse: #fbf8f3;
+```
+
+### Border tokeni
+
+```css
+--border-subtle: rgba(35, 35, 35, 0.08);
+--border-medium: rgba(35, 35, 35, 0.14);
+--border-strong: rgba(35, 35, 35, 0.24);
+--border-gold: rgba(184, 150, 98, 0.45);
+```
+
+### Semantic tokeni
+
+```css
+--success: #4f7a5a;
+--success-soft: #e8f1e7;
+--warning: #b86b3d;
+--warning-soft: #f6e7dc;
+--danger: #a64a3c;
+--danger-soft: #f3dfdc;
+--info: #4f708a;
+--info-soft: #e4ecf0;
+```
+
+### Legacy map
+
+Postoji i kompatibilni legacy map koji jos hrane starije komponente:
+
+```css
+--grey-dark: var(--brand-charcoal);
+--blue-primary: var(--brand-navy);
+--blue-dark: var(--brand-navy-hover);
+--beige: var(--brand-gold);
+--beige-light: var(--surface-soft);
+--bg-light: var(--surface-page);
+--white: var(--surface-card);
+--green: var(--success);
+--green-light: var(--success-soft);
+--orange: var(--warning);
+--orange-light: var(--warning-soft);
+--red: var(--danger);
+```
+
+Ovo je namerno ostavljeno aktivno da bi inline stilovi i starije TSX komponente ostale kompatibilne.
+
+---
+
+## 5. Spacing, radius, shadow, motion
+
+### Spacing
+
+Sistem koristi tokene:
+
+```css
+--space-1: 4px;
+--space-2: 8px;
+--space-3: 12px;
+--space-4: 16px;
+--space-5: 20px;
+--space-6: 24px;
+--space-8: 32px;
+--space-10: 40px;
+--space-12: 48px;
+--space-16: 64px;
+--space-20: 80px;
+--space-24: 96px;
+```
+
+### Container tokeni
+
+```css
+--container-sm: 760px;
+--container-md: 960px;
+--container-lg: 1120px;
+--container-xl: 1240px;
+```
+
+### Radius tokeni
+
+```css
+--radius-xs: 4px;
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 18px;
+--radius-xl: 24px;
+--radius-pill: 999px;
+```
+
+### Shadow tokeni
+
+```css
+--shadow-xs: 0 1px 2px rgba(35, 35, 35, 0.04);
+--shadow-sm: 0 2px 8px rgba(35, 35, 35, 0.06);
+--shadow-md: 0 8px 24px rgba(35, 35, 35, 0.08);
+--shadow-lg: 0 16px 48px rgba(35, 35, 35, 0.12);
+```
+
+### Motion tokeni
+
+```css
+--transition-fast: 150ms var(--ease-standard);
+--transition-base: 220ms var(--ease-standard);
+--transition-slow: 360ms var(--ease-soft);
 ```
 
 ---
 
-## 9. Layout
+## 6. Global base layer
 
-### Kalkulator stranica
+Trenutno implementirana baza:
 
-```
-[Breadcrumb]
-[Page header: H1 + opis]
-[Main wrap: max-width 1100px]
-  [Calculator grid: 340px | 1fr]
-    [Levo: inputs panel]
-    [Desno: results panel]
-      [Summary bar]
-      [Chart panel]
-[SEO sekcija: max-width 760px]
-```
+- `html` i `body` koriste `--surface-page` i `--font-body`
+- `scroll-padding-top` je `88px`
+- focus state je standardizovan kroz `--focus-ring`
+- linkovi koriste `--brand-navy` i `--brand-navy-hover`
+- headings koriste `--font-display`
+- body copy koristi `--text-secondary`
+- selection koristi gold tint
 
-### Blog listing
+Globalne utility klase koje su aktivne:
 
-```
-[Navbar]
-[Hero: H1 + filter tabovi po temi]
-[Grid: 3 kolone desktop, 2 tablet, 1 mobile]
-[Newsletter blok]
-[Footer]
-```
-
-### Hub stranica
-
-```
-[Navbar]
-[Hero sekcija: H1 + opis + CTA]
-[Kalkulatori sekcija]
-[Blog tekstovi po kategorijama]
-[Newsletter blok]
-[Footer]
-```
-
-### Breakpointi
-
-| Breakpoint | Promena |
-|---|---|
-| `≤ 860px` | Calculator grid prelazi na 1 kolonu; stat kartice 2 kolone; grafikon 220px visina |
-| `≤ 500px` | Paddinzi se smanjuju; stat kartice 1 kolona; font-size konačnog bilansa 32px |
+- `.micro-label`
+- `.card`
+- `.card-interactive`
+- `.card-hover`
+- `.btn-primary`
+- `.btn-secondary`
+- `.btn-ghost`
+- `.btn-full`
+- `.input`
+- `.divider`
+- `.divider-medium`
+- `.divider-gold`
+- `.table-wrap`
 
 ---
 
-## 10. Ikonografija
+## 7. Editorial shell
 
-Standard: **Google Material Symbols** (Outlined varijanta).
+### Homepage i hronika reusable patterns
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+Uvedeni shared obrasci:
+
+- `EditorialSectionHeader`
+- `EditorialFeaturedCard`
+- `EditorialMetricBlock`
+- `EditorialTopicCard`
+- `EditorialPanelLink`
+- `EditorialMetaRow`
+- `EditorialDisclaimer`
+
+Primena:
+
+- homepage koristi editorial section shell i topic/blog preview ritam
+- hronika listing koristi konzistentniji feed tretman
+- hronika detail koristi disclaimer/meta pristup uskladjen sa blog article shell-om
+
+### Feed i blog utility klase
+
+Aktivne klase u CSS-u:
+
+- `.blog-grid-editorial`
+- `.feed-item`
+- `.blog-tab`
+- `.blog-tab-active`
+- `.reference-card`
+
+---
+
+## 8. Blog i article sistem
+
+### Prose sistem
+
+Article prose je standardizovan kroz `.prose` blok i pokriva:
+
+- heading hijerarhiju
+- paragraph rhythm
+- blockquote tretman
+- liste sa eksplicitnim markerima
+- slike
+- tabele
+- hover redove u tabelama
+
+Bitno:
+
+- markdown liste su sada eksplicitno stilizovane
+- prikaz listi vise ne zavisi od browser default-a
+
+### Thumbnail i hero logika
+
+Blog kartice koriste prvu sliku iz teksta kao thumbnail kada ona postoji i kada asset stvarno postoji u `Content/assets` / `public/assets`.
+
+Ako post nema sliku:
+
+- thumbnail zona ostaje prazna
+- ne generise se lazna hero slika
+
+Ovo je deo content/render pipeline-a, ali utice i na vizuelnu konzistentnost blog listinga.
+
+---
+
+## 9. Kalkulator i data UI sistem
+
+### Shared layout
+
+Aktivna grid osnova:
+
+```css
+.kalkulator-full-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
 ```
 
-Veličina ikonica u UI: `20px` (inline), `24px` (standalone akcije), `18px` (uz tekst labelu).
-Boja: `var(--text-muted)` za neutralne, `var(--blue-primary)` za interaktivne, `var(--green)` za pozitivne akcije.
+Na manjim sirinama prelazi na jednu kolonu.
 
-Izuzetak: FontAwesome 6.5.1 se koristi tamo gde Material Symbols nema WCAG-kompatibilnu varijantu (nasledjeno iz DCA kalkulatora).
+### Shared kalkulator utility klase
+
+Trenutno implementirane klase:
+
+- `.calc-stack`
+- `.calc-panel`
+- `.calc-panel-soft`
+- `.calc-stat-grid`
+- `.calc-segmented`
+- `.calc-chip-group`
+- `.calc-chip-btn`
+- `.calc-chart-shell`
+- `.calc-table-wrap`
+- `.calc-table`
+- `.range-slider`
+
+### Shared TS primitive sloj
+
+Aktivni reusable elementi iz `CalculatorPrimitives.tsx`:
+
+- `calcMicroLabelStyle`
+- `calcInputStyle`
+- `calcCompactInputStyle`
+- `calcFieldWrapStyle`
+- `calcPanelStyle`
+- `calcHeroPanelStyle`
+- `calcSoftPanelStyle`
+- `calcTableHeaderStyle`
+- `calcTableCellStyle`
+- `getRangeStyle()`
+- `CalculatorPanel`
+- `CalculatorSectionLabel`
+- `CalculatorStatCard`
+- `CalculatorCallout`
+
+### Shared chart theme
+
+Aktivni helper-i:
+
+- `createCartesianChartOptions()`
+- `createDoughnutChartOptions()`
+
+Obuhvataju:
+
+- tooltip base styling
+- legend styling
+- axis tick styling
+- grid styling
+- interaction mode i shared chart ritam
+
+### Kalkulatori pokriveni shared slojem
+
+Shared data UI je trenutno povezan na:
+
+- investiranje
+- inflacija
+- penzija
+- stambeni kredit
+- iznajmljivanje vs kupovina
+- orocena stednja
+
+Napomena:
+
+- ovo nije potpuni logic refactor
+- cilj trenutne implementacije je shared presentation layer i chart/table konzistentnost
 
 ---
 
-## 11. Navigacija
+## 10. Dugmad i interaktivni elementi
 
-### Struktura
+### Primary button
 
+Implementirano stanje:
+
+```css
+.btn-primary {
+  background: var(--brand-navy);
+  color: var(--text-inverse);
+  border: 1px solid var(--brand-navy);
+}
 ```
-[Logo]  [Kalkulatori ↓]  [Teme ↓]  [Blog]  [O nama]
-```
 
-### Mega dropdown
+Hover:
 
-Kalkulatori i Teme otvaraju dropdown sa kategorijama. Svaka kategorija ima naslov (micro label stil) i listu linkova. Hover na stavci: `--blue-primary` border levo (`3px solid`), blago pomak.
+- `background: var(--brand-navy-hover)`
+- blagi `translateY(-1px)`
+- `box-shadow: var(--shadow-sm)`
 
-### Stil
+### Secondary button
 
-Navbar pozadina: `--white`. Border bottom: `1px solid rgba(37,39,40,0.08)`. Visina navbar-a: `60px`. Linkovi: `14px / 500 / --text-primary`. Hover boja: `--blue-dark`.
+- transparent background
+- navy tekst
+- medium border
+- light navy hover wash
 
----
+### Ghost button
 
-## 12. Footer
+- transparent background
+- muted text
+- light hover
 
-Struktura: 4 kolone (Logo + tagline | Kalkulatori | Teme | O sajtu) + donji red sa copyright i disclaimerom.
+### Segmented controls
 
-Pozadina: `--grey-dark`. Tekst: `rgba(255,255,255,0.65)`. Naslovi kolona: micro label stil u `rgba(255,255,255,0.4)`. Linkovi: `rgba(255,255,255,0.65)`, hover `white`. Font size: `14px`.
+Kalkulator segmented/toggle stil ide kroz `.calc-segmented`.
 
----
+### Chip buttons
 
-## 13. Newsletter blok
-
-Pozadina: `--beige-light`. Padding: `48px 24px`. Tekst je centriran. H2 u DM Serif Display, `26px`. Opis u DM Sans, `15px`, `--text-secondary`. Input i dugme su u inline redu na desktopu, u koloni na mobilnom. Sitni tekst ispod dugmeta: `12px / --text-muted`.
-
----
-
-## 14. Pravila sadržaja koja utiču na dizajn
-
-- Nikad ne koristiti em dash (—). Koristiti dvotačku (:) ili restruktuirati rečenicu.
-- Ključne cifre uvek u DM Serif Display, boja `--grey-dark`.
-- Pozitivne finansijske vrednosti: `--green`. Upozorenja i rizik: `--orange`. Gubici: `--red`.
-- Procenat inflacije se uvek navodi kao `5,3%` (srpski format sa zarezom, ne tačkom).
-- Valuta: EUR (€) za sve kalkulatore osim penzijskog (RSD) i inflacijskog (oba).
-- Bitcoin uvek prikazan uz napomenu o volatilnosti. Nikad bez konteksta rizika.
+Kalkulator scenario / period / izbor dugmad idu kroz `.calc-chip-btn`.
 
 ---
 
-*Poslednje ažuriranje: April 2026. Osnova: `investicioni-kalkulator.html`.*
+## 11. Table i range UI
+
+### Table shell
+
+Standardizovani kalkulator table obrasci:
+
+- `calcTableHeaderStyle`
+- `calcTableCellStyle`
+- `.calc-table-wrap`
+- `.calc-table`
+
+### Range slider
+
+Svi shared slideri koriste:
+
+- `.range-slider`
+- CSS promenljivu `--range-progress`
+- helper `getRangeStyle(value, min, max)`
+
+Time se dobija dosledan visual progress prikaz umesto oslanjanja na browser default.
+
+---
+
+## 12. Responsive pravila
+
+Bitna implementirana responsive pravila:
+
+- `kalkulator-full-grid` prelazi u 1 kolonu ispod `860px`
+- homepage grid sistemi (`hronika`, `tema`, `metrik`, demo sekcije) se lome u jednu kolonu na manjim ekranima
+- blog listing grid smanjuje broj kolona na manjim breakpoint-ima
+- prose tabele ostaju unutar horizontalnog wrap-a
+
+---
+
+## 13. Sta vise nije tacno iz starog dokumenta
+
+Sledece tvrdnje iz starijeg dokumenta vise nisu tacne i ne treba ih koristiti kao smernice:
+
+- da je izvor istine `investicioni-kalkulator.html`
+- da je primarna paleta `#6C9EAB / #4A7A89 / #D6C3AA / #F3F3F3`
+- da je sajt pre svega zasnovan na starom hladnom kalkulator skin-u
+- da su `600` micro-labeli i stari shadow/radius tokeni jedini standard
+- da je design sistem ogranicen samo na kalkulatore
+
+Trenutni sistem je siri:
+
+- globalni editorial shell
+- homepage/hub/chronicle patterns
+- prose/article sistem
+- shared kalkulator i data UI
+
+---
+
+## 14. Prakticna pravila za buduce izmene
+
+- Nove stranice treba da se oslanjaju na globalne tokene iz `app/globals.css`.
+- Ako obrazac vec postoji u `Editorial*` komponentama, treba ga reuse-ovati pre pisanja novog inline UI-ja.
+- Ako kalkulator uvodi novi input/result/chart obrazac, prvo proveriti da li treba prosiriti `CalculatorPrimitives.tsx` ili `chartTheme.ts`.
+- Ne uvoditi nove hardcoded boje ako vec postoji odgovarajuci token.
+- Inline stilovi su i dalje dozvoljeni, ali treba da se oslanjaju na postojece tokene i shared obrasce.
+
+---
+
+## 15. Dokumentaciona napomena
+
+Ovaj dokument sada opisuje implementirano stanje sajta zakljucno sa:
+
+- editorial global redesign
+- homepage/hronika reusable rollout
+- shared kalkulator/data UI rollout
+
+Ako se kasnije menja logo sistem, art direction hero sekcija ili dodje novi UI refactor, ovaj dokument treba azurirati paralelno sa kodom.
