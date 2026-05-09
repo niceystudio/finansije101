@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. -->
+![[Pasted image 20260509113149.png]]
 
 ---
 
@@ -48,7 +48,7 @@ To uključuje tehnološke gigante (Apple, Microsoft, NVIDIA), finansijske kompan
 
 Fond prati indeks FTSE All-World, koji obuhvata i razvijena i tržišta u razvoju. Raspodela se automatski usklađuje sa tržištem. Vi ne morate ništa da radite.
 
-<!-- DEV: Ovde ubaciti <VWCEGeoChart /> komponentu (pie chart geografske raspodele) -->
+![[Pasted image 20260509113406.png]]
 
 ---
 
@@ -56,7 +56,7 @@ Fond prati indeks FTSE All-World, koji obuhvata i razvijena i tržišta u razvoj
 
 VWCE je **accumulating** fond. To znači da dividende koje kompanije isplaćuju nisu isplaćene vama direktno, već se automatski reinvestiraju nazad u fond.
 
-Za dugoročne investitore, ovo ima dve konkretne prednosti. Prva je poreska: nema poreske obaveze na dividende dok god ne prodate fond. Druga je finansijska: efekat složene kamate radi bez prekida, jer svaka reinvestirana dividenda kupuje nove akcije koje potom i same generišu prinos.
+Za dugoročne investitore, ovo ima dve konkretne prednosti. Prva je poreska: nema poreske obaveze na dividende dok god ne prodate svoje jedinice. Druga je finansijska: efekat složene kamate radi bez prekida, jer svaka reinvestirana dividenda kupuje nove akcije koje potom i same generišu prinos.
 
 Ako ipak želite redovne isplate, postoji VWRP varijanta koja dividende isplaćuje. Većina dugoročnih investitora bira accumulating verziju upravo zbog ova dva razloga.
 
@@ -107,14 +107,14 @@ Ova dva scenarija nisu u kontradikciji. Padovi su sastavni deo investiranja u ak
 ## Za koga ima smisla
 
 <!-- BLOCK: CHECKLIST -->
-**VWCE ima smisla ako**
-- ulažete na 5–10+ godina
+**VWCE ima smisla ako:**
+- ulažete na 5–10 ili više godina
 - želite jednostavno rešenje bez aktivnog upravljanja
 - ne želite da birate pojedinačne akcije
 - možete da podnesete privremene padove bez prodaje
 
 <!-- BLOCK: CHECKLIST -->
-**VWCE nije pravo rešenje ako**
+**VWCE nije pravo rešenje ako:**
 - novac možda trebate za 1–2 godine
 - ne možete psihološki da prihvatite da portfolio privremeno padne
 - tražite redovne mesečne isplate (u tom slučaju pogledajte VWRP)
@@ -164,6 +164,8 @@ Logika je jednostavna. Kada su cene niže, isti iznos kupuje više jedinica. Kad
 | Vrednost portfolia | ~52.000 EUR |
 | Čist prinos | ~28.000 EUR |
 
+![[Pasted image 20260509113737.png]]
+
 Ovo eliminiše psihološki pritisak tajminga i čini investiranje rutinom umesto izvora stresa. Ne morate da znate kada je "pravi trenutak". Samo ulažete redovno i ostavljate vreme da radi.
 
 ---
@@ -172,11 +174,11 @@ Ovo eliminiše psihološki pritisak tajminga i čini investiranje rutinom umesto
 
 Iz Srbije ne možete kupiti VWCE direktno kroz domaće banke. Potreban vam je međunarodni brokerski nalog.
 
-Najčešći izbor za investitore iz Srbije je **IBKR (Interactive Brokers)**. Nalog se otvara online, verifikacija traje 1–3 radna dana, a zatim šaljete novac SWIFT transferom iz vaše banke.
+Najčešći izbor za investitore iz Srbije je **IBKR (Interactive Brokers)**. Nalog se otvara online, verifikacija traje 1–3 radna dana, a zatim šaljete novac SEPA transferom iz vaše banke u evrima.
 
-U platformi potražite ticker **VWCE**. Preporučena berza za kupovinu je **XETRA (Frankfurt)** ili **Euronext Amsterdam**. Cena jedne akcije kreće se oko 130–140 EUR i varira sa tržištem.
+U platformi potražite ticker **VWCE** i odaberite ponuđenu berzu. 
 
-Ima smisla slati novac u većim iznosima odjednom, a ne u malim mesečnim transakciijama, kako biste minimizovali bankarske naknade na SWIFT transfer (tipično 15–30 EUR po transakciji).
+Od maja 2026. Srbija je deo SEPA sistema, što znači da su transferi u evrima brži i jeftiniji nego pre. Naknada zavisi od vaše banke: najpovoljnije opcije naplaćuju između 150 i 600 dinara po transferu. Pre nego što počnete sa mesečnim uplatama, proverite tarifnik svoje banke.
 
 Detaljan korak po korak vodič za otvaranje IBKR naloga i prvu kupovinu:
 
@@ -188,7 +190,7 @@ Detaljan korak po korak vodič za otvaranje IBKR naloga i prvu kupovinu:
 
 Najčešća greška nije loš izbor fonda. To je pogrešno očekivanje.
 
-VWCE nije alat za brzo bogaćenje. Pravi efekat složene kamate postaje vidljiv tek nakon 10–20 godina. Ko ulazi sa ciljem da zaради za šest meseci, gotovo sigurno će biti razočaran i prodaće u lošem trenutku.
+VWCE nije alat za brzo bogaćenje. Pravi efekat složene kamate postaje vidljiv tek nakon 10–20 godina. Ko ulazi sa ciljem da zaradi za šest meseci, gotovo sigurno će biti razočaran i prodaće u lošem trenutku.
 
 Druga greška je prodaja tokom pada. Tržište pada i raste, to je normalno. Prodaja tokom pada znači realizovanje gubitka i propuštanje oporavka koji istorijski uvek dolazi. Investitor koji je prodao VWCE tokom COVID pada u martu 2020. izgubio je prinos od oporavka koji je usledio u manje od godinu dana.
 
@@ -199,19 +201,19 @@ Treća greška je ulaganje bez rezervnog fonda. Ako uložite sav slobodan novac 
 ## Česta pitanja
 
 **Da li se VWCE može kupiti iz Srbije?**
-Da, ali ne direktno kroz domaće banke. Potreban vam je međunarodni broker, najčešće IBKR.
+Da. Potreban vam je međunarodni broker, najčešće IBKR.
 
 **Da li VWCE isplaćuje dividende?**
 Ne direktno. VWCE je accumulating fond: dividende automatski reinvestira nazad u fond. Vrednost fonda raste, ali nema direktnih isplata na vaš račun.
 
 **Kolika je minimalna investicija?**
-Nema formalnog minimuma. Jedna akcija VWCE košta trenutno oko 130–140 EUR. Možete početi sa jednom akcijom.
+Nema formalnog minimuma. Jedna akcija VWCE košta trenutno oko 150–160 EUR (maj 2026). Možete početi sa jednom akcijom.
 
 **Koliki je godišnji trošak fonda?**
 TER (Total Expense Ratio) iznosi 0,22% godišnje. Taj trošak je automatski uračunat u vrednost fonda i ne plaćate ga zasebno.
 
 **Koja je razlika između VWCE i VWRP?**
-Sadržaj fonda je isti. VWCE se trguje na Euronext Amsterdam u evrima, VWRP na London Stock Exchange u funtama. Za investitore iz Srbije koji ulažu u evrima, VWCE je praktičniji izbor.
+Sadržaj fonda je isti. Razlika je u tome što VWCE akumulira dividende nazad u fond, dok ih VWRP isplaćuje direktno na račun. Za dugoročne investitore koji ne trebaju redovne isplate, VWCE je praktičniji izbor.
 
 ---
 
@@ -235,14 +237,14 @@ Za nekoga ko želi dugoročno da gradi kapital bez aktivnog upravljanja i bez po
 
 **Sekundarni keywords:** VWCE ETF Srbija, VWCE vs S&P 500, kako kupiti VWCE, Vanguard ETF, globalni indeksni fond
 
-**Canonical URL:** https://finansije101.rs/blog/investiranje/sta-je-vwce
+**Canonical URL:** https://finansije101.rs/investiranje/sta-je-vwce
 
 **OG tagovi:**
 ```html
 <meta property="og:title" content="Šta je VWCE ETF i zašto ga svi pominju" />
 <meta property="og:description" content="VWCE ETF objašnjen jednostavno: šta kupujete, koliki je prinos, koje su greške i zašto ga investitori preporučuju. Vodič za Srbiju." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://finansije101.rs/blog/investiranje/sta-je-vwce" />
+<meta property="og:url" content="https://finansije101.rs/investiranje/sta-je-vwce" />
 <meta property="og:image" content="https://finansije101.rs/images/og/sta-je-vwce.jpg" />
 <meta property="og:locale" content="sr_RS" />
 ```
@@ -254,9 +256,9 @@ Za nekoga ko želi dugoročno da gradi kapital bez aktivnog upravljanja i bez po
   "@type": "Article",
   "headline": "Šta je VWCE ETF i kako funkcioniše: vodič za investitore iz Srbije",
   "description": "Šta je VWCE ETF, šta zapravo kupujete, prinos i rizik, poređenje sa S&P 500 i kako kupiti iz Srbije.",
-  "url": "https://finansije101.rs/blog/investiranje/sta-je-vwce",
+  "url": "https://finansije101.rs/investiranje/sta-je-vwce",
   "datePublished": "2026-04-03",
-  "dateModified": "2026-04-03",
+  "dateModified": "2026-05-09",
   "author": {
     "@type": "Person",
     "name": "Goran Nikolić"
@@ -272,7 +274,7 @@ Za nekoga ko želi dugoročno da gradi kapital bez aktivnog upravljanja i bez po
   "inLanguage": "sr-RS",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://finansije101.rs/blog/investiranje/sta-je-vwce"
+    "@id": "https://finansije101.rs/investiranje/sta-je-vwce"
   }
 }
 ```
@@ -313,6 +315,14 @@ Za nekoga ko želi dugoročno da gradi kapital bez aktivnog upravljanja i bez po
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "TER od 0,22% godišnje, automatski uračunato u vrednost fonda. Ne plaćate ga zasebno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Koja je razlika između VWCE i VWRP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sadržaj fonda je isti. VWCE akumulira dividende nazad u fond, dok ih VWRP isplaćuje direktno na račun."
       }
     }
   ]
