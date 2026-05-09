@@ -89,7 +89,7 @@ Najveći problem nije platforma. Platforma je funkcionalna i regulisana. Najveć
 
 Ljudi najčešće zapnu na tri mesta:
 
-**1. Otvaranje naloga.** Upitnik o finansijskom iskustvu deluje zastrašujuće ako ga vidite prvi put, ali u praksi se popunjava za 15 do 20 minuta.
+**1. Otvaranje naloga.** Upitnik o finansijskom iskustvu deluje zastrašujuće ako ga vidite prvi put, ali u praksi se popunjava za 15 do 20 minuta i čeka se odobravanje naloga u 24h.
 
 **2. Slanje novca.** Od 5. maja 2026. Srbija je deo SEPA sistema, što znači da se evri šalju kao standardni SEPA transfer, brže i jeftinije nego pre. U svrhu plaćanja upisujete "kupovina hartija od vrednosti" i koristite IBKR instrukcije za uplatu koje generišete unutar platforme. Naknada zavisi od vaše banke: najpovoljnije opcije su Banka Inteza (od oko 150 dinara elektronski), ProKredit (5 EUR fiksno) i Srpska banka (600 dinara fiksno). Skuplje opcije poput NLB ili Rajfajzen banke mogu naplatiti i 800 do 1.000 dinara po transferu, što na mesečnom ulogu od 100 EUR čini merljiv trošak. Pre nego što počnete sa mesečnim uplatama, proverite tarifnik svoje banke.
 
