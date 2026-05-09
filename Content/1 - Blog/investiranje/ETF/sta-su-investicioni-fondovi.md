@@ -2,15 +2,15 @@
 
 ---
 
-> Investicioni fondovi rešavaju najveći problem početnika: ne morate znati koje akcije birati.
+> Investicioni fond je zajednički novčani pool u koji ulaže veliki broj investitora, a profesionalni upravljač ili automatski algoritam taj novac raspoređuje u akcije, obveznice ili druge instrumente.
 
-> U Srbiji možete početi sa nekoliko hiljada dinara kroz domaće fondove, ili sa oko 50 EUR mesečno kroz globalne ETF-ove.
+> Globalni indeksni fondovi poput VWCE-a pokrivaju i do 3.700 kompanija iz više od 50 zemalja: od Apple-a i Microsoft-a do kompanija iz Japana, Indije i Brazila, sve u jednoj transakciji.
 
-> Razlika u naknadama između domaćih fondova (1,5–3%) i ETF-ova (0,1–0,3%) na 20 godina može biti desetine hiljada evra.
+> Istorijski prinos globalnih akcijskih fondova na dugim vremenskim horizontima iznosi oko 7–10% godišnje, uz napomenu da kratkoročna volatilnost može biti značajna.
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. -->
+![[Pasted image 20260509152704.png]]
 
 ---
 
@@ -26,7 +26,7 @@ Ovaj tekst objašnjava kako to zapravo funkcioniše i šta su vaše opcije u Srb
 
 Investicioni fond je zajednički "pool" novca koji se ulaže na tržištu. Vi ulažete novac u fond, fond taj novac ulaže u različite instrumente (akcije, obveznice, druge fondove) i zauzvrat dobijate udeo srazmerno svom ulogu.
 
-To znači da ne zavisite od jedne kompanije ili jedne investicije. Pad jedne kompanije ne uništava vaš ulog, on čini tek mali procenat ukupnog fonda. Ta diversifikacija je ono što fondove čini pristupačnim za početnike: sa relativno malim iznosom dobijate izloženost prema stotinama kompanija odjednom.
+To znači da ne zavisite od jedne kompanije ili jedne investicije. Pad jedne kompanije ne utiče loše na vaš ulog: on čini tek mali procenat ukupnog fonda. Ta diversifikacija je ono što fondove čini pristupačnim za početnike. Sa relativno malim iznosom dobijate izloženost prema stotinama kompanija odjednom.
 
 ---
 
@@ -35,8 +35,8 @@ To znači da ne zavisite od jedne kompanije ili jedne investicije. Pad jedne kom
 Najveća prednost fondova nije prinos. To je uklanjanje potrebe za donošenjem složenih odluka.
 
 <!-- BLOCK: CHECKLIST -->
-**Fondovi imaju smisla jer**
-- diversifikacija je ugrađena već sa malim iznosom, i sa 5.000 RSD ste izloženi stotinama kompanija
+**Fondovi imaju smisla jer:**
+- diversifikacija je ugrađena već sa malim iznosom: i sa 5.000 RSD ste izloženi stotinama kompanija
 - ne morate da birate pojedinačne akcije ni da pratite tržište svaki dan
 - domaći fondovi su regulisani i pod nadzorom Komisije za hartije od vrednosti
 - ulaz je pristupačan, nema visokog minimalnog iznosa kao kod direktne kupovine akcija
@@ -57,6 +57,8 @@ Nije svaki fond isti. Razlikuju se po tome u šta ulažu, koliki je rizik i kaka
 | Mešoviti | Akcije + obveznice | Srednji | 4–6% godišnje |
 | Indeksni ETF | Tržišni indeks | Srednji | 7–10% godišnje |
 
+![[vrste investicionih fondova.png]]
+
 Indeksni ETF-ovi se posebno ističu jer prate tržišni indeks automatski, bez aktivnog upravljača, što rezultuje najnižim naknadama. Za većinu početnika koji ulažu dugoročno, ovo je najjednostavnija i najisplativija opcija.
 
 ---
@@ -67,7 +69,7 @@ Ako investirate iz Srbije, imate dve glavne opcije. Na papiru su slične. U prak
 
 **Domaći investicioni fondovi** dostupni su kroz banke i upravljačke kompanije. Jednostavni za otvaranje, nema slanja novca u inostranstvo, podrška na srpskom jeziku. Godišnje naknade su između 1,5% i 3%.
 
-**Strani ETF-ovi kroz brokera (IBKR)** zahtevaju više koraka: otvaranje brokerskog naloga, devizni transfer, kupovinu na stranoj berzi. Ali nude naknade između 0,1% i 0,3% i direktan pristup globalnom tržištu.
+**Strani ETF-ovi kroz brokera (IBKR)** zahtevaju više koraka: otvaranje brokerskog naloga, SEPA transfer u evrima, kupovinu na stranoj berzi. Ali nude naknade između 0,1% i 0,3% i direktan pristup globalnom tržištu.
 
 <!-- BLOCK: SCENARIO -->
 **Šta razlika u naknadama znači na 20 godina (ulog 10.000 EUR, bruto prinos 7%)**
@@ -80,7 +82,7 @@ Ako investirate iz Srbije, imate dve glavne opcije. Na papiru su slične. U prak
 
 Ta razlika nije nastala zbog lošeg tržišta. Nastala je isključivo zbog troškova upravljanja.
 
-<!-- DEV: CTA link → /blog/investiranje/domaci-fondovi-vs-ibkr -->
+[Detaljno poređenje domaćih fondova i IBKR-a →](/investiranje/domaci-fondovi-vs-ibkr/)
 
 ---
 
@@ -97,7 +99,7 @@ Prinos nije garantovan, ali istorijski podaci daju okvir za planiranje.
 | Mešoviti fondovi | 4–6% |
 | Akcijski fondovi i indeksni ETF-ovi | 7–10% |
 
-Na duži rok, akcijski fondovi i indeksni ETF-ovi imaju najveći potencijal. Ali i najvišu kratkoročnu volatilnost. To znači da u pojedinim godinama vrednost može pasti i za 20–30%, dok se na horizontu od 15–20 godina istorijski trend okreće ka rastu.
+Na duži rok, akcijski fondovi i indeksni ETF-ovi imaju najveći potencijal, ali i najvišu kratkoročnu volatilnost. To znači da u pojedinim godinama vrednost može pasti i za 20–30%, dok se na horizontu od 15–20 godina istorijski trend okreće ka rastu.
 
 ---
 
@@ -105,11 +107,11 @@ Na duži rok, akcijski fondovi i indeksni ETF-ovi imaju najveći potencijal. Ali
 
 Svaki investicioni fond nosi rizike. Razumevanje tih rizika pre nego što počnete je važnije od izbora konkretnog fonda.
 
-Pad tržišta je neizbežan deo investiranja. Korekcije od 20–30% nisu retkost, dešavaju se redovno i sastavni su deo svakog dugoročnog investicionog ciklusa. Globalno tržište je pad od 35% u martu 2020. nadoknadilo za manje od godinu dana. Ko je ostao uložen, nastavio je da raste. Ko je prodao u panici, realizovao je gubitak koji se nikad ne vraća.
+**Pad tržišta** je neizbežan deo investiranja. Korekcije od 20–30% nisu retkost: dešavaju se redovno i sastavni su deo svakog dugoročnog investicionog ciklusa. Globalno tržište je pad od 35% u martu 2020. nadoknadilo za manje od godinu dana. Ko je ostao uložen, nastavio je da raste. Ko je prodao u panici, realizovao je gubitak koji se nikad ne vraća.
 
-Psihološki rizik je u praksi veći od tržišnog. Pad portfolia na papiru boli, i prirodna reakcija je prodaja. Ali upravo ta prodaja u najgorem trenutku je greška koja uništava dugoročni prinos. Investitori koji se drže plana kroz padove konzistentno nadmašuju one koji pokušavaju da reaguju na kratkoročne oscilacije.
+**Psihološki rizik** je u praksi veći od tržišnog. Pad portfolia na papiru boli, i prirodna reakcija je prodaja. Ali upravo ta prodaja u najgorem trenutku je greška koja uništava dugoročni prinos. Investitori koji se drže plana kroz padove konzistentno nadmašuju one koji pokušavaju da reaguju na kratkoročne oscilacije.
 
-Naknade su rizik koji se ne vidi ali se oseća. Razlika od 2% godišnje između skupog i jeftinog fonda ne deluje dramatično u prvoj godini. Na 20 godina, ta razlika na ulogu od 10.000 EUR iznosi oko 10.800 EUR. To su evri koji su otišli na troškove umesto da ostanu u vašem portfoliu.
+**Naknade** su rizik koji se ne vidi ali se oseća. Razlika od 2% godišnje između skupog i jeftinog fonda ne deluje dramatično u prvoj godini. Na 20 godina, ta razlika na ulogu od 10.000 EUR iznosi oko 10.800 EUR. To su evri koji su otišli na troškove umesto da ostanu u vašem portfoliu.
 
 ---
 
@@ -117,23 +119,23 @@ Naknade su rizik koji se ne vidi ali se oseća. Razlika od 2% godišnje između 
 
 Za one koji biraju strane brokere poput IBKR-a, najveća prepreka nije platforma ni izbor fonda. To je proces slanja novca u inostranstvo.
 
-Mnogi ne znaju kako da formulišu svrhu plaćanja, šta da napišu u banci, niti da li je ceo proces zakonski ispravan. Odgovor na poslednje pitanje je: jeste, potpuno legalno. Svrha plaćanja je "Kupovina hartija od vrednosti" ili "Securities purchase". Uz instrukcije za uplatu koje generišete unutar IBKR platforme, svaki transfer je dokumentovan i transparentan.
+Mnogi ne znaju kako da formulišu svrhu plaćanja, šta da napišu u banci, niti da li je ceo proces zakonski ispravan. Odgovor na poslednje pitanje je: jeste, potpuno legalno. Svrha plaćanja je "Kupovina hartija od vrednosti". Uz instrukcije za uplatu koje generišete unutar IBKR platforme, svaki transfer je dokumentovan i transparentan.
 
-Bankarska naknada za SWIFT transfer tipično iznosi 15–30 EUR po transakciji. Zbog toga ima smisla slati novac ređe i u većim iznosima, umesto malih mesečnih transfera.
+Od maja 2026. Srbija je deo SEPA sistema, što znači da se evri šalju kao standardni SEPA transfer, brže i jeftinije nego pre. Naknada zavisi od vaše banke: najpovoljnije opcije naplaćuju između 150 i 600 dinara po transferu. Pre nego što počnete sa mesečnim uplatama, proverite tarifnik svoje banke.
 
 Detaljan korak po korak vodič za ceo proces:
 
-<!-- DEV: CTA link → /blog/investiranje/kako-poceti-investirati -->
+[Kako početi investirati →](/investiranje/kako-poceti-investirati/)
 
 ---
 
-## Kako početi (korak po korak)
+## Kako početi
 
-- **Korak 1:** Odlučite gde investirate: domaći fond (jednostavnije, više naknade) ili strani broker poput IBKR (više koraka, niže naknade)
-- **Korak 2:** Otvorite nalog: kod domaćih fondova kroz banku ili direktno kod upravljača, kod IBKR online sa verifikacijom identiteta
-- **Korak 3:** Izvršite uplatu: standardna bankovna uplata za domaće fondove, devizni SWIFT transfer za strane brokere
-- **Korak 4:** Izaberite fond: za početnike, široko diversifikovan globalni ETF poput VWCE je najjednostavniji izbor
-- **Korak 5:** Nastavite redovno: DCA strategija, fiksni iznos u fiksnim intervalima, bez pokušaja tajminga tržišta
+1. **Odlučite gde investirate:** domaći fond (jednostavnije, više naknade) ili strani broker poput IBKR (više koraka, niže naknade)
+2. **Otvorite nalog:** kod domaćih fondova kroz banku ili direktno kod upravljača, kod IBKR online sa verifikacijom identiteta koja traje 1–3 radna dana
+3. **Izvršite uplatu:** standardna bankovna uplata za domaće fondove, SEPA transfer u evrima za strane brokere
+4. **Izaberite fond:** za početnike, široko diversifikovan globalni ETF poput VWCE je najjednostavniji izbor
+5. **Nastavite redovno:** DCA strategija, fiksni iznos u fiksnim intervalima, bez pokušaja tajminga tržišta
 
 ---
 
@@ -143,7 +145,7 @@ Najčešća greška je beskrajno istraživanje bez akcije. "Savršen" fond ne po
 
 Druga greška je pokušaj da se pogodi pravi trenutak. "Sačekaću da tržište padne" zvuči razumno, ali niko ne zna kada će tržište pasti ni koliko. Investitori koji ulažu redovno bez obzira na kretanje tržišta dugoročno ostvaruju bolje rezultate od onih koji čekaju.
 
-Treća i najskuplja greška je prekid ulaganja pri prvom padu. Pad portfolia na papiru nije gubitak, gubitak nastaje kada prodate. Ko nastavi da ulaže tokom pada kupuje više udela po nižoj ceni, što dugoročno povećava prinos.
+Treća i najskuplja greška je prekid ulaganja pri prvom padu. Pad portfolia na papiru nije gubitak: gubitak nastaje kada prodate. Ko nastavi da ulaže tokom pada kupuje više udela po nižoj ceni, što dugoročno povećava prinos.
 
 ---
 
@@ -167,14 +169,14 @@ Najveća greška nije loš izbor fonda. Najveća greška je čekanje da sve bude
 
 **Sekundarni keywords:** kako investirati u Srbiji, ETF fondovi Srbija, domaći fondovi vs ETF, IBKR Srbija početnici
 
-**Canonical URL:** https://finansije101.rs/blog/investiranje/sta-su-investicioni-fondovi
+**Canonical URL:** https://finansije101.rs/investiranje/sta-su-investicioni-fondovi
 
 **OG tagovi:**
 ```html
 <meta property="og:title" content="Šta su investicioni fondovi i kako početi u Srbiji (2026)" />
 <meta property="og:description" content="Šta su investicioni fondovi, kako funkcionišu, razlika između domaćih fondova i ETF-ova i kako početi investirati u Srbiji." />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://finansije101.rs/blog/investiranje/sta-su-investicioni-fondovi" />
+<meta property="og:url" content="https://finansije101.rs/investiranje/sta-su-investicioni-fondovi" />
 <meta property="og:image" content="https://finansije101.rs/images/og/sta-su-investicioni-fondovi.jpg" />
 <meta property="og:locale" content="sr_RS" />
 ```
@@ -186,9 +188,9 @@ Najveća greška nije loš izbor fonda. Najveća greška je čekanje da sve bude
   "@type": "Article",
   "headline": "Šta su investicioni fondovi i kako početi u Srbiji (2026)",
   "description": "Šta su investicioni fondovi, kako funkcionišu, vrste fondova, razlika između domaćih fondova i ETF-ova i kako početi investirati u Srbiji.",
-  "url": "https://finansije101.rs/blog/investiranje/sta-su-investicioni-fondovi",
+  "url": "https://finansije101.rs/investiranje/sta-su-investicioni-fondovi",
   "datePublished": "2026-04-17",
-  "dateModified": "2026-04-17",
+  "dateModified": "2026-05-09",
   "author": {
     "@type": "Person",
     "name": "Goran Nikolić"
@@ -204,7 +206,8 @@ Najveća greška nije loš izbor fonda. Najveća greška je čekanje da sve bude
   "inLanguage": "sr-RS",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://finansije101.rs/blog/investiranje/sta-su-investicioni-fondovi"
+    "@id": "https://finansije101.rs/investiranje/sta-su-investicioni-fondovi"
   }
 }
 ```
+
