@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 const temeLinks = [
@@ -114,18 +115,27 @@ export default function Navbar() {
         }}
       >
         {/* Logo */}
-        <Link href="/" style={{ textDecoration: 'none' }}>
-          <span
+        <Link
+          href="/"
+          style={{
+            textDecoration: 'none',
+            display: 'flex',
+            alignItems: 'center',
+          }}
+          aria-label="Finansije101 početna"
+        >
+          <Image
+            src="/logo-transparent.png"
+            alt="Finansije101"
+            width={977}
+            height={272}
+            priority
             style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: '24px',
-              fontWeight: 400,
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.02em',
+              width: 'auto',
+              height: '44px',
+              display: 'block',
             }}
-          >
-            Finansije<span style={{ color: 'var(--brand-gold)' }}>101</span>
-          </span>
+          />
         </Link>
 
         {/* Desktop nav */}

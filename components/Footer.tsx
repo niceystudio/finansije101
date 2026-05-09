@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const kalkulatoriLinks = [
   { label: 'Kalkulator inflacije', href: '/kalkulatori/inflacija/' },
@@ -69,20 +70,32 @@ export default function Footer() {
         >
           {/* Kolona 1: Logo + tagline */}
           <div>
-            <Link href="/" style={{ textDecoration: 'none' }}>
-              <span
+            <Link
+              href="/"
+              style={{
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '10px 14px',
+                background: 'rgba(251,248,243,0.96)',
+                border: '1px solid rgba(184,150,98,0.22)',
+                borderRadius: '14px',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
+                marginBottom: '14px',
+              }}
+              aria-label="Finansije101 početna"
+            >
+              <Image
+                src="/logo.png"
+                alt="Finansije101"
+                width={993}
+                height={288}
                 style={{
-                  fontFamily: "'DM Serif Display', serif",
-                  fontSize: '24px',
-                  fontWeight: 400,
-                  color: '#ffffff',
-                  letterSpacing: '-0.02em',
+                  width: 'auto',
+                  height: '42px',
                   display: 'block',
-                  marginBottom: '12px',
                 }}
-              >
-                Finansije<span style={{ color: 'var(--brand-gold)' }}>101</span>
-              </span>
+              />
             </Link>
             <p
               style={{
