@@ -13,12 +13,12 @@
 
 <img src="/assets/bitcoin%20da%20li%20je%20kasno.png" alt="Da li je kasno za ulaganje u Bitcoin" />
 
-<p style="margin-top:-0.75em;"><em>Izvor: ChatGPT</em></p>
 
 ---
 
-"Da sam kupio ranije…"
-"Propustio sam voz."
+>"Da sam kupio ranije…"
+
+>"Propustio sam voz."
 
 Ovo je verovatno najčešća rečenica koju ljudi izgovore kada pogledaju cenu Bitcoina. I nije nova. Postavlja se već više od decenije, u svakom ciklusu, uvek sa istim osećajem: da je pravi trenutak već prošao.
 
