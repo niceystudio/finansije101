@@ -35,9 +35,9 @@ const KARTICE: {
     stavke: [
       {
         label: 'Prinos',
-        vrednost: '76% CAGR istorijski',
+        vrednost: '~30% CAGR (dugoročna projekcija)',
         tooltip:
-          'CAGR (Compound Annual Growth Rate) je prosečni godišnji rast kroz period. Bitcoin: ~60–90% CAGR na 10 godina zavisno od tačnog datuma merenja. S&P 500 za poređenje: ~10–14% godišnje.',
+          'CAGR (Compound Annual Growth Rate) je prosečni godišnji rast kroz period. Bitcoin: ~30% CAGR kao dugoročna projekcija zasnovana na Power Law modelu. Istorijski CAGR varira od 10% do 65% zavisno od perioda merenja. S&P 500 za poređenje: ~10–14% godišnje.',
       },
       { label: 'Rizik',      vrednost: 'Visok', boja: 'var(--orange)' },
       { label: 'Likvidnost', vrednost: 'Visoka' },
@@ -49,7 +49,7 @@ const KARTICE: {
 
 export default function HeroKartice() {
   return (
-    <section style={{ background: 'var(--grey-dark)', padding: '96px 24px 80px' }}>
+    <section style={{ background: 'var(--grey-dark)', padding: '68px 24px 28px' }}>
 
       {/* H1 */}
       <h1
@@ -142,22 +142,23 @@ export default function HeroKartice() {
                   </p>
                   <div
                     style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
+                      fontSize: '14px',
+                      fontWeight: 500,
+                      color: s.boja ?? '#ffffff',
+                      lineHeight: 1.4,
                     }}
                   >
-                    <span
-                      style={{
-                        fontSize: '14px',
-                        fontWeight: 500,
-                        color: s.boja ?? '#ffffff',
-                        lineHeight: 1.4,
-                      }}
-                    >
+                    <span>
                       {s.vrednost}
+                      {s.tooltip && (
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                          {'\u00A0'}
+                          <span style={{ display: 'inline-flex', verticalAlign: 'text-top' }}>
+                            <TooltipIcon tekst={s.tooltip} />
+                          </span>
+                        </span>
+                      )}
                     </span>
-                    {s.tooltip && <TooltipIcon tekst={s.tooltip} />}
                   </div>
                 </div>
               ))}
