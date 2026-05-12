@@ -1004,6 +1004,13 @@ textarea:focus {
   box-shadow: var(--shadow-xs);
 }
 
+.blog-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 .cta-btn-primary {
   display: inline-block;
   padding: 12px 24px;

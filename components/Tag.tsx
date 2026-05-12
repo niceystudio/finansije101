@@ -1,5 +1,6 @@
 export type TagTema =
   | 'Investiranje'
+  | 'ETF'
   | 'Inflacija'
   | 'Nekretnine'
   | 'Penzija'
@@ -9,6 +10,7 @@ export type TagTema =
 
 export const tagStil: Record<TagTema, { bg: string; color: string }> = {
   Investiranje: { bg: 'var(--info-soft)', color: 'var(--info)' },
+  ETF: { bg: 'var(--info-soft)', color: 'var(--info)' },
   Inflacija: { bg: 'var(--warning-soft)', color: 'var(--warning)' },
   Nekretnine: { bg: 'rgba(184,150,98,0.18)', color: 'var(--brand-gold-dark)' },
   Penzija: { bg: 'var(--success-soft)', color: 'var(--success)' },

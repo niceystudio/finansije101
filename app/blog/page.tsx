@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getBlogPosts, type BlogTema } from '@/lib/blog'
+import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
 
 const TEME: { slug: BlogTema; label: string }[] = [
@@ -16,71 +16,116 @@ const microLabel: React.CSSProperties = {
   color: 'var(--text-muted)',
 }
 
+function getActiveTema(tab?: string): BlogTema {
+  return tab === 'inflacija' || tab === 'nekretnine' ? tab : 'investiranje'
+}
+
+function orderPostsForBlogTab(posts: BlogPost[], tema: BlogTema): BlogPost[] {
+  if (tema !== 'investiranje') return posts
+
+  const etfPosts = posts.filter((post) => post.subtema === 'ETF')
+  const bitcoinPosts = posts.filter((post) => post.subtema === 'Bitcoin')
+  const ostaliPosts = posts.filter(
+    (post) => post.subtema !== 'ETF' && post.subtema !== 'Bitcoin',
+  )
+
+  return [...etfPosts, ...bitcoinPosts, ...ostaliPosts]
+}
+
 export default async function BlogPage({
   searchParams,
 }: {
   searchParams: Promise<{ tab?: string }>
 }) {
   const { tab } = await searchParams
-  const aktivnaTab: BlogTema =
-    tab === 'inflacija' || tab === 'nekretnine' ? tab : 'investiranje'
-
-  const posts = getBlogPosts(aktivnaTab)
+  const aktivnaTab = getActiveTema(tab)
+  const posts = orderPostsForBlogTab(getBlogPosts(aktivnaTab), aktivnaTab)
 
   return (
     <main>
-      {/* Header */}
       <section
         style={{
-          background: 'var(--white)',
+          background:
+            'radial-gradient(circle at top, rgba(184, 150, 98, 0.15), transparent 48%), var(--white)',
           borderBottom: '1px solid rgba(37,39,40,0.08)',
-          padding: '64px 24px 40px',
+          padding: '72px 24px 48px',
         }}
       >
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p style={{ ...microLabel, marginBottom: '12px' }}>Blog</p>
-          <h1
+          <div
             style={{
-              fontSize: 'clamp(28px, 4vw, 40px)',
-              fontWeight: 400,
-              color: 'var(--text-primary)',
-              lineHeight: 1.2,
-              marginBottom: '16px',
+              maxWidth: '800px',
+              margin: '0 auto',
+              textAlign: 'center',
             }}
           >
-            Praktični vodiči i analize
-          </h1>
-          <p
-            style={{
-              fontSize: '16px',
-              color: 'var(--text-secondary)',
-              lineHeight: 1.7,
-              marginBottom: '32px',
-            }}
-          >
-            Praktični vodiči i analize koji vam pomažu da donosite bolje finansijske odluke.
-          </p>
+            <p style={{ ...microLabel, marginBottom: '14px' }}>Blog</p>
+            <h1
+              style={{
+                fontSize: 'clamp(30px, 4.5vw, 46px)',
+                fontWeight: 400,
+                color: 'var(--text-primary)',
+                lineHeight: 1.15,
+                marginBottom: '16px',
+              }}
+            >
+              Prakticni vodici i analize
+            </h1>
+            <p
+              style={{
+                maxWidth: '680px',
+                margin: '0 auto 34px',
+                fontSize: '17px',
+                color: 'var(--text-secondary)',
+                lineHeight: 1.75,
+              }}
+            >
+              Tekstovi koji pomazu da jasnije razumete investiranje, inflaciju, penzije i
+              nekretnine, bez nepotrebnog komplikovanja.
+            </p>
 
-          {/* Tabs */}
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            {TEME.map((t) => (
-              <Link
-                key={t.slug}
-                href={`/blog/?tab=${t.slug}`}
-                className={`blog-tab${aktivnaTab === t.slug ? ' blog-tab-active' : ''}`}
-              >
-                {t.label}
-              </Link>
-            ))}
+            <div className="blog-filter-row" style={{ marginBottom: '14px' }}>
+              {TEME.map((t) => (
+                <Link
+                  key={t.slug}
+                  href={`/blog/?tab=${t.slug}`}
+                  className={`blog-tab${aktivnaTab === t.slug ? ' blog-tab-active' : ''}`}
+                >
+                  {t.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Grid */}
       <section style={{ padding: '48px 24px 80px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           {posts.length === 0 ? (
-            <p style={{ fontSize: '15px', color: 'var(--text-muted)' }}>Još nema tekstova.</p>
+            <div
+              style={{
+                maxWidth: '540px',
+                margin: '0 auto',
+                textAlign: 'center',
+                padding: '36px 24px',
+                background: 'rgba(255,255,255,0.58)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-md)',
+              }}
+            >
+              <p
+                style={{
+                  margin: '0 0 8px',
+                  fontSize: '18px',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                Jos nema tekstova.
+              </p>
+              <p style={{ margin: 0, fontSize: '15px', color: 'var(--text-muted)' }}>
+                Novi tekstovi ce se pojaviti ovde cim budu objavljeni.
+              </p>
+            </div>
           ) : (
             <div className="blog-listing-grid">
               {posts.map((post) => (

@@ -38,6 +38,18 @@ function resolveTag(tema: BlogTema, subtema: string | null, slug: string): TagTe
   return 'Investiranje'
 }
 
+function hasEtfTitleKeyword(title: string): boolean {
+  const normalizedTitle = title.toLocaleLowerCase('sr')
+  return normalizedTitle.includes('etf') || normalizedTitle.includes('fond')
+}
+
+function resolveInvestingTag(title: string, subtema: string | null): TagTema {
+  if (subtema === 'Bitcoin') return 'Bitcoin'
+  if (subtema === 'ETF') return 'ETF'
+  if (hasEtfTitleKeyword(title)) return 'ETF'
+  return 'Investiranje'
+}
+
 function extractTitle(raw: string): string {
   const m = raw.match(/^#\s+(.+)$/m)
   return m ? m[1].trim() : ''
@@ -152,12 +164,13 @@ export function getBlogPosts(tema?: BlogTema): BlogPost[] {
   for (const t of temas) {
     for (const { slug, filePath, subtema } of collectFiles(path.join(BLOG_DIR, t), null)) {
       const raw = fs.readFileSync(filePath, 'utf-8')
+      const title = extractTitle(raw)
       all.push({
         slug,
-        title: extractTitle(raw),
+        title,
         tema: t,
         subtema,
-        tag: resolveTag(t, subtema, slug),
+        tag: t === 'investiranje' ? resolveInvestingTag(title, subtema) : resolveTag(t, subtema, slug),
         opis: extractOpis(raw),
         heroImage: extractHeroImage(raw),
         readTime: estimateReadTime(raw),
@@ -172,12 +185,13 @@ export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent |
   const found = files.find((f) => f.slug === slug)
   if (!found) return null
   const raw = fs.readFileSync(found.filePath, 'utf-8')
+  const title = extractTitle(raw)
   return {
     slug,
-    title: extractTitle(raw),
+    title,
     tema,
     subtema: found.subtema,
-    tag: resolveTag(tema, found.subtema, slug),
+    tag: tema === 'investiranje' ? resolveInvestingTag(title, found.subtema) : resolveTag(tema, found.subtema, slug),
     opis: extractOpis(raw),
     heroImage: extractHeroImage(raw),
     readTime: estimateReadTime(raw),
