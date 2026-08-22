@@ -3,8 +3,16 @@ import type { CSSProperties, ReactNode } from 'react'
 type Tone = 'default' | 'info' | 'success' | 'warning' | 'danger'
 
 export const calcMicroLabelStyle: CSSProperties = {
+  fontSize: '13px',
+  fontWeight: 600,
+  color: 'var(--text-primary)',
+  display: 'block',
+  marginBottom: '7px',
+}
+
+export const calcEyebrowStyle: CSSProperties = {
   fontSize: '12px',
-  fontWeight: 700,
+  fontWeight: 600,
   letterSpacing: '0.08em',
   textTransform: 'uppercase',
   color: 'var(--text-muted)',
@@ -12,13 +20,21 @@ export const calcMicroLabelStyle: CSSProperties = {
   marginBottom: '8px',
 }
 
+export const calcHelperTextStyle: CSSProperties = {
+  fontSize: '12px',
+  lineHeight: 1.5,
+  color: 'var(--text-muted)',
+  marginTop: '6px',
+}
+
 export const calcInputStyle: CSSProperties = {
   width: '100%',
-  padding: '11px 14px',
-  border: '1.5px solid rgba(35,35,35,0.14)',
+  padding: '12px 14px',
+  border: '1px solid var(--border-medium)',
   borderRadius: 'var(--radius-sm)',
-  background: 'var(--surface-inset)',
+  background: 'var(--surface-card)',
   fontSize: '15px',
+  fontWeight: 600,
   color: 'var(--text-primary)',
   fontFamily: 'inherit',
   outline: 'none',
@@ -41,8 +57,8 @@ export const calcFieldWrapStyle: CSSProperties = {
 export const calcPanelStyle: CSSProperties = {
   background: 'var(--surface-card)',
   border: '1px solid var(--border-subtle)',
-  borderRadius: 'var(--radius-lg)',
-  boxShadow: 'var(--shadow-sm)',
+  borderRadius: 'var(--radius-md)',
+  boxShadow: 'var(--shadow-xs)',
   padding: '24px',
 }
 
@@ -53,8 +69,8 @@ export const calcHeroPanelStyle: CSSProperties = {
 
 export const calcSoftPanelStyle: CSSProperties = {
   background: 'var(--surface-soft)',
-  border: '1px solid rgba(184,150,98,0.18)',
-  borderRadius: 'var(--radius-md)',
+  border: '1px solid var(--border-subtle)',
+  borderRadius: 'var(--radius-sm)',
   padding: '14px 16px',
 }
 

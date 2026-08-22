@@ -14,7 +14,7 @@ const GRUPE: {
 }[] = [
   {
     label: 'Investiranje',
-    hoverBg: 'rgba(108,158,171,0.06)',
+    hoverBg: 'rgba(38,56,77,0.05)',
     kalkulatori: [
       {
         naziv: 'Investicioni kalkulator',
