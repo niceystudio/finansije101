@@ -1,7 +1,8 @@
 import StambeniKreditKalkulator from './StambeniKreditKalkulator'
 
 export const metadata = {
-  title: 'Kalkulator stambenog kredita: mesečna rata, kamata i plan otplate | Finansije101',
+  alternates: { canonical: '/kalkulatori/stambeni-kredit' },
+  title: 'Kalkulator stambenog kredita: mesečna rata, kamata i plan otplate',
   description:
     'Izračunaj mesečnu ratu stambenog kredita, ukupnu kamatu i plan otplate. Jednostavan kalkulator za Srbiju uz objašnjenje učešća, roka i kamatne stope.',
 }

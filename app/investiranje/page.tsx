@@ -4,7 +4,8 @@ import { getBlogPosts } from '@/lib/blog'
 import type { BlogPost } from '@/lib/blog'
 
 export const metadata = {
-  title: 'Investiranje | Finansije101',
+  alternates: { canonical: '/investiranje' },
+  title: 'Investiranje',
   description:
     'Naučite kako da uložite i sačuvate vrednost svog novca: od oročene štednje do ETF fondova i bitcoina.',
 }
@@ -113,7 +114,7 @@ function BlogLista({
         {visible.map((post, i) => (
           <Link
             key={post.slug}
-            href={`/investiranje/${post.slug}/`}
+            href={`/investiranje/${post.slug}`}
             className="blog-lista-item"
             style={{
               borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none',
@@ -191,7 +192,7 @@ export default function InvestiranjeHub() {
             />
             <div className="kategorija-2kol">
               <KalkulatorKartica
-                href="/kalkulatori/investiranje/"
+                href="/kalkulatori/investiranje"
                 naziv="Investicioni kalkulator"
                 opis="Izračunaj kako raste tvoje ulaganje uz složeni kamatni račun."
               />
@@ -230,7 +231,7 @@ export default function InvestiranjeHub() {
             />
             <div className="kategorija-2kol">
               <KalkulatorKartica
-                href="/kalkulatori/orocena-stednja/"
+                href="/kalkulatori/orocena-stednja"
                 naziv="Kalkulator oročene štednje"
                 opis="Izračunaj kamate i konačan iznos na oročeni depozit."
               />

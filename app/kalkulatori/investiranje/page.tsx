@@ -1,7 +1,8 @@
 import InvesticioniKalkulator from './InvesticioniKalkulator'
 
 export const metadata = {
-  title: 'Investicioni kalkulator: izracunajte rast ulaganja | Finansije101',
+  alternates: { canonical: '/kalkulatori/investiranje' },
+  title: 'Investicioni kalkulator: izracunajte rast ulaganja',
   description:
     'Besplatni investicioni kalkulator: unesite pocetno ulaganje, mesecne uplate i stopu prinosa i vidite kako vas novac raste uz slozeni kamatni racun. Uporedite orocenu stednju, S&P 500 i bitcoin.',
 }

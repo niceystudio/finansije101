@@ -1,7 +1,8 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Kalkulatori | Finansije101',
+  alternates: { canonical: '/kalkulatori' },
+  title: 'Kalkulatori',
   description:
     'Besplatni finansijski kalkulatori za investiranje, penziju, inflaciju i nekretnine. Donosite bolje odluke o novcu.',
 }

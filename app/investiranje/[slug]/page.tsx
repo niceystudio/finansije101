@@ -14,7 +14,11 @@ export async function generateMetadata({
   const { getBlogPost } = await import('@/lib/blog')
   const post = getBlogPost('investiranje', slug)
   if (!post) return {}
-  return { title: post.title, description: post.opis }
+  return {
+    title: post.title,
+    description: post.opis,
+    alternates: { canonical: `/investiranje/${slug}` },
+  }
 }
 
 export default async function Page({
@@ -27,7 +31,7 @@ export default async function Page({
     <BlogPostPage
       tema="investiranje"
       hubLabel="Investiranje"
-      hubHref="/investiranje/"
+      hubHref="/investiranje"
       slug={slug}
     />
   )

@@ -187,7 +187,7 @@ export default function InflacijaMiniDemo() {
         Izračun koristi prosek inflacije u Srbiji od 5,3% godišnje.
       </p>
 
-      <Link href="/kalkulatori/inflacija/" className="btn-primary" style={{ display: 'block', textAlign: 'center' }}>
+      <Link href="/kalkulatori/inflacija" className="btn-primary" style={{ display: 'block', textAlign: 'center' }}>
         Otvorite puni kalkulator →
       </Link>
     </div>

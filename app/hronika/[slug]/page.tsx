@@ -19,6 +19,7 @@ export async function generateMetadata({
   return {
     title: vest.title,
     description: vest.opis,
+    alternates: { canonical: `/hronika/${slug}` },
   }
 }
 

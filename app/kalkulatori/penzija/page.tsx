@@ -1,7 +1,8 @@
 import PenzijaKalkulator from './PenzijaKalkulator'
 
 export const metadata = {
-  title: 'Kalkulator penzije: proceni kolika će biti tvoja penzija | Finansije101',
+  alternates: { canonical: '/kalkulatori/penzija' },
+  title: 'Kalkulator penzije: proceni kolika će biti tvoja penzija',
   description:
     'Proceni kolika bi mogla biti tvoja penzija po pravilima PIO sistema u Srbiji. Izračunaj lični bod, zamensku stopu i realnu vrednost buduće penzije.',
 }

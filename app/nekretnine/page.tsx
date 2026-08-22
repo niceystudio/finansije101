@@ -3,7 +3,8 @@ import NekretninaHero from './NekretninaHero'
 import { getBlogPosts } from '@/lib/blog'
 
 export const metadata = {
-  title: 'Nekretnine | Finansije101',
+  alternates: { canonical: '/nekretnine' },
+  title: 'Nekretnine',
   description:
     'Kupovina, izdavanje ili kirija: izračunajte šta se isplati za vašu situaciju.',
 }
@@ -110,12 +111,12 @@ export default function NekretninaHub() {
             />
             <div className="kategorija-2kol" style={{ alignItems: 'stretch' }}>
               <KalkulatorKartica
-                href="/kalkulatori/stambeni-kredit/"
+                href="/kalkulatori/stambeni-kredit"
                 naziv="Kalkulator stambenog kredita"
                 opis="Izračunaj mesečnu ratu, ukupnu kamatu i kompletan plan otplate."
               />
               <KalkulatorKartica
-                href="/kalkulatori/iznajmljivanje-vs-kupovina/"
+                href="/kalkulatori/iznajmljivanje-vs-kupovina"
                 naziv="Iznajmljivanje vs kupovina"
                 opis="Uporedi finansijsku poziciju rentara i kupca kroz vreme i nađi breakeven tačku."
               />
@@ -136,7 +137,7 @@ export default function NekretninaHub() {
                 {posts.map((post, i) => (
                   <Link
                     key={post.slug}
-                    href={`/nekretnine/${post.slug}/`}
+                    href={`/nekretnine/${post.slug}`}
                     className="blog-lista-item"
                     style={{ borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none' }}
                   >

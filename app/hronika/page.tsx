@@ -3,6 +3,14 @@ import { getVesti, formatDate } from '@/lib/hronika'
 import { Tag } from '@/components/Tag'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
 
+export const metadata = {
+  title: 'Finansijska hronika: vesti o kamatama, inflaciji i tržištu',
+  description:
+    'Kratki dnevni pregled finansijskih vesti iz Srbije i sveta: kamatne stope, inflacija, kursevi i tržišna kretanja.',
+  alternates: { canonical: '/hronika' },
+}
+
+
 export default function HronikaPage() {
   const vesti = getVesti()
 
@@ -52,7 +60,7 @@ export default function HronikaPage() {
               {vesti.map((vest, i) => (
                 <Link
                   key={vest.slug}
-                  href={`/hronika/${vest.slug}/`}
+                  href={`/hronika/${vest.slug}`}
                   className="feed-item"
                   style={{
                     display: 'block',

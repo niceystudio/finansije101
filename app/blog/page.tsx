@@ -2,6 +2,14 @@ import Link from 'next/link'
 import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
 
+export const metadata = {
+  title: 'Blog: vodiči o novcu, investiranju i nekretninama',
+  description:
+    'Svi tekstovi sa Finansije101 na jednom mestu: investiranje, inflacija i penzije, nekretnine. Praktični vodiči zasnovani na podacima iz Srbije.',
+  alternates: { canonical: '/blog' },
+}
+
+
 const TEME: { slug: BlogTema; label: string }[] = [
   { slug: 'investiranje', label: 'Investiranje' },
   { slug: 'inflacija', label: 'Inflacija i penzije' },
@@ -88,7 +96,7 @@ export default async function BlogPage({
               {TEME.map((t) => (
                 <Link
                   key={t.slug}
-                  href={`/blog/?tab=${t.slug}`}
+                  href={`/blog?tab=${t.slug}`}
                   className={`blog-tab${aktivnaTab === t.slug ? ' blog-tab-active' : ''}`}
                 >
                   {t.label}
@@ -132,7 +140,7 @@ export default async function BlogPage({
                 <BlogCard
                   key={post.slug}
                   post={post}
-                  href={`/${post.tema}/${post.slug}/`}
+                  href={`/${post.tema}/${post.slug}`}
                 />
               ))}
             </div>

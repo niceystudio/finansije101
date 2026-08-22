@@ -4,7 +4,8 @@ import { getBlogPosts } from '@/lib/blog'
 import type { BlogPost } from '@/lib/blog'
 
 export const metadata = {
-  title: 'Inflacija i penzija | Finansije101',
+  alternates: { canonical: '/inflacija' },
+  title: 'Inflacija i penzija',
   description:
     'Naučite šta je inflacija, kako utiče na vašu penziju, i kako da zaštitite vrednost svog novca.',
 }
@@ -113,7 +114,7 @@ function BlogLista({
         {visible.map((post, i) => (
           <Link
             key={post.slug}
-            href={`/inflacija/${post.slug}/`}
+            href={`/inflacija/${post.slug}`}
             className="blog-lista-item"
             style={{
               borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none',
@@ -190,7 +191,7 @@ export default function InflacijaHub() {
             />
             <div className="kategorija-2kol">
               <KalkulatorKartica
-                href="/kalkulatori/inflacija/"
+                href="/kalkulatori/inflacija"
                 naziv="Kalkulator inflacije"
                 opis="Izračunaj koliko je vrednost novca opala tokom vremena i koliko bi nešto koštalo danas."
               />
@@ -213,7 +214,7 @@ export default function InflacijaHub() {
             />
             <div className="kategorija-2kol">
               <KalkulatorKartica
-                href="/kalkulatori/penzija/"
+                href="/kalkulatori/penzija"
                 naziv="Kalkulator penzije"
                 opis="Proceni kolika će biti tvoja penzija i koliko treba da štediš za dostojnu starost."
               />

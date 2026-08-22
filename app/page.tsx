@@ -10,6 +10,16 @@ import { EditorialTopicCard } from '@/components/EditorialTopicCard'
 import { getVesti, formatDateShort, formatDate } from '@/lib/hronika'
 import { getBlogPosts } from '@/lib/blog'
 
+export const metadata = {
+  title: {
+    absolute: 'Finansije101: finansijska pismenost, kalkulatori i vodiči za Srbiju',
+  },
+  description:
+    'Besplatni finansijski kalkulatori, vodiči i analize prilagođene Srbiji: penzija, inflacija, oročena štednja, stambeni krediti i investiranje.',
+  alternates: { canonical: '/' },
+}
+
+
 const metrikKartice = [
   {
     value: '67.000',
@@ -116,10 +126,10 @@ export default function Homepage() {
             Kalkulatori, vodiči i praktični saveti koji vam pomažu da donosite bolje finansijske odluke.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link href="/kalkulatori/" className="btn-primary">
+            <Link href="/kalkulatori" className="btn-primary">
               Isprobajte kalkulatore
             </Link>
-            <Link href="/investiranje/kako-poceti-investirati/" className="btn-secondary">
+            <Link href="/investiranje/kako-poceti-investirati" className="btn-secondary">
               Kako početi investirati
             </Link>
           </div>
@@ -136,7 +146,7 @@ export default function Homepage() {
 
             <div className="hronika-grid">
               <EditorialFeaturedCard
-                href={`/hronika/${featuredVest.slug}/`}
+                href={`/hronika/${featuredVest.slug}`}
                 title={featuredVest.title}
                 description={featuredVest.opis}
                 meta={formatDate(featuredVest.date)}
@@ -158,7 +168,7 @@ export default function Homepage() {
                     tag={vest.tag}
                     naslov={vest.title}
                     datum={formatDateShort(vest.date)}
-                    href={`/hronika/${vest.slug}/`}
+                    href={`/hronika/${vest.slug}`}
                     hasBorder={i < sideVesti.length - 1}
                   />
                 ))}
@@ -232,7 +242,7 @@ export default function Homepage() {
 
           <div style={{ marginBottom: '16px' }}>
             <EditorialTopicCard
-              href="/investiranje/"
+              href="/investiranje"
               eyebrow="Istaknuta tema"
               title="Investiranje"
               description="Kako da uložite novac pametno: od oročene štednje do ETF fondova i bitcoina."
@@ -243,13 +253,13 @@ export default function Homepage() {
 
           <div className="tema-2-grid">
             <EditorialTopicCard
-              href="/inflacija/"
+              href="/inflacija"
               title="Inflacija i penzije"
               description="Šta je inflacija, koliko zaista iznosi u Srbiji i kako da zaštitite svoju kupovnu moć."
               accent="var(--orange)"
             />
             <EditorialTopicCard
-              href="/nekretnine/"
+              href="/nekretnine"
               title="Nekretnine"
               description="Kupovina, izdavanje, kredit: izračunajte šta se više isplati za vašu situaciju."
               accent="var(--beige)"
@@ -268,7 +278,7 @@ export default function Homepage() {
 
           <div className="blog-listing-grid">
             {blogPreviews.map((post) => (
-              <BlogCard key={post.slug} post={post} href={`/${post.tema}/${post.slug}/`} />
+              <BlogCard key={post.slug} post={post} href={`/${post.tema}/${post.slug}`} />
             ))}
           </div>
         </div>

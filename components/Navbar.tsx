@@ -70,8 +70,11 @@ export default function Navbar() {
   const [mobileTemeOpen, setMobileTemeOpen] = useState(false)
   const pathname = usePathname()
 
-  const isActive = (prefix: string) =>
-    prefix === '/' ? pathname === '/' : pathname === prefix || pathname.startsWith(prefix)
+  const isActive = (prefix: string) => {
+    // rute nemaju kosu crtu na kraju, pa je normalizujemo pre poređenja
+    const p = prefix.replace(/\/+$/, '') || '/'
+    return p === '/' ? pathname === '/' : pathname === p || pathname.startsWith(p + '/')
+  }
 
   const navLinkStyle = (active: boolean): React.CSSProperties => ({
     fontSize: '14px',
@@ -142,7 +145,7 @@ export default function Navbar() {
         <nav className="hidden md:flex items-center" style={{ gap: '32px' }}>
           {/* Kalkulatori — plain link */}
           <Link
-            href="/kalkulatori/"
+            href="/kalkulatori"
             style={navLinkStyle(isActive('/kalkulatori/'))}
             onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
@@ -211,7 +214,7 @@ export default function Navbar() {
 
           {/* Blog */}
           <Link
-            href="/blog/"
+            href="/blog"
             style={navLinkStyle(isActive('/blog/'))}
             onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
@@ -225,7 +228,7 @@ export default function Navbar() {
 
           {/* Hronika */}
           <Link
-            href="/hronika/"
+            href="/hronika"
             style={navLinkStyle(isActive('/hronika/'))}
             onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
             onMouseLeave={(e) =>
@@ -272,7 +275,7 @@ export default function Navbar() {
         >
           {/* Kalkulatori — plain link */}
           <Link
-            href="/kalkulatori/"
+            href="/kalkulatori"
             onClick={() => setMobileOpen(false)}
             style={mobileNavLinkStyle(isActive('/kalkulatori/'))}
           >

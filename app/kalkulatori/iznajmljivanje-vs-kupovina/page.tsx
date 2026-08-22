@@ -1,7 +1,8 @@
 import IznajmljivanjeVsKupovinaKalkulator from './IznajmljivanjeVsKupovinaKalkulator'
 
 export const metadata = {
-  title: 'Iznajmljivanje ili kupovina stana: šta se više isplati u Srbiji | Finansije101',
+  alternates: { canonical: '/kalkulatori/iznajmljivanje-vs-kupovina' },
+  title: 'Iznajmljivanje ili kupovina stana: šta se više isplati u Srbiji',
   description:
     'Uporedi iznajmljivanje i kupovinu nekretnine kroz realne troškove, break-even godinu i dugoročnu finansijsku poziciju. Kalkulator i objašnjenje za Srbiju.',
 }

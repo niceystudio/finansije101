@@ -1,7 +1,8 @@
 import OrocenaStedjnjaKalkulator from './OrocenaStedjnjaKalkulator'
 
 export const metadata = {
-  title: 'Kalkulator oročene štednje: poređenje svih banaka | Finansije101',
+  alternates: { canonical: '/kalkulatori/orocena-stednja' },
+  title: 'Kalkulator oročene štednje: poređenje svih banaka',
   description:
     'Uporedi ponude banaka za oročenu štednju i izračunaj profit, mesečni prinos i ukupnu isplatu. Poređenje po EKS za RSD i EUR štednju.',
 }
