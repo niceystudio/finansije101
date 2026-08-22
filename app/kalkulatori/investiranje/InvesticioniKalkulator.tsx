@@ -10,7 +10,7 @@ import {
   calcMicroLabelStyle,
   calcSoftPanelStyle,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_AXIS } from '@/components/calculators/chartTheme'
 import type { ChartData, ChartOptions } from 'chart.js'
 import {
   BarController,
@@ -357,7 +357,7 @@ export default function InvesticioniKalkulator() {
         },
         ticks: {
           maxTicksLimit: 4,
-          color: 'var(--chart-axis)',
+          color: CHART_AXIS,
           callback: (value: unknown) => fmtY(Number(value)),
         },
       },

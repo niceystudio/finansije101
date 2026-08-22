@@ -10,7 +10,7 @@ import {
   calcMicroLabelStyle,
   getRangeStyle,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -210,7 +210,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Nominalna penzija',
         data: calc.nominalneVrednosti,
-        borderColor: 'var(--blue-primary)',
+        borderColor: CHART_LINE,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,

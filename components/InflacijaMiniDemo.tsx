@@ -7,6 +7,11 @@ import Link from 'next/link'
 // Aritmetički prosek serije 1,9 / 1,2 / 3,0 / 2,0 / 1,9 / 1,6 / 4,0 / 11,9 / 12,1 / 4,5.
 const INFLACIJA = 0.044
 
+/** Srpski decimalni separator je zarez, ne tačka. */
+function pct(n: number): string {
+  return n.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+}
+
 function fmt(n: number): string {
   return Math.round(n).toLocaleString('sr-RS')
 }
@@ -153,7 +158,7 @@ export default function InflacijaMiniDemo() {
           €{fmt(finalno)}
         </p>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Gubitak: €{fmt(gubitak)} ({(100 - procenat).toFixed(1)}% kupovne moći)
+          Gubitak: €{fmt(gubitak)} ({pct(100 - procenat)}% kupovne moći)
         </p>
       </div>
 

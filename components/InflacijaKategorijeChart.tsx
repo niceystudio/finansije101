@@ -62,7 +62,8 @@ export default function InflacijaKategorijeChart() {
         bodyFont: { family: 'DM Sans, sans-serif' },
         titleFont: { family: 'DM Sans, sans-serif' },
         callbacks: {
-          label: (ctx: { parsed: { x: number } }) => ` +${ctx.parsed.x.toFixed(1)}%`,
+          label: (ctx: { parsed: { x: number } }) =>
+            ` +${ctx.parsed.x.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
         },
       },
     },
