@@ -45,7 +45,7 @@ export default function NekretninaHero() {
           marginBottom: '28px',
         }}
       >
-        <span style={{ display: 'block', color: '#ffffff' }}>Nekretnine</span>
+        <span style={{ display: 'block', color: '#ffffff' }}>Nekretnine</span>{' '}
         <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           isplati se?
         </span>
@@ -117,7 +117,7 @@ export default function NekretninaHero() {
                       fontWeight: 600,
                       letterSpacing: '0.07em',
                       textTransform: 'uppercase',
-                      color: 'rgba(255,255,255,0.45)',
+                      color: 'rgba(255,255,255,0.62)',
                       marginBottom: '3px',
                     }}
                   >

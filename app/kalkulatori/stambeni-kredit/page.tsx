@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import StambeniKreditKalkulator from './StambeniKreditKalkulator'
 
 export const metadata = {
@@ -34,9 +35,25 @@ const FAQ = [
   },
 ]
 
+
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Kalkulator stambenog kredita',
+            description: 'Izračunaj mesečnu ratu, ukupnu kamatu i plan otplate stambenog kredita.',
+            path: '/kalkulatori/stambeni-kredit',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Kalkulator stambenog kredita', path: '/kalkulatori/stambeni-kredit' },
+          ]),
+          faqSchema(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
+        ]}
+      />
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -102,7 +119,7 @@ export default function Page() {
               margin: '20px 0',
             }}
           >
-            Veće učešće i kraći rok otplate smanjuju ukupnu kamatu više nego što izgleda na prvi pogled. Pre nego što biraš rok, pogledaj "Ukupno plaćeno" za svaki scenario.
+            Veće učešće i kraći rok otplate smanjuju ukupnu kamatu više nego što izgleda na prvi pogled. Pre nego što biraš rok, pogledaj „Ukupno plaćeno“ za svaki scenario.
           </div>
 
           <h2>Kako funkcioniše stambeni kredit u Srbiji</h2>

@@ -9,7 +9,6 @@ const TEME: BlogTema[] = ['investiranje', 'inflacija', 'nekretnine']
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '', priority: 1.0, changeFrequency: 'daily' },
   { path: '/blog', priority: 0.9, changeFrequency: 'daily' },
-  { path: '/hronika', priority: 0.9, changeFrequency: 'daily' },
   { path: '/kalkulatori', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/investiranje', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/inflacija', priority: 0.8, changeFrequency: 'weekly' },
@@ -24,6 +23,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
+  const vesti = getVesti()
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
@@ -31,6 +31,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
+
+  // /hronika ulazi u sitemap tek kada zaista ima vesti: prazan hub sa
+  // priority 0.9 i changeFrequency daily samo troši crawl budget.
+  if (vesti.length > 0) {
+    staticEntries.push({
+      url: `${BASE_URL}/hronika`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    })
+  }
 
   const postEntries: MetadataRoute.Sitemap = TEME.flatMap((tema) =>
     getBlogPosts(tema).map((post) => ({
@@ -41,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   )
 
-  const vestEntries: MetadataRoute.Sitemap = getVesti().map((vest) => ({
+  const vestEntries: MetadataRoute.Sitemap = vesti.map((vest) => ({
     url: `${BASE_URL}/hronika/${vest.slug}`,
     lastModified: new Date(vest.date),
     changeFrequency: 'yearly' as const,

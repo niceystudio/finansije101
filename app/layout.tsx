@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgentationWidget from "@/components/AgentationWidget";
+import { JsonLd, organizationSchema, websiteSchema } from "@/components/JsonLd";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -21,14 +22,33 @@ const dmSerifDisplay = DM_Serif_Display({
   display: "swap",
 });
 
+const SITE_URL = "https://finansije101.rs";
+const DEFAULT_TITLE = "Finansije101 | Finansijska pismenost za svakoga";
+const DEFAULT_DESCRIPTION =
+  "Kalkulatori, vodiči i praktični saveti koji vam pomažu da donosite bolje finansijske odluke.";
+
 export const metadata: Metadata = {
   title: {
-    default: "Finansije101 | Finansijska pismenost za svakoga",
+    default: DEFAULT_TITLE,
     template: "%s | Finansije101",
   },
-  description:
-    "Kalkulatori, vodiči i praktični saveti koji vam pomažu da donosite bolje finansijske odluke.",
-  metadataBase: new URL("https://finansije101.rs"),
+  description: DEFAULT_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    type: "website",
+    siteName: "Finansije101",
+    locale: "sr_RS",
+    url: SITE_URL,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: "/logo.png", width: 1200, height: 630, alt: "Finansije101" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/logo.png"],
+  },
 };
 
 export default function RootLayout({
@@ -37,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sr" className={`${dmSans.variable} ${dmSerifDisplay.variable}`}>
+    <html lang="sr-Latn" className={`${dmSans.variable} ${dmSerifDisplay.variable}`}>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV3GZ49E1B"
@@ -51,14 +71,17 @@ export default function RootLayout({
             gtag('config', 'G-MV3GZ49E1B');
           `}
         </Script>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body className={dmSans.className}>
-          <Navbar />
-          {children}
-          <Footer />
-          <AgentationWidget />
-        </body>
+        <a href="#sadrzaj" className="skip-link">
+          Preskoči na sadržaj
+        </a>
+        <Navbar />
+        <div id="sadrzaj">{children}</div>
+        <Footer />
+        {process.env.NODE_ENV !== "production" && <AgentationWidget />}
+      </body>
     </html>
   );
 }

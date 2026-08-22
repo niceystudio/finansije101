@@ -44,10 +44,22 @@ export function preprocessBlogContent(raw: string): string {
   return preprocessObsidian(content).trim()
 }
 
+/**
+ * Tabele iz markdown-a su često šire od 375px. Umotavamo ih u scroll kontejner
+ * da ne guraju celu stranicu u horizontalni scroll, a da tabela ostane <table>
+ * (display:block bi pokvario semantiku za čitače ekrana).
+ */
+function wrapTables(html: string): string {
+  return html.replace(
+    /<table>([\s\S]*?)<\/table>/g,
+    '<div class="table-scroll" role="region" aria-label="Tabela" tabindex="0"><table>$1</table></div>'
+  )
+}
+
 export async function renderMarkdown(content: string): Promise<string> {
   const result = await remark()
     .use(remarkGfm)
     .use(remarkHtml, { sanitize: false })
     .process(content)
-  return result.toString()
+  return wrapTables(result.toString())
 }

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import IznajmljivanjeVsKupovinaKalkulator from './IznajmljivanjeVsKupovinaKalkulator'
 
 export const metadata = {
@@ -34,9 +35,25 @@ const FAQ = [
   },
 ]
 
+
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Iznajmljivanje ili kupovina nekretnine',
+            description: 'Uporedi iznajmljivanje i kupovinu kroz neto imovinu kroz vreme.',
+            path: '/kalkulatori/iznajmljivanje-vs-kupovina',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Iznajmljivanje ili kupovina nekretnine', path: '/kalkulatori/iznajmljivanje-vs-kupovina' },
+          ]),
+          faqSchema(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
+        ]}
+      />
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -102,7 +119,7 @@ export default function Page() {
               margin: '20px 0',
             }}
           >
-            Najvažnije pitanje nije "da li je kirija bačen novac", nego "kada kupovina počinje da daje bolji finansijski rezultat od iznajmljivanja".
+            Najvažnije pitanje nije „da li je kirija bačen novac“, nego „kada kupovina počinje da daje bolji finansijski rezultat od iznajmljivanja“.
           </div>
 
           <h2>Kako da popuniš kalkulator</h2>

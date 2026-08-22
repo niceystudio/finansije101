@@ -1,6 +1,7 @@
 'use client'
 
 import { Chart } from 'react-chartjs-2'
+import type { ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -107,7 +108,7 @@ export default function InflacijaKategorijeChart() {
       </div>
 
       <div style={{ position: 'relative', width: '100%', height: '420px' }}>
-        <Chart type="bar" data={data as any} options={options as any} />
+        <Chart type="bar" data={data as ChartData<'bar'>} options={options as ChartOptions<'bar'>} />
       </div>
 
       <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '10px' }}>

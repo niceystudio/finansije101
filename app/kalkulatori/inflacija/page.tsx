@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import InflacijaKalkulator from './InflacijaKalkulator'
 
 export const metadata = {
@@ -7,9 +8,33 @@ export const metadata = {
     'Izračunaj koliko će tvoj novac realno vredeti za nekoliko godina i koliko kupovne moći gubiš zbog inflacije. Jednostavan kalkulator sa primerima i objašnjenjem.',
 }
 
+
+const FAQ = [
+    { question: 'Šta je kupovna moć?', answer: 'Kupovna moć je vrednost novca izražena kroz ono što se njime može kupiti. Kada cene rastu, ista suma novca kupuje manje. Kalkulator prikazuje preostalu kupovnu moć kao procenat početnog iznosa.' },
+    { question: 'Kako se računa realna vrednost novca?', answer: 'Realna vrednost = Iznos ÷ (1 + godišnja stopa inflacije)^broj godina. Na primer, 100.000 RSD za 10 godina pri inflaciji od 4% godišnje ima realnu vrednost od oko 67.600 RSD u današnjim cenama.' },
+    { question: 'Zašto je kumulativna inflacija veća od prostog sabiranja godišnjih stopa?', answer: 'Jer se inflacija svake godine primenjuje na uvećanu osnovu, a ne na original. Efekt je složeni (eksponencijalni), ne linearni. Deset godina po 4% daje kumulativni rast od oko 48%, ne 40%.' },
+    { question: 'Da li štednja u banci štiti od inflacije?', answer: 'Delimično, zavisi od kamatne stope. Ako kamatna stopa na oročenu štednju iznosi 3%, a inflacija 6%, realna vrednost i dalje pada za oko 3% godišnje. Štednja štiti bolje od keša, ali ne uvek u potpunosti.' },
+    { question: 'Koliko novca mi treba da zadržim isti standard života?', answer: 'Kalkulator to prikazuje kao „Potrebno za isti standard“. Formula: Iznos × (1 + inflacija)^period. Ako danas trošiš 50.000 RSD mesečno, za 15 godina pri 5% godišnje trebaće ti oko 104.000 RSD mesečno za isti standard.' },
+]
+
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Kalkulator inflacije',
+            description: 'Izračunaj koliko će tvoj novac realno vredeti i koliko kupovne moći gubiš zbog inflacije.',
+            path: '/kalkulatori/inflacija',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Kalkulator inflacije', path: '/kalkulatori/inflacija' },
+          ]),
+          faqSchema(FAQ),
+        ]}
+      />
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -114,7 +139,7 @@ export default function Page() {
             svake godine za stopu inflacije.
           </p>
           <p>
-            Cilj dugoročne štednje nije samo "ne izgubiti novac", već sačuvati kupovnu moć. Novac koji ne donosi prinos
+            Cilj dugoročne štednje nije samo „ne izgubiti novac“, već sačuvati kupovnu moć. Novac koji ne donosi prinos
             jednak inflaciji ili veći, u suštini se smanjuje u realnoj vrednosti.
           </p>
           <p>
@@ -171,7 +196,7 @@ export default function Page() {
           <details className="faq-item">
             <summary>Koliko novca mi treba da zadržim isti standard života?</summary>
             <div className="faq-answer">
-              Kalkulator to prikazuje kao "Potrebno za isti standard". Formula: Iznos × (1 + inflacija)^period. Ako danas
+              Kalkulator to prikazuje kao „Potrebno za isti standard“. Formula: Iznos × (1 + inflacija)^period. Ako danas
               trošiš 50.000 RSD mesečno, za 15 godina pri 5% godišnje trebaće ti oko 104.000 RSD mesečno za isti standard.
             </div>
           </details>

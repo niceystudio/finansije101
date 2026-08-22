@@ -1,3 +1,11 @@
+/** Minimalni oblik Chart.js tooltip konteksta koji koriste naši callback-ovi. */
+export interface ChartTooltipContext {
+  dataset: { label?: string }
+  raw: unknown
+  label?: string
+  parsed?: { x: number; y: number }
+}
+
 export function createCartesianChartOptions({
   stacked = false,
   legend = true,

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
@@ -51,6 +52,12 @@ export default async function BlogPage({
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Početna', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ])}
+      />
       <section
         style={{
           background:
@@ -77,7 +84,7 @@ export default async function BlogPage({
                 marginBottom: '16px',
               }}
             >
-              Prakticni vodici i analize
+              Praktični vodiči i analize
             </h1>
             <p
               style={{
@@ -88,7 +95,7 @@ export default async function BlogPage({
                 lineHeight: 1.75,
               }}
             >
-              Tekstovi koji pomazu da jasnije razumete investiranje, inflaciju, penzije i
+              Tekstovi koji pomažu da jasnije razumete investiranje, inflaciju, penzije i
               nekretnine, bez nepotrebnog komplikovanja.
             </p>
 
@@ -128,10 +135,10 @@ export default async function BlogPage({
                   color: 'var(--text-primary)',
                 }}
               >
-                Jos nema tekstova.
+                Još nema tekstova.
               </p>
               <p style={{ margin: 0, fontSize: '15px', color: 'var(--text-muted)' }}>
-                Novi tekstovi ce se pojaviti ovde cim budu objavljeni.
+                Novi tekstovi će se pojaviti ovde čim budu objavljeni.
               </p>
             </div>
           ) : (

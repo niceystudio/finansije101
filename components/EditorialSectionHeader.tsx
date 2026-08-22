@@ -6,6 +6,8 @@ interface Props {
   link?: { href: string; label: string }
   align?: 'baseline' | 'end'
   maxWidth?: string
+  /** Kada je ovo glavni naslov stranice, mora biti h1 zbog outline-a i SEO-a. */
+  as?: 'h1' | 'h2'
 }
 
 export function EditorialSectionHeader({
@@ -14,6 +16,7 @@ export function EditorialSectionHeader({
   link,
   align = 'baseline',
   maxWidth,
+  as: Heading = 'h2',
 }: Props) {
   return (
     <div style={{ marginBottom: '40px' }}>
@@ -38,7 +41,7 @@ export function EditorialSectionHeader({
           flexWrap: 'wrap',
         }}
       >
-        <h2
+        <Heading
           style={{
             fontSize: 'clamp(28px, 3.2vw, 34px)',
             lineHeight: 1.08,
@@ -48,7 +51,7 @@ export function EditorialSectionHeader({
           }}
         >
           {title}
-        </h2>
+        </Heading>
 
         {link ? (
           <Link

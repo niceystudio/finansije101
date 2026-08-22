@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 
 export const metadata = {
@@ -65,6 +66,12 @@ const GRUPE: {
 export default function KalkulatoriPage() {
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Početna', path: '/' },
+          { name: 'Kalkulatori', path: '/kalkulatori' },
+        ])}
+      />
       {/* ── Hero ── */}
       <div style={{ background: 'var(--bg-light)', padding: '72px 24px 64px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

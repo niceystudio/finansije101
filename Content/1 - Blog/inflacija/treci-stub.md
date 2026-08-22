@@ -2,7 +2,7 @@
 
 ---
 
-> Prosečna penzija u Srbiji iznosi oko 440 EUR mesečno. Za nekoga ko danas zarađuje prosečnu platu, to je pad prihoda od skoro 50%.
+> Prosečna penzija u Srbiji iznosi oko 485 EUR mesečno. Za nekoga ko danas zarađuje prosečnu platu, to je pad prihoda od skoro 50%.
 
 > 100 EUR mesečno uloženih u dobrovoljni penzijski fond kroz 30 godina (prinos 4–5%) daje oko 70.000–85.000 EUR akumuliranog kapitala.
 
@@ -14,7 +14,7 @@
 
 ---
 
-Prosečna penzija u Srbiji iznosi oko 440 EUR mesečno. Ako danas zarađujete 900 EUR, odlazak u penziju znači skoro prepolovljavanje prihoda. Ni uz najoptimističnije projekcije, državni sistem to ne može sam da reši.
+Prosečna penzija u Srbiji iznosi oko 485 EUR mesečno. Ako danas zarađujete prosečnu neto platu od oko 1.000 EUR, odlazak u penziju znači skoro prepolovljavanje prihoda. Ni uz najoptimističnije projekcije, državni sistem to ne može sam da reši.
 
 Treći stub nije rešenje za sve. Ali za određen tip osobe, to je najjednostavniji alat koji postoji za izgradnju finansijskog jastuka do penzije.
 
@@ -161,7 +161,7 @@ Za mnoge ljude, najrealniji odgovor je kombinacija: treći stub za disciplinu i 
 
 ## Zaključak
 
-Prosečna državna penzija od 440 EUR mesečno nije dovoljna za većinu zaposlenih koji žele da zadrže životni standard iz radnog veka. Treći stub ne rešava taj problem u celosti: ali je jedan od retkih alata koji kombinuje jednostavnost, regulisanost i poresku prednost u jednom paketu.
+Prosečna državna penzija od oko 485 EUR mesečno nije dovoljna za većinu zaposlenih koji žele da zadrže životni standard iz radnog veka. Treći stub ne rešava taj problem u celosti: ali je jedan od retkih alata koji kombinuje jednostavnost, regulisanost i poresku prednost u jednom paketu.
 
 Ako niste sigurni odakle da počnete, penzijski kalkulator vam može pokazati koliku penziju možete da očekujete na osnovu trenutnog staža i zarade. Od toga možete proceniti koliki jaz treba da popunite.
 

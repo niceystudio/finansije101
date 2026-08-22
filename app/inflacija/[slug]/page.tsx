@@ -30,8 +30,6 @@ export default async function Page({
   return (
     <BlogPostPage
       tema="inflacija"
-      hubLabel="Inflacija i penzije"
-      hubHref="/inflacija"
       slug={slug}
     />
   )
