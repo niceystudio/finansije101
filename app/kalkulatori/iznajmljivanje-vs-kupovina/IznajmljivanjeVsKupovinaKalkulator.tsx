@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
   calcEyebrowStyle,
@@ -8,6 +8,9 @@ import {
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
+  CalculatorBandStat,
+  CalculatorResultBand,
+  CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
 import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
 import {
@@ -64,15 +67,16 @@ function SliderInput({
   label: string; value: number; onChange: (v: number) => void
   min: number; max: number; step: number; suffix: string; helper?: string
 }) {
+  const id = useId()
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-        <span style={{ ...microLabel, marginBottom: 0 }}>{label}</span>
+        <label htmlFor={id} style={{ ...microLabel, marginBottom: 0 }}>{label}</label>
         <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
           {value.toLocaleString('sr-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}{suffix}
         </span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value}
+      <input id={id} type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="range-slider"
         style={{ ...getRangeStyle(value, min, max), width: '100%', marginBottom: '4px' }}
@@ -81,56 +85,6 @@ function SliderInput({
         <span>{min}{suffix}</span><span>{max}{suffix}</span>
       </div>
       {helper && <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>{helper}</p>}
-    </div>
-  )
-}
-
-// ── Band stat ─────────────────────────────────────────────────────────────────
-
-function BandStat({
-  label,
-  vrednost,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  boja?: string
-  dot: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <span
-          style={{
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            background: dot,
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
     </div>
   )
 }
@@ -353,10 +307,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <span style={{ ...calcEyebrowStyle, margin: 0 }}>Iznajmljivanje</span>
 
           <div>
-            <span style={microLabel}>Mesečna kirija</span>
+            <label htmlFor="ivk-kirija" style={microLabel}>Mesečna kirija</label>
             <div style={{ position: 'relative' }}>
               <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-              <input type="text" inputMode="numeric" value={rentTxt}
+              <input id="ivk-kirija" type="text" inputMode="numeric" value={rentTxt}
                 onChange={(e) => {
                   const raw = stripFmt(e.target.value)
                   setRentTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
@@ -386,10 +340,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <span style={{ ...calcEyebrowStyle, margin: 0 }}>Kupovina</span>
 
           <div>
-            <span style={microLabel}>Cena nekretnine</span>
+            <label htmlFor="ivk-cena" style={microLabel}>Cena nekretnine</label>
             <div style={{ position: 'relative' }}>
               <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-              <input type="text" inputMode="numeric" value={priceTxt}
+              <input id="ivk-cena" type="text" inputMode="numeric" value={priceTxt}
                 onChange={(e) => {
                   const raw = stripFmt(e.target.value)
                   setPriceTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
@@ -402,9 +356,9 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <span style={microLabel}>Učešće</span>
+            <label htmlFor="ivk-ucesce" style={microLabel}>Učešće</label>
             <div style={{ position: 'relative' }}>
-              <input type="number" min={5} max={80} step={1} value={downPct}
+              <input id="ivk-ucesce" type="number" min={5} max={80} step={1} value={downPct}
                 onChange={(e) => setDownPct(Math.min(80, Math.max(5, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
               />
@@ -416,9 +370,9 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <span style={microLabel}>Kamatna stopa</span>
+            <label htmlFor="ivk-kamata" style={microLabel}>Kamatna stopa</label>
             <div style={{ position: 'relative' }}>
-              <input type="number" min={0} max={15} step={0.01} value={interestRate}
+              <input id="ivk-kamata" type="number" min={0} max={15} step={0.01} value={interestRate}
                 onChange={(e) => setInterestRate(Math.min(15, Math.max(0, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
               />
@@ -460,47 +414,28 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
 
           {/* Rezultat traka */}
-          <div className="calc-result-band">
-            <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Preporuka za {horizon} godina</p>
-            <p
-              style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 'clamp(26px, 3.5vw, 40px)',
-                fontWeight: 400,
-                color: 'var(--text-primary)',
-                lineHeight: 1.1,
-                margin: '8px 0 0',
-              }}
-            >
-              {buyWins ? 'Kupovina je bolja opcija za tvoj slučaj' : 'Iznajmljivanje je bolja opcija za tvoj slučaj'}
-            </p>
-
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '20px 36px',
-                marginTop: '20px',
-                paddingTop: '18px',
-                borderTop: '1px solid #e3d9c8',
-              }}
-            >
-              <BandStat label="Kupovina" vrednost={fmtEur(hSnap.buyNW)} dot="#26384d" />
-              <BandStat label="Iznajmljivanje" vrednost={fmtEur(hSnap.rentNW)} dot="#4f7a5a" />
-              <BandStat
-                label="Razlika"
-                vrednost={fmtEur(Math.abs(hSnap.buyNW - hSnap.rentNW))}
-                boja={buyWins ? '#26384d' : '#4f7a5a'}
-                dot={buyWins ? '#26384d' : '#4f7a5a'}
-              />
-            </div>
-
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '12px 0 0' }}>
-              {sim.breakEven
+          <CalculatorResultBand
+            figureSize="md"
+            eyebrow={<>Preporuka za {horizon} godina</>}
+            figure={buyWins ? 'Kupovina je bolja opcija za tvoj slučaj' : 'Iznajmljivanje je bolja opcija za tvoj slučaj'}
+            stats={
+              <>
+                <CalculatorBandStat label="Kupovina" vrednost={fmtEur(hSnap.buyNW)} dot="#26384d" />
+                <CalculatorBandStat label="Iznajmljivanje" vrednost={fmtEur(hSnap.rentNW)} dot="#4f7a5a" />
+                <CalculatorBandStat
+                  label="Razlika"
+                  vrednost={fmtEur(Math.abs(hSnap.buyNW - hSnap.rentNW))}
+                  boja={buyWins ? '#26384d' : '#4f7a5a'}
+                  dot={buyWins ? '#26384d' : '#4f7a5a'}
+                />
+              </>
+            }
+            footnote={
+              sim.breakEven
                 ? `Kupovina prestaje biti skuplja od ${sim.breakEven}. godine`
-                : 'Iznajmljivanje ostaje isplativije tokom celog modeliranog perioda'}
-            </p>
-          </div>
+                : 'Iznajmljivanje ostaje isplativije tokom celog modeliranog perioda'
+            }
+          />
 
           {/* Belo telo: horizont, legenda, grafikon */}
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
@@ -545,18 +480,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
             </div>
 
             {/* Disclaimer */}
-            <p
-              style={{
-                fontSize: '12px',
-                color: 'var(--text-muted)',
-                lineHeight: 1.55,
-                borderTop: '1px solid var(--border-subtle)',
-                paddingTop: '12px',
-                marginTop: 'auto',
-              }}
-            >
-              Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-            </p>
+            <CalculatorDisclaimer />
           </div>
         </div>
       </div>

@@ -1,42 +1,74 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 interface Props {
   tekst: string
+  /** 'dark' = ikonica za tamne povrsine (hero kartice), 'light' = manja ikonica za svetle povrsine (kalkulator preseti) */
+  on?: 'dark' | 'light'
 }
 
-export function TooltipIcon({ tekst }: Props) {
+export function TooltipIcon({ tekst, on = 'dark' }: Props) {
   const [visible, setVisible] = useState(false)
+  const tooltipId = useId()
+  const dark = on === 'dark'
+  const circleSize = dark ? 16 : 13
 
   return (
     <span
-      style={{ position: 'relative', display: 'inline-flex', flexShrink: 0 }}
+      style={{ position: 'relative', display: 'inline-flex', flexShrink: 0, verticalAlign: 'middle' }}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
     >
-      <span
+      <button
+        type="button"
+        aria-label="Više informacija"
+        aria-expanded={visible}
+        aria-describedby={visible ? tooltipId : undefined}
+        onFocus={() => setVisible(true)}
+        onBlur={() => setVisible(false)}
+        onClick={() => setVisible(!visible)}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setVisible(false)
+        }}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: '16px',
-          height: '16px',
-          borderRadius: '50%',
-          border: '1px solid rgba(255,255,255,0.4)',
-          background: 'rgba(255,255,255,0.1)',
-          fontSize: '10px',
-          fontWeight: 600,
-          color: 'rgba(255,255,255,0.7)',
+          width: '24px',
+          height: '24px',
+          margin: `-${(24 - circleSize) / 2}px`,
+          padding: 0,
+          background: 'none',
+          border: 'none',
           cursor: 'default',
-          userSelect: 'none',
         }}
       >
-        ?
-      </span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: `${circleSize}px`,
+            height: `${circleSize}px`,
+            borderRadius: '50%',
+            border: dark ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(35,35,35,0.3)',
+            background: dark ? 'rgba(255,255,255,0.1)' : 'transparent',
+            fontSize: dark ? '10px' : '8px',
+            fontWeight: dark ? 600 : 700,
+            color: dark ? 'rgba(255,255,255,0.7)' : 'var(--text-muted)',
+            userSelect: 'none',
+            lineHeight: 1,
+          }}
+        >
+          ?
+        </span>
+      </button>
 
       {visible && (
         <span
+          id={tooltipId}
+          role="tooltip"
           style={{
             position: 'absolute',
             bottom: 'calc(100% + 8px)',
@@ -45,8 +77,8 @@ export function TooltipIcon({ tekst }: Props) {
             background: '#3c3e40',
             color: 'rgba(255,255,255,0.85)',
             padding: '12px 16px',
-            borderRadius: '8px',
-            boxShadow: '0 8px 32px rgba(37,39,40,0.32)',
+            borderRadius: 'var(--radius-sm)',
+            boxShadow: 'var(--shadow-lg)',
             maxWidth: '240px',
             width: 'max-content',
             fontSize: '12px',

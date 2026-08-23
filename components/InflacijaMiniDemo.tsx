@@ -38,6 +38,7 @@ export default function InflacijaMiniDemo() {
       {/* Iznos */}
       <div style={{ marginBottom: '20px' }}>
         <label
+          htmlFor="demo-iznos"
           style={{
             display: 'block',
             fontSize: '13px',
@@ -63,6 +64,7 @@ export default function InflacijaMiniDemo() {
             €
           </span>
           <input
+            id="demo-iznos"
             type="number"
             min={1}
             value={iznos}
@@ -93,6 +95,7 @@ export default function InflacijaMiniDemo() {
           }}
         >
           <label
+            htmlFor="demo-godine"
             style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}
           >
             Period
@@ -102,6 +105,7 @@ export default function InflacijaMiniDemo() {
           </span>
         </div>
         <input
+          id="demo-godine"
           type="range"
           min={1}
           max={30}

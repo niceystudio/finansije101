@@ -1,4 +1,4 @@
-import { TooltipIcon } from './TooltipIcon'
+import { TooltipIcon } from '@/components/TooltipIcon'
 
 type Stavka = { label: string; vrednost: string; boja?: string; tooltip?: string }
 
@@ -86,7 +86,6 @@ export default function HeroKartice() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
           gap: '16px',
           maxWidth: '900px',
           margin: '0 auto',
@@ -134,7 +133,7 @@ export default function HeroKartice() {
                       fontWeight: 600,
                       letterSpacing: '0.07em',
                       textTransform: 'uppercase',
-                      color: 'rgba(255,255,255,0.45)',
+                      color: 'var(--text-muted-inverse)',
                       marginBottom: '3px',
                     }}
                   >

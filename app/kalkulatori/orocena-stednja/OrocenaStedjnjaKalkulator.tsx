@@ -3,8 +3,10 @@
 import { useState, useMemo } from 'react'
 import ponudeData from '@/data/banke-ponude.json'
 import {
+  CalculatorBandStat,
   CalculatorCallout,
-  calcEyebrowStyle,
+  CalculatorDisclaimer,
+  CalculatorResultBand,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
@@ -45,54 +47,6 @@ function fmtEks(n: number): string {
 function periodLabel(p: number): string {
   const map: Record<number, string> = { 3: '3 mes.', 6: '6 mes.', 12: '12 mes.', 25: '25 mes.' }
   return map[p] ?? `${p} mes.`
-}
-
-function BandStat({
-  label,
-  vrednost,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  boja?: string
-  dot: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <span
-          style={{
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            background: dot,
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
-    </div>
-  )
 }
 
 export default function OrocenaStedjnjaKalkulator() {
@@ -174,12 +128,14 @@ export default function OrocenaStedjnjaKalkulator() {
           {/* Iznos */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-              <span style={{ ...calcMicroLabelStyle, marginBottom: 0 }}>Iznos štednje</span>
+              <label htmlFor="oroc-iznos" style={{ ...calcMicroLabelStyle, marginBottom: 0 }}>Iznos štednje</label>
               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {fmtIznos(iznos, valuta)}
               </span>
             </div>
             <input
+              id="oroc-iznos-slider"
+              aria-label="Iznos štednje"
               type="range"
               min={cfg.min}
               max={cfg.max}
@@ -200,6 +156,7 @@ export default function OrocenaStedjnjaKalkulator() {
                 </span>
               )}
               <input
+                id="oroc-iznos"
                 type="text"
                 inputMode="numeric"
                 value={iznos.toLocaleString('sr-RS')}
@@ -246,41 +203,20 @@ export default function OrocenaStedjnjaKalkulator() {
 
         {/* ── Desna kolona: rezultat ── */}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div className="calc-result-band">
-            <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Ukupna isplata</p>
-            {best ? (
-              <>
-                <p
-                  style={{
-                    fontFamily: "'DM Serif Display', serif",
-                    fontSize: 'clamp(34px, 4.5vw, 52px)',
-                    fontWeight: 400,
-                    color: 'var(--text-primary)',
-                    lineHeight: 1.05,
-                    margin: '8px 0 0',
-                  }}
-                >
-                  {fmtIznos(best.ukupnaIsplata, valuta)}
-                </p>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '20px 36px',
-                    marginTop: '20px',
-                    paddingTop: '18px',
-                    borderTop: '1px solid #e3d9c8',
-                  }}
-                >
-                  <BandStat label="Najbolja ponuda" vrednost={best.banka} dot="#26384d" />
-                  <BandStat label="Iznos štednje" vrednost={fmtIznos(iznos, valuta)} dot="#c7b08a" />
-                  <BandStat label="Profit" vrednost={fmtIznos(best.profit, valuta)} dot="#26384d" />
-                  <BandStat label="EKS godišnje" vrednost={fmtEks(best.eks)} dot="#26384d" />
-                </div>
-              </>
-            ) : null}
-          </div>
+          <CalculatorResultBand
+            eyebrow="Ukupna isplata"
+            figure={best ? fmtIznos(best.ukupnaIsplata, valuta) : null}
+            stats={
+              best ? (
+                <>
+                  <CalculatorBandStat label="Najbolja ponuda" vrednost={best.banka} dot="#26384d" />
+                  <CalculatorBandStat label="Iznos štednje" vrednost={fmtIznos(iznos, valuta)} dot="#c7b08a" />
+                  <CalculatorBandStat label="Profit" vrednost={fmtIznos(best.profit, valuta)} dot="#26384d" />
+                  <CalculatorBandStat label="EKS godišnje" vrednost={fmtEks(best.eks)} dot="#26384d" />
+                </>
+              ) : null
+            }
+          />
 
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
             {top3.length > 0 ? (
@@ -322,18 +258,7 @@ export default function OrocenaStedjnjaKalkulator() {
               </CalculatorCallout>
             )}
 
-            <p
-              style={{
-                fontSize: '12px',
-                color: 'var(--text-muted)',
-                lineHeight: 1.55,
-                borderTop: '1px solid var(--border-subtle)',
-                paddingTop: '12px',
-                marginTop: 'auto',
-              }}
-            >
-              Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-            </p>
+            <CalculatorDisclaimer />
           </div>
         </div>
       </div>

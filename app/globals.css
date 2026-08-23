@@ -58,7 +58,8 @@
 
   --text-primary: #232323;
   --text-secondary: rgba(35, 35, 35, 0.72);
-  --text-muted: rgba(35, 35, 35, 0.54);
+  --text-muted: rgba(35, 35, 35, 0.66);
+  --text-muted-inverse: rgba(255, 255, 255, 0.62);
   --text-inverse: #fbf8f3;
 
   --border-subtle: #eae5dc;
@@ -74,6 +75,15 @@
   --danger-soft: #f3dfdc;
   --info: #4f708a;
   --info-soft: #e4ecf0;
+
+  --success-text: #3f6349;
+  --warning-text: #8a4a29;
+  --info-text: #3e5a70;
+  --danger-text: #833a30;
+  --gold-text: #6e5637;
+  --danger-text: #8c3a2e;
+  --info-text: #3d5871;
+  --gold-text: #6f5636;
 
   --chart-etf: #4f708a;
   --chart-contribution: #c7b08a;
@@ -151,7 +161,7 @@
   --transition-base: 220ms var(--ease-standard);
   --transition-slow: 360ms var(--ease-soft);
 
-  --focus-ring: 0 0 0 3px rgba(38, 56, 77, 0.16);
+  --focus-ring: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--brand-navy);
 
   --divider-subtle: var(--border-subtle);
   --divider-medium: var(--border-medium);
@@ -259,7 +269,8 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
   box-shadow: var(--focus-ring);
 }
 
@@ -408,7 +419,8 @@ textarea:focus {
   background: var(--surface-card);
   border-color: var(--brand-navy);
   box-shadow: var(--focus-ring);
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
 }
 
 .footer-link {
@@ -534,11 +546,13 @@ textarea:focus {
 }
 
 .prose table {
+  display: block;
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
   margin: 1.5em 0;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--surface-card);
@@ -826,6 +840,10 @@ textarea:focus {
   padding: 24px;
 }
 
+.hero-cards-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .chart-legend {
   display: flex;
   align-items: center;
@@ -833,7 +851,7 @@ textarea:focus {
   gap: 16px;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(37, 39, 40, 0.6);
+  color: var(--text-muted);
   margin-bottom: 12px;
 }
 
@@ -883,14 +901,14 @@ textarea:focus {
 
 .stat-helper {
   font-size: 12px;
-  color: rgba(37, 39, 40, 0.6);
+  color: var(--text-muted);
   line-height: 1.5;
   white-space: normal;
   text-align: right;
 }
 
 .stat-helper strong {
-  color: var(--orange);
+  color: var(--warning-text);
   font-weight: 600;
 }
 
@@ -1292,7 +1310,7 @@ textarea:focus {
   }
 
   .calc-joined-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .calc-joined-inputs {

@@ -409,6 +409,11 @@ Aktivni reusable elementi iz `CalculatorPrimitives.tsx`:
 - `CalculatorSectionLabel`
 - `CalculatorStatCard`
 - `CalculatorCallout`
+- `CalculatorBandStat` (dot + label + vrednost stat u rezultat traci; svih 6 kalkulatora)
+- `CalculatorResultBand` (eyebrow + serif broj + stats red; svih 6 kalkulatora)
+- `CalculatorDisclaimer` (kanonski disclaimer, podrazumevani tekst)
+
+Shared tooltip je `components/TooltipIcon.tsx` (varijante `on="dark"` za tamne hero povrsine i `on="light"` za svetle kalkulator povrsine; dostupan tastaturom, `aria-expanded` + `aria-describedby`).
 
 ### Shared chart theme
 

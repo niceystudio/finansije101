@@ -1,12 +1,15 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useId } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
   calcEyebrowStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
+  CalculatorBandStat,
+  CalculatorResultBand,
+  CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
 import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
 import {
@@ -47,11 +50,13 @@ function NumberInput({
 }: {
   label: string; value: number; onChange: (v: number) => void; min: number; max: number; suffix?: string
 }) {
+  const id = useId()
   return (
     <div>
-      <span style={microLabel}>{label}</span>
+      <label htmlFor={id} style={microLabel}>{label}</label>
       <div style={{ position: 'relative' }}>
         <input
+          id={id}
           type="number"
           min={min}
           max={max}
@@ -78,15 +83,17 @@ function SliderInput({
   label: string; value: number; onChange: (v: number) => void
   min: number; max: number; step: number; suffix: string; helper?: string
 }) {
+  const id = useId()
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-        <span style={{ ...microLabel, marginBottom: 0 }}>{label}</span>
+        <label htmlFor={id} style={{ ...microLabel, marginBottom: 0 }}>{label}</label>
         <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
           {value.toLocaleString('sr-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}{suffix}
         </span>
       </div>
       <input
+        id={id}
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="range-slider"
@@ -97,54 +104,6 @@ function SliderInput({
         <span>{max}{suffix}</span>
       </div>
       {helper && <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>{helper}</p>}
-    </div>
-  )
-}
-
-function BandStat({
-  label,
-  vrednost,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  boja?: string
-  dot: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <span
-          style={{
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            background: dot,
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
     </div>
   )
 }
@@ -185,8 +144,8 @@ export default function PenzijaKalkulator() {
   }, [starost, penzijaUzrast, staz, plata, rast, inflacija])
 
   const zamenskaColor =
-    calc.zamenskaStopa >= 50 ? 'var(--green)' :
-    calc.zamenskaStopa >= 30 ? 'var(--orange)' : 'var(--red)'
+    calc.zamenskaStopa >= 50 ? 'var(--success-text)' :
+    calc.zamenskaStopa >= 30 ? 'var(--warning-text)' : 'var(--danger-text)'
 
   const zamenskaText =
     calc.zamenskaStopa >= 50
@@ -264,9 +223,10 @@ export default function PenzijaKalkulator() {
         <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
 
         <div>
-          <span style={microLabel}>Prosečna mesečna bruto plata</span>
+          <label htmlFor="penzija-plata" style={microLabel}>Prosečna mesečna bruto plata</label>
           <div style={{ position: 'relative' }}>
             <input
+              id="penzija-plata"
               type="text"
               inputMode="numeric"
               value={plataTekst}
@@ -309,64 +269,33 @@ export default function PenzijaKalkulator() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div className="calc-result-band">
-          <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Očekivana penzija</p>
-          <p
-            style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: 'clamp(34px, 4.5vw, 52px)',
-              fontWeight: 400,
-              color: 'var(--text-primary)',
-              lineHeight: 1.05,
-              margin: '8px 0 0',
-            }}
-          >
-            {fmtRSD(calc.penzijaDanas)}
-          </p>
-          <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: '6px 0 0' }}>
-            ≈ €{Math.round(calc.penzijaDanas / KURS_EUR).toLocaleString('sr-RS')}
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '20px 36px',
-              marginTop: '20px',
-              paddingTop: '18px',
-              borderTop: '1px solid #e3d9c8',
-            }}
-          >
-            <BandStat
-              label={`Nominalna za ${calc.godineDoMirovine}g.`}
-              vrednost={fmtRSD(calc.nominalna)}
-              dot="#26384d"
-            />
-            <BandStat
-              label="Realna vrednost danas"
-              vrednost={fmtRSD(calc.realna)}
-              boja="var(--warning)"
-              dot="#b86b3d"
-            />
-            <BandStat
-              label="Zamenska stopa"
-              vrednost={`${Math.round(calc.zamenskaStopa)}%`}
-              boja={zamenskaColor}
-              dot="#c7b08a"
-            />
-          </div>
-
-          <p
-            style={{
-              fontSize: '12px',
-              color: 'var(--text-muted)',
-              lineHeight: 1.55,
-              margin: '12px 0 0',
-            }}
-          >
-            Procena po PIO formuli za {calc.stazPriPenzionisanju} godina staža i platu {fmtRSD(plata)}
-          </p>
-        </div>
+        <CalculatorResultBand
+          eyebrow="Očekivana penzija"
+          figure={fmtRSD(calc.penzijaDanas)}
+          sub={<>≈ €{Math.round(calc.penzijaDanas / KURS_EUR).toLocaleString('sr-RS')}</>}
+          stats={
+            <>
+              <CalculatorBandStat
+                label={`Nominalna za ${calc.godineDoMirovine}g.`}
+                vrednost={fmtRSD(calc.nominalna)}
+                dot="#26384d"
+              />
+              <CalculatorBandStat
+                label="Realna vrednost danas"
+                vrednost={fmtRSD(calc.realna)}
+                boja="var(--warning-text)"
+                dot="#b86b3d"
+              />
+              <CalculatorBandStat
+                label="Zamenska stopa"
+                vrednost={`${Math.round(calc.zamenskaStopa)}%`}
+                boja={zamenskaColor}
+                dot="#c7b08a"
+              />
+            </>
+          }
+          footnote={<>Procena po PIO formuli za {calc.stazPriPenzionisanju} godina staža i platu {fmtRSD(plata)}</>}
+        />
 
         <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           <p style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.55, margin: '0 0 16px' }}>
@@ -410,18 +339,7 @@ export default function PenzijaKalkulator() {
             Nominalna vrednost raste, ali realna kupovna moć opada zbog inflacije od 5,3%.
           </p>
 
-          <p
-            style={{
-              fontSize: '12px',
-              color: 'var(--text-muted)',
-              lineHeight: 1.55,
-              borderTop: '1px solid var(--border-subtle)',
-              paddingTop: '12px',
-              marginTop: 'auto',
-            }}
-          >
-            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-          </p>
+          <CalculatorDisclaimer />
         </div>
       </div>
     </div>

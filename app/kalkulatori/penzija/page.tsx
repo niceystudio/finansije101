@@ -22,14 +22,14 @@ const FAQ = [
   },
   {
     q: 'Zašto je realna penzija manja od nominalne?',
-    a: 'Nominalna penzija je iznos u budućim dinarima koji nominalno može biti veći. Realna penzija pokazuje koliko taj iznos vredi u danas nom novcu, nakon odbitka inflacije. Ako inflacija raste brže od penzija, realna kupovna moć buduće penzije može biti niža nego što nominalni broj sugeriše.',
+    a: 'Nominalna penzija je iznos u budućim dinarima koji nominalno može biti veći. Realna penzija pokazuje koliko taj iznos vredi u današnjem novcu, nakon odbitka inflacije. Ako inflacija raste brže od penzija, realna kupovna moć buduće penzije može biti niža nego što nominalni broj sugeriše.',
   },
   {
     q: 'Da li će državna penzija biti dovoljna?',
-    a: 'Za većinu zaposlenih, samo državna penzija neće biti dovoljna za isti životni standard. Zamenske stope u Srbiji su tipično ispod 50%, što znači da penzija pokriva manje od polovine dosadašnje zarade. Ranije počeš da razmišljaš o privatnoj štednji ili investiranju uz treći stub, veće su šanse da razliku nadoknadiš.',
+    a: 'Za većinu zaposlenih, samo državna penzija neće biti dovoljna za isti životni standard. Zamenske stope u Srbiji su tipično ispod 50%, što znači da penzija pokriva manje od polovine dosadašnje zarade. Što ranije počneš da razmišljaš o privatnoj štednji ili investiranju uz treći stub, to su veće šanse da razliku nadoknadiš.',
   },
   {
-    q: 'Da li treba dodatno štedjeti za penziju?',
+    q: 'Da li treba dodatno štedeti za penziju?',
     a: 'Skoro uvek da. Čak i uz solidnu državnu penziju, vredi graditi sopstveni kapital kroz redovno ulaganje u ETF fondove ili treći stub penzijskog osiguranja. Što ranije počneš, manji mesečni iznosi su potrebni zbog složene kamate. Kalkulator investiranja ti može pokazati koliko vremenom može da poraste relativno mala mesečna suma.',
   },
 ]

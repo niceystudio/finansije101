@@ -111,7 +111,7 @@ export default function Homepage() {
               marginBottom: '24px',
             }}
           >
-            Finansijska <em style={{ fontStyle: 'italic', color: 'var(--brand-gold)' }}>pismenost</em>{' '}
+            Finansijska <em style={{ fontStyle: 'italic', color: 'var(--brand-gold-dark)' }}>pismenost</em>{' '}
             za svakoga
           </h1>
           <p

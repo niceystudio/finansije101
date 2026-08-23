@@ -3,13 +3,16 @@
 import { useMemo, useState } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
+  CalculatorBandStat,
+  CalculatorDisclaimer,
+  CalculatorResultBand,
   calcCompactInputStyle,
-  calcEyebrowStyle,
   calcHelperTextStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   calcSoftPanelStyle,
 } from '@/components/calculators/CalculatorPrimitives'
+import { TooltipIcon } from '@/components/TooltipIcon'
 import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
 import {
   BarController,
@@ -35,79 +38,17 @@ ChartJS.register(
 )
 
 const PRESETS = [
-  { naziv: 'Orocena stednja', stopa: 3, opis: 'Srpske banke' },
-  { naziv: 'S&P 500', stopa: 10, opis: 'Americki indeks' },
+  { naziv: 'Oročena štednja', stopa: 3, opis: 'Srpske banke' },
+  { naziv: 'S&P 500', stopa: 10, opis: 'Američki indeks' },
   {
     naziv: 'Bitcoin',
     stopa: 30,
     opis: 'Power Law projekcija',
     upozorenje: true,
     tooltip:
-      'Bitcoin 30% ovde nije nasumicno odabran broj, vec Power Law referentna pretpostavka za dugorocan horizont. To nije garantovani prinos, vec ilustrativan scenario za veoma volatilnu imovinu.',
+      'Bitcoin 30% ovde nije nasumično odabran broj, već Power Law referentna pretpostavka za dugoročan horizont. To nije garantovani prinos, već ilustrativan scenario za veoma volatilnu imovinu.',
   },
 ]
-
-function PresetTooltip({ tekst }: { tekst: string }) {
-  const [visible, setVisible] = useState(false)
-  return (
-    <span
-      style={{
-        position: 'relative',
-        display: 'inline-flex',
-        flexShrink: 0,
-        verticalAlign: 'middle',
-        marginLeft: '3px',
-      }}
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-    >
-      <span
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '13px',
-          height: '13px',
-          borderRadius: '50%',
-          border: '1px solid rgba(37,39,40,0.3)',
-          fontSize: '8px',
-          fontWeight: 700,
-          color: 'var(--text-muted)',
-          cursor: 'default',
-          userSelect: 'none',
-          lineHeight: 1,
-        }}
-      >
-        ?
-      </span>
-      {visible && (
-        <span
-          style={{
-            position: 'absolute',
-            bottom: 'calc(100% + 8px)',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            background: '#3c3e40',
-            color: 'rgba(255,255,255,0.85)',
-            padding: '10px 14px',
-            borderRadius: '8px',
-            boxShadow: '0 8px 32px rgba(37,39,40,0.28)',
-            width: '220px',
-            fontSize: '11px',
-            lineHeight: 1.55,
-            fontWeight: 400,
-            pointerEvents: 'none',
-            zIndex: 30,
-            whiteSpace: 'normal',
-            textAlign: 'left',
-          }}
-        >
-          {tekst}
-        </span>
-      )}
-    </span>
-  )
-}
 
 function fmtBroj(n: number): string {
   return Math.round(n).toLocaleString('sr-Latn-RS')
@@ -128,54 +69,6 @@ interface YearData {
   gains: number
   balance: number
   realValue: number
-}
-
-function BandStat({
-  label,
-  vrednost,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  boja?: string
-  dot: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <span
-          style={{
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            background: dot,
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
-    </div>
-  )
 }
 
 export default function InvesticioniKalkulator() {
@@ -346,7 +239,7 @@ export default function InvesticioniKalkulator() {
         </p>
 
         <div>
-          <span style={calcMicroLabelStyle}>Početno ulaganje</span>
+          <label htmlFor="inv-pocetno" style={calcMicroLabelStyle}>Početno ulaganje</label>
           <div style={{ position: 'relative' }}>
             <span
               style={{
@@ -362,6 +255,7 @@ export default function InvesticioniKalkulator() {
               EUR
             </span>
             <input
+              id="inv-pocetno"
               type="number"
               min={0}
               step={100}
@@ -373,7 +267,7 @@ export default function InvesticioniKalkulator() {
         </div>
 
         <div>
-          <span style={calcMicroLabelStyle}>Mesečna uplata (opciono)</span>
+          <label htmlFor="inv-mesecna" style={calcMicroLabelStyle}>Mesečna uplata (opciono)</label>
           <div style={{ position: 'relative' }}>
             <span
               style={{
@@ -389,6 +283,7 @@ export default function InvesticioniKalkulator() {
               EUR
             </span>
             <input
+              id="inv-mesecna"
               type="number"
               min={0}
               step={50}
@@ -403,8 +298,9 @@ export default function InvesticioniKalkulator() {
         </div>
 
         <div>
-          <span style={calcMicroLabelStyle}>Broj godina</span>
+          <label htmlFor="inv-godine" style={calcMicroLabelStyle}>Broj godina</label>
           <input
+            id="inv-godine"
             type="number"
             min={1}
             max={50}
@@ -430,11 +326,12 @@ export default function InvesticioniKalkulator() {
               marginBottom: '12px',
             }}
           >
-            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <label htmlFor="inv-stopa" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
               Ručni unos
-            </span>
+            </label>
             <div style={{ position: 'relative', width: '88px' }}>
               <input
+                id="inv-stopa"
                 type="number"
                 min={0}
                 max={200}
@@ -493,14 +390,14 @@ export default function InvesticioniKalkulator() {
                       fontSize: '14px',
                       fontWeight: aktivan ? 700 : 600,
                       color: isBitcoin
-                        ? 'var(--warning)'
+                        ? 'var(--warning-text)'
                         : aktivan
                           ? 'var(--brand-navy)'
                           : 'var(--text-primary)',
                     }}
                   >
                     {p.stopa}%
-                    {p.tooltip ? <PresetTooltip tekst={p.tooltip} /> : null}
+                    {p.tooltip ? <TooltipIcon tekst={p.tooltip} on="light" /> : null}
                   </span>
                   <span
                     style={{
@@ -517,7 +414,7 @@ export default function InvesticioniKalkulator() {
                     style={{
                       display: 'block',
                       fontSize: '9px',
-                      color: isBitcoin ? 'var(--warning)' : 'var(--text-muted)',
+                      color: isBitcoin ? 'var(--warning-text)' : 'var(--text-muted)',
                       marginTop: '4px',
                       lineHeight: 1.3,
                     }}
@@ -532,12 +429,14 @@ export default function InvesticioniKalkulator() {
 
         <div style={calcSoftPanelStyle}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>
-              Prikazi uticaj inflacije
+            <span id="inv-infl-label" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>
+              Prikaži uticaj inflacije
             </span>
             <button
               onClick={() => setInflacijaOn(!inflacijaOn)}
-              aria-pressed={inflacijaOn}
+              role="switch"
+              aria-checked={inflacijaOn}
+              aria-labelledby="inv-infl-label"
               style={{
                 position: 'relative',
                 width: '44px',
@@ -568,7 +467,8 @@ export default function InvesticioniKalkulator() {
 
           {inflacijaOn ? (
             <div style={{ marginTop: '12px' }}>
-              <span
+              <label
+                htmlFor="inv-inflacija"
                 style={{
                   fontSize: '12px',
                   color: 'var(--text-muted)',
@@ -577,9 +477,10 @@ export default function InvesticioniKalkulator() {
                 }}
               >
                 Godišnja stopa inflacije
-              </span>
+              </label>
               <div style={{ position: 'relative', width: '100px' }}>
                 <input
+                  id="inv-inflacija"
                   type="number"
                   min={0}
                   max={50}
@@ -608,60 +509,35 @@ export default function InvesticioniKalkulator() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div className="calc-result-band">
-          <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Konacni bilans</p>
-          <p
-            style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: 'clamp(34px, 4.5vw, 52px)',
-              fontWeight: 400,
-              color: 'var(--text-primary)',
-              lineHeight: 1.05,
-              margin: '8px 0 0',
-            }}
-          >
-            {fmtEur(finalBalance)}
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '20px 36px',
-              marginTop: '20px',
-              paddingTop: '18px',
-              borderTop: '1px solid #e3d9c8',
-            }}
-          >
-            <BandStat label="Ukupne uplate" vrednost={fmtEur(totalContributions)} dot="#c7b08a" />
-            <BandStat label="Zarada od prinosa" vrednost={fmtEur(totalGains)} dot="#26384d" />
-            {inflacijaOn ? (
-              <BandStat
-                label="Realna vrednost"
-                vrednost={fmtEur(finalReal)}
-                boja="var(--warning)"
-                dot="#b86b3d"
-              />
-            ) : null}
-          </div>
-
-          {inflacijaOn ? (
-            <p
-              style={{
-                fontSize: '12px',
-                color: 'var(--text-muted)',
-                lineHeight: 1.55,
-                margin: '12px 0 0',
-              }}
-            >
-              Nakon odbitka inflacije od {inflRate}% kroz {years}{' '}
-              {years === 1 ? 'godinu' : years < 5 ? 'godine' : 'godina'}. Realni gubitak:{' '}
-              <strong style={{ color: 'var(--warning)', fontWeight: 600 }}>
-                -{fmtEur(realDiff)}
-              </strong>
-            </p>
-          ) : null}
-        </div>
+        <CalculatorResultBand
+          eyebrow="Konačni bilans"
+          figure={fmtEur(finalBalance)}
+          stats={
+            <>
+              <CalculatorBandStat label="Ukupne uplate" vrednost={fmtEur(totalContributions)} dot="#c7b08a" />
+              <CalculatorBandStat label="Zarada od prinosa" vrednost={fmtEur(totalGains)} dot="#26384d" />
+              {inflacijaOn ? (
+                <CalculatorBandStat
+                  label="Realna vrednost"
+                  vrednost={fmtEur(finalReal)}
+                  boja="var(--warning-text)"
+                  dot="#b86b3d"
+                />
+              ) : null}
+            </>
+          }
+          footnote={
+            inflacijaOn ? (
+              <>
+                Nakon odbitka inflacije od {inflRate}% kroz {years}{' '}
+                {years === 1 ? 'godinu' : years < 5 ? 'godine' : 'godina'}. Realni gubitak:{' '}
+                <strong style={{ color: 'var(--warning-text)', fontWeight: 600 }}>
+                  -{fmtEur(realDiff)}
+                </strong>
+              </>
+            ) : null
+          }
+        />
 
         <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           <div className="chart-legend" aria-hidden="true">
@@ -700,18 +576,7 @@ export default function InvesticioniKalkulator() {
             </p>
           ) : null}
 
-          <p
-            style={{
-              fontSize: '12px',
-              color: 'var(--text-muted)',
-              lineHeight: 1.55,
-              borderTop: '1px solid var(--border-subtle)',
-              paddingTop: '12px',
-              marginTop: 'auto',
-            }}
-          >
-            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-          </p>
+          <CalculatorDisclaimer />
         </div>
       </div>
     </div>

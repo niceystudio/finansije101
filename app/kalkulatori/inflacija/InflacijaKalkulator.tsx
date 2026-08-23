@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import {
+  CalculatorBandStat,
   CalculatorCallout,
+  CalculatorDisclaimer,
+  CalculatorResultBand,
   calcCompactInputStyle,
-  calcEyebrowStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
@@ -33,61 +35,6 @@ function barBoja(pct: number): string {
 
 const microLabel = calcMicroLabelStyle
 const inputStyle = calcInputStyle
-
-function BandStat({
-  label,
-  vrednost,
-  opis,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  opis?: string
-  boja?: string
-  dot: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        <span
-          style={{
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            background: dot,
-            display: 'inline-block',
-            flexShrink: 0,
-          }}
-        />
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
-      {opis ? (
-        <span style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.45 }}>
-          {opis}
-        </span>
-      ) : null}
-    </div>
-  )
-}
 
 function godLabel(g: number): string {
   if (g === 1) return '1 godina'
@@ -145,7 +92,7 @@ export default function InflacijaKalkulator() {
 
         {/* Iznos */}
         <div>
-          <span style={microLabel}>Iznos koji čuvaš</span>
+          <label htmlFor="infl-iznos" style={microLabel}>Iznos koji čuvaš</label>
           <div style={{ position: 'relative' }}>
             {valuta === 'EUR' && (
               <span
@@ -164,6 +111,7 @@ export default function InflacijaKalkulator() {
               </span>
             )}
             <input
+              id="infl-iznos"
               type="number"
               min={1}
               value={iznos}
@@ -179,12 +127,13 @@ export default function InflacijaKalkulator() {
         {/* Period */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={microLabel}>Period</span>
+            <label htmlFor="infl-period" style={microLabel}>Period</label>
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
               {godLabel(period)}
             </span>
           </div>
           <input
+            id="infl-period"
             type="range"
             min={1}
             max={40}
@@ -202,9 +151,10 @@ export default function InflacijaKalkulator() {
         {/* Stopa inflacije */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={microLabel}>Godišnja inflacija</span>
+            <label htmlFor="infl-stopa" style={microLabel}>Godišnja inflacija</label>
             <div style={{ position: 'relative', width: '80px' }}>
               <input
+                id="infl-stopa"
                 type="number"
                 min={0.1}
                 max={50}
@@ -270,55 +220,34 @@ export default function InflacijaKalkulator() {
 
       {/* ── Results column ── */}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div className="calc-result-band">
-          <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Realna kupovna moć</p>
-          <p
-            style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: 'clamp(34px, 4.5vw, 52px)',
-              fontWeight: 400,
-              color: 'var(--text-primary)',
-              lineHeight: 1.05,
-              margin: '8px 0 0',
-            }}
-          >
-            {fmt(realnaVrednost)}
-          </p>
-          <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '6px 0 0' }}>
-            za {godLabel(period)}
-          </p>
-
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '20px 36px',
-              marginTop: '20px',
-              paddingTop: '18px',
-              borderTop: '1px solid #e3d9c8',
-            }}
-          >
-            <BandStat
-              label="Izgubljena kupovna moć"
-              vrednost={`−${fmt(gubitak)}`}
-              opis={`${(100 - preostalo).toFixed(1)}% vrednosti`}
-              boja="var(--warning)"
-              dot="#b86b3d"
-            />
-            <BandStat
-              label="Kumulativna inflacija"
-              vrednost={`+${kumulativ.toFixed(1)}%`}
-              opis={`za ${godLabel(period)}`}
-              dot="#c7b08a"
-            />
-            <BandStat
-              label="Potrebno za isti standard"
-              vrednost={fmt(potrebno)}
-              opis="u budućim cenama"
-              dot="#26384d"
-            />
-          </div>
-        </div>
+        <CalculatorResultBand
+          eyebrow="Realna kupovna moć"
+          figure={fmt(realnaVrednost)}
+          sub={`za ${godLabel(period)}`}
+          stats={
+            <>
+              <CalculatorBandStat
+                label="Izgubljena kupovna moć"
+                vrednost={`−${fmt(gubitak)}`}
+                opis={`${(100 - preostalo).toFixed(1)}% vrednosti`}
+                boja="var(--warning)"
+                dot="#b86b3d"
+              />
+              <CalculatorBandStat
+                label="Kumulativna inflacija"
+                vrednost={`+${kumulativ.toFixed(1)}%`}
+                opis={`za ${godLabel(period)}`}
+                dot="#c7b08a"
+              />
+              <CalculatorBandStat
+                label="Potrebno za isti standard"
+                vrednost={fmt(potrebno)}
+                opis="u budućim cenama"
+                dot="#26384d"
+              />
+            </>
+          }
+        />
 
         <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           {/* Power bar */}
@@ -372,18 +301,7 @@ export default function InflacijaKalkulator() {
           </CalculatorCallout>
 
           {/* Disclaimer */}
-          <p
-            style={{
-              fontSize: '12px',
-              color: 'var(--text-muted)',
-              lineHeight: 1.55,
-              borderTop: '1px solid var(--border-subtle)',
-              paddingTop: '12px',
-              marginTop: 'auto',
-            }}
-          >
-            Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-          </p>
+          <CalculatorDisclaimer />
         </div>
       </div>
     </div>

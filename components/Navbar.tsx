@@ -68,6 +68,7 @@ function ChevronDown({ size = 14 }: { size?: number }) {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileTemeOpen, setMobileTemeOpen] = useState(false)
+  const [temeOpen, setTemeOpen] = useState(false)
   const pathname = usePathname()
 
   const isActive = (prefix: string) => {
@@ -97,6 +98,9 @@ export default function Navbar() {
 
   return (
     <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && mobileOpen) setMobileOpen(false)
+      }}
       style={{
         background: 'rgba(255,255,255,0.92)',
         borderBottom: '1px solid var(--border-subtle)',
@@ -157,9 +161,22 @@ export default function Navbar() {
             Kalkulatori
           </Link>
 
-          {/* Teme — dropdown */}
-          <div className="group relative">
+          {/* Teme — dropdown (hover + keyboard disclosure) */}
+          <div
+            className="relative"
+            onMouseEnter={() => setTemeOpen(true)}
+            onMouseLeave={() => setTemeOpen(false)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setTemeOpen(false)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setTemeOpen(false)
+            }}
+          >
             <button
+              onClick={() => setTemeOpen(!temeOpen)}
+              aria-expanded={temeOpen}
+              aria-haspopup="true"
               style={{
                 ...navLinkStyle(
                   isActive('/investiranje/') || isActive('/inflacija/') || isActive('/nekretnine/')
@@ -176,40 +193,40 @@ export default function Navbar() {
               Teme
               <ChevronDown />
             </button>
-            <div
-              className="invisible opacity-0 group-hover:visible group-hover:opacity-100"
-              style={{
-                position: 'absolute',
-                top: 'calc(100% + 8px)',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                background: 'var(--surface-card)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--shadow-sm)',
-                minWidth: '200px',
-                padding: '8px 0',
-                transition: 'opacity var(--transition-base), visibility var(--transition-base)',
-                zIndex: 100,
-                overflow: 'hidden',
-              }}
-            >
-              <p
+            {temeOpen && (
+              <div
                 style={{
-                  padding: '8px 16px 4px',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  background: 'var(--surface-card)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-md)',
+                  boxShadow: 'var(--shadow-sm)',
+                  minWidth: '200px',
+                  padding: '8px 0',
+                  zIndex: 100,
+                  overflow: 'hidden',
                 }}
               >
-                Teme
-              </p>
-              {temeLinks.map((item) => (
-                <DropdownItem key={item.href} href={item.href} label={item.label} />
-              ))}
-            </div>
+                <p
+                  style={{
+                    padding: '8px 16px 4px',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  Teme
+                </p>
+                {temeLinks.map((item) => (
+                  <DropdownItem key={item.href} href={item.href} label={item.label} />
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Blog */}
@@ -245,6 +262,7 @@ export default function Navbar() {
         <button
           className="flex md:hidden items-center justify-center"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Zatvori meni' : 'Otvori meni'}
           style={{
             width: '40px',

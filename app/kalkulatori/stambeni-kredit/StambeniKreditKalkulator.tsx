@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useId } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
-  calcEyebrowStyle,
+  CalculatorBandStat,
+  CalculatorDisclaimer,
+  CalculatorResultBand,
   calcInputStyle,
   calcMicroLabelStyle,
   calcTableCellStyle,
@@ -81,12 +83,14 @@ function EurField({
   onTekstChange: (t: string) => void
   onValueChange: (v: number) => void
 }) {
+  const id = useId()
   return (
     <div>
-      <span style={microLabel}>{label}</span>
+      <label htmlFor={id} style={microLabel}>{label}</label>
       <div style={{ position: 'relative' }}>
         <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
         <input
+          id={id}
           type="text" inputMode="numeric" value={tekst}
           onChange={(e) => {
             const raw = stripFormat(e.target.value)
@@ -97,58 +101,6 @@ function EurField({
           style={{ ...inputBase, paddingLeft: '32px' }}
         />
       </div>
-    </div>
-  )
-}
-
-// ── Band stat ─────────────────────────────────────────────────────────────────
-
-function BandStat({
-  label,
-  vrednost,
-  boja,
-  dot,
-}: {
-  label: string
-  vrednost: string
-  boja?: string
-  dot?: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-      <span
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '7px',
-          fontSize: '13px',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        {dot ? (
-          <span
-            style={{
-              width: '9px',
-              height: '9px',
-              borderRadius: '50%',
-              background: dot,
-              display: 'inline-block',
-              flexShrink: 0,
-            }}
-          />
-        ) : null}
-        {label}
-      </span>
-      <span
-        style={{
-          fontSize: '18px',
-          fontWeight: 700,
-          color: boja ?? 'var(--text-primary)',
-          fontVariantNumeric: 'tabular-nums',
-        }}
-      >
-        {vrednost}
-      </span>
     </div>
   )
 }
@@ -290,11 +242,12 @@ export default function StambeniKreditKalkulator() {
 
           {/* Učešće */}
           <div>
-            <span style={microLabel}>Učešće</span>
+            <label htmlFor="sk-ucesce" style={microLabel}>Učešće</label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               <div style={{ position: 'relative' }}>
                 <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                 <input
+                  id="sk-ucesce"
                   type="text" inputMode="numeric" value={downAmtTxt}
                   onChange={(e) => {
                     const raw = stripFormat(e.target.value)
@@ -307,6 +260,7 @@ export default function StambeniKreditKalkulator() {
               </div>
               <div style={{ position: 'relative' }}>
                 <input
+                  id="sk-ucesce-pct" aria-label="Učešće u procentima"
                   type="number" min={0} max={100} step={0.1} value={downPct}
                   onChange={(e) => handleDownPctChange(Number(e.target.value))}
                   style={{ ...inputBase, paddingRight: '36px' }}
@@ -318,9 +272,10 @@ export default function StambeniKreditKalkulator() {
 
           {/* Kamatna stopa */}
           <div>
-            <span style={microLabel}>Kamatna stopa (godišnja)</span>
+            <label htmlFor="sk-stopa" style={microLabel}>Kamatna stopa (godišnja)</label>
             <div style={{ position: 'relative' }}>
               <input
+                id="sk-stopa"
                 type="number" min={0} max={20} step={0.01} value={interestRate}
                 onChange={(e) => setInterestRate(Math.min(20, Math.max(0, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
@@ -355,8 +310,9 @@ export default function StambeniKreditKalkulator() {
 
           {/* Datum prve rate */}
           <div>
-            <span style={microLabel}>Datum prve rate</span>
+            <label htmlFor="sk-datum" style={microLabel}>Datum prve rate</label>
             <input
+              id="sk-datum"
               type="date" value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               style={inputBase}
@@ -380,10 +336,11 @@ export default function StambeniKreditKalkulator() {
             {showAdvanced && (
               <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div>
-                  <span style={microLabel}>Naknada za obradu kredita</span>
+                  <label htmlFor="sk-naknada" style={microLabel}>Naknada za obradu kredita</label>
                   <div style={{ position: 'relative' }}>
                     <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                     <input
+                      id="sk-naknada"
                       type="number" min={0} value={processingFee}
                       onChange={(e) => setProcessingFee(Math.max(0, Number(e.target.value)))}
                       style={{ ...inputBase, paddingLeft: '32px' }}
@@ -391,10 +348,11 @@ export default function StambeniKreditKalkulator() {
                   </div>
                 </div>
                 <div>
-                  <span style={microLabel}>Osiguranje mesečno</span>
+                  <label htmlFor="sk-osiguranje" style={microLabel}>Osiguranje mesečno</label>
                   <div style={{ position: 'relative' }}>
                     <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                     <input
+                      id="sk-osiguranje"
                       type="number" min={0} value={insurance}
                       onChange={(e) => setInsurance(Math.max(0, Number(e.target.value)))}
                       style={{ ...inputBase, paddingLeft: '32px' }}
@@ -410,42 +368,19 @@ export default function StambeniKreditKalkulator() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
 
           {/* Traka sa glavnim rezultatom */}
-          <div className="calc-result-band">
-            <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Mesečna rata</p>
-            <p
-              style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 'clamp(34px, 4.5vw, 52px)',
-                fontWeight: 400,
-                color: 'var(--text-primary)',
-                lineHeight: 1.05,
-                margin: '8px 0 0',
-              }}
-            >
-              {fmtEur2(calc.monthlyPayment)}
-            </p>
-            {insurance > 0 && (
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '6px 0 0' }}>
-                od čega {fmtEur2(insurance)} osiguranje
-              </p>
-            )}
-
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '20px 36px',
-                marginTop: '20px',
-                paddingTop: '18px',
-                borderTop: '1px solid #e3d9c8',
-              }}
-            >
-              <BandStat label="Iznos kredita" vrednost={fmtEur(calc.principal)} dot="#c7b08a" />
-              <BandStat label="Ukupna kamata" vrednost={fmtEur(calc.totalInterest)} dot="#26384d" />
-              <BandStat label="Ukupno plaćeno" vrednost={fmtEur(calc.totalPaid)} />
-              <BandStat label="Poslednja rata" vrednost={calc.lastPayment} />
-            </div>
-          </div>
+          <CalculatorResultBand
+            eyebrow="Mesečna rata"
+            figure={fmtEur2(calc.monthlyPayment)}
+            sub={insurance > 0 ? <>od čega {fmtEur2(insurance)} osiguranje</> : undefined}
+            stats={
+              <>
+                <CalculatorBandStat label="Iznos kredita" vrednost={fmtEur(calc.principal)} dot="#c7b08a" />
+                <CalculatorBandStat label="Ukupna kamata" vrednost={fmtEur(calc.totalInterest)} dot="#26384d" />
+                <CalculatorBandStat label="Ukupno plaćeno" vrednost={fmtEur(calc.totalPaid)} />
+                <CalculatorBandStat label="Poslednja rata" vrednost={calc.lastPayment} />
+              </>
+            }
+          />
 
           {/* Belo telo: struktura kredita */}
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
@@ -462,18 +397,7 @@ export default function StambeniKreditKalkulator() {
             )}
 
             {/* Disclaimer */}
-            <p
-              style={{
-                fontSize: '12px',
-                color: 'var(--text-muted)',
-                lineHeight: 1.55,
-                borderTop: '1px solid var(--border-subtle)',
-                paddingTop: '12px',
-                marginTop: 'auto',
-              }}
-            >
-              Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-            </p>
+            <CalculatorDisclaimer />
           </div>
         </div>
       </div>
@@ -534,7 +458,7 @@ export default function StambeniKreditKalkulator() {
                       >
                         <td style={tdStyle}>{row.period}</td>
                         <td style={tdStyle}>{fmtEur2(row.payment)}</td>
-                        <td style={{ ...tdStyle, color: isFirst ? 'var(--orange)' : 'var(--text-secondary)', fontWeight: isFirst ? 600 : 400 }}>{fmtEur2(row.interest)}</td>
+                        <td style={{ ...tdStyle, color: isFirst ? 'var(--warning-text)' : 'var(--text-secondary)', fontWeight: isFirst ? 600 : 400 }}>{fmtEur2(row.interest)}</td>
                         <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{fmtEur2(row.principal)}</td>
                         <td style={tdStyle}>{fmtEur2(row.balance)}</td>
                       </tr>
@@ -547,7 +471,7 @@ export default function StambeniKreditKalkulator() {
                     >
                       <td style={tdStyle}>{row.year}</td>
                       <td style={tdStyle}>{fmtEur2(row.payment)}</td>
-                      <td style={{ ...tdStyle, color: idx === 0 ? 'var(--orange)' : 'var(--text-secondary)', fontWeight: idx === 0 ? 600 : 400 }}>{fmtEur2(row.interest)}</td>
+                      <td style={{ ...tdStyle, color: idx === 0 ? 'var(--warning-text)' : 'var(--text-secondary)', fontWeight: idx === 0 ? 600 : 400 }}>{fmtEur2(row.interest)}</td>
                       <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{fmtEur2(row.principal)}</td>
                       <td style={tdStyle}>{fmtEur2(row.balance)}</td>
                     </tr>

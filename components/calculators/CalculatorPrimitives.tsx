@@ -37,7 +37,6 @@ export const calcInputStyle: CSSProperties = {
   fontWeight: 600,
   color: 'var(--text-primary)',
   fontFamily: 'inherit',
-  outline: 'none',
   boxSizing: 'border-box',
   transition: 'border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base)',
 }
@@ -191,6 +190,136 @@ export function CalculatorStatCard({
       </p>
       {note ? <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.45 }}>{note}</p> : null}
     </div>
+  )
+}
+
+export function CalculatorBandStat({
+  label,
+  vrednost,
+  opis,
+  boja,
+  dot,
+}: {
+  label: ReactNode
+  vrednost: ReactNode
+  opis?: ReactNode
+  boja?: string
+  dot?: string
+}) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <span
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '7px',
+          fontSize: '13px',
+          color: 'var(--text-secondary)',
+        }}
+      >
+        {dot ? (
+          <span
+            style={{
+              width: '9px',
+              height: '9px',
+              borderRadius: '50%',
+              background: dot,
+              display: 'inline-block',
+              flexShrink: 0,
+            }}
+          />
+        ) : null}
+        {label}
+      </span>
+      <span
+        style={{
+          fontSize: '18px',
+          fontWeight: 700,
+          color: boja ?? 'var(--text-primary)',
+          fontVariantNumeric: 'tabular-nums',
+        }}
+      >
+        {vrednost}
+      </span>
+      {opis ? (
+        <span style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.45 }}>{opis}</span>
+      ) : null}
+    </div>
+  )
+}
+
+export function CalculatorResultBand({
+  eyebrow,
+  figure,
+  figureSize = 'lg',
+  sub,
+  stats,
+  footnote,
+}: {
+  eyebrow: ReactNode
+  figure: ReactNode
+  figureSize?: 'lg' | 'md'
+  sub?: ReactNode
+  stats?: ReactNode
+  footnote?: ReactNode
+}) {
+  return (
+    <div className="calc-result-band">
+      <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>{eyebrow}</p>
+      <p
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: figureSize === 'lg' ? 'clamp(34px, 4.5vw, 52px)' : 'clamp(26px, 3.5vw, 40px)',
+          fontWeight: 400,
+          color: 'var(--text-primary)',
+          lineHeight: figureSize === 'lg' ? 1.05 : 1.1,
+          margin: '8px 0 0',
+        }}
+      >
+        {figure}
+      </p>
+      {sub ? (
+        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5, margin: '6px 0 0' }}>
+          {sub}
+        </p>
+      ) : null}
+      {stats ? (
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '20px 36px',
+            marginTop: '20px',
+            paddingTop: '18px',
+            borderTop: '1px solid var(--border-medium)',
+          }}
+        >
+          {stats}
+        </div>
+      ) : null}
+      {footnote ? (
+        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '12px 0 0' }}>
+          {footnote}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+export function CalculatorDisclaimer({ children }: { children?: ReactNode }) {
+  return (
+    <p
+      style={{
+        fontSize: '12px',
+        color: 'var(--text-muted)',
+        lineHeight: 1.55,
+        borderTop: '1px solid var(--border-subtle)',
+        paddingTop: '12px',
+        marginTop: 'auto',
+      }}
+    >
+      {children ?? 'Rezultati su okvirna procena i ne predstavljaju finansijski savet.'}
+    </p>
   )
 }
 
