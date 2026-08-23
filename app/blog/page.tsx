@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
@@ -51,6 +52,12 @@ export default async function BlogPage({
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Početna', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ])}
+      />
       <section
         style={{
           background:

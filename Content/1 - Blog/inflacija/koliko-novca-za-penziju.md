@@ -101,7 +101,7 @@ Ovo je momenat koji menja perspektivu za većinu ljudi.
 
 ## Da li će državna penzija biti dovoljna
 
-Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno (oko 440–450 EUR). To je stopa zamene od oko 54–58% prosečne neto plate.
+Prosečna penzija u Srbiji iznosi oko 56.800 RSD mesečno (oko 485 EUR). To je stopa zamene od oko 50% prosečne neto plate.
 
 Za nekoga ko je zarađivao ispod proseka, ili ko ima manje od 35–40 godina staža, penzija će biti znatno niža od proseka.
 

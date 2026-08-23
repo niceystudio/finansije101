@@ -12,7 +12,8 @@ import {
   CalculatorResultBand,
   CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import type { Chart as ChartInstance, ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -106,6 +107,13 @@ interface YearSnap {
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function IznajmljivanjeVsKupovinaKalkulator() {
+  const rentId = useId()
+  const depositId = useId()
+  const priceId = useId()
+  const downPctId = useId()
+  const rateId = useId()
+  const termId = useId()
+
   const [rent, setRent] = useState(550)
   const [rentTxt, setRentTxt] = useState('550')
   const [depositMult, setDepositMult] = useState(1)
@@ -215,7 +223,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
 
   const verticalLinePlugin = useMemo(() => ({
     id: 'breakEvenLine',
-    afterDraw(chart: any) {
+    afterDraw(chart: ChartInstance) {
       if (!sim.breakEven || sim.breakEven < 1) return
       const ctx = chart.ctx
       const xAxis = chart.scales.x
@@ -268,8 +276,8 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     xMaxTicks: 10,
     yTickCallback: (v) => fmtShort(Number(v)),
     tooltipCallbacks: {
-      title: (items: any[]) => `Godina ${items[0]?.label}`,
-      label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtEur(ctx.raw)}`,
+      title: (items: ChartTooltipContext[]) => `Godina ${items[0]?.label}`,
+      label: (ctx: ChartTooltipContext) => ` ${ctx.dataset.label}: ${fmtEur(Number(ctx.raw))}`,
     },
   })
 
@@ -307,10 +315,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <span style={{ ...calcEyebrowStyle, margin: 0 }}>Iznajmljivanje</span>
 
           <div>
-            <label htmlFor="ivk-kirija" style={microLabel}>Mesečna kirija</label>
+            <label htmlFor={rentId} style={microLabel}>Mesečna kirija</label>
             <div style={{ position: 'relative' }}>
               <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-              <input id="ivk-kirija" type="text" inputMode="numeric" value={rentTxt}
+              <input id={rentId} type="text" inputMode="numeric" value={rentTxt}
                 onChange={(e) => {
                   const raw = stripFmt(e.target.value)
                   setRentTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
@@ -323,10 +331,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <span style={microLabel}>Depozit</span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <span id={`${depositId}-label`} style={microLabel}>Depozit</span>
+            <div role="group" aria-labelledby={`${depositId}-label`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {DEPOSIT_OPTS.map(({ label, mult }) => (
-                <button key={mult} onClick={() => setDepositMult(mult)} style={btnTermStyle(depositMult === mult)}>
+                <button key={mult} type="button" aria-pressed={depositMult === mult} onClick={() => setDepositMult(mult)} style={btnTermStyle(depositMult === mult)}>
                   {label}
                 </button>
               ))}
@@ -340,10 +348,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <span style={{ ...calcEyebrowStyle, margin: 0 }}>Kupovina</span>
 
           <div>
-            <label htmlFor="ivk-cena" style={microLabel}>Cena nekretnine</label>
+            <label htmlFor={priceId} style={microLabel}>Cena nekretnine</label>
             <div style={{ position: 'relative' }}>
               <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-              <input id="ivk-cena" type="text" inputMode="numeric" value={priceTxt}
+              <input id={priceId} type="text" inputMode="numeric" value={priceTxt}
                 onChange={(e) => {
                   const raw = stripFmt(e.target.value)
                   setPriceTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
@@ -356,9 +364,9 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <label htmlFor="ivk-ucesce" style={microLabel}>Učešće</label>
+            <label htmlFor={downPctId} style={microLabel}>Učešće</label>
             <div style={{ position: 'relative' }}>
-              <input id="ivk-ucesce" type="number" min={5} max={80} step={1} value={downPct}
+              <input id={downPctId} type="number" min={5} max={80} step={1} value={downPct}
                 onChange={(e) => setDownPct(Math.min(80, Math.max(5, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
               />
@@ -370,9 +378,9 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <label htmlFor="ivk-kamata" style={microLabel}>Kamatna stopa</label>
+            <label htmlFor={rateId} style={microLabel}>Kamatna stopa</label>
             <div style={{ position: 'relative' }}>
-              <input id="ivk-kamata" type="number" min={0} max={15} step={0.01} value={interestRate}
+              <input id={rateId} type="number" min={0} max={15} step={0.01} value={interestRate}
                 onChange={(e) => setInterestRate(Math.min(15, Math.max(0, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
               />
@@ -381,10 +389,10 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           </div>
 
           <div>
-            <span style={microLabel}>Rok kredita</span>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <span id={`${termId}-label`} style={microLabel}>Rok kredita</span>
+            <div role="group" aria-labelledby={`${termId}-label`} style={{ display: 'flex', gap: '6px' }}>
               {TERMS.map((t) => (
-                <button key={t} onClick={() => setLoanTerm(t)} style={btnTermStyle(loanTerm === t)}>
+                <button key={t} type="button" aria-pressed={loanTerm === t} onClick={() => setLoanTerm(t)} style={btnTermStyle(loanTerm === t)}>
                   {t} god.
                 </button>
               ))}
@@ -393,7 +401,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
 
           {/* Pretpostavke (collapsible) */}
           <div>
-            <button onClick={() => setShowAdv(!showAdv)} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--brand-navy)', fontFamily: 'inherit' }}>
+            <button type="button" aria-expanded={showAdv} onClick={() => setShowAdv(!showAdv)} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--brand-navy)', fontFamily: 'inherit' }}>
               <span style={{ transform: showAdv ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block', fontSize: '10px' }}>▶</span>
               Pretpostavke
             </button>
@@ -441,7 +449,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', gap: '4px', background: 'var(--surface-inset)', borderRadius: 'var(--radius-sm)', padding: '4px', marginBottom: '16px' }}>
               {([10, 20, 30] as const).map((h) => (
-                <button key={h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
+                <button key={h} type="button" aria-pressed={horizon === h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
                   {h} godina
                 </button>
               ))}
@@ -472,15 +480,18 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
               <div style={{ height: '260px', minWidth: '300px' }}>
                 <Chart
                   type="line"
-                  data={chartData as any}
-                  options={chartOptions as any}
+                  data={chartData as ChartData<'line'>}
+                  options={chartOptions as ChartOptions<'line'>}
                   plugins={[verticalLinePlugin]}
                 />
               </div>
             </div>
 
             {/* Disclaimer */}
-            <CalculatorDisclaimer />
+            <CalculatorDisclaimer>
+              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Procena je
+              zasnovana na pretpostavkama iznad i stvarni rezultati mogu se razlikovati.
+            </CalculatorDisclaimer>
           </div>
         </div>
       </div>
@@ -515,6 +526,11 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
                   label: 'Vrednost imovine pri izlazu',
                   rent: fmtEur(hSnap.rentPool + sim.deposit),
                   buy: fmtEur(hSnap.propValue),
+                },
+                {
+                  label: `Preostali dug po kreditu (rok ${loanTerm} god.)`,
+                  rent: '—',
+                  buy: hSnap.loanBalance > 0 ? `− ${fmtEur(hSnap.loanBalance)}` : fmtEur(0),
                 },
                 {
                   label: 'Neto pozicija',

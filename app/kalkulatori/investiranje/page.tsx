@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import InvesticioniKalkulator from './InvesticioniKalkulator'
 
 export const metadata = {
@@ -7,9 +8,33 @@ export const metadata = {
     'Besplatni investicioni kalkulator: unesite početno ulaganje, mesečne uplate i stopu prinosa i vidite kako vaš novac raste uz složeni kamatni račun. Uporedite oročenu štednju, S&P 500 i bitcoin.',
 }
 
+
+const FAQ = [
+    { question: 'Koliko često se pripisuje prinos u ovom kalkulatoru?', answer: 'Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje nešto niže rezultate od mesečnog ili dnevnog kamaćenja.' },
+    { question: 'Da li kalkulator uzima u obzir poreze na kapitalnu dobit?', answer: 'Ne. Rezultati su prikazani pre poreza. U Srbiji se na kapitalnu dobit ostvarenu od prodaje hartija od vrednosti plaća porez od 15%.' },
+    { question: 'Šta znači realni prinos i zašto je bitan?', answer: 'Realni prinos pokazuje koliko tvoj novac vredi u današnjoj kupovnoj moći, nakon oduzimanja uticaja inflacije. Nominalni broj može izgledati impresivno, ali bez tog koraka ne znaš koliko zaista možeš da kupiš za taj novac.' },
+    { question: 'Koja je razlika između S&P 500 i globalnog ETF-a poput VWCE?', answer: 'S&P 500 prati 500 najvećih kompanija u SAD. Globalni ETF poput VWCE prati i razvijena i tržišta u razvoju širom sveta. S&P 500 je koncentrisaniji na SAD, dok je VWCE širi i diversifikovaniji.' },
+    { question: 'Gde mogu da počnem da investiram u ETF fondove iz Srbije?', answer: 'Jedna od najpopularnijih opcija za stanovnike Srbije je Interactive Brokers (IBKR), koji omogućava kupovinu ETF-ova uz niske naknade.' },
+]
+
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Investicioni kalkulator',
+            description: 'Izračunaj rast ulaganja uz složeni kamatni račun.',
+            path: '/kalkulatori/investiranje',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Investicioni kalkulator', path: '/kalkulatori/investiranje' },
+          ]),
+          faqSchema(FAQ),
+        ]}
+      />
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h1
@@ -162,7 +187,7 @@ export default function Page() {
             <summary>Koliko često se pripisuje prinos u ovom kalkulatoru?</summary>
             <div className="faq-answer">
               Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje
-              nešto niže rezultate od mesečnog ili dnevnog kamatanja.
+              nešto niže rezultate od mesečnog ili dnevnog kamaćenja.
             </div>
           </details>
 
@@ -175,28 +200,28 @@ export default function Page() {
           </details>
 
           <details className="faq-item">
-            <summary>Sta znaci realni prinos i zasto je bitan?</summary>
+            <summary>Šta znači realni prinos i zašto je bitan?</summary>
             <div className="faq-answer">
-              Realni prinos pokazuje koliko tvoj novac vredi u danasnjoj kupovnoj moci, nakon
-              oduzimanja uticaja inflacije. Nominalni broj moze izgledati impresivno, ali bez
-              tog koraka ne znas koliko zaista mozes da kupis za taj novac.
+              Realni prinos pokazuje koliko tvoj novac vredi u današnjoj kupovnoj moći, nakon
+              oduzimanja uticaja inflacije. Nominalni broj može izgledati impresivno, ali bez
+              tog koraka ne znaš koliko zaista možeš da kupiš za taj novac.
             </div>
           </details>
 
           <details className="faq-item">
-            <summary>Koja je razlika izmedju S&amp;P 500 i globalnog ETF-a poput VWCE?</summary>
+            <summary>Koja je razlika između S&amp;P 500 i globalnog ETF-a poput VWCE?</summary>
             <div className="faq-answer">
-              S&amp;P 500 prati 500 najvecih kompanija u SAD. Globalni ETF poput VWCE prati i
-              razvijena i trzista u razvoju sirom sveta. S&amp;P 500 je koncentrisaniji na SAD,
-              dok je VWCE siri i diversifikovaniji.
+              S&amp;P 500 prati 500 najvećih kompanija u SAD. Globalni ETF poput VWCE prati i
+              razvijena i tržišta u razvoju širom sveta. S&amp;P 500 je koncentrisaniji na SAD,
+              dok je VWCE širi i diversifikovaniji.
             </div>
           </details>
 
           <details className="faq-item">
-            <summary>Gde mogu da pocnem da investiram u ETF fondove iz Srbije?</summary>
+            <summary>Gde mogu da počnem da investiram u ETF fondove iz Srbije?</summary>
             <div className="faq-answer">
               Jedna od najpopularnijih opcija za stanovnike Srbije je Interactive Brokers
-              (IBKR), koji omogucava kupovinu ETF-ova uz niske naknade.
+              (IBKR), koji omogućava kupovinu ETF-ova uz niske naknade.
             </div>
           </details>
         </div>

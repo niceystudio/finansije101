@@ -30,8 +30,6 @@ export default async function Page({
   return (
     <BlogPostPage
       tema="nekretnine"
-      hubLabel="Nekretnine"
-      hubHref="/nekretnine"
       slug={slug}
     />
   )

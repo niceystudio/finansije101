@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <main
@@ -22,9 +24,9 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         <button type="button" className="btn-primary" onClick={() => reset()}>
           Pokušaj ponovo
         </button>
-        <a href="/" className="btn-secondary">
+        <Link href="/" className="btn-secondary">
           Idi na početnu
-        </a>
+        </Link>
       </div>
     </main>
   )

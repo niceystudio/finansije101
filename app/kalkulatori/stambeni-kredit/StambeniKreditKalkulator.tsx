@@ -11,7 +11,8 @@ import {
   calcTableCellStyle,
   calcTableHeaderStyle,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createDoughnutChartOptions } from '@/components/calculators/chartTheme'
+import { createDoughnutChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import type { ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
   ArcElement,
@@ -54,7 +55,8 @@ function monthLabel(dateStr: string, i: number): string {
 function lastPaymentLabel(dateStr: string, months: number): string {
   try {
     const d = new Date(dateStr)
-    d.setMonth(d.getMonth() + months)
+    // Prva rata je mesec 0, pa je poslednja na indeksu months - 1.
+    d.setMonth(d.getMonth() + Math.max(0, months - 1))
     return `${MESECI_PUNO[d.getMonth()]} ${d.getFullYear()}.`
   } catch { return '' }
 }
@@ -108,6 +110,13 @@ function EurField({
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function StambeniKreditKalkulator() {
+  const ucesceId = useId()
+  const rateId = useId()
+  const termId = useId()
+  const dateId = useId()
+  const feeId = useId()
+  const insuranceId = useId()
+
   const [homePrice, setHomePrice] = useState(100_000)
   const [homePriceTxt, setHomePriceTxt] = useState('100.000')
 
@@ -163,37 +172,46 @@ export default function StambeniKreditKalkulator() {
     }
 
     const monthlyPayment = monthlyPI + insurance
-    const totalPaid = monthlyPI * paymentCount + insurance * paymentCount
-    const totalInterest = Math.max(0, totalPaid - principal - insurance * paymentCount)
+    const totalPaid = monthlyPI * paymentCount + insurance * paymentCount + processingFee
+    const totalInterest = Math.max(0, monthlyPI * paymentCount - principal)
     const lastPayment = lastPaymentLabel(startDate, paymentCount)
 
     // Monthly amortization
-    const schedule: { period: string; payment: number; interest: number; principal: number; balance: number }[] = []
+    const schedule: { period: string; year: number; payment: number; interest: number; principal: number; balance: number }[] = []
     let balance = principal
+    const start = startDate ? new Date(startDate) : new Date()
     for (let i = 0; i < paymentCount; i++) {
       const intPmt = balance * monthlyRate
       const prinPmt = Math.min(monthlyPI - intPmt, balance)
       balance = Math.max(0, balance - prinPmt)
-      schedule.push({ period: monthLabel(startDate, i), payment: monthlyPI, interest: intPmt, principal: prinPmt, balance })
+      const d = new Date(start)
+      d.setMonth(d.getMonth() + i)
+      schedule.push({ period: monthLabel(startDate, i), year: d.getFullYear(), payment: monthlyPI, interest: intPmt, principal: prinPmt, balance })
     }
 
-    // Yearly aggregation
-    const startYear = startDate ? new Date(startDate).getFullYear() : new Date().getFullYear()
+    // Yearly aggregation: grupiše se po stvarnoj kalendarskoj godini rate,
+    // pa prva i poslednja godina mogu imati manje od 12 rata.
     const yearly: { year: string; payment: number; interest: number; principal: number; balance: number }[] = []
-    for (let y = 0; y < loanTerm; y++) {
-      const slice = schedule.slice(y * 12, (y + 1) * 12)
-      if (slice.length === 0) break
-      yearly.push({
-        year: String(startYear + y),
-        payment: slice.reduce((s, m) => s + m.payment, 0),
-        interest: slice.reduce((s, m) => s + m.interest, 0),
-        principal: slice.reduce((s, m) => s + m.principal, 0),
-        balance: slice[slice.length - 1].balance,
-      })
+    for (const row of schedule) {
+      const last = yearly[yearly.length - 1]
+      if (last && last.year === String(row.year)) {
+        last.payment += row.payment
+        last.interest += row.interest
+        last.principal += row.principal
+        last.balance = row.balance
+      } else {
+        yearly.push({
+          year: String(row.year),
+          payment: row.payment,
+          interest: row.interest,
+          principal: row.principal,
+          balance: row.balance,
+        })
+      }
     }
 
     return { principal, monthlyPI, monthlyPayment, totalPaid, totalInterest, lastPayment, schedule, yearly, paymentCount }
-  }, [homePrice, downAmt, interestRate, loanTerm, insurance, startDate])
+  }, [homePrice, downAmt, interestRate, loanTerm, insurance, processingFee, startDate])
 
   // ── Donut chart ──
   const donutData = {
@@ -208,7 +226,7 @@ export default function StambeniKreditKalkulator() {
 
   const donutOptions = createDoughnutChartOptions({
     cutout: '68%',
-    tooltipCallbacks: { label: (ctx: any) => ` ${ctx.label}: ${fmtEur(ctx.raw)}` },
+    tooltipCallbacks: { label: (ctx: ChartTooltipContext) => ` ${ctx.label}: ${fmtEur(Number(ctx.raw))}` },
   })
 
   const interestSharePct = calc.totalPaid > 0
@@ -242,12 +260,12 @@ export default function StambeniKreditKalkulator() {
 
           {/* Učešće */}
           <div>
-            <label htmlFor="sk-ucesce" style={microLabel}>Učešće</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <span id={`${ucesceId}-label`} style={microLabel}>Učešće</span>
+            <div role="group" aria-labelledby={`${ucesceId}-label`} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
               <div style={{ position: 'relative' }}>
                 <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                 <input
-                  id="sk-ucesce"
+                  aria-label="Učešće u evrima"
                   type="text" inputMode="numeric" value={downAmtTxt}
                   onChange={(e) => {
                     const raw = stripFormat(e.target.value)
@@ -260,7 +278,7 @@ export default function StambeniKreditKalkulator() {
               </div>
               <div style={{ position: 'relative' }}>
                 <input
-                  id="sk-ucesce-pct" aria-label="Učešće u procentima"
+                  aria-label="Učešće u procentima"
                   type="number" min={0} max={100} step={0.1} value={downPct}
                   onChange={(e) => handleDownPctChange(Number(e.target.value))}
                   style={{ ...inputBase, paddingRight: '36px' }}
@@ -272,10 +290,10 @@ export default function StambeniKreditKalkulator() {
 
           {/* Kamatna stopa */}
           <div>
-            <label htmlFor="sk-stopa" style={microLabel}>Kamatna stopa (godišnja)</label>
+            <label htmlFor={rateId} style={microLabel}>Kamatna stopa (godišnja)</label>
             <div style={{ position: 'relative' }}>
               <input
-                id="sk-stopa"
+                id={rateId}
                 type="number" min={0} max={20} step={0.01} value={interestRate}
                 onChange={(e) => setInterestRate(Math.min(20, Math.max(0, Number(e.target.value))))}
                 style={{ ...inputBase, paddingRight: '36px' }}
@@ -286,11 +304,13 @@ export default function StambeniKreditKalkulator() {
 
           {/* Rok otplate */}
           <div>
-            <span style={microLabel}>Rok otplate</span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <span id={`${termId}-label`} style={microLabel}>Rok otplate</span>
+            <div role="group" aria-labelledby={`${termId}-label`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {TERMS.map((t) => (
                 <button
                   key={t}
+                  type="button"
+                  aria-pressed={loanTerm === t}
                   onClick={() => setLoanTerm(t)}
                   style={{
                     padding: '8px 14px',
@@ -310,9 +330,9 @@ export default function StambeniKreditKalkulator() {
 
           {/* Datum prve rate */}
           <div>
-            <label htmlFor="sk-datum" style={microLabel}>Datum prve rate</label>
+            <label htmlFor={dateId} style={microLabel}>Datum prve rate</label>
             <input
-              id="sk-datum"
+              id={dateId}
               type="date" value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               style={inputBase}
@@ -322,6 +342,8 @@ export default function StambeniKreditKalkulator() {
           {/* Napredne opcije */}
           <div>
             <button
+              type="button"
+              aria-expanded={showAdvanced}
               onClick={() => setShowAdvanced(!showAdvanced)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
@@ -336,11 +358,11 @@ export default function StambeniKreditKalkulator() {
             {showAdvanced && (
               <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div>
-                  <label htmlFor="sk-naknada" style={microLabel}>Naknada za obradu kredita</label>
+                  <label htmlFor={feeId} style={microLabel}>Naknada za obradu kredita</label>
                   <div style={{ position: 'relative' }}>
                     <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                     <input
-                      id="sk-naknada"
+                      id={feeId}
                       type="number" min={0} value={processingFee}
                       onChange={(e) => setProcessingFee(Math.max(0, Number(e.target.value)))}
                       style={{ ...inputBase, paddingLeft: '32px' }}
@@ -348,11 +370,11 @@ export default function StambeniKreditKalkulator() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="sk-osiguranje" style={microLabel}>Osiguranje mesečno</label>
+                  <label htmlFor={insuranceId} style={microLabel}>Osiguranje mesečno</label>
                   <div style={{ position: 'relative' }}>
                     <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
                     <input
-                      id="sk-osiguranje"
+                      id={insuranceId}
                       type="number" min={0} value={insurance}
                       onChange={(e) => setInsurance(Math.max(0, Number(e.target.value)))}
                       style={{ ...inputBase, paddingLeft: '32px' }}
@@ -385,19 +407,22 @@ export default function StambeniKreditKalkulator() {
           {/* Belo telo: struktura kredita */}
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
             <div style={{ height: '220px' }}>
-              <Chart type="doughnut" data={donutData as any} options={donutOptions as any} />
+              <Chart type="doughnut" data={donutData as ChartData<'doughnut'>} options={donutOptions as ChartOptions<'doughnut'>} />
             </div>
             <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginTop: '16px' }}>
               Kamata čini <strong style={{ color: 'var(--text-primary)' }}>{interestSharePct}%</strong> ukupno otplaćenog iznosa kredita
             </p>
             {processingFee > 0 && (
               <div style={{ marginTop: '16px', padding: '12px 16px', background: 'var(--beige-light)', borderRadius: 'var(--radius-sm)', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                Naknada za obradu kredita: <strong>{fmtEur(processingFee)}</strong> (jednokratno, nije uključena u mesečnu ratu)
+                Naknada za obradu kredita: <strong>{fmtEur(processingFee)}</strong> (jednokratno, uračunata u ukupno plaćeno, ali ne i u mesečnu ratu)
               </div>
             )}
 
             {/* Disclaimer */}
-            <CalculatorDisclaimer />
+            <CalculatorDisclaimer>
+              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Kalkulator koristi
+              fiksnu nominalnu stopu i ne uključuje sve bankarske troškove.
+            </CalculatorDisclaimer>
           </div>
         </div>
       </div>
@@ -414,6 +439,8 @@ export default function StambeniKreditKalkulator() {
             {(['mesecno', 'godisnje'] as const).map((v) => (
               <button
                 key={v}
+                type="button"
+                aria-pressed={planView === v}
                 onClick={() => { setPlanView(v); setPage(0) }}
                 style={{
                   padding: '7px 16px',

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import PenzijaKalkulator from './PenzijaKalkulator'
 
 export const metadata = {
@@ -34,9 +35,25 @@ const FAQ = [
   },
 ]
 
+
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Kalkulator penzije',
+            description: 'Proceni kolika bi mogla biti tvoja penzija po pravilima PIO sistema.',
+            path: '/kalkulatori/penzija',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Kalkulator penzije', path: '/kalkulatori/penzija' },
+          ]),
+          faqSchema(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
+        ]}
+      />
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

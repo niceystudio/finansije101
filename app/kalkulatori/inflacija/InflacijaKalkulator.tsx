@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   CalculatorBandStat,
   CalculatorCallout,
@@ -42,7 +42,24 @@ function godLabel(g: number): string {
   return `${g} godina`
 }
 
+/** Akuzativ: "za 1 godinu", "za 2 godine", "za 10 godina". */
+function godLabelAkuzativ(g: number): string {
+  if (g === 1) return '1 godinu'
+  if (g < 5) return `${g} godine`
+  return `${g} godina`
+}
+
+/** Srpski decimalni separator je zarez, ne tačka. */
+function pct(n: number, decimala = 1): string {
+  return n.toLocaleString('sr-Latn-RS', { minimumFractionDigits: decimala, maximumFractionDigits: decimala })
+}
+
 export default function InflacijaKalkulator() {
+  const valutaId = useId()
+  const iznosId = useId()
+  const periodId = useId()
+  const stopaId = useId()
+
   const [valuta, setValuta] = useState<Valuta>('RSD')
   const [iznos, setIznos] = useState(100000)
   const [period, setPeriod] = useState(10)
@@ -75,11 +92,12 @@ export default function InflacijaKalkulator() {
 
         {/* Valuta toggle */}
         <div>
-          <span style={microLabel}>Valuta</span>
-          <div className="calc-segmented">
+          <span id={`${valutaId}-label`} style={microLabel}>Valuta</span>
+          <div className="calc-segmented" role="group" aria-labelledby={`${valutaId}-label`}>
             {(['RSD', 'EUR'] as Valuta[]).map((v) => (
               <button
                 key={v}
+                type="button"
                 onClick={() => handleValuta(v)}
                 aria-pressed={valuta === v}
                 className={valuta === v ? 'is-active' : undefined}
@@ -92,7 +110,7 @@ export default function InflacijaKalkulator() {
 
         {/* Iznos */}
         <div>
-          <label htmlFor="infl-iznos" style={microLabel}>Iznos koji čuvaš</label>
+          <label htmlFor={iznosId} style={microLabel}>Iznos koji čuvaš</label>
           <div style={{ position: 'relative' }}>
             {valuta === 'EUR' && (
               <span
@@ -111,7 +129,7 @@ export default function InflacijaKalkulator() {
               </span>
             )}
             <input
-              id="infl-iznos"
+              id={iznosId}
               type="number"
               min={1}
               value={iznos}
@@ -127,13 +145,13 @@ export default function InflacijaKalkulator() {
         {/* Period */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <label htmlFor="infl-period" style={microLabel}>Period</label>
+            <label htmlFor={periodId} style={microLabel}>Period</label>
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
               {godLabel(period)}
             </span>
           </div>
           <input
-            id="infl-period"
+            id={periodId}
             type="range"
             min={1}
             max={40}
@@ -151,10 +169,10 @@ export default function InflacijaKalkulator() {
         {/* Stopa inflacije */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <label htmlFor="infl-stopa" style={microLabel}>Godišnja inflacija</label>
+            <label htmlFor={stopaId} style={microLabel}>Godišnja inflacija</label>
             <div style={{ position: 'relative', width: '80px' }}>
               <input
-                id="infl-stopa"
+                id={stopaId}
                 type="number"
                 min={0.1}
                 max={50}
@@ -179,12 +197,14 @@ export default function InflacijaKalkulator() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
+          <div role="group" aria-label="Brzi izbor stope inflacije" className="calc-preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
             {PRESETS.map(({ stopa, label }) => {
               const aktivan = inflacija === stopa
               return (
                 <button
                   key={stopa}
+                  type="button"
+                  aria-pressed={aktivan}
                   onClick={() => setInflacija(stopa)}
                   style={{
                     padding: '10px 6px',
@@ -223,20 +243,20 @@ export default function InflacijaKalkulator() {
         <CalculatorResultBand
           eyebrow="Realna kupovna moć"
           figure={fmt(realnaVrednost)}
-          sub={`za ${godLabel(period)}`}
+          sub={`za ${godLabelAkuzativ(period)}`}
           stats={
             <>
               <CalculatorBandStat
                 label="Izgubljena kupovna moć"
                 vrednost={`−${fmt(gubitak)}`}
-                opis={`${(100 - preostalo).toFixed(1)}% vrednosti`}
+                opis={`${pct(100 - preostalo)}% vrednosti`}
                 boja="var(--warning)"
                 dot="#b86b3d"
               />
               <CalculatorBandStat
                 label="Kumulativna inflacija"
-                vrednost={`+${kumulativ.toFixed(1)}%`}
-                opis={`za ${godLabel(period)}`}
+                vrednost={`+${pct(kumulativ)}%`}
+                opis={`za ${godLabelAkuzativ(period)}`}
                 dot="#c7b08a"
               />
               <CalculatorBandStat
@@ -261,7 +281,7 @@ export default function InflacijaKalkulator() {
                   color: barBoja(preostalo),
                 }}
               >
-                {preostalo.toFixed(1)}%
+                {pct(preostalo)}%
               </span>
             </div>
             <div
@@ -294,10 +314,10 @@ export default function InflacijaKalkulator() {
             style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '16px' }}
           >
             {preostalo > 80
-              ? `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
+              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
               : preostalo >= 55
-              ? `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, gubite ${(100 - preostalo).toFixed(0)}% kupovne moći. Realna vrednost postaje značajno manja.`
-              : `Za ${godLabel(period)} pri inflaciji od ${inflacija}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
+              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, gubite ${pct(100 - preostalo, 0)}% kupovne moći. Realna vrednost postaje značajno manja.`
+              : `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
           </CalculatorCallout>
 
           {/* Disclaimer */}

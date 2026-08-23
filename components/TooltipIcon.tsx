@@ -8,6 +8,10 @@ interface Props {
   on?: 'dark' | 'light'
 }
 
+/**
+ * Tooltip mora biti dostupan i bez miša: trigger je pravo <button>, otvara se na
+ * fokus i klik, a zatvara se Escape tasterom (WCAG 2.1.1 i 1.4.13).
+ */
 export function TooltipIcon({ tekst, on = 'dark' }: Props) {
   const [visible, setVisible] = useState(false)
   const tooltipId = useId()
@@ -84,7 +88,6 @@ export function TooltipIcon({ tekst, on = 'dark' }: Props) {
             fontSize: '12px',
             lineHeight: 1.55,
             fontWeight: 400,
-            pointerEvents: 'none',
             zIndex: 30,
             whiteSpace: 'normal',
             textAlign: 'left',

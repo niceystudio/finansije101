@@ -22,10 +22,12 @@ export const metadata = {
 
 const metrikKartice = [
   {
-    value: '67.000',
+    value: '63.000',
     unit: 'RSD',
     label: 'vrednost 100.000 RSD iz 2015.',
-    description: 'Inflacija u Srbiji je pojela trećinu kupovne moći za manje od 10 godina.',
+    // Kumulativni CPI 2015-2025 (RZS): 1,9 / 1,2 / 3,0 / 2,0 / 1,9 / 1,6 / 4,0 / 11,9 / 12,1 / 4,5 / 3,8
+    // daje faktor 1,5875, pa 100.000 RSD iz 2015. danas vredi oko 63.000 RSD.
+    description: 'Inflacija je pojela 37% kupovne moći dinara za deset godina.',
     accent: 'var(--orange)',
   },
   {

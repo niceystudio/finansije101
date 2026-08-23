@@ -39,7 +39,7 @@ const KARTICE: {
         tooltip:
           'CAGR (Compound Annual Growth Rate) je prosečni godišnji rast kroz period. Bitcoin: ~30% CAGR kao dugoročna projekcija zasnovana na Power Law modelu. Istorijski CAGR varira od 10% do 65% zavisno od perioda merenja. S&P 500 za poređenje: ~10–14% godišnje.',
       },
-      { label: 'Rizik',      vrednost: 'Visok', boja: 'var(--orange)' },
+      { label: 'Rizik',      vrednost: 'Visok', boja: 'var(--warning-on-dark)' },
       { label: 'Likvidnost', vrednost: 'Visoka' },
       { label: 'Osiguranje', vrednost: 'Nije osigurano' },
       { label: 'Za koga',    vrednost: 'Tolerantni na rizik, mali deo portfolia' },
@@ -62,7 +62,7 @@ export default function HeroKartice() {
           marginBottom: '28px',
         }}
       >
-        <span style={{ display: 'block', color: '#ffffff' }}>Investiranje</span>
+        <span style={{ display: 'block', color: '#ffffff' }}>Investiranje</span>{' '}
         <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           pametno.
         </span>

@@ -1,6 +1,7 @@
 {
   "lastUpdated": "2026-05-01",
   "source": "Podaci prikupljeni sa sajtova banaka. Indikativni, ne predstavljaju zvaničnu ponudu.",
+  "napomenaOPorezu": "Kamata na dinarsku štednju je oslobođena poreza. Na kamatu po deviznoj štednji plaća se porez od 15%, koji je već sadržan u EKS koji banke objavljuju. Vrednosti u polju eks su, dakle, neto za korisnika.",
   "periodi": [3, 6, 12, 25],
   "valute": ["EUR", "RSD"],
   "ponude": [

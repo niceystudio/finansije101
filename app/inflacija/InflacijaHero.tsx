@@ -11,7 +11,7 @@ const KARTICE: {
     naziv: 'Inflacija',
     borderColor: 'rgba(255,255,255,0.1)',
     stavke: [
-      { label: 'Stopa (2015-2024)', vrednost: '5,3% godišnje' },
+      { label: 'Stopa (2015-2024)', vrednost: '4,4% godišnje' },
       { label: 'Uticaj', vrednost: 'Smanjuje kupovnu moć' },
       { label: 'Zaštita', vrednost: 'ETF, nekretnine, Bitcoin' },
     ],
@@ -39,7 +39,7 @@ const KARTICE: {
       {
         label: 'Bitcoin',
         vrednost: '~60% CAGR',
-        boja: 'var(--orange)',
+        boja: 'var(--warning-on-dark)',
         tooltip:
           'Visok rizik / visoka volatilnost. CAGR 2015-2024 zavisi od tačnog datuma merenja.',
       },
@@ -62,7 +62,7 @@ export default function InflacijaHero() {
           marginBottom: '28px',
         }}
       >
-        <span style={{ display: 'block', color: '#ffffff' }}>Tvoj novac</span>
+        <span style={{ display: 'block', color: '#ffffff' }}>Tvoj novac</span>{' '}
         <span style={{ display: 'block', fontStyle: 'italic', color: 'var(--brand-gold)' }}>
           gubi vrednost.
         </span>

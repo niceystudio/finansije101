@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorBandStat,
+  CalculatorCallout,
   CalculatorDisclaimer,
   CalculatorResultBand,
   calcCompactInputStyle,
@@ -13,7 +14,8 @@ import {
   calcSoftPanelStyle,
 } from '@/components/calculators/CalculatorPrimitives'
 import { TooltipIcon } from '@/components/TooltipIcon'
-import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_AXIS } from '@/components/calculators/chartTheme'
+import type { ChartData, ChartOptions } from 'chart.js'
 import {
   BarController,
   BarElement,
@@ -36,6 +38,16 @@ ChartJS.register(
   BarController,
   LineController,
 )
+
+/**
+ * Napomena o volatilnosti mora biti vidljiva bez hovera: na dodiru i tastaturi
+ * tooltip nije dostupan, a pravilo je da se Bitcoin uvek prikazuje uz upozorenje.
+ */
+const BITCOIN_STOPA = 30
+
+const BITCOIN_VOLATILNOST =
+  'Bitcoin je izrazito volatilna imovina: cena je istorijski padala i preko 70% u pojedinim ciklusima. ' +
+  'Stopa od 30% je ilustrativna dugoročna projekcija, ne očekivani ni garantovani prinos.'
 
 const PRESETS = [
   { naziv: 'Oročena štednja', stopa: 3, opis: 'Srpske banke' },
@@ -72,12 +84,17 @@ interface YearData {
 }
 
 export default function InvesticioniKalkulator() {
+  const initialId = useId()
+  const monthlyId = useId()
+  const yearsId = useId()
+  const rateId = useId()
+
   const [initial, setInitial] = useState(5000)
   const [monthly, setMonthly] = useState(100)
   const [years, setYears] = useState(20)
   const [rate, setRate] = useState(10)
   const [inflacijaOn, setInflacijaOn] = useState(false)
-  const [inflRate, setInflRate] = useState(5.3)
+  const [inflRate, setInflRate] = useState(4.4)
 
   const yearlyData = useMemo<YearData[]>(() => {
     const yearly = monthly * 12
@@ -224,7 +241,7 @@ export default function InvesticioniKalkulator() {
         },
         ticks: {
           maxTicksLimit: 4,
-          color: 'var(--chart-axis)',
+          color: CHART_AXIS,
           callback: (value: unknown) => fmtY(Number(value)),
         },
       },
@@ -239,7 +256,7 @@ export default function InvesticioniKalkulator() {
         </p>
 
         <div>
-          <label htmlFor="inv-pocetno" style={calcMicroLabelStyle}>Početno ulaganje</label>
+          <label htmlFor={initialId} style={calcMicroLabelStyle}>Početno ulaganje</label>
           <div style={{ position: 'relative' }}>
             <span
               style={{
@@ -255,7 +272,7 @@ export default function InvesticioniKalkulator() {
               EUR
             </span>
             <input
-              id="inv-pocetno"
+              id={initialId}
               type="number"
               min={0}
               step={100}
@@ -267,7 +284,7 @@ export default function InvesticioniKalkulator() {
         </div>
 
         <div>
-          <label htmlFor="inv-mesecna" style={calcMicroLabelStyle}>Mesečna uplata (opciono)</label>
+          <label htmlFor={monthlyId} style={calcMicroLabelStyle}>Mesečna uplata (opciono)</label>
           <div style={{ position: 'relative' }}>
             <span
               style={{
@@ -283,7 +300,7 @@ export default function InvesticioniKalkulator() {
               EUR
             </span>
             <input
-              id="inv-mesecna"
+              id={monthlyId}
               type="number"
               min={0}
               step={50}
@@ -298,9 +315,9 @@ export default function InvesticioniKalkulator() {
         </div>
 
         <div>
-          <label htmlFor="inv-godine" style={calcMicroLabelStyle}>Broj godina</label>
+          <label htmlFor={yearsId} style={calcMicroLabelStyle}>Broj godina</label>
           <input
-            id="inv-godine"
+            id={yearsId}
             type="number"
             min={1}
             max={50}
@@ -326,12 +343,12 @@ export default function InvesticioniKalkulator() {
               marginBottom: '12px',
             }}
           >
-            <label htmlFor="inv-stopa" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <label htmlFor={rateId} style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
               Ručni unos
             </label>
             <div style={{ position: 'relative', width: '88px' }}>
               <input
-                id="inv-stopa"
+                id={rateId}
                 type="number"
                 min={0}
                 max={200}
@@ -361,7 +378,7 @@ export default function InvesticioniKalkulator() {
             Ili izaberi referentnu vrednost:
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+          <div className="calc-preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
             {PRESETS.map((p) => {
               const aktivan = rate === p.stopa
               const isBitcoin = !!p.upozorenje
@@ -369,6 +386,8 @@ export default function InvesticioniKalkulator() {
               return (
                 <button
                   key={p.naziv}
+                  type="button"
+                  aria-pressed={aktivan}
                   onClick={() => setRate(p.stopa)}
                   style={{
                     padding: '10px 6px',
@@ -425,6 +444,12 @@ export default function InvesticioniKalkulator() {
               )
             })}
           </div>
+
+          {rate === BITCOIN_STOPA && (
+            <CalculatorCallout tone="warning" style={{ marginTop: '10px', fontSize: '12px' }}>
+              <strong>Napomena o volatilnosti:</strong> {BITCOIN_VOLATILNOST}
+            </CalculatorCallout>
+          )}
         </div>
 
         <div style={calcSoftPanelStyle}>
@@ -559,7 +584,7 @@ export default function InvesticioniKalkulator() {
 
           <div style={{ overflowX: 'auto' }}>
             <div style={{ height: '220px', minWidth: '300px' }}>
-              <Chart type="bar" data={chartData as any} options={chartOptions as any} />
+              <Chart type="bar" data={chartData as ChartData<'bar'>} options={chartOptions as ChartOptions<'bar'>} />
             </div>
           </div>
 
