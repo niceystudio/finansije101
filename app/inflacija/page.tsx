@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import InflacijaHero from './InflacijaHero'
 import { getBlogPosts } from '@/lib/blog'
@@ -177,6 +178,12 @@ export default function InflacijaHub() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Početna', path: '/' },
+          { name: 'Inflacija i penzije', path: '/inflacija' },
+        ])}
+      />
       <InflacijaHero />
 
       <section style={{ padding: '56px 24px 80px' }}>

@@ -1,15 +1,40 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import InvesticioniKalkulator from './InvesticioniKalkulator'
 
 export const metadata = {
   alternates: { canonical: '/kalkulatori/investiranje' },
-  title: 'Investicioni kalkulator: izracunajte rast ulaganja',
+  title: 'Investicioni kalkulator: izračunajte rast ulaganja',
   description:
-    'Besplatni investicioni kalkulator: unesite pocetno ulaganje, mesecne uplate i stopu prinosa i vidite kako vas novac raste uz slozeni kamatni racun. Uporedite orocenu stednju, S&P 500 i bitcoin.',
+    'Besplatni investicioni kalkulator: unesite početno ulaganje, mesečne uplate i stopu prinosa i vidite kako vaš novac raste uz složeni kamatni račun. Uporedite oročenu štednju, S&P 500 i bitcoin.',
 }
+
+
+const FAQ = [
+    { question: 'Koliko često se pripisuje prinos u ovom kalkulatoru?', answer: 'Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje nešto niže rezultate od mesečnog ili dnevnog kamaćenja.' },
+    { question: 'Da li kalkulator uzima u obzir poreze na kapitalnu dobit?', answer: 'Ne. Rezultati su prikazani pre poreza. U Srbiji se na kapitalnu dobit ostvarenu od prodaje hartija od vrednosti plaća porez od 15%.' },
+    { question: 'Šta znači realni prinos i zašto je bitan?', answer: 'Realni prinos pokazuje koliko tvoj novac vredi u današnjoj kupovnoj moći, nakon oduzimanja uticaja inflacije. Nominalni broj može izgledati impresivno, ali bez tog koraka ne znaš koliko zaista možeš da kupiš za taj novac.' },
+    { question: 'Koja je razlika između S&P 500 i globalnog ETF-a poput VWCE?', answer: 'S&P 500 prati 500 najvećih kompanija u SAD. Globalni ETF poput VWCE prati i razvijena i tržišta u razvoju širom sveta. S&P 500 je koncentrisaniji na SAD, dok je VWCE širi i diversifikovaniji.' },
+    { question: 'Gde mogu da počnem da investiram u ETF fondove iz Srbije?', answer: 'Jedna od najpopularnijih opcija za stanovnike Srbije je Interactive Brokers (IBKR), koji omogućava kupovinu ETF-ova uz niske naknade.' },
+]
 
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Investicioni kalkulator',
+            description: 'Izračunaj rast ulaganja uz složeni kamatni račun.',
+            path: '/kalkulatori/investiranje',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Investicioni kalkulator', path: '/kalkulatori/investiranje' },
+          ]),
+          faqSchema(FAQ),
+        ]}
+      />
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h1
@@ -32,8 +57,8 @@ export default function Page() {
               lineHeight: 1.6,
             }}
           >
-            Unesi pocetno ulaganje, mesecne uplate i stopu prinosa i vidi kako tvoj novac
-            raste uz slozeni kamatni racun.
+            Unesi početno ulaganje, mesečne uplate i stopu prinosa i vidi kako tvoj novac
+            raste uz složeni kamatni račun.
           </p>
         </div>
       </div>
@@ -64,7 +89,7 @@ export default function Page() {
               color: 'var(--text-muted)',
             }}
           >
-            Saznajte vise o kalkulatoru
+            Saznajte više o kalkulatoru
           </span>
           <span
             style={{
@@ -83,86 +108,86 @@ export default function Page() {
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2>Kako radi investicioni kalkulator</h2>
           <p>
-            Kalkulator koristi formulu slozenog kamatnog racuna sa godisnjim pripisivanjem
-            prinosa. To znaci da svake godine zaradjujes prinos ne samo na osnovno ulaganje,
-            vec i na sve prethodno ostvarene prinose.
+            Kalkulator koristi formulu složenog kamatnog računa sa godišnjim pripisivanjem
+            prinosa. To znači da svake godine zarađuješ prinos ne samo na osnovno ulaganje,
+            već i na sve prethodno ostvarene prinose.
           </p>
           <blockquote>
             <p>
-              Ključna razlika izmedju prostog i slozenog kamatnog racuna: kod prostog, 1.000
-              EUR uz 9% godisnje daje uvek 90 EUR zarade. Kod slozenog, zarada raste svake
-              godine jer se prinos dodaje na sve veci iznos.
+              Ključna razlika između prostog i složenog kamatnog računa: kod prostog, 1.000
+              EUR uz 9% godišnje daje uvek 90 EUR zarade. Kod složenog, zarada raste svake
+              godine jer se prinos dodaje na sve veći iznos.
             </p>
           </blockquote>
 
-          <h2>Formula za izracunavanje</h2>
-          <p>Za jednokratno pocetno ulaganje bez mesecnih uplata, konacna vrednost je:</p>
+          <h2>Formula za izračunavanje</h2>
+          <p>Za jednokratno početno ulaganje bez mesečnih uplata, konačna vrednost je:</p>
           <blockquote>
-            <p>Konacna vrednost = Pocetno ulaganje × (1 + stopa/100) ^ broj godina</p>
+            <p>Konačna vrednost = Početno ulaganje × (1 + stopa/100) ^ broj godina</p>
           </blockquote>
           <p>
-            Kada se dodaju mesecne uplate, one se ovde konvertuju u godisnje i pripisuju na
-            pocetku svake godine pre obracuna prinosa. Realna vrednost se dobija deljenjem
+            Kada se dodaju mesečne uplate, one se ovde konvertuju u godišnje i pripisuju na
+            pocetku svake godine pre obračuna prinosa. Realna vrednost se dobija deljenjem
             nominalnog bilansa sa kumulativnom inflacijom za isti period.
           </p>
 
           <h2>Nominalni vs. realni prinos</h2>
           <p>
-            Nominalni prinos pokazuje koliko novca ces imati u buducnosti, ali ne govori
-            koliko taj novac vredi u danasnjoj kupovnoj moci. Realni prinos oduzima uticaj
+            Nominalni prinos pokazuje koliko novca ćeš imati u budućnosti, ali ne govori
+            koliko taj novac vredi u današnjoj kupovnoj moći. Realni prinos oduzima uticaj
             inflacije i pokazuje pravu vrednost ulaganja.
           </p>
           <p>
-            Kada ukljucis inflaciju u kalkulatoru, narandzasta linija na grafikonu ne prikazuje
+            Kada uključiš inflaciju u kalkulatoru, narandžasta linija na grafikonu ne prikazuje
             inflaciju kao procenat po godinama. Ona pokazuje koliko bi nominalni portfolio
-            vredeo u danasnjem novcu nakon odbitka kumulativne inflacije kroz vreme.
+            vredeo u današnjem novcu nakon odbitka kumulativne inflacije kroz vreme.
           </p>
           <blockquote>
             <p>
-              Upravo zato je vazno investirati: cak i kada nominalno zaradjujes, bez prinosa
-              koji nadmasuje inflaciju tvoj novac realno gubi vrednost svake godine.
+              Upravo zato je važno investirati: čak i kada nominalno zarađuješ, bez prinosa
+              koji nadmašuje inflaciju tvoj novac realno gubi vrednost svake godine.
             </p>
           </blockquote>
 
-          <h2>Referentne stope prinosa: sta znaci svaka</h2>
+          <h2>Referentne stope prinosa: šta znači svaka</h2>
           <p>
-            <strong>Orocena stednja (~3%)</strong>: Najsigurnija opcija. Kamate su
-            zagarantovane od banke i osigurane do 50.000 EUR po banci. Mana je sto prinos od
-            3% godisnje cesto ne nadmasuje dugorocnu inflaciju.
+            <strong>Oročena štednja (~3%)</strong>: Najsigurnija opcija. Kamate su
+            zagarantovane od banke i osigurane do 50.000 EUR po banci. Mana je što prinos od
+            3% godišnje često ne nadmašuje dugoročnu inflaciju.
           </p>
           <p>
-            <strong>S&amp;P 500 (~10%)</strong>: Referentna stopa zasnovana na dugorocnom
-            proseku americkog trzista akcija. S&amp;P 500 prati 500 najvecih americkih
-            kompanija i cesto sluzi kao osnovni benchmark za dugorocno investiranje.
+            <strong>S&amp;P 500 (~10%)</strong>: Referentna stopa zasnovana na dugoročnom
+            proseku američkog tržišta akcija. S&amp;P 500 prati 500 najvećih američkih
+            kompanija i često služi kao osnovni benchmark za dugoročno investiranje.
           </p>
           <p>
-            <strong>Bitcoin (~30%)</strong>: Agresivna referentna stopa zasnovana na dugorocnim
-            modelima i scenarijima za Bitcoin, a ne na garantovanom proseku. Ova stopa sluzi
-            za ilustraciju potencijala i rizika, ne kao obecanje prinosa.
+            <strong>Bitcoin (~30%)</strong>: Agresivna referentna stopa zasnovana na dugoročnim
+            modelima i scenarijima za Bitcoin, a ne na garantovanom proseku. Ova stopa služi
+            za ilustraciju potencijala i rizika, ne kao obećanje prinosa.
           </p>
 
-          <h2>Ceste greske pri planiranju investicija</h2>
+          <h2>Česte greške pri planiranju investicija</h2>
           <p>
             <strong>Zanemarivanje inflacije.</strong> Mnogi posmatraju samo nominalni prinos i
-            zaboravljaju da je cilj ulaganja ocuvanje kupovne moci, a ne samo uvecanje brojeva
-            na racunu.
+            zaboravljaju da je cilj ulaganja očuvanje kupovne moći, a ne samo uvećanje brojeva
+            na računu.
           </p>
           <p>
-            <strong>Precenjivanje kratkorocnih prinosa.</strong> Visoke istorijske stope ne
-            garantuju iste rezultate u buducnosti, posebno za volatilne instrumente.
+            <strong>Precenjivanje kratkoročnih prinosa.</strong> Visoke istorijske stope ne
+            garantuju iste rezultate u budućnosti, posebno za volatilne instrumente.
           </p>
           <p>
-            <strong>Odlaganje pocetka.</strong> Zahvaljujuci efektu slozenog kamatnog racuna,
+            <strong>Odlaganje početka.</strong> Zahvaljujući efektu složenog kamatnog računa,
             svaka godina odlaganja ima veliku cenu.
           </p>
 
-          <h2>Cesta pitanja</h2>
+          <h2>Česta pitanja</h2>
 
           <details className="faq-item">
-            <summary>Koliko cesto se pripisuje prinos u ovom kalkulatoru?</summary>
+            <summary>Koliko često se pripisuje prinos u ovom kalkulatoru?</summary>
             <div className="faq-answer">
-              Prinos se pripisuje jednom godisnje. To je konzervativniji pristup koji daje
-              nesto nize rezultate od mesecnog ili dnevnog kamatanja.
+              Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje
+              nešto niže rezultate od mesečnog ili dnevnog kamaćenja.
             </div>
           </details>
 
@@ -170,33 +195,33 @@ export default function Page() {
             <summary>Da li kalkulator uzima u obzir poreze na kapitalnu dobit?</summary>
             <div className="faq-answer">
               Ne. Rezultati su prikazani pre poreza. U Srbiji se na kapitalnu dobit ostvarenu
-              od prodaje hartija od vrednosti placa porez od 15%.
+              od prodaje hartija od vrednosti plaća porez od 15%.
             </div>
           </details>
 
           <details className="faq-item">
-            <summary>Sta znaci realni prinos i zasto je bitan?</summary>
+            <summary>Šta znači realni prinos i zašto je bitan?</summary>
             <div className="faq-answer">
-              Realni prinos pokazuje koliko tvoj novac vredi u danasnjoj kupovnoj moci, nakon
-              oduzimanja uticaja inflacije. Nominalni broj moze izgledati impresivno, ali bez
-              tog koraka ne znas koliko zaista mozes da kupis za taj novac.
+              Realni prinos pokazuje koliko tvoj novac vredi u današnjoj kupovnoj moći, nakon
+              oduzimanja uticaja inflacije. Nominalni broj može izgledati impresivno, ali bez
+              tog koraka ne znaš koliko zaista možeš da kupiš za taj novac.
             </div>
           </details>
 
           <details className="faq-item">
-            <summary>Koja je razlika izmedju S&amp;P 500 i globalnog ETF-a poput VWCE?</summary>
+            <summary>Koja je razlika između S&amp;P 500 i globalnog ETF-a poput VWCE?</summary>
             <div className="faq-answer">
-              S&amp;P 500 prati 500 najvecih kompanija u SAD. Globalni ETF poput VWCE prati i
-              razvijena i trzista u razvoju sirom sveta. S&amp;P 500 je koncentrisaniji na SAD,
-              dok je VWCE siri i diversifikovaniji.
+              S&amp;P 500 prati 500 najvećih kompanija u SAD. Globalni ETF poput VWCE prati i
+              razvijena i tržišta u razvoju širom sveta. S&amp;P 500 je koncentrisaniji na SAD,
+              dok je VWCE širi i diversifikovaniji.
             </div>
           </details>
 
           <details className="faq-item">
-            <summary>Gde mogu da pocnem da investiram u ETF fondove iz Srbije?</summary>
+            <summary>Gde mogu da počnem da investiram u ETF fondove iz Srbije?</summary>
             <div className="faq-answer">
               Jedna od najpopularnijih opcija za stanovnike Srbije je Interactive Brokers
-              (IBKR), koji omogucava kupovinu ETF-ova uz niske naknade.
+              (IBKR), koji omogućava kupovinu ETF-ova uz niske naknade.
             </div>
           </details>
         </div>

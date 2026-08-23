@@ -3,7 +3,14 @@
 import { useState } from 'react'
 import Link from 'next/link'
 
-const INFLACIJA = 0.053
+// Prosek godišnjih stopa inflacije u Srbiji 2015-2024 (RZS): 4,4%.
+// Aritmetički prosek serije 1,9 / 1,2 / 3,0 / 2,0 / 1,9 / 1,6 / 4,0 / 11,9 / 12,1 / 4,5.
+const INFLACIJA = 0.044
+
+/** Srpski decimalni separator je zarez, ne tačka. */
+function pct(n: number): string {
+  return n.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+}
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString('sr-RS')
@@ -151,7 +158,7 @@ export default function InflacijaMiniDemo() {
           €{fmt(finalno)}
         </p>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Gubitak: €{fmt(gubitak)} ({(100 - procenat).toFixed(1)}% kupovne moći)
+          Gubitak: €{fmt(gubitak)} ({pct(100 - procenat)}% kupovne moći)
         </p>
       </div>
 
@@ -184,7 +191,7 @@ export default function InflacijaMiniDemo() {
       </div>
 
       <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '16px' }}>
-        Izračun koristi prosek inflacije u Srbiji od 5,3% godišnje.
+        Izračun koristi prosek inflacije u Srbiji od 4,4% godišnje (2015-2024).
       </p>
 
       <Link href="/kalkulatori/inflacija" className="btn-primary" style={{ display: 'block', textAlign: 'center' }}>

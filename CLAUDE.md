@@ -33,7 +33,7 @@ finansije101.rs/hronika/[slug]/
 - Nikad ne koristiti termine vezane za kockanje. Koristiti: "špekulisali", "rizikovali"
 - Disclaimer dodavati samo ispod kalkulatora i na dnu vesti, nikad kao uvod u blog tekstove
 - Prevremeni raskid oročene štednje = nula kamate, nikad "penali"
-- Bitcoin uvek prikazati uz napomenu o volatilnosti
+- Bitcoin uvek prikazati uz napomenu o volatilnosti. Napomena mora biti vidljiva bez hovera: tooltip nije dovoljan jer je nedostupan na dodiru i tastaturi
 
 ## Design pravila
 - CSS varijable su definisane u `app/globals.css`
@@ -47,5 +47,5 @@ Shared komponente idu u `components/` folder:
 - `components/Footer.tsx`
 
 ## Kalkulatori
-- Svaki kalkulator je samostalna stranica bez Navbar i Footer komponenti
-- Disclaimer ispod svakog kalkulatora: "Rezultati su okvirna procena i ne predstavljaju finansijski savet."
+- Svaki kalkulator je samostalna stranica sa deljenim Navbar i Footer komponentama (renderuju se globalno u `app/layout.tsx`)
+- Disclaimer ispod svakog kalkulatora mora počinjati rečenicom: "Rezultati su okvirna procena i ne predstavljaju finansijski savet." Dodatna pojašnjenja specifična za kalkulator idu posle te rečenice.

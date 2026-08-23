@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useId, useState, useMemo } from 'react'
 import ponudeData from '@/data/banke-ponude.json'
 import {
   CalculatorCallout,
@@ -53,6 +53,22 @@ function periodLabel(p: number): string {
   return map[p] ?? `${p} mes.`
 }
 
+const MESECI_PUNO = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar']
+
+/** Datum ažuriranja se čita iz podataka, da se labela ne razilazi sa ponudama. */
+function azuriranoIzPodataka(iso: string): string {
+  const d = new Date(iso)
+  if (isNaN(d.getTime())) return iso
+  return `${MESECI_PUNO[d.getMonth()]} ${d.getFullYear()}.`
+}
+
+/** Ponude banaka zastarevaju brzo: posle 90 dana korisnika treba upozoriti. */
+function podaciZastareli(iso: string): boolean {
+  const d = new Date(iso)
+  if (isNaN(d.getTime())) return false
+  return Date.now() - d.getTime() > 90 * 24 * 60 * 60 * 1000
+}
+
 const microLabel = calcMicroLabelStyle
 
 const panelBase: React.CSSProperties = {
@@ -60,6 +76,12 @@ const panelBase: React.CSSProperties = {
 }
 
 export default function OrocenaStedjnjaKalkulator() {
+  const valutaId = useId()
+  const iznosId = useId()
+  const periodId = useId()
+  const azuriranoLabel = azuriranoIzPodataka(ponudeData.lastUpdated)
+  const zastarelo = podaciZastareli(ponudeData.lastUpdated)
+
   const [valuta, setValuta] = useState<Valuta>('EUR')
   const [iznos, setIznos] = useState(5_000)
   const [period, setPeriod] = useState(12)
@@ -92,7 +114,10 @@ export default function OrocenaStedjnjaKalkulator() {
         .filter((o) => o.valuta === valuta && o.period === period && o.eks !== null)
         .map((o) => {
           const eks = o.eks as number
-          const profit = iznos * (eks / 100) * (period / 12)
+          // EKS je efektivna GODIŠNJA stopa: već sadrži pripis kamate.
+          // Zato se za period različit od 12 meseci mora ukamaćivati,
+          // a ne linearno deliti (to bi precenilo kratke i potcenilo duge rokove).
+          const profit = iznos * (Math.pow(1 + eks / 100, period / 12) - 1)
           return {
             banka: o.banka,
             eks,
@@ -115,11 +140,12 @@ export default function OrocenaStedjnjaKalkulator() {
 
         {/* Valuta toggle */}
         <div style={{ marginBottom: '28px' }}>
-          <span style={microLabel}>Valuta</span>
-          <div className="calc-segmented">
+          <span id={`${valutaId}-label`} style={microLabel}>Valuta</span>
+          <div className="calc-segmented" role="group" aria-labelledby={`${valutaId}-label`}>
             {(['EUR', 'RSD'] as Valuta[]).map((v) => (
               <button
                 key={v}
+                type="button"
                 onClick={() => handleValutaChange(v)}
                 aria-pressed={valuta === v}
                 className={valuta === v ? 'is-active' : undefined}
@@ -133,12 +159,13 @@ export default function OrocenaStedjnjaKalkulator() {
         {/* Iznos */}
         <div style={{ marginBottom: '28px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-            <span style={{ ...microLabel, marginBottom: 0 }}>Iznos štednje</span>
+            <label htmlFor={iznosId} style={{ ...microLabel, marginBottom: 0 }}>Iznos štednje</label>
             <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
               {fmtIznos(iznos, valuta)}
             </span>
           </div>
           <input
+            id={iznosId}
             type="range"
             min={cfg.min}
             max={cfg.max}
@@ -161,6 +188,7 @@ export default function OrocenaStedjnjaKalkulator() {
             <input
               type="text"
               inputMode="numeric"
+              aria-label={valuta === 'EUR' ? 'Iznos štednje u evrima' : 'Iznos štednje u dinarima'}
               value={iznos.toLocaleString('sr-RS')}
               onChange={(e) => {
                 const raw = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '')
@@ -191,13 +219,14 @@ export default function OrocenaStedjnjaKalkulator() {
 
         {/* Period */}
         <div>
-          <span style={microLabel}>Period oročenja</span>
-          <div className="calc-chip-group">
+          <span id={`${periodId}-label`} style={microLabel}>Period oročenja</span>
+          <div className="calc-chip-group" role="group" aria-labelledby={`${periodId}-label`}>
             {aktivniPeriodi.map((p) => {
               const aktivan = period === p
               return (
                 <button
                   key={p}
+                  type="button"
                   onClick={() => setPeriod(p)}
                   aria-pressed={aktivan}
                   className={`calc-chip-btn${aktivan ? ' is-active' : ''}`}
@@ -217,6 +246,7 @@ export default function OrocenaStedjnjaKalkulator() {
         {/* Top 3 kartice */}
         {top3.length > 0 ? (
           <div
+            className="calc-top3-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: `repeat(${Math.min(top3.length, 3)}, 1fr)`,
@@ -283,7 +313,7 @@ export default function OrocenaStedjnjaKalkulator() {
                 padding: '3px 10px',
                 letterSpacing: '0.03em',
               }}>
-                Ažurirano: Maj 2026.
+                Ažurirano: {azuriranoLabel}{zastarelo ? ' (proveriti aktuelne ponude kod banaka)' : ''}
               </span>
             </div>
             <div style={{ overflowX: 'auto' }}>
@@ -342,7 +372,7 @@ export default function OrocenaStedjnjaKalkulator() {
             {/* Footer tabele */}
             <div style={{ padding: '10px 16px', borderTop: '1px solid rgba(37,39,40,0.07)', background: 'var(--bg-light)' }}>
               <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                Rezultati su indikativni. Prevremeni raskid oročenja rezultuje nultom kamatom.
+                Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ponude su indikativne. Prevremeni raskid oročenja rezultuje nultom kamatom. Kamata na dinarsku štednju ne oporezuje se, dok je porez od 15% na deviznu štednju već uračunat u EKS koji banke objavljuju.
               </p>
             </div>
           </div>

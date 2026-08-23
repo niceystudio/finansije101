@@ -1,3 +1,20 @@
+/**
+ * Chart.js crta na <canvas> i ne razume CSS promenljive: vrednost poput
+ * 'var(--chart-axis)' se tiho renderuje kao crna boja. Zato boje za grafikone
+ * držimo kao literale. Vrednosti moraju pratiti tokene iz app/globals.css.
+ */
+export const CHART_AXIS = 'rgba(35, 35, 35, 0.48)'   /* --chart-axis */
+export const CHART_GRID = 'rgba(35, 35, 35, 0.08)'   /* --chart-grid */
+export const CHART_LINE = '#26384d'                  /* --brand-navy */
+
+/** Minimalni oblik Chart.js tooltip konteksta koji koriste naši callback-ovi. */
+export interface ChartTooltipContext {
+  dataset: { label?: string }
+  raw: unknown
+  label?: string
+  parsed?: { x: number; y: number }
+}
+
 export function createCartesianChartOptions({
   stacked = false,
   legend = true,
@@ -48,17 +65,17 @@ export function createCartesianChartOptions({
         border: { display: false },
         ticks: {
           maxTicksLimit: xMaxTicks,
-          color: 'var(--chart-axis)',
+          color: CHART_AXIS,
           font: { size: 11, family: 'DM Sans, sans-serif' },
         },
       },
       y: {
         stacked,
-        grid: { color: 'var(--chart-grid)' },
+        grid: { color: CHART_GRID },
         border: { display: false },
         ticks: {
           maxTicksLimit: yMaxTicks,
-          color: 'var(--chart-axis)',
+          color: CHART_AXIS,
           font: { size: 11, family: 'DM Sans, sans-serif' },
           ...(yTickCallback ? { callback: yTickCallback } : {}),
         },

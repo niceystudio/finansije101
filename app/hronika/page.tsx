@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import { getVesti, formatDate } from '@/lib/hronika'
 import { Tag } from '@/components/Tag'
@@ -16,6 +17,12 @@ export default function HronikaPage() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Početna', path: '/' },
+          { name: 'Finansijska hronika', path: '/hronika' },
+        ])}
+      />
       <section
         style={{
           background: 'var(--surface-card)',
@@ -25,6 +32,7 @@ export default function HronikaPage() {
       >
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <EditorialSectionHeader
+            as="h1"
             kicker="Finansijska hronika"
             title="Najnovije vesti iz sveta finansija"
             maxWidth="640px"

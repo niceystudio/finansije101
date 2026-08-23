@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import OrocenaStedjnjaKalkulator from './OrocenaStedjnjaKalkulator'
 
 export const metadata = {
@@ -26,13 +27,29 @@ const FAQ = [
   },
   {
     q: 'Da li oročena štednja prati inflaciju?',
-    a: 'Obično ne. Srpska prosečna inflacija u periodu 2015-2024 iznosi oko 5,3% godišnje, a kamate na deviznu štednju su 2-3%, a na dinarsku 3-5%. To znači da realna kupovna moć vaše štednje u većini perioda opada. Oročena štednja je sigurna i likvidna, ali nije zaštita od inflacije na dugi rok.',
+    a: 'Obično ne. Srpska prosečna inflacija u periodu 2015-2024 iznosi oko 4,4% godišnje, a kamate na deviznu štednju su 2-3%, a na dinarsku 3-5%. To znači da realna kupovna moć vaše štednje u većini perioda opada. Oročena štednja je sigurna i likvidna, ali nije zaštita od inflacije na dugi rok.',
   },
 ]
+
 
 export default function Page() {
   return (
     <main style={{ paddingTop: '32px' }}>
+      <JsonLd
+        data={[
+          webApplicationSchema({
+            name: 'Kalkulator oročene štednje',
+            description: 'Uporedi ponude banaka za oročenu štednju i izračunaj profit.',
+            path: '/kalkulatori/orocena-stednja',
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: 'Kalkulatori', path: '/kalkulatori' },
+            { name: 'Kalkulator oročene štednje', path: '/kalkulatori/orocena-stednja' },
+          ]),
+          faqSchema(FAQ.map((item) => ({ question: item.q, answer: item.a }))),
+        ]}
+      />
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

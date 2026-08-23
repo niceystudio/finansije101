@@ -1,6 +1,7 @@
 'use client'
 
 import { Chart } from 'react-chartjs-2'
+import type { ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -61,7 +62,8 @@ export default function InflacijaKategorijeChart() {
         bodyFont: { family: 'DM Sans, sans-serif' },
         titleFont: { family: 'DM Sans, sans-serif' },
         callbacks: {
-          label: (ctx: { parsed: { x: number } }) => ` +${ctx.parsed.x.toFixed(1)}%`,
+          label: (ctx: { parsed: { x: number } }) =>
+            ` +${ctx.parsed.x.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
         },
       },
     },
@@ -107,7 +109,7 @@ export default function InflacijaKategorijeChart() {
       </div>
 
       <div style={{ position: 'relative', width: '100%', height: '420px' }}>
-        <Chart type="bar" data={data as any} options={options as any} />
+        <Chart type="bar" data={data as ChartData<'bar'>} options={options as ChartOptions<'bar'>} />
       </div>
 
       <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '10px' }}>

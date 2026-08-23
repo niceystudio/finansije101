@@ -43,7 +43,11 @@
   --brand-ivory: #f6f0e8;
   --brand-paper: #fbf8f3;
   --brand-charcoal: #232323;
-  --brand-gold: #b89662;
+  /* Zlatna se koristi i kao tekst na svetloj podlozi: #b89662 je davao 2,8:1.
+     #a48557 prelazi 3:1 i na beloj i na bež podlozi, uz isti ton. */
+  --brand-gold: #a48557;
+  /* Original, za dekorativne linije i pozadine gde kontrast teksta nije bitan. */
+  --brand-gold-soft: #b89662;
   --brand-gold-dark: #8f7048;
   --brand-navy: #26384d;
   --brand-navy-hover: #1d2c3d;
@@ -57,7 +61,9 @@
 
   --text-primary: #232323;
   --text-secondary: rgba(35, 35, 35, 0.72);
-  --text-muted: rgba(35, 35, 35, 0.54);
+  /* 0.54 je davalo 3,3:1 na svetlim podlogama: ispod WCAG AA praga od 4,5:1.
+     0.68 drži isti vizuelni "muted" ton, ali prelazi 4,5:1 na svim površinama. */
+  --text-muted: rgba(35, 35, 35, 0.68);
   --text-inverse: #fbf8f3;
 
   --border-subtle: rgba(35, 35, 35, 0.08);
@@ -65,13 +71,16 @@
   --border-strong: rgba(35, 35, 35, 0.24);
   --border-gold: rgba(184, 150, 98, 0.45);
 
-  --success: #4f7a5a;
+  --success: #4c7556;
   --success-soft: #e8f1e7;
-  --warning: #b86b3d;
+  --warning: #995933;
   --warning-soft: #f6e7dc;
   --danger: #a64a3c;
   --danger-soft: #f3dfdc;
-  --info: #4f708a;
+  --info: #4d6e87;
+  /* Tamne hero sekcije: prigušene varijante padaju ispod 4,5:1 na #232323. */
+  --warning-on-dark: #e0a074;
+  --success-on-dark: #8fc79f;
   --info-soft: #e4ecf0;
 
   --chart-etf: #4f708a;
@@ -150,7 +159,9 @@
   --transition-base: 220ms var(--ease-standard);
   --transition-slow: 360ms var(--ease-soft);
 
-  --focus-ring: 0 0 0 3px rgba(38, 56, 77, 0.16);
+  /* Fokus mora imati najmanje 3:1 kontrast prema podlozi (WCAG 2.2, 2.4.11).
+     Puna navy boja + svetli halo daje vidljiv prsten i na beloj i na bež podlozi. */
+  --focus-ring: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--brand-navy);
 
   --divider-subtle: var(--border-subtle);
   --divider-medium: var(--border-medium);
@@ -1367,5 +1378,87 @@ textarea:focus {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── QA v2 fixes ───────────────────────────────────────────────────────────── */
+
+/* Skip link: prva tab meta na svakoj stranici. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--brand-navy);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  color: var(--text-inverse);
+}
+
+/* Tabele u tekstovima: skroluju u svom kontejneru umesto da guraju stranicu. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5em 0;
+  max-width: 100%;
+}
+
+.table-scroll > table {
+  margin: 0;
+  min-width: 100%;
+  width: max-content;
+}
+
+.table-scroll:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* Inline grid stilovi pobeđuju media query-je, pa je ovde !important nužan. */
+@media (max-width: 700px) {
+  .hero-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .calc-stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .calc-stat-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .calc-preset-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .calc-segmented {
+    flex-wrap: wrap;
+  }
+}
+
+/* Široki blokovi u kalkulatorima ne smeju da probiju viewport. */
+.kalkulator-full-grid {
+  min-width: 0;
+}
+
+.kalkulator-full-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .calc-top3-grid {
+    grid-template-columns: 1fr !important;
   }
 }

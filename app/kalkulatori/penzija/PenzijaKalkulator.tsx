@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useId, useState, useMemo } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorStatCard,
@@ -10,7 +10,7 @@ import {
   calcMicroLabelStyle,
   getRangeStyle,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -21,19 +21,47 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import type { ChartData, ChartOptions } from 'chart.js'
 
 ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip, Legend)
 
-const PROSECNA_BRUTO = 169_921
+// Prosek CELE 2025. godine (RZS, prosek 12 meseci = 151.093 RSD).
+// NE koristiti decembarsku zaradu: decembar je zbog bonusa najviši mesec u godini
+// (2025: 169.921) i precenjuje prosek za ~12,5%, čime se svima potceni lični koeficijent.
+// PIO lični koeficijent se ionako računa prema GODIŠNJEM proseku, ne prema jednom mesecu.
+const PROSECNA_BRUTO = 151_093
+// Vrednost opšteg boda od januara 2026, posle usklađivanja od 12,2% u decembru 2025.
+// Provera: 3,8 (maks. lični koeficijent) × 45 (maks. staž) × 1.674,67 = 286.368,57 RSD,
+// što je tačno zakonski maksimum penzije.
 const VREDNOST_BODA = 1_674.67
-const NETO_FAKTOR = 0.65
-const PROSECNA_PENZIJA = 42_000
-const KURS_EUR = 117
-const CHART_RAST = 3
-const CHART_INFLACIJA = 5.3
+// Prosečna penzija, PIO fond, april 2026.
+const PROSECNA_PENZIJA = 56_848
+// Srednji kurs NBS na dan 21.08.2026. Statična vrednost: proveriti pri svakom izdanju.
+const KURS_EUR = 117.37
+
+// Neto zarada se ne dobija množenjem fiksnim faktorom: porez se plaća samo na
+// deo iznad neoporezivog iznosa, pa odnos neto/bruto raste kako plata pada.
+// Doprinosi na teret zaposlenog: PIO 14% + zdravstvo 5,15% + nezaposlenost 0,75%.
+const DOPRINOSI_STOPA = 0.199
+const POREZ_STOPA = 0.1
+// Neoporezivi iznos zarade za 2026. (od 1.1.2026, prethodno 28.423).
+const NEOPOREZIVI_IZNOS = 34_221
+
+// Pojednostavljenje: ne modelira se minimalna osnovica doprinosa (51.297 RSD za 2026),
+// koja utiče samo na zarade ispod tog nivoa.
+function netoOdBruto(bruto: number): number {
+  if (bruto <= 0) return 0
+  const doprinosi = bruto * DOPRINOSI_STOPA
+  const poreskaOsnovica = Math.max(0, bruto - NEOPOREZIVI_IZNOS)
+  return Math.max(0, bruto - doprinosi - poreskaOsnovica * POREZ_STOPA)
+}
 
 function fmtRSD(n: number): string {
   return Math.round(n).toLocaleString('sr-RS') + ' RSD'
+}
+
+function fmtProcenat(n: number): string {
+  return n.toLocaleString('sr-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'
 }
 
 function fmtShort(n: number): string {
@@ -53,11 +81,13 @@ function NumberInput({
 }: {
   label: string; value: number; onChange: (v: number) => void; min: number; max: number; suffix?: string
 }) {
+  const id = useId()
   return (
     <div style={fieldWrap}>
-      <span style={microLabel}>{label}</span>
+      <label htmlFor={id} style={microLabel}>{label}</label>
       <div style={{ position: 'relative' }}>
         <input
+          id={id}
           type="number"
           min={min}
           max={max}
@@ -84,15 +114,17 @@ function SliderInput({
   label: string; value: number; onChange: (v: number) => void
   min: number; max: number; step: number; suffix: string; helper?: string
 }) {
+  const id = useId()
   return (
     <div style={fieldWrap}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
-        <span style={{ ...microLabel, marginBottom: 0 }}>{label}</span>
+        <label htmlFor={id} style={{ ...microLabel, marginBottom: 0 }}>{label}</label>
         <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
           {value.toLocaleString('sr-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}{suffix}
         </span>
       </div>
       <input
+        id={id}
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="range-slider"
@@ -119,8 +151,9 @@ function StatKartica({
 
 export default function PenzijaKalkulator() {
   const [step, setStep] = useState(0)
+  const plataId = useId()
 
-  const [starost, setSstarost] = useState(35)
+  const [starost, setStarost] = useState(35)
   const [penzijaUzrast, setPenzijaUzrast] = useState(65)
 
   const [staz, setStaz] = useState(15)
@@ -128,30 +161,31 @@ export default function PenzijaKalkulator() {
   const [plataTekst, setPlataTekst] = useState('100.000')
 
   const [rast, setRast] = useState(3)
-  const [inflacija, setInflacija] = useState(5.3)
+  const [inflacija, setInflacija] = useState(4.4)
 
   const uzrastError = penzijaUzrast <= starost
 
   const calc = useMemo(() => {
     const godineDoMirovine = Math.max(0, penzijaUzrast - starost)
     const stazPriPenzionisanju = Math.min(staz + godineDoMirovine, 45)
-    const licniBod = Math.min(plata / PROSECNA_BRUTO, 3.5)
+    // Član 78 Zakona o PIO: lični koeficijent u obračunu penzije najviše 3,8.
+    const licniBod = Math.min(plata / PROSECNA_BRUTO, 3.8)
     const ukupniBodovi = licniBod * stazPriPenzionisanju
     const penzijaDanas = ukupniBodovi * VREDNOST_BODA
     const nominalna = penzijaDanas * Math.pow(1 + rast / 100, godineDoMirovine)
     const realna = nominalna / Math.pow(1 + inflacija / 100, godineDoMirovine)
-    const netoPlata = plata * NETO_FAKTOR
+    const netoPlata = netoOdBruto(plata)
     const zamenskaStopa = netoPlata > 0 ? (penzijaDanas / netoPlata) * 100 : 0
 
     const chartLabels = Array.from({ length: 21 }, (_, i) => `+${i}g`)
     const nominalneVrednosti = Array.from({ length: 21 }, (_, i) =>
-      Math.round(penzijaDanas * Math.pow(1 + CHART_RAST / 100, i))
+      Math.round(penzijaDanas * Math.pow(1 + rast / 100, i))
     )
     const realneVrednosti = Array.from({ length: 21 }, (_, i) =>
-      Math.round(nominalneVrednosti[i] / Math.pow(1 + CHART_INFLACIJA / 100, i))
+      Math.round(nominalneVrednosti[i] / Math.pow(1 + inflacija / 100, i))
     )
 
-    return { godineDoMirovine, stazPriPenzionisanju, licniBod, penzijaDanas, nominalna, realna, zamenskaStopa, chartLabels, nominalneVrednosti, realneVrednosti }
+    return { godineDoMirovine, stazPriPenzionisanju, licniBod, penzijaDanas, nominalna, realna, netoPlata, zamenskaStopa, chartLabels, nominalneVrednosti, realneVrednosti }
   }, [starost, penzijaUzrast, staz, plata, rast, inflacija])
 
   const zamenskaColor =
@@ -160,7 +194,7 @@ export default function PenzijaKalkulator() {
 
   const zamenskaText =
     calc.zamenskaStopa >= 50
-      ? 'Relativno dobra pozicija. Penzija pokriva više od polovine sadašnje zarade.'
+      ? 'Relativno dobra pozicija. Penzija pokriva više od polovine sadašnje neto zarade.'
       : calc.zamenskaStopa >= 30
       ? 'Srednja zona. Razmislite o dodatnoj privatnoj štednji.'
       : 'Niska zamenska stopa. Bez dodatne štednje ili investiranja, standard života će značajno pasti.'
@@ -176,7 +210,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Nominalna penzija',
         data: calc.nominalneVrednosti,
-        borderColor: 'var(--blue-primary)',
+        borderColor: CHART_LINE,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -212,7 +246,7 @@ export default function PenzijaKalkulator() {
     yMaxTicks: 5,
     yTickCallback: (v) => fmtShort(Number(v)),
     tooltipCallbacks: {
-      label: (ctx: any) => ` ${ctx.dataset.label}: ${Math.round(ctx.raw).toLocaleString('sr-RS')} RSD`,
+      label: (ctx: ChartTooltipContext) => ` ${ctx.dataset.label}: ${Math.round(Number(ctx.raw)).toLocaleString("sr-RS")} RSD`,
     },
   })
 
@@ -282,13 +316,11 @@ export default function PenzijaKalkulator() {
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', fontWeight: 400, color: 'var(--text-primary)', marginBottom: '24px' }}>
               Ti danas
             </h2>
-            <NumberInput label="Trenutna starost" value={starost} onChange={setSstarost} min={18} max={64} suffix="god." />
+            <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={64} suffix="god." />
             <NumberInput label="Planirani odlazak u penziju" value={penzijaUzrast} onChange={setPenzijaUzrast} min={55} max={75} suffix="god." />
-            {uzrastError && (
-              <p style={{ fontSize: '13px', color: 'var(--red)', marginTop: '-12px', marginBottom: '16px' }}>
-                Uzrast za penziju mora biti veći od trenutnih godina.
-              </p>
-            )}
+            <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: '-12px', marginBottom: uzrastError ? '16px' : 0 }}>
+              {uzrastError ? 'Uzrast za penziju mora biti veći od trenutnih godina.' : ''}
+            </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
               <button style={btnPrimary} disabled={uzrastError} onClick={() => setStep(1)}>
                 Sledeće →
@@ -307,9 +339,11 @@ export default function PenzijaKalkulator() {
             </h2>
             <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
             <div style={fieldWrap}>
-              <span style={microLabel}>Prosečna mesečna bruto plata</span>
+              <label htmlFor={plataId} style={microLabel}>Prosečna mesečna bruto plata</label>
               <div style={{ position: 'relative' }}>
                 <input
+                  id={plataId}
+                  aria-describedby={`${plataId}-hint`}
                   type="text"
                   inputMode="numeric"
                   value={plataTekst}
@@ -328,7 +362,7 @@ export default function PenzijaKalkulator() {
                   RSD
                 </span>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+              <p id={`${plataId}-hint`} style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
                 Prosek Srbije: {PROSECNA_BRUTO.toLocaleString('sr-RS')} RSD
               </p>
             </div>
@@ -360,7 +394,7 @@ export default function PenzijaKalkulator() {
               label="Prosečna inflacija"
               value={inflacija} onChange={setInflacija}
               min={0} max={15} step={0.1} suffix="%"
-              helper="Prosek inflacije u Srbiji 2015-2024: oko 5,3% godišnje"
+              helper="Prosek inflacije u Srbiji 2015-2024: oko 4,4% godišnje"
             />
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px' }}>
               <button style={btnSecondary} onClick={() => setStep(1)}>← Nazad</button>
@@ -390,7 +424,7 @@ export default function PenzijaKalkulator() {
           </div>
 
           {/* 4 stat kartice */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '16px' }}>
+          <div className="calc-stat-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '16px' }}>
             <StatKartica
               label={`Nominalna za ${calc.godineDoMirovine}g.`}
               value={fmtRSD(calc.nominalna)}
@@ -403,7 +437,7 @@ export default function PenzijaKalkulator() {
               bg="var(--orange-light)"
             />
             <StatKartica
-              label="Zamenska stopa"
+              label="Zamenska stopa (neto)"
               value={`${Math.round(calc.zamenskaStopa)}%`}
               color={zamenskaColor}
               bg={zamenskaBg}
@@ -421,7 +455,10 @@ export default function PenzijaKalkulator() {
               {calc.zamenskaStopa >= 50 ? '✓' : calc.zamenskaStopa >= 30 ? '⚠' : '↓'}
             </span>
             <p style={{ fontSize: '14px', color: 'var(--text-primary)', lineHeight: 1.5 }}>
-              <strong>Zamenska stopa {Math.round(calc.zamenskaStopa)}%:</strong> {zamenskaText}
+              <strong>Zamenska stopa {Math.round(calc.zamenskaStopa)}%:</strong> {zamenskaText}{' '}
+              <span style={{ color: 'var(--text-secondary)' }}>
+                Računato u odnosu na procenjenu neto platu od {fmtRSD(calc.netoPlata)} (bruto {fmtRSD(plata)}).
+              </span>
             </p>
           </div>
 
@@ -431,17 +468,18 @@ export default function PenzijaKalkulator() {
               Kretanje penzije kroz vreme
             </p>
             <div style={{ height: '240px' }}>
-              <Chart type="line" data={chartData as any} options={chartOptions as any} />
+              <Chart type="line" data={chartData as ChartData<'line'>} options={chartOptions as ChartOptions<'line'>} />
             </div>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '12px' }}>
-              Nominalna vrednost raste, ali realna kupovna moć opada zbog inflacije od 5,3%.
+              Projekcija koristi rast penzija od {fmtProcenat(rast)} i inflaciju od {fmtProcenat(inflacija)}.
+              Nominalna vrednost raste, ali realna kupovna moć opada.
             </p>
           </div>
 
           {/* Disclaimer + dugme */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', maxWidth: '600px' }}>
-              Rezultati su okvirna procena i ne predstavljaju zvanični obračun PIO fonda.
+              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ovo nije zvaničan obračun PIO fonda.
             </p>
             <button style={btnSecondary} onClick={() => setStep(0)}>Izmeni unos</button>
           </div>

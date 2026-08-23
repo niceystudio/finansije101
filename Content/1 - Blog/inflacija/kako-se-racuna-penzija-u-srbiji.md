@@ -2,7 +2,7 @@
 
 ---
 
-> Prosečna penzija u Srbiji iznosi oko 52.000 RSD mesečno: to je stopa zamene od 54–58% prosečne neto plate, ispod EU proseka od 60–70%.
+> Prosečna penzija u Srbiji iznosi oko 56.800 RSD mesečno (PIO, april 2026): to je stopa zamene od oko 50% prosečne neto plate, ispod EU proseka od 60–70%.
 
 > Razlika od 10 godina staža kod iste plate znači skoro 14.000 RSD manje mesečno: za čitav ostatak života.
 
@@ -14,7 +14,7 @@
 
 ---
 
-Visina vaše penzije zavisi od zarade, staža i broja bodova koje akumulirate tokom karijere. PIO sistem funkcioniše po principu međugeneracijskog prenosa: zaposleni finansiraju penzionere danas. Prosečna penzija u Srbiji pokriva oko 54–58% prosečne plate : i tu nastaje problem za mnoge.
+Visina vaše penzije zavisi od zarade, staža i broja bodova koje akumulirate tokom karijere. PIO sistem funkcioniše po principu međugeneracijskog prenosa: zaposleni finansiraju penzionere danas. Prosečna penzija u Srbiji pokriva oko 50% prosečne neto plate : i tu nastaje problem za mnoge.
 
 ---
 
@@ -122,7 +122,7 @@ Razlika od 10 godina staža znači skoro **14.000 RSD manje mesečno** : za čit
 
 ## Kolika je prosečna penzija u Srbiji
 
-Prosečna penzija u Srbiji u 2025/2026. iznosi oko **52.000 RSD mesečno**.
+Prosečna penzija u Srbiji u 2026. iznosi oko **56.800 RSD mesečno** (podatak PIO fonda za april 2026).
 
 Prosečna neto zarada u istom periodu iznosi oko 90.000–95.000 RSD. To znači da prosečna penzija predstavlja oko **54–58% prosečne neto plate** : što se naziva stopom zamene.
 

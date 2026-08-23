@@ -1,9 +1,9 @@
 import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import { Tag } from './Tag'
-import { extractDeclaredHeroImage, getBlogPost, type BlogTema } from '@/lib/blog'
+import { JsonLd, articleSchema, breadcrumbSchema } from './JsonLd'
+import { extractDeclaredHeroImage, getBlogPost, TEMA_LABEL, type BlogTema } from '@/lib/blog'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
 
@@ -42,12 +42,10 @@ function heroExists(heroPath: string | null): boolean {
 
 interface Props {
   tema: BlogTema
-  hubLabel: string
-  hubHref: string
   slug: string
 }
 
-export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
+export async function BlogPostPage({ tema, slug }: Props) {
   const post = getBlogPost(tema, slug)
   if (!post) notFound()
 
@@ -56,8 +54,27 @@ export async function BlogPostPage({ tema, hubLabel, hubHref, slug }: Props) {
   const declaredHeroImage = extractDeclaredHeroImage(post.rawContent)
   const showHero = heroExists(declaredHeroImage)
 
+  const hubName = TEMA_LABEL[tema]
+
   return (
     <main>
+      <JsonLd
+        data={[
+          articleSchema({
+            title: post.title,
+            description: post.opis,
+            path: `/${tema}/${slug}`,
+            image: post.heroImage,
+            readTime: post.readTime,
+          }),
+          breadcrumbSchema([
+            { name: 'Početna', path: '/' },
+            { name: hubName, path: `/${tema}` },
+            { name: post.title, path: `/${tema}/${slug}` },
+          ]),
+        ]}
+      />
+
       {/* Article meta */}
       <div style={{ padding: '48px 24px 0' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>

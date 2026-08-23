@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -68,7 +68,30 @@ function ChevronDown({ size = 14 }: { size?: number }) {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileTemeOpen, setMobileTemeOpen] = useState(false)
+  // Dropdown se otvarao samo na hover: tastatura i dodir nisu imali pristup.
+  const [temeOpen, setTemeOpen] = useState(false)
+  const temeRef = useRef<HTMLDivElement>(null)
+  const temeMenuId = useId()
   const pathname = usePathname()
+
+  // Zatvori meni kada fokus ili klik odu van njega.
+  useEffect(() => {
+    if (!temeOpen) return
+    const close = (e: Event) => {
+      if (!temeRef.current?.contains(e.target as Node)) setTemeOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTemeOpen(false)
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('focusin', close)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('focusin', close)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [temeOpen])
 
   const isActive = (prefix: string) => {
     // rute nemaju kosu crtu na kraju, pa je normalizujemo pre poređenja
@@ -158,8 +181,18 @@ export default function Navbar() {
           </Link>
 
           {/* Teme — dropdown */}
-          <div className="group relative">
+          <div
+            className="group relative"
+            ref={temeRef}
+            onMouseEnter={() => setTemeOpen(true)}
+            onMouseLeave={() => setTemeOpen(false)}
+          >
             <button
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={temeOpen}
+              aria-controls={temeMenuId}
+              onClick={() => setTemeOpen((v) => !v)}
               style={{
                 ...navLinkStyle(
                   isActive('/investiranje/') || isActive('/inflacija/') || isActive('/nekretnine/')
@@ -177,7 +210,8 @@ export default function Navbar() {
               <ChevronDown />
             </button>
             <div
-              className="invisible opacity-0 group-hover:visible group-hover:opacity-100"
+              id={temeMenuId}
+              hidden={!temeOpen}
               style={{
                 position: 'absolute',
                 top: 'calc(100% + 8px)',
@@ -189,7 +223,6 @@ export default function Navbar() {
                 boxShadow: 'var(--shadow-sm)',
                 minWidth: '200px',
                 padding: '8px 0',
-                transition: 'opacity var(--transition-base), visibility var(--transition-base)',
                 zIndex: 100,
                 overflow: 'hidden',
               }}
@@ -243,8 +276,10 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          type="button"
           className="flex md:hidden items-center justify-center"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Zatvori meni' : 'Otvori meni'}
           style={{
             width: '40px',
