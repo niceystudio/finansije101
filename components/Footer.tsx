@@ -25,7 +25,7 @@ const columnHeaderStyle: React.CSSProperties = {
   fontWeight: 700,
   letterSpacing: '0.08em',
   textTransform: 'uppercase',
-  color: 'rgba(255,255,255,0.62)',
+  color: 'var(--text-muted-inverse)',
   marginBottom: '16px',
 }
 
@@ -133,10 +133,10 @@ export default function Footer() {
             flexWrap: 'wrap',
           }}
         >
-          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.62)' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted-inverse)' }}>
             © {year} Finansije101
           </p>
-          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.62)', textAlign: 'right' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted-inverse)', textAlign: 'right' }}>
             Sadržaj je edukativnog karaktera i ne predstavlja finansijski savet.
           </p>
         </div>

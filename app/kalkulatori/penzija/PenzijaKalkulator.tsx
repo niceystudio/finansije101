@@ -1,14 +1,15 @@
 'use client'
 
-import { useId, useState, useMemo } from 'react'
+import { useState, useMemo, useId } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
-  CalculatorStatCard,
-  calcFieldWrapStyle,
-  calcHeroPanelStyle,
+  calcEyebrowStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
+  CalculatorBandStat,
+  CalculatorResultBand,
+  CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
 import { createCartesianChartOptions, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import {
@@ -19,11 +20,10 @@ import {
   PointElement,
   LineController,
   Tooltip,
-  Legend,
 } from 'chart.js'
 import type { ChartData, ChartOptions } from 'chart.js'
 
-ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip, Legend)
+ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip)
 
 // Prosek CELE 2025. godine (RZS, prosek 12 meseci = 151.093 RSD).
 // NE koristiti decembarsku zaradu: decembar je zbog bonusa najviši mesec u godini
@@ -72,9 +72,6 @@ function fmtShort(n: number): string {
 
 const microLabel = calcMicroLabelStyle
 const inputStyle: React.CSSProperties = { ...calcInputStyle, boxSizing: 'border-box' as const }
-const fieldWrap: React.CSSProperties = calcFieldWrapStyle
-
-const STEPS = ['Ti danas', 'Tvoja karijera', 'Projekcija', 'Rezultati']
 
 function NumberInput({
   label, value, onChange, min, max, suffix,
@@ -83,7 +80,7 @@ function NumberInput({
 }) {
   const id = useId()
   return (
-    <div style={fieldWrap}>
+    <div>
       <label htmlFor={id} style={microLabel}>{label}</label>
       <div style={{ position: 'relative' }}>
         <input
@@ -116,7 +113,7 @@ function SliderInput({
 }) {
   const id = useId()
   return (
-    <div style={fieldWrap}>
+    <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
         <label htmlFor={id} style={{ ...microLabel, marginBottom: 0 }}>{label}</label>
         <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -139,20 +136,7 @@ function SliderInput({
   )
 }
 
-function StatKartica({
-  label, value, color, bg,
-}: {
-  label: string; value: string; color: string; bg?: string
-}) {
-  return (
-    <CalculatorStatCard label={label} value={value} color={color} background={bg} valueSize="20px" />
-  )
-}
-
 export default function PenzijaKalkulator() {
-  const [step, setStep] = useState(0)
-  const plataId = useId()
-
   const [starost, setStarost] = useState(35)
   const [penzijaUzrast, setPenzijaUzrast] = useState(65)
 
@@ -189,8 +173,8 @@ export default function PenzijaKalkulator() {
   }, [starost, penzijaUzrast, staz, plata, rast, inflacija])
 
   const zamenskaColor =
-    calc.zamenskaStopa >= 50 ? 'var(--green)' :
-    calc.zamenskaStopa >= 30 ? 'var(--orange)' : 'var(--red)'
+    calc.zamenskaStopa >= 50 ? 'var(--success-text)' :
+    calc.zamenskaStopa >= 30 ? 'var(--warning-text)' : 'var(--danger-text)'
 
   const zamenskaText =
     calc.zamenskaStopa >= 50
@@ -198,10 +182,6 @@ export default function PenzijaKalkulator() {
       : calc.zamenskaStopa >= 30
       ? 'Srednja zona. Razmislite o dodatnoj privatnoj štednji.'
       : 'Niska zamenska stopa. Bez dodatne štednje ili investiranja, standard života će značajno pasti.'
-
-  const zamenskaBg =
-    calc.zamenskaStopa >= 50 ? 'var(--green-light)' :
-    calc.zamenskaStopa >= 30 ? 'var(--orange-light)' : 'rgba(176,58,46,0.07)'
 
   const chartData = {
     labels: calc.chartLabels,
@@ -221,7 +201,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Realna penzija',
         data: calc.realneVrednosti,
-        borderColor: '#C0622A',
+        borderColor: '#b86b3d',
         borderDash: [5, 3],
         borderWidth: 2,
         pointRadius: 0,
@@ -233,7 +213,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Prosek Srbije',
         data: Array(21).fill(PROSECNA_PENZIJA),
-        borderColor: '#D6C3AA',
+        borderColor: '#c7b08a',
         borderDash: [3, 3],
         borderWidth: 1.5,
         pointRadius: 0,
@@ -243,6 +223,7 @@ export default function PenzijaKalkulator() {
   }
 
   const chartOptions = createCartesianChartOptions({
+    legend: false,
     yMaxTicks: 5,
     yTickCallback: (v) => fmtShort(Number(v)),
     tooltipCallbacks: {
@@ -250,241 +231,152 @@ export default function PenzijaKalkulator() {
     },
   })
 
-  const panelBase: React.CSSProperties = { ...calcHeroPanelStyle, padding: '32px' }
-
-  const btnPrimary: React.CSSProperties = {
-    padding: '12px 28px',
-    background: 'var(--blue-primary)',
-    color: 'var(--white)',
-    border: 'none',
-    borderRadius: 'var(--radius-sm)',
-    fontSize: '14px',
-    fontWeight: 600,
-    fontFamily: 'inherit',
-    cursor: 'pointer',
-    transition: 'background 0.2s, transform 0.15s',
-  }
-
-  const btnSecondary: React.CSSProperties = {
-    padding: '11px 24px',
-    background: 'transparent',
-    color: 'var(--text-primary)',
-    border: '1.5px solid rgba(37,39,40,0.2)',
-    borderRadius: 'var(--radius-sm)',
-    fontSize: '14px',
-    fontWeight: 500,
-    fontFamily: 'inherit',
-    cursor: 'pointer',
-    transition: 'border-color 0.2s',
-  }
-
   return (
-    <div>
-      {/* Progress bar */}
-      <div style={{ marginBottom: '28px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
-          {STEPS.map((label, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', flex: i < STEPS.length - 1 ? 1 : 'none' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                <div style={{
-                  width: 32, height: 32,
-                  borderRadius: '50%',
-                  background: i < step ? 'var(--green)' : i === step ? 'var(--blue-primary)' : 'rgba(37,39,40,0.12)',
-                  color: i <= step ? 'white' : 'var(--text-muted)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '13px', fontWeight: 600,
-                  transition: 'background 0.2s',
-                }}>
-                  {i < step ? '✓' : i + 1}
-                </div>
-                <span style={{ fontSize: '11px', fontWeight: 500, color: i === step ? 'var(--text-primary)' : 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-                  {label}
-                </span>
-              </div>
-              {i < STEPS.length - 1 && (
-                <div style={{ flex: 1, height: '2px', background: i < step ? 'var(--green)' : 'rgba(37,39,40,0.10)', margin: '0 8px', marginBottom: '22px', transition: 'background 0.2s' }} />
-              )}
-            </div>
-          ))}
+    <div className="calc-joined-card calc-joined-grid">
+      <div className="calc-joined-inputs">
+        <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+          Tvoji podaci
+        </p>
+
+        <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={64} suffix="god." />
+
+        <div>
+          <NumberInput label="Planirani odlazak u penziju" value={penzijaUzrast} onChange={setPenzijaUzrast} min={55} max={75} suffix="god." />
+          <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: uzrastError ? '6px' : 0 }}>
+            {uzrastError ? 'Uzrast za penziju mora biti veći od trenutnih godina.' : ''}
+          </p>
         </div>
+
+        <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
+
+        <div>
+          <label htmlFor="penzija-plata" style={microLabel}>Prosečna mesečna bruto plata</label>
+          <div style={{ position: 'relative' }}>
+            <input
+              id="penzija-plata"
+              aria-describedby="penzija-plata-hint"
+              type="text"
+              inputMode="numeric"
+              value={plataTekst}
+              onChange={(e) => {
+                const raw = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '')
+                setPlataTekst(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
+                if (raw !== '') {
+                  const v = Number(raw)
+                  if (!isNaN(v) && v > 0) setPlata(v)
+                }
+              }}
+              onBlur={() => setPlataTekst(plata.toLocaleString('sr-RS'))}
+              style={{ ...inputStyle, paddingRight: '52px' }}
+            />
+            <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
+              RSD
+            </span>
+          </div>
+          <p id="penzija-plata-hint" style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+            Prosek Srbije: {PROSECNA_BRUTO.toLocaleString('sr-RS')} RSD
+          </p>
+        </div>
+
+        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
+          Ovi parametri utiču samo na projekciju u budućnosti, ne na osnovni obračun.
+        </p>
+
+        <SliderInput
+          label="Godišnji rast penzija"
+          value={rast} onChange={setRast}
+          min={0} max={10} step={0.1} suffix="%"
+          helper="Istorijski prosek usklađivanja penzija u Srbiji: oko 5–8% godišnje"
+        />
+        <SliderInput
+          label="Prosečna inflacija"
+          value={inflacija} onChange={setInflacija}
+          min={0} max={15} step={0.1} suffix="%"
+          helper="Prosek inflacije u Srbiji 2015-2024: oko 5,3% godišnje"
+        />
       </div>
 
-      {/* ── Korak 1 ── */}
-      {step === 0 && (
-        <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <div style={panelBase}>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', fontWeight: 400, color: 'var(--text-primary)', marginBottom: '24px' }}>
-              Ti danas
-            </h2>
-            <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={64} suffix="god." />
-            <NumberInput label="Planirani odlazak u penziju" value={penzijaUzrast} onChange={setPenzijaUzrast} min={55} max={75} suffix="god." />
-            <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: '-12px', marginBottom: uzrastError ? '16px' : 0 }}>
-              {uzrastError ? 'Uzrast za penziju mora biti veći od trenutnih godina.' : ''}
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
-              <button style={btnPrimary} disabled={uzrastError} onClick={() => setStep(1)}>
-                Sledeće →
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <CalculatorResultBand
+          eyebrow="Očekivana penzija"
+          figure={fmtRSD(calc.penzijaDanas)}
+          sub={<>≈ €{Math.round(calc.penzijaDanas / KURS_EUR).toLocaleString('sr-RS')}</>}
+          stats={
+            <>
+              <CalculatorBandStat
+                label={`Nominalna za ${calc.godineDoMirovine}g.`}
+                vrednost={fmtRSD(calc.nominalna)}
+                dot="#26384d"
+              />
+              <CalculatorBandStat
+                label="Realna vrednost danas"
+                vrednost={fmtRSD(calc.realna)}
+                boja="var(--warning-text)"
+                dot="#b86b3d"
+              />
+              <CalculatorBandStat
+                label="Zamenska stopa (neto)"
+                vrednost={`${Math.round(calc.zamenskaStopa)}%`}
+                boja={zamenskaColor}
+                dot="#c7b08a"
+              />
+            </>
+          }
+          footnote={<>Procena po PIO formuli za {calc.stazPriPenzionisanju} godina staža i platu {fmtRSD(plata)}</>}
+        />
 
-      {/* ── Korak 2 ── */}
-      {step === 1 && (
-        <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <div style={panelBase}>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', fontWeight: 400, color: 'var(--text-primary)', marginBottom: '24px' }}>
-              Tvoja karijera
-            </h2>
-            <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
-            <div style={fieldWrap}>
-              <label htmlFor={plataId} style={microLabel}>Prosečna mesečna bruto plata</label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  id={plataId}
-                  aria-describedby={`${plataId}-hint`}
-                  type="text"
-                  inputMode="numeric"
-                  value={plataTekst}
-                  onChange={(e) => {
-                    const raw = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '')
-                    setPlataTekst(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
-                    if (raw !== '') {
-                      const v = Number(raw)
-                      if (!isNaN(v) && v > 0) setPlata(v)
-                    }
-                  }}
-                  onBlur={() => setPlataTekst(plata.toLocaleString('sr-RS'))}
-                  style={{ ...inputStyle, paddingRight: '52px' }}
-                />
-                <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>
-                  RSD
-                </span>
-              </div>
-              <p id={`${plataId}-hint`} style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
-                Prosek Srbije: {PROSECNA_BRUTO.toLocaleString('sr-RS')} RSD
-              </p>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px' }}>
-              <button style={btnSecondary} onClick={() => setStep(0)}>← Nazad</button>
-              <button style={btnPrimary} onClick={() => setStep(2)}>Sledeće →</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── Korak 3 ── */}
-      {step === 2 && (
-        <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-          <div style={panelBase}>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', fontWeight: 400, color: 'var(--text-primary)', marginBottom: '8px' }}>
-              Projekcija
-            </h2>
-            <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '24px', lineHeight: 1.5 }}>
-              Ovi parametri utiču samo na projekciju u budućnosti, ne na osnovni obračun.
-            </p>
-            <SliderInput
-              label="Godišnji rast penzija"
-              value={rast} onChange={setRast}
-              min={0} max={10} step={0.1} suffix="%"
-              helper="Istorijski prosek usklađivanja penzija u Srbiji: oko 5–8% godišnje"
-            />
-            <SliderInput
-              label="Prosečna inflacija"
-              value={inflacija} onChange={setInflacija}
-              min={0} max={15} step={0.1} suffix="%"
-              helper="Prosek inflacije u Srbiji 2015-2024: oko 4,4% godišnje"
-            />
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px' }}>
-              <button style={btnSecondary} onClick={() => setStep(1)}>← Nazad</button>
-              <button style={btnPrimary} onClick={() => setStep(3)}>Vidi rezultate →</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── Korak 4: Rezultati ── */}
-      {step === 3 && (
-        <div>
-          {/* Hero */}
-          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '32px', marginBottom: '16px', textAlign: 'center' }}>
-            <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
-              Očekivana penzija
-            </p>
-            <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 400, color: 'var(--grey-dark)', lineHeight: 1, marginBottom: '8px' }}>
-              {fmtRSD(calc.penzijaDanas)}
-            </p>
-            <p style={{ fontSize: '15px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-              ≈ €{Math.round(calc.penzijaDanas / KURS_EUR).toLocaleString('sr-RS')}
-            </p>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-              Procena po PIO formuli za {calc.stazPriPenzionisanju} godina staža i platu {fmtRSD(plata)}
-            </p>
-          </div>
-
-          {/* 4 stat kartice */}
-          <div className="calc-stat-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '16px' }}>
-            <StatKartica
-              label={`Nominalna za ${calc.godineDoMirovine}g.`}
-              value={fmtRSD(calc.nominalna)}
-              color="var(--text-primary)"
-            />
-            <StatKartica
-              label="Realna vrednost danas"
-              value={fmtRSD(calc.realna)}
-              color="var(--orange)"
-              bg="var(--orange-light)"
-            />
-            <StatKartica
-              label="Zamenska stopa (neto)"
-              value={`${Math.round(calc.zamenskaStopa)}%`}
-              color={zamenskaColor}
-              bg={zamenskaBg}
-            />
-            <StatKartica
-              label="Staž pri penziji"
-              value={`${calc.stazPriPenzionisanju} god.`}
-              color="var(--blue-dark)"
-            />
-          </div>
-
-          {/* Interpretacija zamenske stope */}
-          <div style={{ background: zamenskaBg, borderRadius: 'var(--radius-sm)', padding: '14px 18px', marginBottom: '16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-            <span style={{ fontSize: '18px', lineHeight: 1.3 }}>
-              {calc.zamenskaStopa >= 50 ? '✓' : calc.zamenskaStopa >= 30 ? '⚠' : '↓'}
+        <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.55, margin: '0 0 16px' }}>
+            <strong style={{ color: zamenskaColor, fontWeight: 600 }}>
+              Zamenska stopa {Math.round(calc.zamenskaStopa)}%:
+            </strong>{' '}
+            {zamenskaText}{' '}
+            <span style={{ color: 'var(--text-secondary)' }}>
+              Računato u odnosu na procenjenu neto platu od {fmtRSD(calc.netoPlata)} (bruto {fmtRSD(plata)}).
             </span>
-            <p style={{ fontSize: '14px', color: 'var(--text-primary)', lineHeight: 1.5 }}>
-              <strong>Zamenska stopa {Math.round(calc.zamenskaStopa)}%:</strong> {zamenskaText}{' '}
-              <span style={{ color: 'var(--text-secondary)' }}>
-                Računato u odnosu na procenjenu neto platu od {fmtRSD(calc.netoPlata)} (bruto {fmtRSD(plata)}).
-              </span>
-            </p>
+          </p>
+
+          <p style={{ ...calcEyebrowStyle, marginBottom: '10px' }}>Kretanje penzije kroz vreme</p>
+
+          <div className="chart-legend" aria-hidden="true">
+            <span>
+              <span className="legend-dot" style={{ background: '#26384d' }} />
+              Nominalna penzija
+            </span>
+            <span>
+              <span className="legend-dot legend-dot--line" />
+              Realna penzija
+            </span>
+            <span>
+              <span className="legend-dot" style={{ background: '#c7b08a' }} />
+              Prosek Srbije
+            </span>
           </div>
 
-          {/* Grafikon */}
-          <div style={{ background: 'var(--white)', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', padding: '24px', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>
-              Kretanje penzije kroz vreme
-            </p>
-            <div style={{ height: '240px' }}>
+          <div style={{ overflowX: 'auto' }}>
+            <div style={{ height: '240px', minWidth: '300px' }}>
               <Chart type="line" data={chartData as ChartData<'line'>} options={chartOptions as ChartOptions<'line'>} />
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '12px' }}>
-              Projekcija koristi rast penzija od {fmtProcenat(rast)} i inflaciju od {fmtProcenat(inflacija)}.
-              Nominalna vrednost raste, ali realna kupovna moć opada.
-            </p>
           </div>
 
-          {/* Disclaimer + dugme */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', maxWidth: '600px' }}>
-              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ovo nije zvaničan obračun PIO fonda.
-            </p>
-            <button style={btnSecondary} onClick={() => setStep(0)}>Izmeni unos</button>
-          </div>
+          <p
+            style={{
+              fontSize: '12px',
+              color: 'var(--text-muted)',
+              marginTop: '10px',
+              lineHeight: 1.55,
+            }}
+          >
+            Projekcija koristi rast penzija od {fmtProcenat(rast)} i inflaciju od {fmtProcenat(inflacija)}.
+            Nominalna vrednost raste, ali realna kupovna moć opada.
+          </p>
+
+          <CalculatorDisclaimer>
+            Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ovo nije zvaničan
+            obračun PIO fonda.
+          </CalculatorDisclaimer>
         </div>
-      )}
+      </div>
     </div>
   )
 }

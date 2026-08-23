@@ -29,7 +29,7 @@ const VALUES = [23.6, 18.7, 10.2, 9.6, 9.3, 6.0, 5.7, 2.7, 3.8]
 const AVG = 3.8
 
 const BG_COLORS = VALUES.map((v) =>
-  v > AVG ? 'rgba(192,98,42,0.85)' : 'rgba(58,125,92,0.85)'
+  v > AVG ? 'rgba(184,107,61,0.9)' : 'rgba(38,56,77,0.85)'
 )
 
 export default function InflacijaKategorijeChart() {
@@ -99,11 +99,11 @@ export default function InflacijaKategorijeChart() {
 
       <div style={{ display: 'flex', gap: '16px', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#3A7D5C', display: 'inline-block', flexShrink: 0 }} />
+          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: 'rgba(38,56,77,0.85)', display: 'inline-block', flexShrink: 0 }} />
           Prosečna inflacija 2025: 3,8%
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#C0622A', display: 'inline-block', flexShrink: 0 }} />
+          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#b86b3d', display: 'inline-block', flexShrink: 0 }} />
           Kategorije iznad proseka
         </span>
       </div>

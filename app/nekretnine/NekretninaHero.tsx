@@ -70,7 +70,6 @@ export default function NekretninaHero() {
         className="hero-cards-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
           gap: '16px',
           maxWidth: '900px',
           margin: '0 auto',
@@ -117,7 +116,7 @@ export default function NekretninaHero() {
                       fontWeight: 600,
                       letterSpacing: '0.07em',
                       textTransform: 'uppercase',
-                      color: 'rgba(255,255,255,0.62)',
+                      color: 'var(--text-muted-inverse)',
                       marginBottom: '3px',
                     }}
                   >
@@ -137,7 +136,7 @@ export default function NekretninaHero() {
                     <p
                       style={{
                         fontSize: '11px',
-                        color: 'rgba(255,255,255,0.35)',
+                        color: 'var(--text-muted-inverse)',
                         marginTop: '2px',
                         lineHeight: 1.4,
                       }}

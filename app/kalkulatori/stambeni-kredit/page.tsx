@@ -158,7 +158,7 @@ export default function Page() {
             Komparacija banaka po nominalnoj kamati nije dovoljna. Svaka banka ima različite naknade, uslove za osiguranje i odredbe za prevremenu otplatu. Jedino merilo koje uzima sve u obzir je EKS (efektivna kamatna stopa), koji banke moraju da navedu u ponudi.
           </p>
           <p>
-            Pre potpisivanja, proveri i koliko košta prevremena otplata dela ili celog kredita. Neke banke to naplaćuju procenutalno, što može biti relevantan trošak ako planiraš da kredit zatвориш ranije.
+            Pre potpisivanja, proveri i koliko košta prevremena otplata dela ili celog kredita. Neke banke to naplaćuju procentualno, što može biti relevantan trošak ako planiraš da kredit zatvoriš ranije.
           </p>
 
           {/* FAQ */}

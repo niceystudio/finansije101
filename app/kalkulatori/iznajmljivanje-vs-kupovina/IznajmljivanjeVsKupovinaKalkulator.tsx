@@ -1,13 +1,16 @@
 'use client'
 
-import { useId, useState, useMemo } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
-  calcFieldWrapStyle,
-  calcHeroPanelStyle,
+  calcEyebrowStyle,
+  calcHelperTextStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
+  CalculatorBandStat,
+  CalculatorResultBand,
+  CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
 import { createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import type { Chart as ChartInstance, ChartData, ChartOptions } from 'chart.js'
@@ -19,10 +22,9 @@ import {
   PointElement,
   LineController,
   Tooltip,
-  Legend,
 } from 'chart.js'
 
-ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip, Legend)
+ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip)
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -48,14 +50,6 @@ function stripFmt(s: string): string {
 
 const microLabel = calcMicroLabelStyle
 const inputBase: React.CSSProperties = { ...calcInputStyle, boxSizing: 'border-box' as const }
-const fieldWrap: React.CSSProperties = calcFieldWrapStyle
-
-const sectionLabel: React.CSSProperties = {
-  fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em',
-  textTransform: 'uppercase' as const, color: 'var(--blue-dark)',
-  display: 'block', marginBottom: '14px', paddingBottom: '8px',
-  borderBottom: '1.5px solid rgba(74,122,137,0.2)',
-}
 
 const DEPOSIT_OPTS = [
   { label: 'Bez', mult: 0 },
@@ -76,7 +70,7 @@ function SliderInput({
 }) {
   const id = useId()
   return (
-    <div style={fieldWrap}>
+    <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '8px' }}>
         <label htmlFor={id} style={{ ...microLabel, marginBottom: 0 }}>{label}</label>
         <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -241,7 +235,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
       ctx.moveTo(xPos, yAxis.top)
       ctx.lineTo(xPos, yAxis.bottom)
       ctx.lineWidth = 1.5
-      ctx.strokeStyle = '#C0622A'
+      ctx.strokeStyle = '#b86b3d'
       ctx.setLineDash([4, 4])
       ctx.stroke()
       ctx.restore()
@@ -255,7 +249,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         type: 'line' as const,
         label: 'Kupovina',
         data: buyLine,
-        borderColor: '#6C9EAB',
+        borderColor: '#26384d',
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -266,7 +260,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         type: 'line' as const,
         label: 'Iznajmljivanje',
         data: rentLine,
-        borderColor: '#3A7D5C',
+        borderColor: '#4f7a5a',
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -278,6 +272,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
 
   const chartOptions = createCartesianChartOptions({
     interactionMode: 'index',
+    legend: false,
     xMaxTicks: 10,
     yTickCallback: (v) => fmtShort(Number(v)),
     tooltipCallbacks: {
@@ -289,16 +284,16 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
   const btnTermStyle = (active: boolean): React.CSSProperties => ({
     padding: '8px 12px',
     borderRadius: 'var(--radius-sm)',
-    border: `1.5px solid ${active ? 'var(--blue-primary)' : 'rgba(37,39,40,0.15)'}`,
-    background: active ? 'rgba(108,158,171,0.08)' : 'var(--white)',
-    color: active ? 'var(--blue-dark)' : 'var(--text-primary)',
+    border: `1.5px solid ${active ? 'var(--brand-navy)' : 'var(--border-medium)'}`,
+    background: active ? 'rgba(38,56,77,0.06)' : 'var(--surface-card)',
+    color: active ? 'var(--brand-navy)' : 'var(--text-primary)',
     fontSize: '13px', fontWeight: active ? 600 : 400,
     cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s',
   })
 
   const horizonTabStyle = (active: boolean): React.CSSProperties => ({
-    flex: 1, padding: '10px 0', border: 'none',
-    background: active ? 'var(--white)' : 'transparent',
+    flex: 1, padding: '9px 0', border: 'none',
+    background: active ? 'var(--surface-card)' : 'transparent',
     borderRadius: 'var(--radius-sm)',
     fontSize: '13px', fontWeight: active ? 600 : 500,
     color: active ? 'var(--text-primary)' : 'var(--text-muted)',
@@ -307,214 +302,212 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
   })
 
   return (
-    <div className="kalkulator-full-grid">
+    <>
+      <div className="calc-joined-card calc-joined-grid">
 
-      {/* ── Levi panel ── */}
-      <div style={{ ...calcHeroPanelStyle, padding: '24px' }}>
-
-        {/* Iznajmljivanje */}
-        <span style={sectionLabel}>Iznajmljivanje</span>
-
-        <div style={fieldWrap}>
-          <label htmlFor={rentId} style={microLabel}>Mesečna kirija</label>
-          <div style={{ position: 'relative' }}>
-            <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-            <input id={rentId} type="text" inputMode="numeric" value={rentTxt}
-              onChange={(e) => {
-                const raw = stripFmt(e.target.value)
-                setRentTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
-                if (raw !== '') { const v = Number(raw); if (v > 0) setRent(v) }
-              }}
-              onBlur={() => setRentTxt(fmtNum(rent))}
-              style={{ ...inputBase, paddingLeft: '32px' }}
-            />
-          </div>
-        </div>
-
-        <div style={fieldWrap}>
-          <span id={`${depositId}-label`} style={microLabel}>Depozit</span>
-          <div role="group" aria-labelledby={`${depositId}-label`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {DEPOSIT_OPTS.map(({ label, mult }) => (
-              <button key={mult} type="button" aria-pressed={depositMult === mult} onClick={() => setDepositMult(mult)} style={btnTermStyle(depositMult === mult)}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '6px' }}>
-            Depozit: {fmtEur(rent * depositMult)}
+        {/* ── Levi panel: unosi ── */}
+        <div className="calc-joined-inputs">
+          <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+            Detalji poređenja
           </p>
-        </div>
 
-        {/* Kupovina */}
-        <span style={{ ...sectionLabel, marginTop: '8px' }}>Kupovina</span>
+          {/* Iznajmljivanje */}
+          <span style={{ ...calcEyebrowStyle, margin: 0 }}>Iznajmljivanje</span>
 
-        <div style={fieldWrap}>
-          <label htmlFor={priceId} style={microLabel}>Cena nekretnine</label>
-          <div style={{ position: 'relative' }}>
-            <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
-            <input id={priceId} type="text" inputMode="numeric" value={priceTxt}
-              onChange={(e) => {
-                const raw = stripFmt(e.target.value)
-                setPriceTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
-                if (raw !== '') { const v = Number(raw); if (v > 0) setPrice(v) }
-              }}
-              onBlur={() => setPriceTxt(fmtNum(price))}
-              style={{ ...inputBase, paddingLeft: '32px' }}
-            />
-          </div>
-        </div>
-
-        <div style={fieldWrap}>
-          <label htmlFor={downPctId} style={microLabel}>Učešće</label>
-          <div style={{ position: 'relative' }}>
-            <input id={downPctId} type="number" min={5} max={80} step={1} value={downPct}
-              onChange={(e) => setDownPct(Math.min(80, Math.max(5, Number(e.target.value))))}
-              style={{ ...inputBase, paddingRight: '36px' }}
-            />
-            <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>%</span>
-          </div>
-          <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
-            Iznos učešća: {fmtEur(price * downPct / 100)}
-          </p>
-        </div>
-
-        <div style={fieldWrap}>
-          <label htmlFor={rateId} style={microLabel}>Kamatna stopa</label>
-          <div style={{ position: 'relative' }}>
-            <input id={rateId} type="number" min={0} max={15} step={0.01} value={interestRate}
-              onChange={(e) => setInterestRate(Math.min(15, Math.max(0, Number(e.target.value))))}
-              style={{ ...inputBase, paddingRight: '36px' }}
-            />
-            <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>%</span>
-          </div>
-        </div>
-
-        <div style={fieldWrap}>
-          <span id={`${termId}-label`} style={microLabel}>Rok kredita</span>
-          <div role="group" aria-labelledby={`${termId}-label`} style={{ display: 'flex', gap: '6px' }}>
-            {TERMS.map((t) => (
-              <button key={t} type="button" aria-pressed={loanTerm === t} onClick={() => setLoanTerm(t)} style={btnTermStyle(loanTerm === t)}>
-                {t} god.
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Pretpostavke (collapsible) */}
-        <div style={{ marginTop: '4px' }}>
-          <button type="button" aria-expanded={showAdv} onClick={() => setShowAdv(!showAdv)} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--blue-dark)', fontFamily: 'inherit' }}>
-            <span style={{ transform: showAdv ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block', fontSize: '10px' }}>▶</span>
-            Pretpostavke
-          </button>
-
-          {showAdv && (
-            <div style={{ marginTop: '16px' }}>
-              <SliderInput label="Godišnji rast kirije" value={rentGrowth} onChange={setRentGrowth} min={0} max={10} step={0.1} suffix="%" />
-              <SliderInput label="Troškovi kupovine" value={closingPct} onChange={setClosingPct} min={0} max={10} step={0.1} suffix="%" helper="Porez, takse, agencija" />
-              <SliderInput label="Godišnji trošak održavanja" value={maintPct} onChange={setMaintPct} min={0} max={3} step={0.1} suffix="%" helper="% od vrednosti nekretnine" />
-              <SliderInput label="Rast vrednosti nekretnine" value={appre} onChange={setAppre} min={0} max={15} step={0.1} suffix="%" />
-              <SliderInput label="Prinos alternativne investicije" value={invReturn} onChange={setInvReturn} min={0} max={15} step={0.1} suffix="%" helper="ETF fondovi: istorijski ~7% godišnje" />
+          <div>
+            <label htmlFor={rentId} style={microLabel}>Mesečna kirija</label>
+            <div style={{ position: 'relative' }}>
+              <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
+              <input id={rentId} type="text" inputMode="numeric" value={rentTxt}
+                onChange={(e) => {
+                  const raw = stripFmt(e.target.value)
+                  setRentTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
+                  if (raw !== '') { const v = Number(raw); if (v > 0) setRent(v) }
+                }}
+                onBlur={() => setRentTxt(fmtNum(rent))}
+                style={{ ...inputBase, paddingLeft: '32px' }}
+              />
             </div>
-          )}
+          </div>
+
+          <div>
+            <span id={`${depositId}-label`} style={microLabel}>Depozit</span>
+            <div role="group" aria-labelledby={`${depositId}-label`} style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {DEPOSIT_OPTS.map(({ label, mult }) => (
+                <button key={mult} type="button" aria-pressed={depositMult === mult} onClick={() => setDepositMult(mult)} style={btnTermStyle(depositMult === mult)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p style={{ ...calcHelperTextStyle, margin: '6px 0 0' }}>
+              Depozit: {fmtEur(rent * depositMult)}
+            </p>
+          </div>
+
+          {/* Kupovina */}
+          <span style={{ ...calcEyebrowStyle, margin: 0 }}>Kupovina</span>
+
+          <div>
+            <label htmlFor={priceId} style={microLabel}>Cena nekretnine</label>
+            <div style={{ position: 'relative' }}>
+              <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '14px', color: 'var(--text-muted)', pointerEvents: 'none' }}>€</span>
+              <input id={priceId} type="text" inputMode="numeric" value={priceTxt}
+                onChange={(e) => {
+                  const raw = stripFmt(e.target.value)
+                  setPriceTxt(raw === '' ? '' : Number(raw).toLocaleString('sr-RS'))
+                  if (raw !== '') { const v = Number(raw); if (v > 0) setPrice(v) }
+                }}
+                onBlur={() => setPriceTxt(fmtNum(price))}
+                style={{ ...inputBase, paddingLeft: '32px' }}
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor={downPctId} style={microLabel}>Učešće</label>
+            <div style={{ position: 'relative' }}>
+              <input id={downPctId} type="number" min={5} max={80} step={1} value={downPct}
+                onChange={(e) => setDownPct(Math.min(80, Math.max(5, Number(e.target.value))))}
+                style={{ ...inputBase, paddingRight: '36px' }}
+              />
+              <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>%</span>
+            </div>
+            <p style={{ ...calcHelperTextStyle, margin: '6px 0 0' }}>
+              Iznos učešća: {fmtEur(price * downPct / 100)}
+            </p>
+          </div>
+
+          <div>
+            <label htmlFor={rateId} style={microLabel}>Kamatna stopa</label>
+            <div style={{ position: 'relative' }}>
+              <input id={rateId} type="number" min={0} max={15} step={0.01} value={interestRate}
+                onChange={(e) => setInterestRate(Math.min(15, Math.max(0, Number(e.target.value))))}
+                style={{ ...inputBase, paddingRight: '36px' }}
+              />
+              <span style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: 'var(--text-muted)', pointerEvents: 'none' }}>%</span>
+            </div>
+          </div>
+
+          <div>
+            <span id={`${termId}-label`} style={microLabel}>Rok kredita</span>
+            <div role="group" aria-labelledby={`${termId}-label`} style={{ display: 'flex', gap: '6px' }}>
+              {TERMS.map((t) => (
+                <button key={t} type="button" aria-pressed={loanTerm === t} onClick={() => setLoanTerm(t)} style={btnTermStyle(loanTerm === t)}>
+                  {t} god.
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Pretpostavke (collapsible) */}
+          <div>
+            <button type="button" aria-expanded={showAdv} onClick={() => setShowAdv(!showAdv)} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--brand-navy)', fontFamily: 'inherit' }}>
+              <span style={{ transform: showAdv ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block', fontSize: '10px' }}>▶</span>
+              Pretpostavke
+            </button>
+
+            {showAdv && (
+              <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <SliderInput label="Godišnji rast kirije" value={rentGrowth} onChange={setRentGrowth} min={0} max={10} step={0.1} suffix="%" />
+                <SliderInput label="Troškovi kupovine" value={closingPct} onChange={setClosingPct} min={0} max={10} step={0.1} suffix="%" helper="Porez, takse, agencija" />
+                <SliderInput label="Godišnji trošak održavanja" value={maintPct} onChange={setMaintPct} min={0} max={3} step={0.1} suffix="%" helper="% od vrednosti nekretnine" />
+                <SliderInput label="Rast vrednosti nekretnine" value={appre} onChange={setAppre} min={0} max={15} step={0.1} suffix="%" />
+                <SliderInput label="Prinos alternativne investicije" value={invReturn} onChange={setInvReturn} min={0} max={15} step={0.1} suffix="%" helper="ETF fondovi: istorijski ~7% godišnje" />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ── Desni panel: rezultati ── */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+
+          {/* Rezultat traka */}
+          <CalculatorResultBand
+            figureSize="md"
+            eyebrow={<>Preporuka za {horizon} godina</>}
+            figure={buyWins ? 'Kupovina je bolja opcija za tvoj slučaj' : 'Iznajmljivanje je bolja opcija za tvoj slučaj'}
+            stats={
+              <>
+                <CalculatorBandStat label="Kupovina" vrednost={fmtEur(hSnap.buyNW)} dot="#26384d" />
+                <CalculatorBandStat label="Iznajmljivanje" vrednost={fmtEur(hSnap.rentNW)} dot="#4f7a5a" />
+                <CalculatorBandStat
+                  label="Razlika"
+                  vrednost={fmtEur(Math.abs(hSnap.buyNW - hSnap.rentNW))}
+                  boja={buyWins ? '#26384d' : '#4f7a5a'}
+                  dot={buyWins ? '#26384d' : '#4f7a5a'}
+                />
+              </>
+            }
+            footnote={
+              sim.breakEven
+                ? `Kupovina prestaje biti skuplja od ${sim.breakEven}. godine`
+                : 'Iznajmljivanje ostaje isplativije tokom celog modeliranog perioda'
+            }
+          />
+
+          {/* Belo telo: horizont, legenda, grafikon */}
+          <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', gap: '4px', background: 'var(--surface-inset)', borderRadius: 'var(--radius-sm)', padding: '4px', marginBottom: '16px' }}>
+              {([10, 20, 30] as const).map((h) => (
+                <button key={h} type="button" aria-pressed={horizon === h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
+                  {h} godina
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap', marginBottom: '10px' }}>
+              <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Neto imovina kroz vreme</p>
+              {sim.breakEven && (
+                <span style={{ fontSize: '11px', color: 'var(--warning)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ width: 16, borderTop: '1.5px dashed #b86b3d', display: 'inline-block' }} />
+                  Break-even: god. {sim.breakEven}
+                </span>
+              )}
+            </div>
+
+            <div className="chart-legend" aria-hidden="true">
+              <span>
+                <span className="legend-dot" style={{ background: '#26384d' }} />
+                Kupovina
+              </span>
+              <span>
+                <span className="legend-dot" style={{ background: '#4f7a5a' }} />
+                Iznajmljivanje
+              </span>
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <div style={{ height: '260px', minWidth: '300px' }}>
+                <Chart
+                  type="line"
+                  data={chartData as ChartData<'line'>}
+                  options={chartOptions as ChartOptions<'line'>}
+                  plugins={[verticalLinePlugin]}
+                />
+              </div>
+            </div>
+
+            {/* Disclaimer */}
+            <CalculatorDisclaimer>
+              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Procena je
+              zasnovana na pretpostavkama iznad i stvarni rezultati mogu se razlikovati.
+            </CalculatorDisclaimer>
+          </div>
         </div>
       </div>
 
-      {/* ── Desni panel ── */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-
-        {/* Preporuka kartica */}
-        <div style={{
-          background: buyWins ? 'var(--blue-primary)' : 'var(--beige-light)',
-          borderRadius: 'var(--radius)',
-          padding: '24px 28px',
-          boxShadow: 'var(--shadow-sm)',
-        }}>
-          <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: buyWins ? 'rgba(255,255,255,0.7)' : 'var(--text-muted)', marginBottom: '8px' }}>
-            Preporuka za {horizon} godina
-          </p>
-          <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', fontWeight: 400, color: buyWins ? 'var(--white)' : 'var(--grey-dark)', lineHeight: 1.3, marginBottom: '10px' }}>
-            {buyWins ? 'Kupovina je bolja opcija za tvoj slučaj' : 'Iznajmljivanje je bolja opcija za tvoj slučaj'}
-          </p>
-          {sim.breakEven ? (
-            <p style={{ fontSize: '13px', color: buyWins ? 'rgba(255,255,255,0.8)' : 'var(--text-secondary)' }}>
-              Kupovina prestaje biti skuplja od {sim.breakEven}. godine
-            </p>
-          ) : (
-            <p style={{ fontSize: '13px', color: buyWins ? 'rgba(255,255,255,0.8)' : 'var(--text-secondary)' }}>
-              Iznajmljivanje ostaje isplativije tokom celog modeliranog perioda
-            </p>
-          )}
-        </div>
-
-        {/* Horizont tabovi */}
-        <div style={{ ...calcHeroPanelStyle, overflow: 'hidden', padding: 0 }}>
-          <div style={{ padding: '8px', background: 'var(--bg-light)', display: 'flex', gap: '4px', borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
-            {([10, 20, 30] as const).map((h) => (
-              <button key={h} type="button" aria-pressed={horizon === h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
-                {h} godina
-              </button>
-            ))}
-          </div>
-
-          <div style={{ padding: '20px 24px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
-              <div style={{ background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '6px' }}>Kupovina</p>
-                <p style={{ fontSize: '18px', fontWeight: 600, color: 'var(--blue-dark)' }}>{fmtEur(hSnap.buyNW)}</p>
-                <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>neto imovina</p>
-              </div>
-              <div style={{ background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '6px' }}>Iznajmljivanje</p>
-                <p style={{ fontSize: '18px', fontWeight: 600, color: 'var(--green)' }}>{fmtEur(hSnap.rentNW)}</p>
-                <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>neto imovina</p>
-              </div>
-              <div style={{ background: 'var(--bg-light)', borderRadius: 'var(--radius-sm)', padding: '14px 16px' }}>
-                <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', marginBottom: '6px' }}>Razlika</p>
-                <p style={{ fontSize: '18px', fontWeight: 600, color: hSnap.buyNW >= hSnap.rentNW ? 'var(--blue-dark)' : 'var(--green)' }}>
-                  {fmtEur(Math.abs(hSnap.buyNW - hSnap.rentNW))}
-                </p>
-                <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                  {hSnap.buyNW >= hSnap.rentNW ? 'u korist kupovine' : 'u korist iznajmljivanja'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Chart */}
-        <div style={{ ...calcHeroPanelStyle, padding: '24px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-            <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-              Neto imovina kroz vreme
-            </p>
-            {sim.breakEven && (
-              <span style={{ fontSize: '11px', color: 'var(--orange)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ width: 16, borderTop: '1.5px dashed #C0622A', display: 'inline-block' }} />
-                Break-even: god. {sim.breakEven}
-              </span>
-            )}
-          </div>
-          <div style={{ height: '260px' }}>
-            <Chart
-              type="line"
-              data={chartData as ChartData<'line'>}
-              options={chartOptions as ChartOptions<'line'>}
-              plugins={[verticalLinePlugin]}
-            />
-          </div>
-        </div>
-
-        {/* Breakdown tabela */}
-        <div style={{ ...calcHeroPanelStyle, overflow: 'hidden', padding: 0 }}>
-          <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', padding: '14px 20px', borderBottom: '1px solid rgba(37,39,40,0.08)' }}>
-            Breakdown za {horizon} godina
-          </p>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+      {/* ── Breakdown tabela ── */}
+      <div className="calc-table-wrap" style={{ marginTop: '16px' }}>
+        <p style={{ ...calcEyebrowStyle, margin: 0, padding: '14px 20px', borderBottom: '1px solid var(--border-subtle)' }}>
+          Breakdown za {horizon} godina
+        </p>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="calc-table">
             <thead>
-              <tr style={{ background: 'var(--bg-light)' }}>
-                <th style={{ padding: '10px 20px', textAlign: 'left' as const, fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' as const, letterSpacing: '0.06em', color: 'var(--text-muted)' }}></th>
-                <th style={{ padding: '10px 20px', textAlign: 'right' as const, fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' as const, letterSpacing: '0.06em', color: 'var(--green)' }}>Iznajmljivanje</th>
-                <th style={{ padding: '10px 20px', textAlign: 'right' as const, fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' as const, letterSpacing: '0.06em', color: 'var(--blue-dark)' }}>Kupovina</th>
+              <tr>
+                <th style={{ padding: '10px 20px' }}></th>
+                <th style={{ padding: '10px 20px', textAlign: 'right' as const, color: 'var(--success)' }}>Iznajmljivanje</th>
+                <th style={{ padding: '10px 20px', textAlign: 'right' as const, color: 'var(--brand-navy)' }}>Kupovina</th>
               </tr>
             </thead>
             <tbody>
@@ -546,21 +539,16 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
                   bold: true,
                 },
               ].map((row, i) => (
-                <tr key={i} style={{ borderBottom: '1px solid rgba(37,39,40,0.07)' }}>
-                  <td style={{ padding: '12px 20px', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: row.bold ? 600 : 400 }}>{row.label}</td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right' as const, color: row.bold ? 'var(--green)' : 'var(--text-primary)', fontWeight: row.bold ? 600 : 400 }}>{row.rent}</td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right' as const, color: row.bold ? 'var(--blue-dark)' : 'var(--text-primary)', fontWeight: row.bold ? 600 : 400 }}>{row.buy}</td>
+                <tr key={i}>
+                  <td style={{ padding: '12px 20px', color: 'var(--text-secondary)', fontWeight: row.bold ? 600 : 400 }}>{row.label}</td>
+                  <td style={{ padding: '12px 20px', textAlign: 'right' as const, color: row.bold ? 'var(--success)' : 'var(--text-primary)', fontWeight: row.bold ? 600 : 400 }}>{row.rent}</td>
+                  <td style={{ padding: '12px 20px', textAlign: 'right' as const, color: row.bold ? 'var(--brand-navy)' : 'var(--text-primary)', fontWeight: row.bold ? 600 : 400 }}>{row.buy}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-
-        {/* Disclaimer */}
-        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-          Rezultati su okvirna procena i ne predstavljaju finansijski savet. Procena je zasnovana na pretpostavkama iznad i stvarni rezultati mogu se razlikovati.
-        </p>
       </div>
-    </div>
+    </>
   )
 }

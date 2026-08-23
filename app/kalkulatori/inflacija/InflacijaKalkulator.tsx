@@ -2,10 +2,11 @@
 
 import { useId, useState } from 'react'
 import {
+  CalculatorBandStat,
   CalculatorCallout,
-  CalculatorStatCard,
+  CalculatorDisclaimer,
+  CalculatorResultBand,
   calcCompactInputStyle,
-  calcHeroPanelStyle,
   calcInputStyle,
   calcMicroLabelStyle,
   getRangeStyle,
@@ -28,31 +29,12 @@ function fmtBroj(n: number): string {
 
 function barBoja(pct: number): string {
   if (pct > 80) return 'var(--green)'
-  if (pct >= 55) return '#C09A2A'
+  if (pct >= 55) return 'var(--warning)'
   return 'var(--red)'
 }
 
 const microLabel = calcMicroLabelStyle
 const inputStyle = calcInputStyle
-
-interface StatKarticaProps {
-  label: string
-  vrednost: string
-  opis?: string
-  boja: string
-}
-
-function StatKartica({ label, vrednost, opis, boja }: StatKarticaProps) {
-  return (
-    <CalculatorStatCard
-      label={label}
-      value={vrednost}
-      note={opis}
-      color={boja}
-      valueSize="clamp(20px, 2.5vw, 26px)"
-    />
-  )
-}
 
 function godLabel(g: number): string {
   if (g === 1) return '1 godina'
@@ -101,16 +83,15 @@ export default function InflacijaKalkulator() {
   }
 
   return (
-    <div className="kalkulator-full-grid">
-      {/* ── Inputs panel ── */}
-      <div
-        style={{
-          ...calcHeroPanelStyle,
-          padding: '28px',
-        }}
-      >
+    <div className="calc-joined-card calc-joined-grid">
+      {/* ── Inputs column ── */}
+      <div className="calc-joined-inputs">
+        <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+          Detalji obračuna
+        </p>
+
         {/* Valuta toggle */}
-        <div style={{ marginBottom: '24px' }}>
+        <div>
           <span id={`${valutaId}-label`} style={microLabel}>Valuta</span>
           <div className="calc-segmented" role="group" aria-labelledby={`${valutaId}-label`}>
             {(['RSD', 'EUR'] as Valuta[]).map((v) => (
@@ -128,7 +109,7 @@ export default function InflacijaKalkulator() {
         </div>
 
         {/* Iznos */}
-        <div style={{ marginBottom: '24px' }}>
+        <div>
           <label htmlFor={iznosId} style={microLabel}>Iznos koji čuvaš</label>
           <div style={{ position: 'relative' }}>
             {valuta === 'EUR' && (
@@ -162,7 +143,7 @@ export default function InflacijaKalkulator() {
         </div>
 
         {/* Period */}
-        <div style={{ marginBottom: '24px' }}>
+        <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <label htmlFor={periodId} style={microLabel}>Period</label>
             <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -228,9 +209,9 @@ export default function InflacijaKalkulator() {
                   style={{
                     padding: '10px 6px',
                     border: '1.5px solid',
-                    borderColor: aktivan ? 'var(--blue-primary)' : 'rgba(37,39,40,0.12)',
+                    borderColor: aktivan ? 'var(--brand-navy)' : 'var(--border-medium)',
                     borderRadius: 'var(--radius-sm)',
-                    background: aktivan ? 'rgba(108,158,171,0.08)' : 'var(--white)',
+                    background: aktivan ? 'rgba(38,56,77,0.06)' : 'var(--surface-card)',
                     cursor: 'pointer',
                     textAlign: 'center',
                     transition: 'border-color 0.15s, background 0.15s',
@@ -242,7 +223,7 @@ export default function InflacijaKalkulator() {
                       display: 'block',
                       fontSize: '15px',
                       fontWeight: 600,
-                      color: aktivan ? 'var(--blue-dark)' : 'var(--text-primary)',
+                      color: aktivan ? 'var(--brand-navy)' : 'var(--text-primary)',
                     }}
                   >
                     {stopa}%
@@ -257,42 +238,38 @@ export default function InflacijaKalkulator() {
         </div>
       </div>
 
-      {/* ── Results panel ── */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {/* Stat kartice 2×2 */}
-        <div
-          style={{
-            ...calcHeroPanelStyle,
-            padding: '28px',
-          }}
-        >
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '24px' }}>
-            <StatKartica
-              label="Realna kupovna moć"
-              vrednost={fmt(realnaVrednost)}
-              opis={`za ${godLabelAkuzativ(period)}`}
-              boja="var(--text-primary)"
-            />
-            <StatKartica
-              label="Izgubljena kupovna moć"
-              vrednost={`−${fmt(gubitak)}`}
-              opis={`${pct(100 - preostalo)}% vrednosti`}
-              boja="var(--red)"
-            />
-            <StatKartica
-              label="Kumulativna inflacija"
-              vrednost={`+${pct(kumulativ)}%`}
-              opis={`za ${godLabelAkuzativ(period)}`}
-              boja="var(--orange)"
-            />
-            <StatKartica
-              label="Potrebno za isti standard"
-              vrednost={fmt(potrebno)}
-              opis="u budućim cenama"
-              boja="var(--text-primary)"
-            />
-          </div>
+      {/* ── Results column ── */}
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <CalculatorResultBand
+          eyebrow="Realna kupovna moć"
+          figure={fmt(realnaVrednost)}
+          sub={`za ${godLabelAkuzativ(period)}`}
+          stats={
+            <>
+              <CalculatorBandStat
+                label="Izgubljena kupovna moć"
+                vrednost={`−${fmt(gubitak)}`}
+                opis={`${pct(100 - preostalo)}% vrednosti`}
+                boja="var(--warning)"
+                dot="#b86b3d"
+              />
+              <CalculatorBandStat
+                label="Kumulativna inflacija"
+                vrednost={`+${pct(kumulativ)}%`}
+                opis={`za ${godLabelAkuzativ(period)}`}
+                dot="#c7b08a"
+              />
+              <CalculatorBandStat
+                label="Potrebno za isti standard"
+                vrednost={fmt(potrebno)}
+                opis="u budućim cenama"
+                dot="#26384d"
+              />
+            </>
+          }
+        />
 
+        <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           {/* Power bar */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -330,21 +307,22 @@ export default function InflacijaKalkulator() {
               <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>100%</span>
             </div>
           </div>
+
+          {/* Kontekst */}
+          <CalculatorCallout
+            tone="warning"
+            style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '16px' }}
+          >
+            {preostalo > 80
+              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
+              : preostalo >= 55
+              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, gubite ${pct(100 - preostalo, 0)}% kupovne moći. Realna vrednost postaje značajno manja.`
+              : `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
+          </CalculatorCallout>
+
+          {/* Disclaimer */}
+          <CalculatorDisclaimer />
         </div>
-
-        {/* Kontekst */}
-        <CalculatorCallout tone="warning" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          {preostalo > 80
-            ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
-            : preostalo >= 55
-            ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, gubite ${pct(100 - preostalo, 0)}% kupovne moći. Realna vrednost postaje značajno manja.`
-            : `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
-        </CalculatorCallout>
-
-        {/* Disclaimer */}
-        <CalculatorCallout style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          Rezultati su okvirna procena i ne predstavljaju finansijski savet.
-        </CalculatorCallout>
       </div>
     </div>
   )

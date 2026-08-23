@@ -4,60 +4,74 @@ import { useId, useState } from 'react'
 
 interface Props {
   tekst: string
+  /** 'dark' = ikonica za tamne povrsine (hero kartice), 'light' = manja ikonica za svetle povrsine (kalkulator preseti) */
+  on?: 'dark' | 'light'
 }
 
 /**
- * Tooltip mora biti dostupan i bez miša: trigger je fokusabilan, otvara se na
+ * Tooltip mora biti dostupan i bez miša: trigger je pravo <button>, otvara se na
  * fokus i klik, a zatvara se Escape tasterom (WCAG 2.1.1 i 1.4.13).
  */
-export function TooltipIcon({ tekst }: Props) {
+export function TooltipIcon({ tekst, on = 'dark' }: Props) {
   const [visible, setVisible] = useState(false)
-  const tipId = useId()
+  const tooltipId = useId()
+  const dark = on === 'dark'
+  const circleSize = dark ? 16 : 13
 
   return (
     <span
-      style={{ position: 'relative', display: 'inline-flex', flexShrink: 0 }}
+      style={{ position: 'relative', display: 'inline-flex', flexShrink: 0, verticalAlign: 'middle' }}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
     >
-      <span
-        role="button"
-        tabIndex={0}
-        aria-label="Dodatno objašnjenje"
+      <button
+        type="button"
+        aria-label="Više informacija"
         aria-expanded={visible}
-        aria-describedby={visible ? tipId : undefined}
+        aria-describedby={visible ? tooltipId : undefined}
         onFocus={() => setVisible(true)}
         onBlur={() => setVisible(false)}
-        onClick={() => setVisible((v) => !v)}
+        onClick={() => setVisible(!visible)}
         onKeyDown={(e) => {
           if (e.key === 'Escape') setVisible(false)
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            setVisible((v) => !v)
-          }
         }}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: '16px',
-          height: '16px',
-          borderRadius: '50%',
-          border: '1px solid rgba(255,255,255,0.55)',
-          background: 'rgba(255,255,255,0.12)',
-          fontSize: '10px',
-          fontWeight: 600,
-          color: 'rgba(255,255,255,0.9)',
-          cursor: 'help',
-          userSelect: 'none',
+          width: '24px',
+          height: '24px',
+          margin: `-${(24 - circleSize) / 2}px`,
+          padding: 0,
+          background: 'none',
+          border: 'none',
+          cursor: 'default',
         }}
       >
-        ?
-      </span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: `${circleSize}px`,
+            height: `${circleSize}px`,
+            borderRadius: '50%',
+            border: dark ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(35,35,35,0.3)',
+            background: dark ? 'rgba(255,255,255,0.1)' : 'transparent',
+            fontSize: dark ? '10px' : '8px',
+            fontWeight: dark ? 600 : 700,
+            color: dark ? 'rgba(255,255,255,0.7)' : 'var(--text-muted)',
+            userSelect: 'none',
+            lineHeight: 1,
+          }}
+        >
+          ?
+        </span>
+      </button>
 
       {visible && (
         <span
-          id={tipId}
+          id={tooltipId}
           role="tooltip"
           style={{
             position: 'absolute',
@@ -68,7 +82,7 @@ export function TooltipIcon({ tekst }: Props) {
             color: 'rgba(255,255,255,0.85)',
             padding: '12px 16px',
             borderRadius: 'var(--radius-sm)',
-            boxShadow: 'var(--shadow-md)',
+            boxShadow: 'var(--shadow-lg)',
             maxWidth: '240px',
             width: 'max-content',
             fontSize: '12px',

@@ -127,7 +127,7 @@ export default function Page() {
           </blockquote>
           <p>
             Kada se dodaju mesečne uplate, one se ovde konvertuju u godišnje i pripisuju na
-            pocetku svake godine pre obračuna prinosa. Realna vrednost se dobija deljenjem
+            početku svake godine pre obračuna prinosa. Realna vrednost se dobija deljenjem
             nominalnog bilansa sa kumulativnom inflacijom za isti period.
           </p>
 

@@ -120,8 +120,11 @@ export default function Navbar() {
 
   return (
     <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && mobileOpen) setMobileOpen(false)
+      }}
       style={{
-        background: 'rgba(251,248,243,0.92)',
+        background: 'rgba(255,255,255,0.92)',
         borderBottom: '1px solid var(--border-subtle)',
         backdropFilter: 'blur(12px)',
         position: 'sticky',

@@ -34,19 +34,22 @@ Primarni izvor istine za shared kalkulator UI je:
 
 ## 2. Vizuelni pravac
 
-Sajt vise nije zasnovan na starom hladnom plavo-sivom sistemu kao primarnom vizuelnom identitetu. Trenutni pravac je:
+Trenutni pravac je NerdWallet-inspirisana disciplina boja na toploj editorial osnovi (odluka iz avgusta 2026, canvas: "Finansije101 pravci dizajna", artboard "Finalni pravac"):
 
-- topao editorial izgled
-- ivory/paper povrsine
+- skoro bela topla pozadina (`#fdfcf9`) umesto ivory pozadine
+- ivory (`#f6f0e8`) je degradiran sa pozadine na akcentne panele (npr. rezultat traka kalkulatora)
 - charcoal tekst
-- muted gold akcenti
-- deep navy za CTA i interaktivne akcije
-- serif + sans kombinacija sa jasnom hijerarhijom
+- navy je JEDINA akciona boja (CTA, linkovi, aktivna stanja, primarna chart serija)
+- gold je sveden na sitne detalje (logo akcenat, sekundarna chart serija, mali akcenti); ne koristi se za bordere, dividere i hover efekte svuda
+- serif (DM Serif Display) je rezervisan za H1, hero brojke i rezultat kalkulatora; sve ostale naslove nosi DM Sans kroz debljinu
+- tonirani paneli umesto okvira svuda: sadrzaj se odvaja povrsinom, ne borderom
 
 Kljucevi dizajna:
 
+- svaka boja ima tacno jedan zadatak; boja je signal, ne dekoracija
+- rezultat kalkulatora je najglasniji element na stranici
+- input labeli su tamni i podebljani (13px/600), nikad uppercase muted
 - sadrzaj treba da deluje mirno, premium i urednicki
-- utility i kalkulator povrsine treba da deluju precizno, ali ne tehnokratski
 - blog, hronika i kalkulatori moraju delovati kao isti proizvod
 
 ---
@@ -89,13 +92,14 @@ Fontovi su povezani kroz `app/layout.tsx`, a ne kroz stari direktni HTML import 
 
 ### Pravila
 
-- `DM Serif Display` ide na glavne naslovne nivoe, hero brojke i urednicki akcentovane vrednosti.
-- `DM Sans` ide na body, navigaciju, inpute, dugmad, tabele, meta redove i kalkulator UI.
-- `micro-label` je standardizovan kroz klasu `.micro-label` i shared primitive stil.
+- `DM Serif Display` ide SAMO na H1, hero brojke i rezultat kalkulatora.
+- `DM Sans` nosi sve ostalo, ukljucujuci H2/H3 u sadrzaju (`.prose h2` = 26px/700, `.prose h3` = 19px/700).
+- Input labeli u kalkulatorima: 13px / 600 / `--text-primary`, bez uppercase (`calcMicroLabelStyle`).
+- Uppercase muted eyebrow (`calcEyebrowStyle`, `.micro-label`) je rezervisan za eyebrow iznad rezultata, breadcrumb i meta redove, NE za input labele.
 
 ### Micro-label standard
 
-Implementirano stanje:
+`.micro-label` (globalna klasa) ostaje uppercase eyebrow stil:
 
 ```css
 .micro-label {
@@ -107,10 +111,7 @@ Implementirano stanje:
 }
 ```
 
-Napomena:
-
-- raniji dokument je pominjao `600`
-- trenutno implementirano stanje koristi `700`
+U kalkulatorima se za input labele koristi `calcMicroLabelStyle` (13px/600, tamni, bez uppercase), a za eyebrow `calcEyebrowStyle`.
 
 ---
 
@@ -131,13 +132,20 @@ Napomena:
 ### Surface tokeni
 
 ```css
---surface-page: #f6f0e8;
---surface-paper: #fbf8f3;
+--surface-page: #fdfcf9;
+--surface-paper: #ffffff;
 --surface-card: #ffffff;
---surface-soft: #eee2d2;
---surface-muted: #e7d8c3;
---surface-inset: #f2e9dd;
+--surface-soft: #f6f0e8;
+--surface-muted: #ece6da;
+--surface-inset: #faf6ef;
+--surface-callout: #fdf6ea;
 ```
+
+Uloge:
+
+- `--surface-soft` (ivory) je akcentni panel: rezultat traka kalkulatora, istaknute sekcije
+- `--surface-callout` (krem) je callout u sadrzaju: prose blockquote, article CTA
+- `--surface-inset` je blagi inset za table headere i stat kartice
 
 ### Text tokeni
 
@@ -151,11 +159,13 @@ Napomena:
 ### Border tokeni
 
 ```css
---border-subtle: rgba(35, 35, 35, 0.08);
---border-medium: rgba(35, 35, 35, 0.14);
+--border-subtle: #eae5dc;
+--border-medium: #d9d2c6;
 --border-strong: rgba(35, 35, 35, 0.24);
 --border-gold: rgba(184, 150, 98, 0.45);
 ```
+
+`--border-subtle` i `--border-medium` su sada topli solidni hairline tonovi (kartice i inputi na beloj podlozi). `--border-gold` postoji ali se vise ne koristi za nove povrsine.
 
 ### Semantic tokeni
 
@@ -351,18 +361,19 @@ Ovo je deo content/render pipeline-a, ali utice i na vizuelnu konzistentnost blo
 
 ### Shared layout
 
-Aktivna grid osnova:
+Standard za kalkulatore je spojena kartica, implementirana na svih 6 kalkulatora:
 
 ```css
-.kalkulator-full-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 24px;
-  align-items: start;
-}
+.calc-joined-card   /* bela kartica, border-subtle, radius-md, overflow hidden */
+.calc-joined-grid   /* grid: 380px minmax(0, 1fr), bez gap-a */
+.calc-joined-inputs /* leva kolona: padding 28, border-right, flex gap 20 */
+.calc-result-band   /* ivory (surface-soft) traka sa serif rezultatom */
+.calc-result-body   /* beli deo ispod trake: legenda, chart, disclaimer */
 ```
 
-Na manjim sirinama prelazi na jednu kolonu.
+Ispod `860px` grid prelazi u jednu kolonu, a border-right postaje border-bottom.
+
+Stariji dvopanelni layout (`.kalkulator-full-grid`) vise nije u upotrebi ni na jednom kalkulatoru; klasa jos postoji u CSS-u kao legacy.
 
 ### Shared kalkulator utility klase
 
@@ -398,6 +409,11 @@ Aktivni reusable elementi iz `CalculatorPrimitives.tsx`:
 - `CalculatorSectionLabel`
 - `CalculatorStatCard`
 - `CalculatorCallout`
+- `CalculatorBandStat` (dot + label + vrednost stat u rezultat traci; svih 6 kalkulatora)
+- `CalculatorResultBand` (eyebrow + serif broj + stats red; svih 6 kalkulatora)
+- `CalculatorDisclaimer` (kanonski disclaimer, podrazumevani tekst)
+
+Shared tooltip je `components/TooltipIcon.tsx` (varijante `on="dark"` za tamne hero povrsine i `on="light"` za svetle kalkulator povrsine; dostupan tastaturom, `aria-expanded` + `aria-describedby`).
 
 ### Shared chart theme
 
