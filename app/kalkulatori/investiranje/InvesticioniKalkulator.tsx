@@ -539,14 +539,14 @@ export default function InvesticioniKalkulator() {
           figure={fmtEur(finalBalance)}
           stats={
             <>
-              <CalculatorBandStat label="Ukupne uplate" vrednost={fmtEur(totalContributions)} dot="#c7b08a" />
-              <CalculatorBandStat label="Zarada od prinosa" vrednost={fmtEur(totalGains)} dot="#26384d" />
+              <CalculatorBandStat label="Ukupne uplate" vrednost={fmtEur(totalContributions)} dot="var(--chart-contribution)" />
+              <CalculatorBandStat label="Zarada od prinosa" vrednost={fmtEur(totalGains)} dot="var(--brand-navy)" />
               {inflacijaOn ? (
                 <CalculatorBandStat
                   label="Realna vrednost"
                   vrednost={fmtEur(finalReal)}
                   boja="var(--warning-text)"
-                  dot="#b86b3d"
+                  dot="var(--chart-inflation)"
                 />
               ) : null}
             </>
@@ -567,11 +567,11 @@ export default function InvesticioniKalkulator() {
         <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           <div className="chart-legend" aria-hidden="true">
             <span>
-              <span className="legend-dot" style={{ background: '#c7b08a' }} />
+              <span className="legend-dot" style={{ background: 'var(--chart-contribution)' }} />
               Uplate
             </span>
             <span>
-              <span className="legend-dot" style={{ background: '#26384d' }} />
+              <span className="legend-dot" style={{ background: 'var(--brand-navy)' }} />
               Prinos
             </span>
             {inflacijaOn ? (

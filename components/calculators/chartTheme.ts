@@ -3,7 +3,7 @@
  * 'var(--chart-axis)' se tiho renderuje kao crna boja. Zato boje za grafikone
  * držimo kao literale. Vrednosti moraju pratiti tokene iz app/globals.css.
  */
-export const CHART_AXIS = 'rgba(35, 35, 35, 0.48)'   /* --chart-axis */
+export const CHART_AXIS = 'rgba(35, 35, 35, 0.66)'   /* --chart-axis */
 export const CHART_GRID = 'rgba(35, 35, 35, 0.08)'   /* --chart-grid */
 export const CHART_LINE = '#26384d'                  /* --brand-navy */
 
@@ -43,7 +43,7 @@ export function createCartesianChartOptions({
             position: 'bottom' as const,
             labels: {
               font: { family: 'DM Sans, sans-serif', size: 12 },
-              color: 'rgba(35,35,35,0.6)',
+              color: CHART_AXIS,
               boxWidth: 20,
               padding: 16,
             },
@@ -101,7 +101,7 @@ export function createDoughnutChartOptions({
         position: 'bottom' as const,
         labels: {
           font: { family: 'DM Sans, sans-serif', size: 12 },
-          color: 'rgba(35,35,35,0.6)',
+          color: CHART_AXIS,
           boxWidth: 14,
           padding: 16,
         },

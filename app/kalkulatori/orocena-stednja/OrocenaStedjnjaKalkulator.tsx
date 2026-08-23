@@ -235,10 +235,10 @@ export default function OrocenaStedjnjaKalkulator() {
             stats={
               best ? (
                 <>
-                  <CalculatorBandStat label="Najbolja ponuda" vrednost={best.banka} dot="#26384d" />
-                  <CalculatorBandStat label="Iznos štednje" vrednost={fmtIznos(iznos, valuta)} dot="#c7b08a" />
-                  <CalculatorBandStat label="Profit" vrednost={fmtIznos(best.profit, valuta)} dot="#26384d" />
-                  <CalculatorBandStat label="EKS godišnje" vrednost={fmtEks(best.eks)} dot="#26384d" />
+                  <CalculatorBandStat label="Najbolja ponuda" vrednost={best.banka} dot="var(--brand-navy)" />
+                  <CalculatorBandStat label="Iznos štednje" vrednost={fmtIznos(iznos, valuta)} dot="var(--chart-contribution)" />
+                  <CalculatorBandStat label="Profit" vrednost={fmtIznos(best.profit, valuta)} dot="var(--brand-navy)" />
+                  <CalculatorBandStat label="EKS godišnje" vrednost={fmtEks(best.eks)} dot="var(--brand-navy)" />
                 </>
               ) : null
             }

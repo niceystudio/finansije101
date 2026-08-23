@@ -23,18 +23,6 @@
   }
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 :root {
   --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
   --font-body: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -87,11 +75,8 @@
 
   --success-text: #3f6349;
   --warning-text: #8a4a29;
-  --info-text: #3e5a70;
-  --danger-text: #833a30;
-  --gold-text: #6e5637;
-  --danger-text: #8c3a2e;
   --info-text: #3d5871;
+  --danger-text: #8c3a2e;
   --gold-text: #6f5636;
 
   --chart-etf: #4f708a;
@@ -102,7 +87,10 @@
   --chart-cash: #9b9387;
   --chart-negative: #a64a3c;
   --chart-grid: rgba(35, 35, 35, 0.08);
-  --chart-axis: rgba(35, 35, 35, 0.48);
+  /* 0.48 je davalo 2,98:1 na beloj i 2,89:1 na bez podlozi: oznake na osama su
+     sitan tekst i traze 4,5:1. 0.66 prelazi prag na svim povrsinama grafikona,
+     a ostaje svetlije od --text-muted, pa hijerarhija ostaje ista. */
+  --chart-axis: rgba(35, 35, 35, 0.66);
 
   --grey-dark: var(--brand-charcoal);
   --blue-primary: var(--brand-navy);
@@ -557,13 +545,14 @@ textarea:focus {
 }
 
 .prose table {
-  display: block;
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
   margin: 1.5em 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  /* Scroll drzi .table-scroll omotac iz lib/markdown.ts: on je fokusabilan,
+     pa tastatura moze da skroluje tabelu. display:block bi ovde oduzeo
+     tabeli semantiku i pomerio scroll na element koji se ne moze fokusirati. */
+  overflow: hidden;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   background: var(--surface-card);
@@ -634,11 +623,6 @@ textarea:focus {
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .hronika-grid {
@@ -712,13 +696,6 @@ textarea:focus {
   color: var(--brand-navy);
 }
 
-.kalkulator-full-grid {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 24px;
-  align-items: start;
-}
-
 .calc-joined-card {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
@@ -769,11 +746,6 @@ textarea:focus {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 14px 16px;
-}
-
-.calc-stat-grid {
-  display: grid;
-  gap: 12px;
 }
 
 .calc-segmented {
@@ -887,46 +859,13 @@ textarea:focus {
   border-radius: 0;
   background: repeating-linear-gradient(
     to right,
-    #b86b3d 0px,
-    #b86b3d 5px,
+    var(--chart-inflation) 0px,
+    var(--chart-inflation) 5px,
     transparent 5px,
     transparent 8px
   ) !important;
   vertical-align: middle;
   margin-right: 5px;
-}
-
-.stat-featured {
-  background: var(--bg-light);
-  border-radius: var(--radius-sm);
-  border-left: 3px solid var(--orange);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 8px;
-  margin-bottom: 16px;
-  animation: slideDown 0.2s ease;
-}
-
-.stat-helper {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  white-space: normal;
-  text-align: right;
-}
-
-.stat-helper strong {
-  color: var(--warning-text);
-  font-weight: 600;
-}
-
-.section-divider {
-  height: 1px;
-  background: rgba(37, 39, 40, 0.08);
-  margin: 0 0 20px 0;
 }
 
 .calc-table-wrap {
@@ -1316,10 +1255,6 @@ textarea:focus {
 }
 
 @media (max-width: 860px) {
-  .kalkulator-full-grid {
-    grid-template-columns: 1fr;
-  }
-
   .calc-joined-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1336,24 +1271,6 @@ textarea:focus {
 
   .calc-result-body {
     padding: 16px 20px 20px;
-  }
-
-  .inv-stats-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .inv-results-panel {
-    padding: 16px !important;
-  }
-
-  .stat-featured {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .stat-helper {
-    max-width: none;
-    text-align: left;
   }
 
   .hronika-grid,
@@ -1407,8 +1324,7 @@ textarea:focus {
 @media (max-width: 600px) {
   .blog-listing-grid,
   .kategorija-2kol,
-  .kalkulatori-grid,
-  .hero-cards-grid {
+  .kalkulatori-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1495,22 +1411,13 @@ textarea:focus {
   border-radius: var(--radius-sm);
 }
 
-/* Inline grid stilovi pobeđuju media query-je, pa je ovde !important nužan. */
 @media (max-width: 700px) {
   .hero-cards-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .calc-stat-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 460px) {
-  .calc-stat-grid {
-    grid-template-columns: 1fr !important;
-  }
-
   .calc-preset-grid {
     grid-template-columns: repeat(2, 1fr) !important;
   }
@@ -1520,17 +1427,3 @@ textarea:focus {
   }
 }
 
-/* Široki blokovi u kalkulatorima ne smeju da probiju viewport. */
-.kalkulator-full-grid {
-  min-width: 0;
-}
-
-.kalkulator-full-grid > * {
-  min-width: 0;
-}
-
-@media (max-width: 700px) {
-  .calc-top3-grid {
-    grid-template-columns: 1fr !important;
-  }
-}

@@ -15,7 +15,7 @@ const FAQ = [
   },
   {
     q: 'Šta je lični bod i kako utiče na penziju?',
-    a: 'Lični bod je odnos tvoje bruto plate i prosečne bruto plate u Srbiji u toj godini. Ako zarađuješ tačno prosek, lični bod je 1,0. Ako zarađuješ duplo više, bod je 2,0. Gornji limit je 3,5. Za svaku godinu staža, lični bod se sabira u ukupan zbir koji se množi sa vrednošću opšteg boda.',
+    a: 'Lični bod je odnos tvoje bruto plate i prosečne bruto plate u Srbiji u toj godini. Ako zarađuješ tačno prosek, lični bod je 1,0. Ako zarađuješ duplo više, bod je 2,0. Gornji limit je 3,8. Za svaku godinu staža, lični bod se sabira u ukupan zbir koji se množi sa vrednošću opšteg boda.',
   },
   {
     q: 'Šta je zamenska stopa?',
@@ -102,7 +102,7 @@ export default function Page() {
 
           <h2>Šta je lični bod</h2>
           <p>
-            Lični bod je tvoja zarada normalizovana na prosek. Ako u nekoj godini zarađuješ tačno prosečnu bruto platu Srbije, lični bod za tu godinu je 1,0. Ako zarađuješ duplo više, bod je 2,0. Gornja granica je 3,5, što znači da zarade iznad 3,5 puta proseka ne povećavaju dalje penziju.
+            Lični bod je tvoja zarada normalizovana na prosek. Ako u nekoj godini zarađuješ tačno prosečnu bruto platu Srbije, lični bod za tu godinu je 1,0. Ako zarađuješ duplo više, bod je 2,0. Gornja granica je 3,8, što znači da zarade iznad 3,8 puta proseka ne povećavaju dalje penziju.
           </p>
           <div
             style={{
@@ -116,7 +116,7 @@ export default function Page() {
               margin: '20px 0',
             }}
           >
-            Primer: zarađuješ 200.000 RSD bruto, prosek je 169.921 RSD. Lični bod = 200.000 / 169.921 ≈ 1,18. Za 40 godina staža, ukupno je 47,2 boda, što daje penziju od oko 79.000 RSD.
+            Primer: zarađuješ 200.000 RSD bruto, prosek je 151.093 RSD. Lični bod = 200.000 / 151.093 ≈ 1,32. Za 40 godina staža, ukupno je 52,9 bodova, što daje penziju od oko 88.700 RSD.
           </div>
 
           <h2>Vrednost opšteg boda</h2>

@@ -103,7 +103,7 @@ export default function InflacijaKategorijeChart() {
           Prosečna inflacija 2025: 3,8%
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#b86b3d', display: 'inline-block', flexShrink: 0 }} />
+          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: 'var(--chart-inflation)', display: 'inline-block', flexShrink: 0 }} />
           Kategorije iznad proseka
         </span>
       </div>

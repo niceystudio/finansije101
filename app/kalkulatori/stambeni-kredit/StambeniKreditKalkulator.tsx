@@ -396,8 +396,8 @@ export default function StambeniKreditKalkulator() {
             sub={insurance > 0 ? <>od čega {fmtEur2(insurance)} osiguranje</> : undefined}
             stats={
               <>
-                <CalculatorBandStat label="Iznos kredita" vrednost={fmtEur(calc.principal)} dot="#c7b08a" />
-                <CalculatorBandStat label="Ukupna kamata" vrednost={fmtEur(calc.totalInterest)} dot="#26384d" />
+                <CalculatorBandStat label="Iznos kredita" vrednost={fmtEur(calc.principal)} dot="var(--chart-contribution)" />
+                <CalculatorBandStat label="Ukupna kamata" vrednost={fmtEur(calc.totalInterest)} dot="var(--brand-navy)" />
                 <CalculatorBandStat label="Ukupno plaćeno" vrednost={fmtEur(calc.totalPaid)} />
                 <CalculatorBandStat label="Poslednja rata" vrednost={calc.lastPayment} />
               </>

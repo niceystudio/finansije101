@@ -251,19 +251,19 @@ export default function InflacijaKalkulator() {
                 vrednost={`−${fmt(gubitak)}`}
                 opis={`${pct(100 - preostalo)}% vrednosti`}
                 boja="var(--warning)"
-                dot="#b86b3d"
+                dot="var(--chart-inflation)"
               />
               <CalculatorBandStat
                 label="Kumulativna inflacija"
                 vrednost={`+${pct(kumulativ)}%`}
                 opis={`za ${godLabelAkuzativ(period)}`}
-                dot="#c7b08a"
+                dot="var(--chart-contribution)"
               />
               <CalculatorBandStat
                 label="Potrebno za isti standard"
                 vrednost={fmt(potrebno)}
                 opis="u budućim cenama"
-                dot="#26384d"
+                dot="var(--brand-navy)"
               />
             </>
           }

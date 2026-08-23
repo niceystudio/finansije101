@@ -428,13 +428,13 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
             figure={buyWins ? 'Kupovina je bolja opcija za tvoj slučaj' : 'Iznajmljivanje je bolja opcija za tvoj slučaj'}
             stats={
               <>
-                <CalculatorBandStat label="Kupovina" vrednost={fmtEur(hSnap.buyNW)} dot="#26384d" />
-                <CalculatorBandStat label="Iznajmljivanje" vrednost={fmtEur(hSnap.rentNW)} dot="#4f7a5a" />
+                <CalculatorBandStat label="Kupovina" vrednost={fmtEur(hSnap.buyNW)} dot="var(--brand-navy)" />
+                <CalculatorBandStat label="Iznajmljivanje" vrednost={fmtEur(hSnap.rentNW)} dot="var(--chart-growth)" />
                 <CalculatorBandStat
                   label="Razlika"
                   vrednost={fmtEur(Math.abs(hSnap.buyNW - hSnap.rentNW))}
-                  boja={buyWins ? '#26384d' : '#4f7a5a'}
-                  dot={buyWins ? '#26384d' : '#4f7a5a'}
+                  boja={buyWins ? 'var(--brand-navy)' : 'var(--chart-growth)'}
+                  dot={buyWins ? 'var(--brand-navy)' : 'var(--chart-growth)'}
                 />
               </>
             }
@@ -459,7 +459,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
               <p style={{ ...calcEyebrowStyle, marginBottom: 0 }}>Neto imovina kroz vreme</p>
               {sim.breakEven && (
                 <span style={{ fontSize: '11px', color: 'var(--warning)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ width: 16, borderTop: '1.5px dashed #b86b3d', display: 'inline-block' }} />
+                  <span style={{ width: 16, borderTop: '1.5px dashed var(--chart-inflation)', display: 'inline-block' }} />
                   Break-even: god. {sim.breakEven}
                 </span>
               )}
@@ -467,11 +467,11 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
 
             <div className="chart-legend" aria-hidden="true">
               <span>
-                <span className="legend-dot" style={{ background: '#26384d' }} />
+                <span className="legend-dot" style={{ background: 'var(--brand-navy)' }} />
                 Kupovina
               </span>
               <span>
-                <span className="legend-dot" style={{ background: '#4f7a5a' }} />
+                <span className="legend-dot" style={{ background: 'var(--chart-growth)' }} />
                 Iznajmljivanje
               </span>
             </div>
@@ -529,7 +529,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
                 },
                 {
                   label: `Preostali dug po kreditu (rok ${loanTerm} god.)`,
-                  rent: '—',
+                  rent: fmtEur(0),
                   buy: hSnap.loanBalance > 0 ? `− ${fmtEur(hSnap.loanBalance)}` : fmtEur(0),
                 },
                 {

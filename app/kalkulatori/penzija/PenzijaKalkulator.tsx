@@ -137,6 +137,7 @@ function SliderInput({
 }
 
 export default function PenzijaKalkulator() {
+  const plataId = useId()
   const [starost, setStarost] = useState(35)
   const [penzijaUzrast, setPenzijaUzrast] = useState(65)
 
@@ -250,11 +251,11 @@ export default function PenzijaKalkulator() {
         <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
 
         <div>
-          <label htmlFor="penzija-plata" style={microLabel}>Prosečna mesečna bruto plata</label>
+          <label htmlFor={plataId} style={microLabel}>Prosečna mesečna bruto plata</label>
           <div style={{ position: 'relative' }}>
             <input
-              id="penzija-plata"
-              aria-describedby="penzija-plata-hint"
+              id={plataId}
+              aria-describedby={`${plataId}-hint`}
               type="text"
               inputMode="numeric"
               value={plataTekst}
@@ -273,7 +274,7 @@ export default function PenzijaKalkulator() {
               RSD
             </span>
           </div>
-          <p id="penzija-plata-hint" style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+          <p id={`${plataId}-hint`} style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
             Prosek Srbije: {PROSECNA_BRUTO.toLocaleString('sr-RS')} RSD
           </p>
         </div>
@@ -292,7 +293,7 @@ export default function PenzijaKalkulator() {
           label="Prosečna inflacija"
           value={inflacija} onChange={setInflacija}
           min={0} max={15} step={0.1} suffix="%"
-          helper="Prosek inflacije u Srbiji 2015-2024: oko 5,3% godišnje"
+          helper="Prosek inflacije u Srbiji 2015-2024: oko 4,4% godišnje"
         />
       </div>
 
@@ -306,19 +307,19 @@ export default function PenzijaKalkulator() {
               <CalculatorBandStat
                 label={`Nominalna za ${calc.godineDoMirovine}g.`}
                 vrednost={fmtRSD(calc.nominalna)}
-                dot="#26384d"
+                dot="var(--brand-navy)"
               />
               <CalculatorBandStat
                 label="Realna vrednost danas"
                 vrednost={fmtRSD(calc.realna)}
                 boja="var(--warning-text)"
-                dot="#b86b3d"
+                dot="var(--chart-inflation)"
               />
               <CalculatorBandStat
                 label="Zamenska stopa (neto)"
                 vrednost={`${Math.round(calc.zamenskaStopa)}%`}
                 boja={zamenskaColor}
-                dot="#c7b08a"
+                dot="var(--chart-contribution)"
               />
             </>
           }
@@ -340,7 +341,7 @@ export default function PenzijaKalkulator() {
 
           <div className="chart-legend" aria-hidden="true">
             <span>
-              <span className="legend-dot" style={{ background: '#26384d' }} />
+              <span className="legend-dot" style={{ background: 'var(--brand-navy)' }} />
               Nominalna penzija
             </span>
             <span>
@@ -348,7 +349,7 @@ export default function PenzijaKalkulator() {
               Realna penzija
             </span>
             <span>
-              <span className="legend-dot" style={{ background: '#c7b08a' }} />
+              <span className="legend-dot" style={{ background: 'var(--chart-contribution)' }} />
               Prosek Srbije
             </span>
           </div>

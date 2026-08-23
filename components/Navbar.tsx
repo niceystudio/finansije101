@@ -195,7 +195,10 @@ export default function Navbar() {
               aria-haspopup="true"
               aria-expanded={temeOpen}
               aria-controls={temeMenuId}
-              onClick={() => setTemeOpen((v) => !v)}
+              // Hover vec otvara meni, pa bi obican toggle na klik mishem odmah
+              // zatvorio ono sto je hover otvorio. detail === 0 znaci aktivaciju
+              // sa tastature (Enter/Space), gde hovera nema i toggle je ispravan.
+              onClick={(e) => setTemeOpen((v) => (e.detail === 0 ? !v : true))}
               style={{
                 ...navLinkStyle(
                   isActive('/investiranje/') || isActive('/inflacija/') || isActive('/nekretnine/')
