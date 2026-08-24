@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useMemo, useState } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import { Chart } from 'react-chartjs-2'
 import {
   calcEyebrowStyle,
@@ -216,6 +217,17 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
   const hSnap = snapAt(horizon)
   const buyWins = hSnap.buyNW >= hSnap.rentNW
 
+  const { trackAkciju } = useCalculatorTracking('iznajmljivanje-vs-kupovina', {
+    kirija: rent,
+    cena: price,
+    ucesce_pct: downPct,
+    kamata: interestRate,
+    rok: loanTerm,
+    horizont: horizon,
+    isplativija_kupovina: buyWins,
+    prelomna_godina: sim.breakEven ?? 0,
+  })
+
   // ── Chart ──
   const labels = sim.snaps.slice(1).map((s) => String(s.year))
   const buyLine = sim.snaps.slice(1).map((s) => s.buyNW)
@@ -401,7 +413,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
 
           {/* Pretpostavke (collapsible) */}
           <div>
-            <button type="button" aria-expanded={showAdv} onClick={() => setShowAdv(!showAdv)} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--brand-navy)', fontFamily: 'inherit' }}>
+            <button type="button" aria-expanded={showAdv} onClick={() => { trackAkciju('napredne_opcije', { otvoreno: !showAdv }); setShowAdv(!showAdv) }} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', fontWeight: 600, color: 'var(--brand-navy)', fontFamily: 'inherit' }}>
               <span style={{ transform: showAdv ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block', fontSize: '10px' }}>▶</span>
               Pretpostavke
             </button>
@@ -449,7 +461,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
           <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', gap: '4px', background: 'var(--surface-inset)', borderRadius: 'var(--radius-sm)', padding: '4px', marginBottom: '16px' }}>
               {([10, 20, 30] as const).map((h) => (
-                <button key={h} type="button" aria-pressed={horizon === h} style={horizonTabStyle(horizon === h)} onClick={() => setHorizon(h)}>
+                <button key={h} type="button" aria-pressed={horizon === h} style={horizonTabStyle(horizon === h)} onClick={() => { trackAkciju('horizont', { godine: h }); setHorizon(h) }}>
                   {h} godina
                 </button>
               ))}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useId } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import { Chart } from 'react-chartjs-2'
 import {
   calcEyebrowStyle,
@@ -172,6 +173,15 @@ export default function PenzijaKalkulator() {
 
     return { godineDoMirovine, stazPriPenzionisanju, licniBod, penzijaDanas, nominalna, realna, netoPlata, zamenskaStopa, chartLabels, nominalneVrednosti, realneVrednosti }
   }, [starost, penzijaUzrast, staz, plata, rast, inflacija])
+
+  useCalculatorTracking('penzija', {
+    starost,
+    penzija_uzrast: penzijaUzrast,
+    staz,
+    plata,
+    penzija_danas: Math.round(calc.penzijaDanas),
+    zamenska_stopa: Math.round(calc.zamenskaStopa),
+  })
 
   const zamenskaColor =
     calc.zamenskaStopa >= 50 ? 'var(--success-text)' :

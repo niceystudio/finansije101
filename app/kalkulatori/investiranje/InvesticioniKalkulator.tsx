@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useMemo, useState } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorBandStat,
@@ -124,6 +125,16 @@ export default function InvesticioniKalkulator() {
   const totalGains = last.gains
   const finalReal = last.realValue
   const realDiff = finalBalance - finalReal
+
+  const { trackAkciju } = useCalculatorTracking('investiranje', {
+    pocetni_ulog: initial,
+    mesecno: monthly,
+    godine: years,
+    prinos: rate,
+    inflacija_ukljucena: inflacijaOn,
+    krajnji_iznos: Math.round(finalBalance),
+  })
+
   const labels = Array.from({ length: years }, (_, i) => String(i + 1))
 
   const chartData = {
@@ -458,7 +469,10 @@ export default function InvesticioniKalkulator() {
               Prikaži uticaj inflacije
             </span>
             <button
-              onClick={() => setInflacijaOn(!inflacijaOn)}
+              onClick={() => {
+                trackAkciju('prikaz_inflacije', { ukljuceno: !inflacijaOn })
+                setInflacijaOn(!inflacijaOn)
+              }}
               role="switch"
               aria-checked={inflacijaOn}
               aria-labelledby="inv-infl-label"

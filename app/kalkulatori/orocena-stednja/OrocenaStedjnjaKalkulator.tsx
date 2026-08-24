@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState, useMemo } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import ponudeData from '@/data/banke-ponude.json'
 import {
   CalculatorBandStat,
@@ -122,6 +123,14 @@ export default function OrocenaStedjnjaKalkulator() {
 
   const top3 = rezultati.slice(0, 3)
   const best = rezultati[0]
+
+  useCalculatorTracking('orocena-stednja', {
+    valuta,
+    iznos,
+    period,
+    najbolja_banka: best?.banka ?? 'nema ponude',
+    najbolji_eks: best?.eks ?? 0,
+  })
 
   return (
     <>
