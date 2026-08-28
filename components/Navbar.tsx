@@ -264,20 +264,6 @@ export default function Navbar() {
           >
             Blog
           </Link>
-
-          {/* Hronika */}
-          <Link
-            href="/hronika"
-            style={navLinkStyle(isActive('/hronika/'))}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--brand-navy)')}
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = isActive('/hronika/')
-                ? 'var(--brand-navy)'
-                : 'var(--text-primary)')
-            }
-          >
-            Hronika
-          </Link>
         </nav>
 
         {/* Mobile hamburger */}
@@ -374,20 +360,14 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Blog & Hronika */}
-          {[
-            { label: 'Blog', href: '/blog/' },
-            { label: 'Hronika', href: '/hronika/' },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              style={mobileNavLinkStyle(isActive(item.href))}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {/* Blog */}
+          <Link
+            href="/blog/"
+            onClick={() => setMobileOpen(false)}
+            style={mobileNavLinkStyle(isActive('/blog/'))}
+          >
+            Blog
+          </Link>
         </div>
       )}
     </header>
