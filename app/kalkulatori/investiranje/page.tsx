@@ -5,7 +5,7 @@ export const metadata = {
   alternates: { canonical: '/kalkulatori/investiranje' },
   title: 'Investicioni kalkulator: izračunajte rast ulaganja',
   description:
-    'Besplatni investicioni kalkulator: unesite početno ulaganje, mesečne uplate i stopu prinosa i vidite kako vaš novac raste uz složeni kamatni račun. Uporedite oročenu štednju, S&P 500 i bitcoin.',
+    'Besplatni investicioni kalkulator: unesite početno ulaganje, mesečne uplate i stopu prinosa i vidite kako vaš novac raste uz složeni kamatni račun. Uporedite oročenu štednju, S&P 500, globalni ETF i bitcoin.',
 }
 
 
@@ -156,14 +156,25 @@ export default function Page() {
             3% godišnje često ne nadmašuje dugoročnu inflaciju.
           </p>
           <p>
-            <strong>S&amp;P 500 (~10%)</strong>: Referentna stopa zasnovana na dugoročnom
-            proseku američkog tržišta akcija. S&amp;P 500 prati 500 najvećih američkih
-            kompanija i često služi kao osnovni benchmark za dugoročno investiranje.
+            <strong>S&amp;P 500 (~14%)</strong>: Prosečan godišnji prinos (CAGR) indeksa za
+            poslednjih 15 godina, u dolarima i sa reinvestiranim dividendama. S&amp;P 500 prati
+            500 najvećih američkih kompanija i često služi kao osnovni benchmark za dugoročno
+            investiranje. Dugoročni istorijski prosek je bliži 10%, pa ovu stopu treba čitati
+            kao rezultat jednog natprosečno dobrog perioda.
+          </p>
+          <p>
+            <strong>All-World ETF, VWCE (~11%)</strong>: Prosečan godišnji prinos (CAGR)
+            globalnog indeksa FTSE All-World za poslednjih 15 godina, u dolarima i sa
+            reinvestiranim dividendama. Pokriva i razvijena tržišta i tržišta u razvoju, pa je
+            diversifikovaniji od S&amp;P 500, ali je prinos u ovom periodu bio niži. Sam VWCE
+            fond nema 15 godina istorije, pa se računa prinos indeksa koji prati.
           </p>
           <p>
             <strong>Bitcoin (~30%)</strong>: Agresivna referentna stopa zasnovana na dugoročnim
-            modelima i scenarijima za Bitcoin, a ne na garantovanom proseku. Ova stopa služi
-            za ilustraciju potencijala i rizika, ne kao obećanje prinosa.
+            modelima i scenarijima za Bitcoin, a ne na garantovanom proseku. Istorijski CAGR za
+            poslednjih 15 godina je znatno viši, ali je posledica vrlo niske početne cene i ne
+            može se projektovati unapred. Ova stopa služi za ilustraciju potencijala i rizika,
+            ne kao obećanje prinosa.
           </p>
 
           <h2>Česte greške pri planiranju investicija</h2>

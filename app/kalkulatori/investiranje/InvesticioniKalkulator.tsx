@@ -4,7 +4,6 @@ import { useId, useMemo, useState } from 'react'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorBandStat,
-  CalculatorCallout,
   CalculatorDisclaimer,
   CalculatorResultBand,
   calcCompactInputStyle,
@@ -39,26 +38,44 @@ ChartJS.register(
   LineController,
 )
 
-/**
- * Napomena o volatilnosti mora biti vidljiva bez hovera: na dodiru i tastaturi
- * tooltip nije dostupan, a pravilo je da se Bitcoin uvek prikazuje uz upozorenje.
- */
-const BITCOIN_STOPA = 30
+interface Preset {
+  naziv: string
+  stopa: number
+  opis: string
+  tooltip: string
+  /** Bitcoin nosi obaveznu napomenu o volatilnosti vidljivu bez hovera. */
+  upozorenje?: boolean
+}
 
-const BITCOIN_VOLATILNOST =
-  'Bitcoin je izrazito volatilna imovina: cena je istorijski padala i preko 70% u pojedinim ciklusima. ' +
-  'Stopa od 30% je ilustrativna dugoročna projekcija, ne očekivani ni garantovani prinos.'
-
-const PRESETS = [
-  { naziv: 'Oročena štednja', stopa: 3, opis: 'Srpske banke' },
-  { naziv: 'S&P 500', stopa: 10, opis: 'Američki indeks' },
+const PRESETS: Preset[] = [
+  {
+    naziv: 'Oročena štednja',
+    stopa: 3,
+    opis: 'Srpske banke',
+    tooltip:
+      'Okvirna stopa na oročenu štednju u evrima kod banaka u Srbiji. Ovo nije istorijski CAGR nego tipična vrednost iz aktuelne ponude: stvarna stopa zavisi od banke, ročnosti i iznosa, a prevremeni raskid oročenja znači nula kamate.',
+  },
+  {
+    naziv: 'S&P 500',
+    stopa: 14,
+    opis: '15g CAGR',
+    tooltip:
+      'Prosečan godišnji prinos (CAGR) indeksa S&P 500 za poslednjih 15 godina, u dolarima i sa reinvestiranim dividendama. Taj period je bio natprosečno dobar za američko tržište, pa je stopa osetno viša od dugoročnog istorijskog proseka od oko 10%.',
+  },
+  {
+    naziv: 'All-World (VWCE)',
+    stopa: 11,
+    opis: '15g CAGR',
+    tooltip:
+      'Prosečan godišnji prinos (CAGR) globalnog indeksa FTSE All-World za poslednjih 15 godina, u dolarima i sa reinvestiranim dividendama. Sam VWCE fond nema 15 godina istorije, pa je stopa računata na indeksu koji fond prati. Niža je od S&P 500 jer uključuje i tržišta izvan SAD.',
+  },
   {
     naziv: 'Bitcoin',
     stopa: 30,
     opis: 'Power Law projekcija',
     upozorenje: true,
     tooltip:
-      'Bitcoin 30% ovde nije nasumično odabran broj, već Power Law referentna pretpostavka za dugoročan horizont. To nije garantovani prinos, već ilustrativan scenario za veoma volatilnu imovinu.',
+      'Bitcoin je izrazito volatilna imovina: cena je istorijski padala i preko 70% u pojedinim ciklusima. CAGR za poslednjih 15 godina prelazi 90%, ali je to posledica vrlo niske početne cene i ne može se projektovati unapred. Zato je ovde 30%, Power Law referentna pretpostavka za dugoročan horizont: ilustrativan scenario, ne očekivani ni garantovani prinos.',
   },
 ]
 
@@ -92,7 +109,8 @@ export default function InvesticioniKalkulator() {
   const [initial, setInitial] = useState(5000)
   const [monthly, setMonthly] = useState(100)
   const [years, setYears] = useState(20)
-  const [rate, setRate] = useState(10)
+  // Podrazumevana stopa prati All-World preset da bi na ucitavanju jedan preset bio aktivan.
+  const [rate, setRate] = useState(11)
   const [inflacijaOn, setInflacijaOn] = useState(false)
   const [inflRate, setInflRate] = useState(4.4)
 
@@ -378,19 +396,20 @@ export default function InvesticioniKalkulator() {
             Ili izaberi referentnu vrednost:
           </p>
 
-          <div className="calc-preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-            {PRESETS.map((p) => {
+          <div className="calc-preset-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+            {PRESETS.map((p, i) => {
               const aktivan = rate === p.stopa
               const isBitcoin = !!p.upozorenje
 
               return (
+                <div key={p.naziv} style={{ position: 'relative', display: 'flex' }}>
                 <button
-                  key={p.naziv}
                   type="button"
                   aria-pressed={aktivan}
                   onClick={() => setRate(p.stopa)}
                   style={{
-                    padding: '10px 6px',
+                    flex: 1,
+                    padding: '10px 18px 10px 6px',
                     border: '1.5px solid',
                     borderColor: aktivan ? 'var(--brand-navy)' : 'var(--border-medium)',
                     borderRadius: 'var(--radius-sm)',
@@ -416,7 +435,6 @@ export default function InvesticioniKalkulator() {
                     }}
                   >
                     {p.stopa}%
-                    {p.tooltip ? <TooltipIcon tekst={p.tooltip} on="light" /> : null}
                   </span>
                   <span
                     style={{
@@ -441,15 +459,20 @@ export default function InvesticioniKalkulator() {
                     {p.opis}
                   </span>
                 </button>
+                {/* Tooltip je sibling dugmeta, ne potomak: <button> u <button> je nevalidan
+                    HTML i ruši hidraciju, a klik na ikonicu bi menjao i izabranu stopu. */}
+                <span style={{ position: 'absolute', top: '4px', right: '4px', lineHeight: 0 }}>
+                  <TooltipIcon
+                    tekst={p.tooltip}
+                    on="light"
+                    label={`Više informacija: ${p.naziv}`}
+                    align={i % 2 === 1 ? 'right' : 'center'}
+                  />
+                </span>
+                </div>
               )
             })}
           </div>
-
-          {rate === BITCOIN_STOPA && (
-            <CalculatorCallout tone="warning" style={{ marginTop: '10px', fontSize: '12px' }}>
-              <strong>Napomena o volatilnosti:</strong> {BITCOIN_VOLATILNOST}
-            </CalculatorCallout>
-          )}
         </div>
 
         <div style={calcSoftPanelStyle}>

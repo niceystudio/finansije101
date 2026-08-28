@@ -6,13 +6,21 @@ interface Props {
   tekst: string
   /** 'dark' = ikonica za tamne povrsine (hero kartice), 'light' = manja ikonica za svetle povrsine (kalkulator preseti) */
   on?: 'dark' | 'light'
+  /** Kada na stranici postoji vise tooltipova, aria-label mora da ih razlikuje. */
+  label?: string
+  /**
+   * 'right' poravnava oblacic uz desnu ivicu ikonice. Potrebno je za ikonice
+   * blizu desne ivice kartice, jer .calc-joined-card ima overflow: hidden pa bi
+   * centriran oblacic bio odsecen.
+   */
+  align?: 'center' | 'right'
 }
 
 /**
  * Tooltip mora biti dostupan i bez miša: trigger je pravo <button>, otvara se na
  * fokus i klik, a zatvara se Escape tasterom (WCAG 2.1.1 i 1.4.13).
  */
-export function TooltipIcon({ tekst, on = 'dark' }: Props) {
+export function TooltipIcon({ tekst, on = 'dark', label, align = 'center' }: Props) {
   const [visible, setVisible] = useState(false)
   const tooltipId = useId()
   const dark = on === 'dark'
@@ -26,7 +34,7 @@ export function TooltipIcon({ tekst, on = 'dark' }: Props) {
     >
       <button
         type="button"
-        aria-label="Više informacija"
+        aria-label={label ?? 'Više informacija'}
         aria-expanded={visible}
         aria-describedby={visible ? tooltipId : undefined}
         onFocus={() => setVisible(true)}
@@ -76,8 +84,9 @@ export function TooltipIcon({ tekst, on = 'dark' }: Props) {
           style={{
             position: 'absolute',
             bottom: 'calc(100% + 8px)',
-            left: '50%',
-            transform: 'translateX(-50%)',
+            ...(align === 'right'
+              ? { right: 0 }
+              : { left: '50%', transform: 'translateX(-50%)' }),
             background: '#3c3e40',
             color: 'rgba(255,255,255,0.85)',
             padding: '12px 16px',

@@ -33,7 +33,7 @@ finansije101.rs/hronika/[slug]/
 - Nikad ne koristiti termine vezane za kockanje. Koristiti: "špekulisali", "rizikovali"
 - Disclaimer dodavati samo ispod kalkulatora i na dnu vesti, nikad kao uvod u blog tekstove
 - Prevremeni raskid oročene štednje = nula kamate, nikad "penali"
-- Bitcoin uvek prikazati uz napomenu o volatilnosti. Napomena mora biti vidljiva bez hovera: tooltip nije dovoljan jer je nedostupan na dodiru i tastaturi
+- Bitcoin uvek prikazati uz napomenu o volatilnosti. Napomena sme da stoji u tooltipu, ali samo ako je trigger pravo <button> koje se otvara na klik, dodir i fokus tastaturom i koje je povezano preko aria-describedby. Tooltip na čist CSS hover nije dovoljan jer je nedostupan na dodiru i tastaturi
 
 ## Design pravila
 - CSS varijable su definisane u `app/globals.css`
