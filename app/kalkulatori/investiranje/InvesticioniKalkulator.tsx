@@ -267,6 +267,7 @@ export default function InvesticioniKalkulator() {
   }
 
   return (
+    <>
     <div className="calc-joined-card calc-joined-grid">
       <div className="calc-joined-inputs">
         <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
@@ -405,6 +406,7 @@ export default function InvesticioniKalkulator() {
                 <div key={p.naziv} style={{ position: 'relative', display: 'flex' }}>
                 <button
                   type="button"
+                  className="calc-preset-btn"
                   aria-pressed={aktivan}
                   onClick={() => setRate(p.stopa)}
                   style={{
@@ -461,7 +463,10 @@ export default function InvesticioniKalkulator() {
                 </button>
                 {/* Tooltip je sibling dugmeta, ne potomak: <button> u <button> je nevalidan
                     HTML i ruši hidraciju, a klik na ikonicu bi menjao i izabranu stopu. */}
-                <span style={{ position: 'absolute', top: '4px', right: '4px', lineHeight: 0 }}>
+                <span
+                  className="calc-preset-tooltip"
+                  style={{ position: 'absolute', top: '4px', right: '4px', lineHeight: 0 }}
+                >
                   <TooltipIcon
                     tekst={p.tooltip}
                     on="light"
@@ -473,6 +478,15 @@ export default function InvesticioniKalkulator() {
               )
             })}
           </div>
+
+          <p className="calc-preset-note" style={{ ...calcHelperTextStyle, margin: '8px 0 0' }}>
+            <a
+              href="#objasnjenja-stopa"
+              style={{ color: 'var(--blue-primary)', textDecoration: 'underline' }}
+            >
+              Pogledaj objašnjenja stopa ispod kalkulatora
+            </a>
+          </p>
         </div>
 
         <div style={calcSoftPanelStyle}>
@@ -628,5 +642,66 @@ export default function InvesticioniKalkulator() {
         </div>
       </div>
     </div>
+
+    <div
+      className="calc-rate-notes"
+      id="objasnjenja-stopa"
+      style={{
+        marginTop: '20px',
+        background: 'var(--surface-soft)',
+        border: '1px solid var(--border-subtle)',
+        borderRadius: 'var(--radius-sm)',
+        padding: '18px 20px',
+        scrollMarginTop: '80px',
+      }}
+    >
+      <p
+        style={{
+          fontSize: '11px',
+          fontWeight: 600,
+          letterSpacing: '0.07em',
+          textTransform: 'uppercase',
+          color: 'var(--text-muted)',
+          margin: '0 0 14px',
+        }}
+      >
+        Objašnjenja referentnih stopa
+      </p>
+
+      <dl style={{ margin: 0 }}>
+        {PRESETS.map((p, i) => (
+          <div
+            key={p.naziv}
+            style={{
+              borderTop: i > 0 ? '1px solid var(--border-subtle)' : 'none',
+              paddingTop: i > 0 ? '12px' : 0,
+              marginTop: i > 0 ? '12px' : 0,
+            }}
+          >
+            <dt
+              style={{
+                fontSize: '14px',
+                fontWeight: 700,
+                color: p.upozorenje ? 'var(--warning-text)' : 'var(--text-primary)',
+                marginBottom: '4px',
+              }}
+            >
+              {p.stopa}% {p.naziv}
+            </dt>
+            <dd
+              style={{
+                margin: 0,
+                fontSize: '13px',
+                lineHeight: 1.55,
+                color: 'var(--text-muted)',
+              }}
+            >
+              {p.tooltip}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    </>
   )
 }

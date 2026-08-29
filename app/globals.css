@@ -1254,9 +1254,33 @@ textarea:focus {
   }
 }
 
+/* Na dodir tooltip nije prakticno resenje, pa se ispod 860px ikonice sklanjaju
+   i objasnjenja stopa se prikazuju kao blok ispod kalkulatora. */
+.calc-preset-note,
+.calc-rate-notes {
+  display: none;
+}
+
 @media (max-width: 860px) {
   .calc-joined-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calc-preset-tooltip {
+    display: none;
+  }
+
+  /* Dugme nosi inline padding-right zbog ikonice, pa ga treba nadjacati. */
+  .calc-preset-btn {
+    padding-right: 6px !important;
+  }
+
+  .calc-preset-note {
+    display: block;
+  }
+
+  .calc-rate-notes {
+    display: block;
   }
 
   .calc-joined-inputs {
