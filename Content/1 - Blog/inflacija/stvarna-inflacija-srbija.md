@@ -10,7 +10,7 @@
 
 ---
 
-![[inflacija 2022 2025.png]]
+![Grafika sa stopama inflacije u Srbiji: 11,9 odsto u 2022, 12,1 odsto u 2023. i 3,8 odsto u 2025. godini, uz poruku da cene nisu pale nego samo sporije rastu.](/assets/inflacija%202022%202025.png)
 
 ---
 

@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/nekretnine/nekretnine-vs-etf-hero.jpg -->
+![Dve opcije za 100.000 evra: kupovina stana koji se izdaje uz neto prinos od 3 do 5 odsto godišnje, ili ulaganje u globalni ETF uz istorijski prinos od 7 do 10 odsto godišnje.](/assets/nekretnine-etf-100000-eur.svg)
 
 ---
 
@@ -47,7 +47,7 @@ Istorijski prinos globalnog tržišta: 7–10% godišnje
 
 100.000 EUR → nakon 20 godina: **387.000 – 672.000 EUR**
 
-<!-- DEV: Ovde ubaciti <ReturnComparChart /> komponentu : line chart, dve linije: nekretnina vs ETF, 20 godina -->
+![Projekcija za 100.000 evra kroz 20 godina: stan koji se izdaje daje između 180.000 i 265.000 evra, dok globalni ETF daje između 387.000 i 672.000 evra.](/assets/nekretnine-etf-20-godina.svg)
 
 Razlika u prinosu je značajna. Ali ETF ima veću volatilnost : put do tih brojeva nije linearan ni miran.
 

@@ -10,7 +10,7 @@
 
 ---
 
-![[kako se racuna penzija u srbiji.png]]
+![Stariji čovek za stolom računa penziju: na laptopu je formula bodovi puta vrednost bodova puta stažni faktor, a pored su izveštaj PIO fonda, kalkulator i sveska sa primerom obračuna.](/assets/kako%20se%20racuna%20penzija%20u%20srbiji.png)
 
 ---
 

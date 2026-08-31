@@ -10,7 +10,7 @@
 
 ---
 
-![[Pasted image 20260509113149.png]]
+![Čovek pored flipčarta objašnjava VWCE: nacrtan je rastući grafikon od 2010. do 2025. i podela ulaganja na SAD, Evropu i Aziju.](/assets/Pasted%20image%2020260509113149.png)
 
 ---
 
@@ -48,7 +48,7 @@ To uključuje tehnološke gigante (Apple, Microsoft, NVIDIA), finansijske kompan
 
 Fond prati indeks FTSE All-World, koji obuhvata i razvijena i tržišta u razvoju. Raspodela se automatski usklađuje sa tržištem. Vi ne morate ništa da radite.
 
-![[Pasted image 20260509113406.png]]
+![Kružni grafikon geografske strukture VWCE fonda: 62 odsto SAD, 17 odsto Evropa, 12 odsto Azija i Pacifik i 9 odsto tržišta u razvoju.](/assets/Pasted%20image%2020260509113406.png)
 
 ---
 
@@ -164,7 +164,7 @@ Logika je jednostavna. Kada su cene niže, isti iznos kupuje više jedinica. Kad
 | Vrednost portfolia | ~52.000 EUR |
 | Čist prinos | ~28.000 EUR |
 
-![[Pasted image 20260509113737.png]]
+![Grafikon rasta ulaganja po DCA strategiji: 100 evra mesečno uz prinos od 7 odsto godišnje kroz 20 godina daje oko 52.000 evra, od čega je oko 24.000 evra uloženo, a oko 28.000 evra prinos.](/assets/Pasted%20image%2020260509113737.png)
 
 Ovo eliminiše psihološki pritisak tajminga i čini investiranje rutinom umesto izvora stresa. Ne morate da znate kada je "pravi trenutak". Samo ulažete redovno i ostavljate vreme da radi.
 

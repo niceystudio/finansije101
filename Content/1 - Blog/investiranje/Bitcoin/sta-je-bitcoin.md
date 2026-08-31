@@ -10,7 +10,7 @@
 
 ---
 
-![[osoba gleda u bitcoin chart.png]]
+![Osoba u zamračenoj sobi posmatra svećni grafikon cene bitkoina na monitoru.](/assets/osoba%20gleda%20u%20bitcoin%20chart.png)
 
 ---
 
@@ -50,7 +50,7 @@ Ova tehnologija se zove **blockchain**: lanac blokova u kojima su zapisane trans
 
 Novi Bitcoin se stvara kroz proces koji se zove **mining** (rudarenje). Računari rudara rešavaju kompleksne matematičke zadatke, i ko prvi reši, dodaje novi blok i kao nagradu dobija određenu količinu novih Bitcoina. Svake četiri godine ta nagrada se prepolovljava, što usporava tempo nastajanja novih Bitcoina.
 
-![[bitkoin mreza.png]]
+![Infografik bitkoin mreže: čvorovi povezani u mrežu, lanac blokova sa transakcijama i hešovima i rudar koji dobija nagradu od 3,125 BTC po bloku.](/assets/bitkoin%20mreza.png)
 
 **Dve uloge u mreži koje se često mešaju:**
 
@@ -70,7 +70,7 @@ Za razliku od dinara, evra ili dolara, čiju ponudu centralne banke mogu poveća
 
 Novi Bitcoini ne nastaju odjednom. Ulaze u opticaj isključivo kao nagrada minerima, i ta nagrada se svake četiri godine prepolovljava. Ovaj mehanizam se zove **halving**.
 
-![[istorija halvinga bitkoin.png]]
+![Vremenska linija bitkoin halvinga: nagrada po bloku pala je sa 50 BTC u 2009. na 25 BTC u 2012, 12,5 u 2016, 6,25 u 2020. i 3,125 BTC u 2024. godini, uz poslednji bitkoin očekivan oko 2140.](/assets/istorija%20halvinga%20bitkoin.png)
 
 Važno razumeti i ovo: ne morate kupiti ceo Bitcoin. Bitcoin je deljiv na 100 miliona manjih jedinica, tzv. satoshi. U praksi, možete kupiti 0,01 BTC, 0,001 BTC ili znatno manje iznose, i većina ljudi upravo tako počinje.
 
@@ -142,7 +142,7 @@ Ostali rizici:
 - tehnička složenost: čuvanje privatnih ključeva, izbor walleta i platforme zahtevaju pažnju
 - kratka istorija: 17 godina nije dovoljno za dugoročne statističke zaključke kakve imamo za akcije ili zlato
 
-![[bitcoin pad cene.png]]
+![Grafikon istorijskih padova cene bitkoina na logaritamskoj skali: pad od 86 odsto u periodu 2013 do 2015, 84 odsto u 2017 do 2018, 77 odsto u 2021 do 2022 i oko 50 odsto u ciklusu 2025 do 2026.](/assets/bitcoin%20pad%20cene.png)
 
 ---
 

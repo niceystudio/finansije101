@@ -10,7 +10,7 @@
 
 ---
 
-![[koliko novca za penziju.png]]
+![Čovek srednjih godina za kuhinjskim stolom zabrinuto pregleda papire i račune uz kalkulator.](/assets/koliko%20novca%20za%20penziju.png)
 > Izvor: AI generisana fotografija
 
 

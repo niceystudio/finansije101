@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 776" width="760" height="776" role="img">
+  <title>Poređenje bruto i neto prinosa od izdavanja stana u Srbiji: bruto prinos od 5 do 7 odsto pada na neto prinos od 3 do 5 odsto kada se oduzmu porez na imovinu, održavanje i meseci bez zakupca.</title>
+
+  <defs>
+    <style>
+      .h   { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+      .b   { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+      .mut { fill: #5f5f5f; }
+    </style>
+  </defs>
+
+  <rect width="760" height="776" fill="#fbf8f3"/>
+
+  <text class="h" x="40" y="58" font-size="34">Bruto i neto prinos od stana</text>
+  <text class="b mut" x="40" y="90" font-size="24">Šta ostane kada se oduzmu troškovi</text>
+  <rect x="40" y="106" width="64" height="3" fill="#a48557"/>
+  <rect x="40" y="144" width="330" height="200" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="68" y="190" font-size="26" font-weight="600" fill="#26384d">Bruto prinos</text>
+  <text class="h" x="68" y="256" font-size="46" fill="#26384d">5 do 7%</text>
+  <text class="b mut" x="68" y="294" font-size="24">kirija podeljena</text>
+  <text class="b mut" x="68" y="322" font-size="24">cenom stana</text>
+  <rect x="390" y="144" width="330" height="200" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="418" y="190" font-size="26" font-weight="600" fill="#a48557">Neto prinos</text>
+  <text class="h" x="418" y="256" font-size="46" fill="#a48557">3 do 5%</text>
+  <text class="b mut" x="418" y="294" font-size="24">ono što zaista</text>
+  <text class="b mut" x="418" y="322" font-size="24">zadržavate</text>
+  <text class="b mut" x="60" y="382" font-size="24" font-weight="600">Godišnji trošak</text>
+  <text class="b mut" x="700" y="382" font-size="24" font-weight="600" text-anchor="end">Iznos</text>
+  <rect x="40" y="396" width="680" height="224" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="438" font-size="24">Porez na imovinu</text>
+  <text class="b" x="700" y="438" font-size="24" font-weight="700" fill="#995933" text-anchor="end">300 do 600 EUR</text>
+  <line x1="60" y1="456" x2="700" y2="456" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="490" font-size="24">Redovno održavanje, oko 1%</text>
+  <text class="b" x="700" y="490" font-size="24" font-weight="700" fill="#995933" text-anchor="end">oko 1.000 EUR</text>
+  <line x1="60" y1="508" x2="700" y2="508" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="542" font-size="24">Jedan mesec bez zakupca</text>
+  <text class="b" x="700" y="542" font-size="24" font-weight="700" fill="#995933" text-anchor="end">oko 500 EUR</text>
+  <line x1="60" y1="560" x2="700" y2="560" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="594" font-size="24">Veće popravke i provizije</text>
+  <text class="b" x="700" y="594" font-size="24" font-weight="700" fill="#5f5f5f" text-anchor="end">promenljivo</text>
+  <rect x="40" y="632" width="680" height="84" rx="8" fill="#f6f0e8"/>
+  <text class="b mut" x="64" y="666" font-size="24">Troškovi se ponavljaju svake godine, a veće popravke</text>
+  <text class="b mut" x="64" y="694" font-size="24">i renoviranje između zakupaca dolaze neredovno.</text>
+  <text class="b" x="720" y="754" font-size="24" font-weight="600" fill="#a48557" text-anchor="end">finansije101.rs</text>
+</svg>

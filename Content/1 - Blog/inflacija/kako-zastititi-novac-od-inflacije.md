@@ -8,7 +8,7 @@
 > Najveća greška nije loš izbor opcije. Najveća greška je ne izabrati ništa.
 
 ---
-![[inflacija za 10 godina.png]]
+![Infografik o zaštiti novca od inflacije: milion dinara danas vredi oko 675.000 dinara za deset godina pri inflaciji od 4 odsto, uz šest opcija poređanih od najmanjeg do najvećeg rizika, od slamarice do akcija i kripta.](/assets/inflacija%20za%2010%20godina.png)
 
 Većina ljudi zna da novac na računu gubi vrednost. Ali i dalje ne radi ništa.
 
@@ -27,7 +27,7 @@ Uzmimo konkretan primer. Imate 10.000 € na tekućem računu. Pri prosečnoj go
 To znači da je "stajanje u mestu" u stvari tihi gubitak od oko 32% u deceniji: bez ijednog lošeg ulaganja, bez ijedne pogrešne odluke. Samo od inflacije.
 
 
-![[pad vrednosti evra.png]]
+![Linijski grafikon pada kupovne moći: iznos od 100.000 evra u 2022. godini sveden je na 54.379 evra do 2042. godine.](/assets/pad%20vrednosti%20evra.png)
 
 ---
 
@@ -64,7 +64,7 @@ Najveći strah koji ljudi imaju je: "šta ako mi zatreba novac pre isteka?" Odgo
 - Jednostavno: otвориš, zaboraviš, naplatilo se
 - Prinos jedva prati inflaciju, ne uvećava imovinu
 - Prevremeni raskid znači gubitak kamate, glavnica se vraća u celosti
-[![[orocena-ponuda-cta.png]]](http://localhost:3001/kalkulatori/orocena-stednja)
+[![Baner sa pozivom na poređenje ponuda oročene štednje kod banaka u Srbiji.](/assets/orocena-ponuda-cta.png)](/kalkulatori/orocena-stednja)
 ---
 
 ## Opcija 2: Investicioni fondovi
@@ -193,7 +193,7 @@ Nije potrebno raditi sve odjednom. Nije potrebno raditi sve savršeno. Potrebno 
 
 Strah od pogrešne odluke je razumljiv. Ali najskuplja odluka je ona koja se nikad ne donese: jer dok razmišljate, inflacija ne čeka.
 
-![[slimming euro.png]]
+![Smotane novčanice evra stegnute krojačkim metrom, kao prikaz smanjenja vrednosti novca.](/assets/slimming%20euro.png)
 
 ---
 

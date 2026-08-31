@@ -10,7 +10,7 @@
 
 ---
 
-![[inflacija novcici prozor.png]]
+![Staklena tegla sa sitnim novcem na prozorskoj dasci u skromno opremljenoj sobi.](/assets/inflacija%20novcici%20prozor.png)
 
 ---
 
@@ -114,7 +114,7 @@ Za deset godina mirnog čekanja izgubili ste skoro 2.800 evra kupovne moći. Ne 
 
 A prosečna godišnja inflacija evrozone u periodu 2015–2024. nije bila blaga. Pri stopi od 5,3%, isti iznos za deset godina ima kupovnu moć od oko 5.065 evra. Gubitak od više od 3.400 evra bez ijednog pogrešnog poteza.
 
-![[pad vrednosti eura 10 godina.png]]
+![Infografik pada kupovne moći: iznos od 8.500 evra vredi 8.173 evra posle godinu dana, 7.557 evra posle tri, 6.984 evra posle pet i 5.743 evra posle deset godina, pri inflaciji od 2 odsto godišnje.](/assets/pad%20vrednosti%20eura%2010%20godina.png)
 
 ---
 
@@ -132,7 +132,7 @@ A prosečna godišnja inflacija evrozone u periodu 2015–2024. nije bila blaga.
 
 Ključna poenta: ako živite u zakupu u Novom Sadu ili Beogradu, vaša lična inflacija višestruko premašuje nacionalni prosek.
 
-![[inflacija kategorije.png]]
+![Infografik trendova inflacije u Srbiji od 2015. do 2025. po kategorijama: elektronika stagnira, odeća blago raste, osnovne namirnice, energija i zdravstvo rastu iznad proseka, a zakup stanova i cene nekretnina u Beogradu i Novom Sadu beleže ekstreman rast.](/assets/inflacija%20kategorije.png)
 
 ---
 

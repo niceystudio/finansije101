@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 636" width="760" height="636" role="img">
+  <title>Projekcija za 100.000 evra kroz 20 godina: stan koji se izdaje daje između 180.000 i 265.000 evra, dok globalni ETF daje između 387.000 i 672.000 evra.</title>
+
+  <defs>
+    <style>
+      .h   { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+      .b   { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+      .mut { fill: #5f5f5f; }
+    </style>
+  </defs>
+
+  <rect width="760" height="636" fill="#fbf8f3"/>
+
+  <text class="h" x="40" y="58" font-size="34">Sto hiljada evra kroz 20 godina</text>
+  <text class="b mut" x="40" y="90" font-size="24">Raspon ishoda za obe opcije</text>
+  <rect x="40" y="106" width="64" height="3" fill="#a48557"/>
+  <text class="b" x="40" y="168" font-size="26" font-weight="600">Stan, donja granica</text>
+  <text class="b" x="720" y="168" font-size="26" font-weight="600" fill="#7d8fa3" text-anchor="end">180.000 EUR</text>
+  <rect x="40" y="176" width="680" height="34" rx="4" fill="#f6f0e8"/>
+  <rect x="40" y="176" width="182.14285714285714" height="34" rx="4" fill="#7d8fa3"/>
+  <text class="b" x="40" y="258" font-size="26" font-weight="600">Stan, gornja granica</text>
+  <text class="b" x="720" y="258" font-size="26" font-weight="600" fill="#26384d" text-anchor="end">265.000 EUR</text>
+  <rect x="40" y="266" width="680" height="34" rx="4" fill="#f6f0e8"/>
+  <rect x="40" y="266" width="268.15476190476187" height="34" rx="4" fill="#26384d"/>
+  <text class="b" x="40" y="348" font-size="26" font-weight="600">ETF, donja granica</text>
+  <text class="b" x="720" y="348" font-size="26" font-weight="600" fill="#8fae95" text-anchor="end">387.000 EUR</text>
+  <rect x="40" y="356" width="680" height="34" rx="4" fill="#f6f0e8"/>
+  <rect x="40" y="356" width="391.60714285714283" height="34" rx="4" fill="#8fae95"/>
+  <text class="b" x="40" y="438" font-size="26" font-weight="600">ETF, gornja granica</text>
+  <text class="b" x="720" y="438" font-size="26" font-weight="600" fill="#4c7556" text-anchor="end">672.000 EUR</text>
+  <rect x="40" y="446" width="680" height="34" rx="4" fill="#f6f0e8"/>
+  <rect x="40" y="446" width="680" height="34" rx="4" fill="#4c7556"/>
+  <rect x="40" y="492" width="680" height="84" rx="8" fill="#f6f0e8"/>
+  <text class="b mut" x="64" y="526" font-size="24">Raspon za stan je samo od kirije, bez rasta cene stana.</text>
+  <text class="b mut" x="64" y="554" font-size="24">Put do ETF brojeva nije ravan: usput ima dubokih padova.</text>
+  <text class="b" x="720" y="614" font-size="24" font-weight="600" fill="#a48557" text-anchor="end">finansije101.rs</text>
+</svg>

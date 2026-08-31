@@ -10,7 +10,7 @@
 
 ---
 
-![[penzioner srbija treci stub.png]]
+![Stariji čovek sa naočarima za kuhinjskim stolom pregleda papire ispred laptopa.](/assets/penzioner%20srbija%20treci%20stub.png)
 
 ---
 
@@ -26,7 +26,7 @@ Penzijski sistem u Srbiji zasniva se na PAYG modelu (pay-as-you-go): trenutno za
 
 Vaša buduća penzija ne zavisi samo od vas. Zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni problem koji nema jednostavno rešenje.
 
-![[penzioni sistem srbija infografik.png]]
+![Infografik PAYG modela penzijskog sistema: zaposleni uplaćuju doprinose u PIO fond iz kojeg se isplaćuju penzije, uz prikaz odnosa od tri radnika na jednog penzionera danas i 1,5 radnika na jednog penzionera u budućnosti.](/assets/penzioni%20sistem%20srbija%20infografik.png)
 
 ---
 
@@ -116,7 +116,7 @@ Ovo su legitimni razlozi. Treći stub nije za sve: ali za određen profil osobe,
 
 Ovo nisu penzije: to su finansijski jastuci koji dopunjuju državnu penziju.
 
-![[Pasted image 20260506200134.png]]
+![Grafikon tri scenarija dobrovoljne štednje: 50 evra mesečno kroz 20 godina daje oko 19.000 evra, 100 evra kroz 30 godina oko 77.000 evra, a 200 evra kroz 30 godina oko 152.000 evra, uz prikaz odnosa uplata i prinosa.](/assets/Pasted%20image%2020260506200134.png)
 
 Važna napomena: ove cifre su nominalne. Za 30 godina, 70.000 EUR neće imati istu kupovnu moć kao danas. Realni prinos (posle inflacije) je relevantna brojka, a ona je tipično 1–2 procentna poena niža od nominalnog.
 
@@ -136,7 +136,7 @@ Važna napomena: ove cifre su nominalne. Za 30 godina, 70.000 EUR neće imati is
 
 U praksi: treći stub je stabilniji i jednostavniji, ETF je potencijalno efikasniji na dugom roku. Mnogi koji ozbiljno planiraju penziju kombinuju oba.
 
-![[penzija etf ulaganje.png]]
+![Uporedna tabela trećeg stuba i ETF-a poput VWCE po prinosu, volatilnosti, poreskoj olakšici, fleksibilnosti i složenosti.](/assets/penzija%20etf%20ulaganje.png)
 
 ---
 

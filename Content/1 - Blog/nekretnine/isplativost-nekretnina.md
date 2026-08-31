@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/nekretnine/isplativost-nekretnina-hero.jpg -->
+![Poređenje bruto i neto prinosa od izdavanja stana u Srbiji: bruto prinos od 5 do 7 odsto pada na neto prinos od 3 do 5 odsto kada se oduzmu porez na imovinu, održavanje i meseci bez zakupca.](/assets/nekretnine-bruto-neto-prinos.svg)
 
 ---
 
@@ -102,6 +102,8 @@ Troškovi kupovine i prodaje nekretnine u Srbiji (porez na prenos apsolutnih pra
 ---
 
 ## Nekretnine vs. ETF: ključna poređenja
+
+![Uporedni pregled nekretnine i globalnog ETF-a po neto prinosu, likvidnosti, angažmanu i potrebnom ulaznom kapitalu.](/assets/nekretnine-vs-etf-uporedno.svg)
 
 | | Nekretnine | ETF |
 |---|---|---|

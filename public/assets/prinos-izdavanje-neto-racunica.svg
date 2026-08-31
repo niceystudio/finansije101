@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 692" width="760" height="692" role="img">
+  <title>Računica prinosa od izdavanja stana od 120.000 evra: od 6.000 evra godišnje kirije, posle jednog praznog meseca, održavanja i poreza ostaje 4.000 evra, što je neto prinos od 3,3 odsto.</title>
+
+  <defs>
+    <style>
+      .h   { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+      .b   { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+      .mut { fill: #5f5f5f; }
+    </style>
+  </defs>
+
+  <rect width="760" height="692" fill="#fbf8f3"/>
+
+  <text class="h" x="40" y="58" font-size="34">Od kirije do stvarnog prinosa</text>
+  <text class="b mut" x="40" y="90" font-size="24">Stan od 120.000 EUR, kirija 500 EUR mesečno</text>
+  <rect x="40" y="106" width="64" height="3" fill="#a48557"/>
+  <rect x="40" y="144" width="680" height="276" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="186" font-size="24">Godišnja kirija, 12 x 500 EUR</text>
+  <text class="b" x="700" y="186" font-size="24" font-weight="700" fill="#4c7556" text-anchor="end">6.000 EUR</text>
+  <line x1="60" y1="204" x2="700" y2="204" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="238" font-size="24">Jedan mesec prazan stan</text>
+  <text class="b" x="700" y="238" font-size="24" font-weight="700" fill="#995933" text-anchor="end">500 EUR</text>
+  <line x1="60" y1="256" x2="700" y2="256" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="290" font-size="24">Održavanje, oko 1%</text>
+  <text class="b" x="700" y="290" font-size="24" font-weight="700" fill="#995933" text-anchor="end">1.200 EUR</text>
+  <line x1="60" y1="308" x2="700" y2="308" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="342" font-size="24">Porez i sitni troškovi</text>
+  <text class="b" x="700" y="342" font-size="24" font-weight="700" fill="#995933" text-anchor="end">300 EUR</text>
+  <line x1="60" y1="360" x2="700" y2="360" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="60" y="394" font-size="24" font-weight="700">Neto prihod</text>
+  <text class="b" x="700" y="394" font-size="24" font-weight="700" fill="#26384d" text-anchor="end">4.000 EUR</text>
+  <rect x="40" y="432" width="330" height="200" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="68" y="478" font-size="26" font-weight="600" fill="#7d8fa3">Bruto prinos</text>
+  <text class="h" x="68" y="544" font-size="46" fill="#7d8fa3">5,0%</text>
+  <text class="b mut" x="68" y="582" font-size="24">ono što se</text>
+  <text class="b mut" x="68" y="610" font-size="24">najčešće navodi</text>
+  <rect x="390" y="432" width="330" height="200" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+  <text class="b" x="418" y="478" font-size="26" font-weight="600" fill="#26384d">Neto prinos</text>
+  <text class="h" x="418" y="544" font-size="46" fill="#26384d">3,3%</text>
+  <text class="b mut" x="418" y="582" font-size="24">ono što zaista</text>
+  <text class="b mut" x="418" y="610" font-size="24">ostaje</text>
+  <text class="b" x="720" y="670" font-size="24" font-weight="600" fill="#a48557" text-anchor="end">finansije101.rs</text>
+</svg>

@@ -10,7 +10,7 @@
 
 ---
 
-![[Pasted image 20260511144601.png]]
+![Čovek za kuhinjskim stolom razmišlja ispred laptopa, pored su sveska sa beleškama i papiri sa grafikonima.](/assets/Pasted%20image%2020260511144601.png)
 
 ---
 
@@ -46,7 +46,7 @@ VWCE je akumulirajući ETF, što znači da dividende automatski reinvestira umes
 
 Kao alternativa postoji S&P 500 ETF koji prati 500 najvećih američkih kompanija. Istorijski nešto viši prinosi, ali i veća koncentracija na jednu ekonomiju. Za apsolutne početnike, VWCE je diversifikovaniji i konzervativniji izbor.
 
-![[Pasted image 20260509113406.png]]
+![Kružni grafikon geografske strukture VWCE fonda: 62 odsto SAD, 17 odsto Evropa, 12 odsto Azija i Pacifik i 9 odsto tržišta u razvoju.](/assets/Pasted%20image%2020260509113406.png)
 
 
 ---
@@ -67,7 +67,7 @@ Novac šaljete SEPA transferom u evrima iz vaše banke. Od maja 2026. Srbija je 
 
 Proces od nule do prve kupovine svodi se na četiri koraka.
 
-![[Pasted image 20260511181517.png]]
+![Infografik sa četiri koraka do prvog ETF-a iz Srbije: otvaranje naloga online za jedan do tri radna dana, SEPA transfer u evrima, kupovina VWCE po ceni od 150 do 160 evra i nastavak redovnog ulaganja po DCA strategiji.](/assets/Pasted%20image%2020260511181517.png)
 
 **Korak 1: Otvorite nalog kod brokera.** Proces je potpuno online i traje 1–3 radna dana. Potrebni su lični podaci, dokument identiteta i dokaz adrese.
 

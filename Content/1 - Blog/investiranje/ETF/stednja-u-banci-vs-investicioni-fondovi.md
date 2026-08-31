@@ -10,7 +10,7 @@
 
 ---
 
-![[Pasted image 20260509155650.png]]
+![Dve koverte na drvenom stolu, jedna sa natpisom štednja i sitnim novcem pored, druga sa natpisom investiranje i grafikonom rasta.](/assets/Pasted%20image%2020260509155650.png)
 
 ---
 
@@ -48,7 +48,7 @@ Primer: ako banka nudi 3% godišnje, a inflacija je 3,5%, vaša realna kamatna s
 
 Štednja u banci nije loša odluka. Ali ona nije ni put ka realnom rastu kapitala. To je pre svega instrument čuvanja vrednosti i kratkoročne sigurnosti.
 
-[![[orocena-ponuda-cta.png]]](http://localhost:3001/kalkulatori/orocena-stednja)
+[![Baner sa pozivom na poređenje ponuda oročene štednje kod banaka u Srbiji.](/assets/orocena-ponuda-cta.png)](/kalkulatori/orocena-stednja)
 
 ---
 
@@ -101,7 +101,7 @@ Najjednostavniji instrument za početnike koji žele globalno diversifikovano ul
 
 Tri scenarija za 10.000 EUR, bez dodatnih uplata.
 
-![[Pasted image 20260509161329.png]]
+![Poređenje tri scenarija za 10.000 evra: oročena štednja uz 3 odsto daje oko 13.439 evra za deset godina, globalni ETF uz 7 odsto oko 19.672 evra, a konzervativni scenario uz 5 odsto oko 16.289 evra.](/assets/Pasted%20image%2020260509161329.png)
 
 <!-- BLOCK: SCENARIO -->
 **Scenario 1: Oročena štednja (3% godišnje)**

@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/nekretnine/stan-na-kredit-investicija-hero.jpg -->
+![Poređenje rate kredita od 700 evra i tržišne kirije od 500 evra za stan od 150.000 evra, uz mesečnu razliku od 200 evra koju vlasnik doplaćuje.](/assets/stan-na-kredit-rata-i-kirija.svg)
 
 ---
 
@@ -56,6 +56,10 @@ Na prvi pogled: minus 200 EUR mesečno. Ali to nije sve.
 | **Ukupni realni minus** | **~300–400 EUR mesečno** |
 
 Zaključak: u ovom scenariju, investitor **svakog meseca doplaćuje iz sopstvenog džepa**, pre nego što uopšte razgovara o povratu na investiciju.
+
+---
+
+![Troškovi koji se najčešće zaboravljaju kod kupovine stana na kredit za izdavanje: održavanje, porez i jedan mesec bez zakupca podižu mesečni minus na 300 do 400 evra.](/assets/stan-na-kredit-stvarni-minus.svg)
 
 ---
 

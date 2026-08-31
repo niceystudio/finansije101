@@ -10,7 +10,7 @@
 
 ---
 
-![[kako kupiti bitcoin 2026.png]]
+![Osoba kupuje bitkoin preko laptopa i telefona: na ekranu su tri koraka, otvaranje naloga, uplata sredstava i kupovina, uz iznos od 10.000 dinara koji odgovara 0,002457 BTC.](/assets/kako%20kupiti%20bitcoin%202026.png)
 
 <p style="margin-top:-0.75em;"><em>Izvor: ChatGPT</em></p>
 
@@ -52,7 +52,7 @@ Troškovi su glavna stvar na koju treba obratiti pažnju. Okvirno se kreću izme
 
 Domaće menjačnice su čest i razuman prvi korak. Jednostavnost ima vrednost, posebno dok se upoznajete sa celim procesom. Ali ako planirate da ulažete redovno i u većim iznosima, vredi istražiti jeftinije opcije.
 
-![[ecd menjacnica.png]]
+![Stranica domaće menjačnice ECD sa listom kriptovaluta i njihovim cenama u dinarima i dolarima.](/assets/ecd%20menjacnica.png)
 
 <p style="margin-top:-0.75em;"><em>Izvor: ecd.rs</em></p>
 
@@ -70,7 +70,7 @@ Neke platforme nude i **P2P sekciju unutar same platforme**, gde kupujete od dru
 
 Glavna mana stranih platformi za korisnike iz Srbije je jezik (uglavnom engleski) i potreba da se razume interfejs pre prvog koraka. Ali za redovne investitore koji planiraju DCA strategiju, niže naknade brzo kompenzuju početnu krivulju učenja.
 
-![[Binance HP.png]]
+![Početna stranica berze Binance sa listom popularnih kriptovaluta i njihovim cenama.](/assets/Binance%20HP.png)
 
 <p style="margin-top:-0.75em;"><em>Izvor: binance.com</em></p>
 
@@ -82,7 +82,7 @@ P2P znači kupovina direktno od druge osobe, bez centralne institucije kao posre
 
 U praksi, pronalazite prodavca (kroz specijalizovanu platformu, forum ili lični kontakt), dogovarate cenu i način plaćanja, vršite uplatu i prodavac šalje Bitcoin na vašu adresu.
 
-![[p2p na ulici.png]]
+![Dve osobe na ulici razmenjuju bitkoin direktno preko telefona: na jednom ekranu piše da je poslato 0,005 BTC, na drugom da je primljeno 15.200 dinara.](/assets/p2p%20na%20ulici.png)
 
 <p style="margin-top:-0.75em;"><em>Izvor: ChatGPT p.s. dvoje su se tako smuvali</em></p>
 

@@ -10,7 +10,7 @@
 
 ---
 
-![[domaci fond vs ibkr.png]]
+![Dva dokumenta jedan pored drugog: domaći fond sa ukupnim godišnjim troškom od 2 odsto i IBKR sa ETF-om VWCE čiji je ukupan godišnji trošak 0,22 odsto.](/assets/domaci%20fond%20vs%20ibkr.png)
 
 ---
 
@@ -61,7 +61,7 @@ To je 10.800 EUR koje niste izgubili na tržištu. Koje niste potrošili. Koje s
 
 Ako uz to uključite mesečno investiranje, razlika postaje još veća jer više kapitala znači više apsolutnih naknada svake godine.
 
-![[razlika u naknadama ibkr domaci dond.png]]
+![Grafikon uticaja naknada kroz 20 godina: početnih 10.000 evra uz bruto prinos od 7 odsto naraste na oko 37.300 evra kroz ETF sa naknadom od 0,22 odsto, a na oko 26.500 evra kroz domaći fond sa naknadom od 2 odsto, što je razlika od oko 10.800 evra.](/assets/razlika%20u%20naknadama%20ibkr%20domaci%20dond.png)
 
 ---
 

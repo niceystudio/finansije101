@@ -10,7 +10,7 @@
 
 ---
 
-![[Pasted image 20260509152704.png]]
+![Čovek za kuhinjskim stolom pregleda papire sa geografskom strukturom VWCE fonda i listom fondova za razmatranje.](/assets/Pasted%20image%2020260509152704.png)
 
 ---
 
@@ -57,7 +57,7 @@ Nije svaki fond isti. Razlikuju se po tome u šta ulažu, koliki je rizik i kaka
 | Mešoviti | Akcije + obveznice | Srednji | 4–6% godišnje |
 | Indeksni ETF | Tržišni indeks | Srednji | 7–10% godišnje |
 
-![[vrste investicionih fondova.png]]
+![Uporedni pregled vrsta investicionih fondova: obveznički sa očekivanim prinosom od 1 do 4 odsto, mešoviti od 3 do 6 odsto, akcijski od 6 do 10 odsto i indeksni ETF od 7 do 12 odsto, poređani po rastućem riziku.](/assets/vrste%20investicionih%20fondova.png)
 
 Indeksni ETF-ovi se posebno ističu jer prate tržišni indeks automatski, bez aktivnog upravljača, što rezultuje najnižim naknadama. Za većinu početnika koji ulažu dugoročno, ovo je najjednostavnija i najisplativija opcija.
 

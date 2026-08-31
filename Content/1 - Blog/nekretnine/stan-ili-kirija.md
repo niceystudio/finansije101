@@ -10,7 +10,9 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/nekretnine/stan-ili-kirija-hero.jpg -->
+![Poređenje kroz 20 godina: stan na kredit ukupno košta 240.000 EUR, od čega 90.000 EUR odlazi na kamatu banci, dok kirija uz ulaganje razlike u ETF daje portfolio od oko 258.000 EUR.](/assets/stan-ili-kirija-poredjenje.svg)
+
+*Leva strana pokazuje koliko novca izlazi iz džepa, desna koliko imovine ostaje: to su dve različite mere. Vrednost stana posle 20 godina nije uračunata, a prinos od 8% godišnje je pretpostavka, ne garancija.*
 
 ---
 
@@ -84,6 +86,10 @@ Primer:
 | 30.000 EUR u ETF odmah | ~140.000 EUR |
 | 200 EUR mesečno u ETF | ~118.000 EUR |
 | **Ukupno** | **~258.000 EUR** |
+
+---
+
+![Mesečni tok novca u dve opcije: rata kredita od 700 evra naspram kirije od 500 evra uz 200 evra koje se ulažu u ETF svakog meseca.](/assets/stan-ili-kirija-mesecni-tok.svg)
 
 ---
 

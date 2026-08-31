@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/nekretnine/prinos-izdavanje-stana-hero.jpg -->
+![Računica prinosa od izdavanja stana od 120.000 evra: od 6.000 evra godišnje kirije, posle jednog praznog meseca, održavanja i poreza ostaje 4.000 evra, što je neto prinos od 3,3 odsto.](/assets/prinos-izdavanje-neto-racunica.svg)
 
 ---
 
@@ -92,6 +92,10 @@ Na prvi pogled: kirija = rata → "na nuli sam." Ali troškovi i dalje postoje:
 | **Realni minus** | **–2.000 EUR godišnje** |
 
 Zaključak: u ovom scenariju, investitor svakog meseca u proseku doplaćuje iz sopstvenog džepa. Da bi strategija imala smisla, kirija mora biti znatno veća od rate kredita, ili je cena nekretnine relativno niska u odnosu na tržišnu kiriju.
+
+---
+
+![Scenario izdavanja stana kupljenog na kredit: kirija od 500 evra jednaka je rati kredita, ali održavanje i jedan prazan mesec daju realni minus od oko 2.000 evra godišnje.](/assets/prinos-izdavanje-na-kredit.svg)
 
 ---
 

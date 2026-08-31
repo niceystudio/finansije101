@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" width="760" height="740" role="img">
+  <title>Stan na kredit u poređenju sa kirijom i ulaganjem razlike kroz 20 godina</title>
+
+  <defs>
+    <style>
+      .h   { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+      .b   { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+      .mut { fill: #5f5f5f; }
+    </style>
+  </defs>
+
+  <rect width="760" height="740" fill="#fbf8f3"/>
+
+  <!-- Zaglavlje -->
+  <text class="h" x="40" y="58" font-size="34">Stan na kredit ili kirija</text>
+  <text class="b mut" x="40" y="90" font-size="24">Poređenje kroz 20 godina, primer iz teksta</text>
+  <rect x="40" y="106" width="64" height="3" fill="#a48557"/>
+
+  <!-- Panel A -->
+  <rect x="40" y="132" width="680" height="268" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+
+  <text class="b" x="72" y="178" font-size="30" font-weight="600" fill="#26384d">Stan na kredit</text>
+  <text class="h" x="72" y="250" font-size="58" fill="#26384d">240.000 EUR</text>
+  <text class="b mut" x="72" y="284" font-size="24">ukupno plaćeno za stan od 150.000 EUR</text>
+
+  <!-- Skala: 616 px = 258.000 EUR, ista za oba panela -->
+  <rect x="72" y="302" width="358" height="28" fill="#26384d"/>
+  <rect x="430" y="302" width="215" height="28" fill="#a48557"/>
+
+  <rect x="72" y="358" width="16" height="16" fill="#26384d"/>
+  <text class="b" x="98" y="372" font-size="24">150.000 glavnica</text>
+  <rect x="360" y="358" width="16" height="16" fill="#a48557"/>
+  <text class="b" x="386" y="372" font-size="24">90.000 kamata banci</text>
+
+  <!-- Panel B -->
+  <rect x="40" y="420" width="680" height="268" rx="10" fill="#ffffff" stroke="#eae5dc" stroke-width="1"/>
+
+  <text class="b" x="72" y="466" font-size="30" font-weight="600" fill="#4c7556">Kirija i ulaganje razlike</text>
+  <text class="h" x="72" y="538" font-size="58" fill="#4c7556">258.000 EUR</text>
+  <text class="b mut" x="72" y="572" font-size="24">vrednost portfolija posle 20 godina</text>
+
+  <rect x="72" y="590" width="334" height="28" fill="#4c7556"/>
+  <rect x="406" y="590" width="282" height="28" fill="#8fae95"/>
+
+  <rect x="72" y="646" width="16" height="16" fill="#4c7556"/>
+  <text class="b" x="98" y="660" font-size="24">140.000 iz učešća</text>
+  <rect x="360" y="646" width="16" height="16" fill="#8fae95"/>
+  <text class="b" x="386" y="660" font-size="24">118.000 iz mesečnih uplata</text>
+
+  <!-- Vodeni žig -->
+  <text class="b" x="720" y="722" font-size="24" font-weight="600" fill="#a48557" text-anchor="end">finansije101.rs</text>
+</svg>
