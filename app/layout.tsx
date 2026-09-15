@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AgentationWidget from "@/components/AgentationWidget";
+import UmamiScript from "@/components/analytics/UmamiScript";
 import { JsonLd, organizationSchema, websiteSchema } from "@/components/JsonLd";
 
 const dmSans = DM_Sans({
@@ -71,6 +72,7 @@ export default function RootLayout({
             gtag('config', 'G-MV3GZ49E1B');
           `}
         </Script>
+        <UmamiScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
       <body className={dmSans.className}>

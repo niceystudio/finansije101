@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import {
   CalculatorBandStat,
   CalculatorCallout,
@@ -72,6 +73,14 @@ export default function InflacijaKalkulator() {
   const kumulativ = (Math.pow(1 + r, period) - 1) * 100
   const potrebno = iznos * Math.pow(1 + r, period)
   const preostalo = (realnaVrednost / iznos) * 100
+
+  useCalculatorTracking('inflacija', {
+    valuta,
+    iznos,
+    period,
+    stopa: inflacija,
+    realna_vrednost: Math.round(realnaVrednost),
+  })
 
   const pre = valuta === 'EUR' ? '€' : ''
   const suf = valuta === 'RSD' ? ' RSD' : ''

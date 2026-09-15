@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useId } from 'react'
+import { useCalculatorTracking } from '@/components/calculators/useCalculatorTracking'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorBandStat,
@@ -213,6 +214,15 @@ export default function StambeniKreditKalkulator() {
     return { principal, monthlyPI, monthlyPayment, totalPaid, totalInterest, lastPayment, schedule, yearly, paymentCount }
   }, [homePrice, downAmt, interestRate, loanTerm, insurance, processingFee, startDate])
 
+  const { trackAkciju } = useCalculatorTracking('stambeni-kredit', {
+    cena: homePrice,
+    ucesce_pct: downPct,
+    kamata: interestRate,
+    rok: loanTerm,
+    mesecna_rata: Math.round(calc.monthlyPayment),
+    ukupna_kamata: Math.round(calc.totalInterest),
+  })
+
   // ── Donut chart ──
   const donutData = {
     labels: ['Glavnica', 'Kamata'],
@@ -344,7 +354,7 @@ export default function StambeniKreditKalkulator() {
             <button
               type="button"
               aria-expanded={showAdvanced}
-              onClick={() => setShowAdvanced(!showAdvanced)}
+              onClick={() => { trackAkciju('napredne_opcije', { otvoreno: !showAdvanced }); setShowAdvanced(!showAdvanced) }}
               style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
                 background: 'none', border: 'none', cursor: 'pointer', padding: 0,
@@ -441,7 +451,7 @@ export default function StambeniKreditKalkulator() {
                 key={v}
                 type="button"
                 aria-pressed={planView === v}
-                onClick={() => { setPlanView(v); setPage(0) }}
+                onClick={() => { trackAkciju('plan_otplate', { prikaz: v }); setPlanView(v); setPage(0) }}
                 style={{
                   padding: '7px 16px',
                   border: `1.5px solid ${planView === v ? 'var(--blue-primary)' : 'rgba(37,39,40,0.15)'}`,
