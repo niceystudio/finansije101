@@ -12,7 +12,7 @@ import {
   CalculatorResultBand,
   CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_INFLATION, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import type { Chart as ChartInstance, ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
@@ -99,6 +99,8 @@ interface YearSnap {
   propValue: number
   loanBalance: number
   rentPool: number
+  buyPool: number
+  sellCosts: number
   totalRentPaid: number
   totalMortPaid: number
   totalMaintPaid: number
@@ -121,13 +123,15 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
   const [price, setPrice] = useState(120_000)
   const [priceTxt, setPriceTxt] = useState('120.000')
   const [downPct, setDownPct] = useState(20)
-  const [interestRate, setInterestRate] = useState(3.5)
+  // Decembar 2026: ponude u evrima oko 4–5% nominalno, EKS oko 5,1–5,8%.
+  const [interestRate, setInterestRate] = useState(5)
   const [loanTerm, setLoanTerm] = useState(25)
 
   const [rentGrowth, setRentGrowth] = useState(3)
   const [closingPct, setClosingPct] = useState(4)
   const [maintPct, setMaintPct] = useState(0.5)
-  const [appre, setAppre] = useState(5)
+  const [sellPct, setSellPct] = useState(2)
+  const [appre, setAppre] = useState(3.5)
   const [invReturn, setInvReturn] = useState(7)
 
   const [showAdv, setShowAdv] = useState(false)
@@ -153,53 +157,59 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     let loanBal = loan
     let propVal = price
     let rentPool = initialFreedCapital
+    // Kad je kupovina mesečno jeftinija od kirije (ili je kredit otplaćen), kupac ulaže razliku.
+    let buyPool = 0
     let curRent = rent
     let totalRentPaid = 0
     let totalMortPaid = 0
     let totalMaintPaid = 0
 
     // Year 0: initial state
-    snaps.push({ year: 0, buyNW: price - loan, rentNW: rentPool + deposit, propValue: price, loanBalance: loan, rentPool, totalRentPaid: 0, totalMortPaid: 0, totalMaintPaid: 0 })
+    const sellCosts0 = price * sellPct / 100
+    snaps.push({ year: 0, buyNW: price - loan - sellCosts0, rentNW: rentPool + deposit, propValue: price, loanBalance: loan, rentPool, buyPool: 0, sellCosts: sellCosts0, totalRentPaid: 0, totalMortPaid: 0, totalMaintPaid: 0 })
 
     for (let y = 1; y <= 30; y++) {
       const monthlyMaint = propVal * maintPct / 100 / 12
 
       for (let m = 0; m < 12; m++) {
-        // Buyer
+        // Kupac
+        let mortThisMonth = 0
         if (loanBal > 0) {
           const intPmt = loanBal * mRate
           const prinPmt = Math.min(mortgage - intPmt, loanBal)
+          mortThisMonth = intPmt + prinPmt
           loanBal = Math.max(0, loanBal - prinPmt)
-          totalMortPaid += mortgage
-        } else {
-          // Loan paid off - buyer saves the mortgage amount; model that as additional investment
-          // (simplified: we track equity only)
+          totalMortPaid += mortThisMonth
         }
         totalMaintPaid += monthlyMaint
 
-        // Renter
+        // Zakupac
         totalRentPaid += curRent
 
-        // Renter invests the difference if buying is more expensive
-        const buyMonthly = mortgage + monthlyMaint
+        // Ko mesečno plaća manje, ulaže razliku po istom prinosu (simetrično za obe strane).
+        const buyMonthly = mortThisMonth + monthlyMaint
         const diff = buyMonthly - curRent
         if (diff > 0) rentPool += diff
+        else buyPool += -diff
 
-        // Investment return on pool
         rentPool *= (1 + invReturn / 100 / 12)
+        buyPool *= (1 + invReturn / 100 / 12)
       }
 
       // Annual updates
       propVal *= (1 + appre / 100)
       curRent *= (1 + rentGrowth / 100)
 
+      const sellCosts = propVal * sellPct / 100
       snaps.push({
         year: y,
-        buyNW: propVal - loanBal,
+        buyNW: propVal - loanBal - sellCosts + buyPool,
         rentNW: rentPool + deposit,
         propValue: propVal,
         loanBalance: loanBal,
         rentPool,
+        buyPool,
+        sellCosts,
         totalRentPaid,
         totalMortPaid,
         totalMaintPaid,
@@ -210,7 +220,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     const breakEven = snaps.slice(1).find((s) => s.buyNW > s.rentNW)?.year ?? null
 
     return { snaps, mortgage, downAmt, loan, closing, deposit, initialFreedCapital, breakEven }
-  }, [rent, depositMult, price, downPct, interestRate, loanTerm, rentGrowth, closingPct, maintPct, appre, invReturn])
+  }, [rent, depositMult, price, downPct, interestRate, loanTerm, rentGrowth, closingPct, sellPct, maintPct, appre, invReturn])
 
   const snapAt = (y: number) => sim.snaps[Math.min(y, sim.snaps.length - 1)]
   const hSnap = snapAt(horizon)
@@ -235,7 +245,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
       ctx.moveTo(xPos, yAxis.top)
       ctx.lineTo(xPos, yAxis.bottom)
       ctx.lineWidth = 1.5
-      ctx.strokeStyle = '#b86b3d'
+      ctx.strokeStyle = CHART_INFLATION
       ctx.setLineDash([4, 4])
       ctx.stroke()
       ctx.restore()
@@ -410,6 +420,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
               <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <SliderInput label="Godišnji rast kirije" value={rentGrowth} onChange={setRentGrowth} min={0} max={10} step={0.1} suffix="%" />
                 <SliderInput label="Troškovi kupovine" value={closingPct} onChange={setClosingPct} min={0} max={10} step={0.1} suffix="%" helper="Porez, takse, agencija" />
+                <SliderInput label="Troškovi prodaje" value={sellPct} onChange={setSellPct} min={0} max={6} step={0.1} suffix="%" helper="Agencija i ostali troškovi kad prodaješ nekretninu na kraju perioda" />
                 <SliderInput label="Godišnji trošak održavanja" value={maintPct} onChange={setMaintPct} min={0} max={3} step={0.1} suffix="%" helper="% od vrednosti nekretnine" />
                 <SliderInput label="Rast vrednosti nekretnine" value={appre} onChange={setAppre} min={0} max={15} step={0.1} suffix="%" />
                 <SliderInput label="Prinos alternativne investicije" value={invReturn} onChange={setInvReturn} min={0} max={15} step={0.1} suffix="%" helper="ETF fondovi: istorijski ~7% godišnje" />
@@ -440,7 +451,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
             }
             footnote={
               sim.breakEven
-                ? `Kupovina prestaje biti skuplja od ${sim.breakEven}. godine`
+                ? `Kupovina postaje isplativija od ${sim.breakEven}. godine`
                 : 'Iznajmljivanje ostaje isplativije tokom celog modeliranog perioda'
             }
           />
@@ -460,7 +471,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
               {sim.breakEven && (
                 <span style={{ fontSize: '11px', color: 'var(--warning)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span style={{ width: 16, borderTop: '1.5px dashed var(--chart-inflation)', display: 'inline-block' }} />
-                  Break-even: god. {sim.breakEven}
+                  Tačka preokreta: {sim.breakEven}. godina
                 </span>
               )}
             </div>
@@ -490,7 +501,9 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
             {/* Disclaimer */}
             <CalculatorDisclaimer>
               Rezultati su okvirna procena i ne predstavljaju finansijski savet. Procena je
-              zasnovana na pretpostavkama iznad i stvarni rezultati mogu se razlikovati.
+              zasnovana na pretpostavkama iznad i stvarni rezultati mogu se razlikovati. Ko mesečno
+              plaća manje, razliku ulaže po prinosu alternativne investicije. Porez na kapitalnu dobit
+              nije uračunat.
             </CalculatorDisclaimer>
           </div>
         </div>
@@ -499,7 +512,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
       {/* ── Breakdown tabela ── */}
       <div className="calc-table-wrap" style={{ marginTop: '16px' }}>
         <p style={{ ...calcEyebrowStyle, margin: 0, padding: '14px 20px', borderBottom: '1px solid var(--border-subtle)' }}>
-          Breakdown za {horizon} godina
+          Pregled za {horizon} godina
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table className="calc-table">
@@ -531,6 +544,16 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
                   label: `Preostali dug po kreditu (rok ${loanTerm} god.)`,
                   rent: fmtEur(0),
                   buy: hSnap.loanBalance > 0 ? `− ${fmtEur(hSnap.loanBalance)}` : fmtEur(0),
+                },
+                {
+                  label: 'Troškovi prodaje nekretnine',
+                  rent: fmtEur(0),
+                  buy: hSnap.sellCosts > 0 ? `− ${fmtEur(hSnap.sellCosts)}` : fmtEur(0),
+                },
+                {
+                  label: 'Uložena mesečna ušteda kupca',
+                  rent: fmtEur(0),
+                  buy: fmtEur(hSnap.buyPool),
                 },
                 {
                   label: 'Neto pozicija',

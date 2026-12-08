@@ -116,12 +116,12 @@ export default function Page() {
               margin: '20px 0',
             }}
           >
-            Primer: zarađuješ 200.000 RSD bruto, prosek je 151.093 RSD. Lični bod = 200.000 / 151.093 ≈ 1,32. Za 40 godina staža, ukupno je 52,9 bodova, što daje penziju od oko 88.700 RSD.
+            Primer: zarađuješ 200.000 RSD bruto, prosek je 164.714 RSD. Lični bod = 200.000 / 164.714 ≈ 1,21. Za 40 godina staža, ukupno je 48,6 bodova, što daje penziju od oko 87.400 RSD.
           </div>
 
           <h2>Vrednost opšteg boda</h2>
           <p>
-            Vrednost opšteg boda je iznos koji PIO fond određuje i redovno usklađuje. Trenutna vrednost je 1.674,67 RSD po bodu. Ona se menja dvaput godišnje prema zakonu o usklađivanju penzija, prateći rast plata i inflaciju. U kalkulatoru je korišćena poslednja zvanična vrednost.
+            Vrednost opšteg boda je iznos koji PIO fond određuje i redovno usklađuje. Od 1. decembra 2026. vrednost je 1.800,27 RSD po bodu. Usklađuje se jednom godišnje, u decembru, prateći rast plata i inflaciju. U kalkulatoru je korišćena poslednja zvanična vrednost.
           </p>
 
           <h2>Nominalna i realna penzija</h2>

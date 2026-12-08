@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { godine } from '@/lib/godine'
 import {
   CalculatorBandStat,
   CalculatorCallout,
@@ -36,18 +37,10 @@ function barBoja(pct: number): string {
 const microLabel = calcMicroLabelStyle
 const inputStyle = calcInputStyle
 
-function godLabel(g: number): string {
-  if (g === 1) return '1 godina'
-  if (g < 5) return `${g} godine`
-  return `${g} godina`
-}
+const godLabel = (g: number) => godine(g)
 
-/** Akuzativ: "za 1 godinu", "za 2 godine", "za 10 godina". */
-function godLabelAkuzativ(g: number): string {
-  if (g === 1) return '1 godinu'
-  if (g < 5) return `${g} godine`
-  return `${g} godina`
-}
+/** Akuzativ: "za 1 godinu", "za 22 godine", "za 10 godina". */
+const godLabelAkuzativ = (g: number) => godine(g, 'akuz')
 
 /** Srpski decimalni separator je zarez, ne tačka. */
 function pct(n: number, decimala = 1): string {
@@ -62,8 +55,15 @@ export default function InflacijaKalkulator() {
 
   const [valuta, setValuta] = useState<Valuta>('RSD')
   const [iznos, setIznos] = useState(100000)
+  // Tekst polja se čuva posebno da bi moglo da se obriše i otkuca ispočetka.
+  const [iznosTekst, setIznosTekst] = useState('100000')
   const [period, setPeriod] = useState(10)
-  const [inflacija, setInflacija] = useState(4)
+  const [inflacija, setInflacijaBroj] = useState(4)
+  const [inflacijaTekst, setInflacijaTekst] = useState('4')
+  function setInflacija(v: number) {
+    setInflacijaBroj(v)
+    setInflacijaTekst(String(v))
+  }
 
   // Formule
   const r = inflacija / 100
@@ -80,6 +80,7 @@ export default function InflacijaKalkulator() {
   function handleValuta(v: Valuta) {
     setValuta(v)
     setIznos(DEFAULTS[v])
+    setIznosTekst(String(DEFAULTS[v]))
   }
 
   return (
@@ -132,8 +133,13 @@ export default function InflacijaKalkulator() {
               id={iznosId}
               type="number"
               min={1}
-              value={iznos}
-              onChange={(e) => setIznos(Math.max(1, Number(e.target.value) || 1))}
+              value={iznosTekst}
+              onChange={(e) => {
+                setIznosTekst(e.target.value)
+                const v = Number(e.target.value)
+                if (v > 0) setIznos(v)
+              }}
+              onBlur={() => setIznosTekst(String(iznos))}
               style={{ ...inputStyle, paddingLeft: valuta === 'RSD' ? '14px' : '36px' }}
             />
           </div>
@@ -177,8 +183,13 @@ export default function InflacijaKalkulator() {
                 min={0.1}
                 max={50}
                 step={0.1}
-                value={inflacija}
-                onChange={(e) => setInflacija(Math.max(0.1, Math.min(50, Number(e.target.value) || 0.1)))}
+                value={inflacijaTekst}
+                onChange={(e) => {
+                  setInflacijaTekst(e.target.value)
+                  const v = Number(e.target.value)
+                  if (e.target.value !== '' && v >= 0.1 && v <= 50) setInflacijaBroj(v)
+                }}
+                onBlur={() => setInflacijaTekst(String(inflacija))}
                 style={{ ...calcCompactInputStyle, width: '100%', paddingRight: '24px' }}
               />
               <span
@@ -316,8 +327,8 @@ export default function InflacijaKalkulator() {
             {preostalo > 80
               ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, pad kupovne moći je relativno blag. Ipak, ${fmt(gubitak)} realne vrednosti je izgubljeno.`
               : preostalo >= 55
-              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, gubite ${pct(100 - preostalo, 0)}% kupovne moći. Realna vrednost postaje značajno manja.`
-              : `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, inflacija ozbiljno topi vrednost novca. Ostaje vam manje od ${Math.ceil(preostalo / 10) * 10}% kupovne moći.`}
+              ? `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, gubiš ${pct(100 - preostalo, 0)}% kupovne moći. Realna vrednost postaje značajno manja.`
+              : `Za ${godLabelAkuzativ(period)} pri inflaciji od ${pct(inflacija)}%, inflacija ozbiljno topi vrednost novca. Ostaje ti samo ${pct(preostalo, 0)}% kupovne moći.`}
           </CalculatorCallout>
 
           {/* Disclaimer */}
