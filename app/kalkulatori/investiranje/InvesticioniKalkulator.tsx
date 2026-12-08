@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useMemo, useState } from 'react'
+import { godine } from '@/lib/godine'
 import { Chart } from 'react-chartjs-2'
 import {
   CalculatorBandStat,
@@ -13,7 +14,7 @@ import {
   calcSoftPanelStyle,
 } from '@/components/calculators/CalculatorPrimitives'
 import { TooltipIcon } from '@/components/TooltipIcon'
-import { createCartesianChartOptions, CHART_AXIS } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
 import type { ChartData, ChartOptions } from 'chart.js'
 import {
   BarController,
@@ -84,13 +85,18 @@ function fmtBroj(n: number): string {
 }
 
 function fmtEur(n: number): string {
-  return `EUR ${fmtBroj(n)}`
+  return `€${fmtBroj(n)}`
 }
 
 function fmtY(n: number): string {
-  if (n >= 1_000_000) return `EUR ${(n / 1_000_000).toFixed(1)}M`
-  if (n >= 1_000) return `EUR ${Math.round(n / 1_000)}k`
-  return `EUR ${Math.round(n)}`
+  if (n >= 1_000_000) return `€${(n / 1_000_000).toFixed(1).replace('.', ',')}M`
+  if (n >= 1_000) return `€${Math.round(n / 1_000)}k`
+  return `€${Math.round(n)}`
+}
+
+/** Srpski decimalni separator je zarez. */
+function fmtPct(n: number): string {
+  return n.toLocaleString('sr-Latn-RS', { maximumFractionDigits: 2 })
 }
 
 interface YearData {
@@ -115,13 +121,17 @@ export default function InvesticioniKalkulator() {
   const [inflRate, setInflRate] = useState(4.4)
 
   const yearlyData = useMemo<YearData[]>(() => {
-    const yearly = monthly * 12
+    // Mesečni obračun: mesečna stopa daje tačno unetu godišnju stopu za 12 meseci,
+    // a svaka uplata ulazi na kraju meseca.
+    const mesecnaStopa = Math.pow(1 + rate / 100, 1 / 12) - 1
     const data: YearData[] = []
     let balance = initial
 
     for (let y = 1; y <= years; y++) {
-      balance = (balance + yearly) * (1 + rate / 100)
-      const totalContribs = initial + yearly * y
+      for (let m = 0; m < 12; m++) {
+        balance = balance * (1 + mesecnaStopa) + monthly
+      }
+      const totalContribs = initial + monthly * 12 * y
       const gains = Math.max(0, balance - totalContribs)
       const realValue = balance / Math.pow(1 + inflRate / 100, y)
       data.push({ contributions: totalContribs, gains, balance, realValue })
@@ -187,84 +197,31 @@ export default function InvesticioniKalkulator() {
     ],
   }
 
-  const chartOptions = {
-    ...createCartesianChartOptions({
-      stacked: true,
-      legend: false,
-      yMaxTicks: 4,
-      yTickCallback: (value) => fmtY(Number(value)),
-      tooltipCallbacks: {
-        title: (items: { label: string }[]) => `Godina ${items[0]?.label}`,
-        label: (item: { dataset: { label: string }; raw: number }) => {
-          if (item.dataset.label === 'Ukupne uplate') return `  Uplate: ${fmtEur(item.raw)}`
-          if (item.dataset.label === 'Prinos') return `  Prinos: ${fmtEur(item.raw)}`
-          if (item.dataset.label === 'Realna kupovna vrednost') {
-            return `  Realna kupovna vrednost: ${fmtEur(item.raw)}`
-          }
-          return ''
-        },
-        afterBody: (items: { dataIndex: number }[]) => {
-          const idx = items[0]?.dataIndex
-          if (idx === undefined) return []
-          const d = yearlyData[idx]
-          if (!d) return []
-          return ['', `  Bilans: ${fmtEur(d.balance)}`]
-        },
+  const chartOptions = createCartesianChartOptions({
+    stacked: true,
+    legend: false,
+    yMaxTicks: 4,
+    interactionMode: 'index',
+    yTickCallback: (value) => fmtY(Number(value)),
+    tooltipCallbacks: {
+      title: (items: { label: string }[]) => `Godina ${items[0]?.label}`,
+      label: (item: { dataset: { label: string }; raw: number }) => {
+        if (item.dataset.label === 'Ukupne uplate') return `  Uplate: ${fmtEur(item.raw)}`
+        if (item.dataset.label === 'Prinos') return `  Prinos: ${fmtEur(item.raw)}`
+        if (item.dataset.label === 'Realna kupovna vrednost') {
+          return `  Realna kupovna vrednost: ${fmtEur(item.raw)}`
+        }
+        return ''
       },
-    }),
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        mode: 'index' as const,
-        intersect: false,
-        backgroundColor: '#ffffff',
-        titleColor: '#252728',
-        bodyColor: 'rgba(37,39,40,0.7)',
-        borderColor: 'rgba(37,39,40,0.12)',
-        borderWidth: 1,
-        padding: 12,
-        callbacks: {
-          title: (items: { label: string }[]) => `Godina ${items[0]?.label}`,
-          label: (item: { dataset: { label: string }; raw: number }) => {
-            if (item.dataset.label === 'Ukupne uplate') return `  Uplate: ${fmtEur(item.raw)}`
-            if (item.dataset.label === 'Prinos') return `  Prinos: ${fmtEur(item.raw)}`
-            if (item.dataset.label === 'Realna kupovna vrednost') {
-              return `  Realna kupovna vrednost: ${fmtEur(item.raw)}`
-            }
-            return ''
-          },
-          afterBody: (items: { dataIndex: number }[]) => {
-            const idx = items[0]?.dataIndex
-            if (idx === undefined) return []
-            const d = yearlyData[idx]
-            if (!d) return []
-            return ['', `  Bilans: ${fmtEur(d.balance)}`]
-          },
-        },
+      afterBody: (items: { dataIndex: number }[]) => {
+        const idx = items[0]?.dataIndex
+        if (idx === undefined) return []
+        const d = yearlyData[idx]
+        if (!d) return []
+        return ['', `  Bilans: ${fmtEur(d.balance)}`]
       },
     },
-    scales: {
-      x: {
-        stacked: true,
-        grid: { display: false },
-        border: { display: false },
-      },
-      y: {
-        stacked: true,
-        border: { display: false },
-        grid: {
-          color: 'rgba(35, 35, 35, 0.05)',
-          lineWidth: 1,
-          drawTicks: false,
-        },
-        ticks: {
-          maxTicksLimit: 4,
-          color: CHART_AXIS,
-          callback: (value: unknown) => fmtY(Number(value)),
-        },
-      },
-    },
-  }
+  })
 
   return (
     <>
@@ -374,7 +331,7 @@ export default function InvesticioniKalkulator() {
                 step={0.1}
                 value={rate}
                 onChange={(e) => setRate(Math.min(200, Math.max(0, Number(e.target.value) || 0)))}
-                placeholder="Unesite %"
+                placeholder="Unesi %"
                 style={calcCompactInputStyle}
               />
               <span
@@ -591,8 +548,7 @@ export default function InvesticioniKalkulator() {
           footnote={
             inflacijaOn ? (
               <>
-                Nakon odbitka inflacije od {inflRate}% kroz {years}{' '}
-                {years === 1 ? 'godinu' : years < 5 ? 'godine' : 'godina'}. Realni gubitak:{' '}
+                Nakon odbitka inflacije od {fmtPct(inflRate)}% kroz {godine(years, 'akuz')}. Realni gubitak:{' '}
                 <strong style={{ color: 'var(--warning-text)', fontWeight: 600 }}>
                   -{fmtEur(realDiff)}
                 </strong>
@@ -638,7 +594,10 @@ export default function InvesticioniKalkulator() {
             </p>
           ) : null}
 
-          <CalculatorDisclaimer />
+          <CalculatorDisclaimer>
+            Rezultati su okvirna procena i ne predstavljaju finansijski savet. Prinos je prikazan
+            pre poreza: na kapitalnu dobit od prodaje hartija od vrednosti u Srbiji plaća se porez od 15%.
+          </CalculatorDisclaimer>
         </div>
       </div>
     </div>

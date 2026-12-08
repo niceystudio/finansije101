@@ -105,7 +105,7 @@ export default function Page() {
             Mesečna rata nije isto što i ukupni trošak kredita. Na početku otplate, veći deo svake rate čini kamata, a manji deo smanjuje dug. To se postepeno menja, ali u prvim godinama kredita plaćaš uglavnom kamatu.
           </p>
           <p>
-            Zbog toga ukupno plaćena kamata za duži rok može biti jednaka ili čak veća od iznosa samog kredita. Za kredit od 80.000 EUR na 30 godina po stopi od 3,5%, ukupna kamata je oko 49.000 EUR.
+            Zbog toga ukupno plaćena kamata za duži rok može biti jednaka ili čak veća od iznosa samog kredita. Za kredit od 80.000 EUR na 30 godina po stopi od 5%, ukupna kamata je oko 74.600 EUR, skoro koliko i sam kredit.
           </p>
           <div
             style={{

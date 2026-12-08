@@ -1,0 +1,18 @@
+/**
+ * Pravilan oblik reči "godina" uz broj.
+ * Nominativ: 1, 21, 31 godina; 2–4, 22–24 godine; 5–20, 25–30 godina.
+ * Akuzativ ("za ... "): 1, 21, 31 godinu; 2–4, 22–24 godine; ostalo godina.
+ * Brojevi 11–14 uvek idu sa "godina".
+ */
+export function godinaRec(n: number, padez: 'nom' | 'akuz' = 'nom'): string {
+  const n10 = Math.abs(n) % 10
+  const n100 = Math.abs(n) % 100
+  if (n100 >= 11 && n100 <= 14) return 'godina'
+  if (n10 === 1) return padez === 'akuz' ? 'godinu' : 'godina'
+  if (n10 >= 2 && n10 <= 4) return 'godine'
+  return 'godina'
+}
+
+export function godine(n: number, padez: 'nom' | 'akuz' = 'nom'): string {
+  return `${n} ${godinaRec(n, padez)}`
+}

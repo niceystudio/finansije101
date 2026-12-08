@@ -5,7 +5,7 @@ export const metadata = {
   alternates: { canonical: '/kalkulatori/iznajmljivanje-vs-kupovina' },
   title: 'Iznajmljivanje ili kupovina stana: šta se više isplati u Srbiji',
   description:
-    'Uporedi iznajmljivanje i kupovinu nekretnine kroz realne troškove, break-even godinu i dugoročnu finansijsku poziciju. Kalkulator i objašnjenje za Srbiju.',
+    'Uporedi iznajmljivanje i kupovinu nekretnine kroz realne troškove, tačku preokreta (break-even) i dugoročnu finansijsku poziciju. Kalkulator i objašnjenje za Srbiju.',
 }
 
 const FAQ = [
@@ -15,11 +15,11 @@ const FAQ = [
   },
   {
     q: 'Koliko učešća mi je potrebno za stambeni kredit?',
-    a: 'Banke u Srbiji tipično zahtevaju između 10% i 20% učešća od vrednosti nekretnine. Veće učešće znači manji kredit, nižu mesečnu ratu i manje ukupno plaćene kamate. Uz učešće treba planirati i troškove kupovine: porez na prenos, naknade, procenu i upis hipoteke, što zajedno može dostići 3-5% vrednosti nekretnine.',
+    a: 'Banke u Srbiji tipično zahtevaju između 10% i 30% učešća od vrednosti nekretnine, a najčešće je minimum 20%. Veće učešće znači manji kredit, nižu mesečnu ratu i manje ukupno plaćene kamate. Uz učešće treba planirati i troškove kupovine: porez na prenos, naknade, procenu i upis hipoteke, što zajedno može dostići 3-5% vrednosti nekretnine.',
   },
   {
-    q: 'Šta je break-even godina i šta mi govori?',
-    a: 'Break-even godina je trenutak kada neto finansijska pozicija kupca prestigne poziciju rentara. Pre te tačke, renter može imati bolji finansijski rezultat jer je izbegao inicijalne troškove i kamatu iz prvih godina kredita. Posle te tačke, kupac gradi kapital kroz otplatu duga i rast vrednosti nekretnine, dok renter nastavlja da plaća zakup. Kalkulator pokazuje tu godinu direktno na grafikonu.',
+    q: 'Šta je tačka preokreta (break-even) i šta mi govori?',
+    a: 'Tačka preokreta (break-even) je godina kada neto finansijska pozicija kupca prestigne poziciju rentara. Pre te tačke, renter može imati bolji finansijski rezultat jer je izbegao inicijalne troškove i kamatu iz prvih godina kredita. Posle te tačke, kupac gradi kapital kroz otplatu duga i rast vrednosti nekretnine, dok renter nastavlja da plaća zakup. Kalkulator pokazuje tu godinu direktno na grafikonu.',
   },
   {
     q: 'Šta ako ne mogu da investiram razliku u mesečnim troškovima?',
@@ -130,15 +130,15 @@ export default function Page() {
             U sekciji pretpostavki možeš podesiti godišnji rast kirije, troškove kupovine kao procenat cene nekretnine, mesečno održavanje, godišnji rast vrednosti nekretnine i prinos alternativne investicije. Ako nisi siguran, ostavi podrazumevane vrednosti, a zatim ih menjaj i prati kako se rezultat pomera.
           </p>
 
-          <h2>Šta znači break-even godina</h2>
+          <h2>Šta znači tačka preokreta</h2>
           <p>
-            Break-even godina je trenutak kada neto finansijska pozicija kupca prestigne poziciju rentara. Na grafikonu je označena isprekidanom linijom.
+            Tačka preokreta (break-even) je godina kada neto finansijska pozicija kupca prestigne poziciju rentara. Na grafikonu je označena isprekidanom linijom.
           </p>
           <p>
             Pre te tačke, renter može imati bolji finansijski rezultat jer je izbegao inicijalne troškove kupovine i veliku kamatu iz prvih godina kredita. Posle te tačke, kupac akumulira kapital brže, jer otplaćuje dug i nekretnina raste u vrednosti, dok renter nastavlja da plaća zakup.
           </p>
           <p>
-            Ako planiraš da ostaneš u mestu kraće od break-even godine, iznajmljivanje verovatno daje bolji finansijski rezultat. Ako planiraš duže, kupovina može biti povoljnija.
+            Ako planiraš da ostaneš u mestu kraće od godine preokreta, iznajmljivanje verovatno daje bolji finansijski rezultat. Ako planiraš duže, kupovina može biti povoljnija.
           </p>
 
           <h2>Brojevi i život</h2>

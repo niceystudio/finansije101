@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useId } from 'react'
 import { Chart } from 'react-chartjs-2'
+import { godine } from '@/lib/godine'
 import {
   calcEyebrowStyle,
   calcInputStyle,
@@ -11,7 +12,7 @@ import {
   CalculatorResultBand,
   CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { createCartesianChartOptions, CHART_CONTRIBUTION, CHART_INFLATION, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -25,19 +26,24 @@ import type { ChartData, ChartOptions } from 'chart.js'
 
 ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, LineController, Tooltip)
 
-// Prosek CELE 2025. godine (RZS, prosek 12 meseci = 151.093 RSD).
+// Prosečna bruto zarada TEKUĆE godine (RZS, januar–septembar 2026 = 164.714 RSD).
+// Korisnik unosi današnju platu, pa se deli prosekom iste godine (tako radi i PIO).
 // NE koristiti decembarsku zaradu: decembar je zbog bonusa najviši mesec u godini
-// (2025: 169.921) i precenjuje prosek za ~12,5%, čime se svima potceni lični koeficijent.
-// PIO lični koeficijent se ionako računa prema GODIŠNJEM proseku, ne prema jednom mesecu.
-const PROSECNA_BRUTO = 151_093
-// Vrednost opšteg boda od januara 2026, posle usklađivanja od 12,2% u decembru 2025.
-// Provera: 3,8 (maks. lični koeficijent) × 45 (maks. staž) × 1.674,67 = 286.368,57 RSD,
-// što je tačno zakonski maksimum penzije.
-const VREDNOST_BODA = 1_674.67
-// Prosečna penzija, PIO fond, april 2026.
-const PROSECNA_PENZIJA = 56_848
-// Srednji kurs NBS na dan 21.08.2026. Statična vrednost: proveriti pri svakom izdanju.
-const KURS_EUR = 117.37
+// i precenjuje prosek, čime se svima potceni lični koeficijent.
+// Ažurirati kad RZS objavi prosek za celu godinu (februar/mart).
+const PROSECNA_BRUTO = 164_714
+// Vrednost opšteg boda od 1.12.2026, posle usklađivanja od 7,5% (prethodno 1.674,67).
+// Provera: 3,8 (maks. lični koeficijent) × 45 (maks. staž) × 1.800,27 = 307.846 RSD,
+// što je zakonski maksimum penzije. PIO usklađuje bod svakog decembra.
+const VREDNOST_BODA = 1_800.27
+// Prosečna penzija, PIO fond, posle usklađivanja od decembra 2026.
+const PROSECNA_PENZIJA = 61_101
+// Srednji kurs NBS na dan 4.12.2026. Statična vrednost: proveriti pri svakom izdanju.
+const KURS_EUR = 117.65
+// Minimalni staž za starosnu penziju.
+const MIN_STAZ = 15
+// Koliko godina posle odlaska u penziju prikazuje grafikon.
+const GODINE_U_PENZIJI = 20
 
 // Neto zarada se ne dobija množenjem fiksnim faktorom: porez se plaća samo na
 // deo iznad neoporezivog iznosa, pa odnos neto/bruto raste kako plata pada.
@@ -79,6 +85,14 @@ function NumberInput({
   label: string; value: number; onChange: (v: number) => void; min: number; max: number; suffix?: string
 }) {
   const id = useId()
+  // Tekst se čuva odvojeno da bi korisnik mogao slobodno da obriše i otkuca broj.
+  // Vrednost se ograničava na min/max tek kad polje izgubi fokus.
+  const [tekst, setTekst] = useState(String(value))
+  const [prethodna, setPrethodna] = useState(value)
+  if (value !== prethodna) {
+    setPrethodna(value)
+    setTekst(String(value))
+  }
   return (
     <div>
       <label htmlFor={id} style={microLabel}>{label}</label>
@@ -86,12 +100,20 @@ function NumberInput({
         <input
           id={id}
           type="number"
+          inputMode="numeric"
           min={min}
           max={max}
-          value={value}
+          value={tekst}
           onChange={(e) => {
+            setTekst(e.target.value)
             const v = Number(e.target.value)
-            if (!isNaN(v)) onChange(Math.min(Math.max(v, min), max))
+            if (e.target.value !== '' && !isNaN(v) && v >= min && v <= max) onChange(v)
+          }}
+          onBlur={() => {
+            const v = Number(tekst)
+            const ok = tekst === '' || isNaN(v) ? value : Math.min(Math.max(Math.round(v), min), max)
+            onChange(ok)
+            setTekst(String(ok))
           }}
           style={{ ...inputStyle, paddingRight: suffix ? '52px' : '14px' }}
         />
@@ -145,10 +167,12 @@ export default function PenzijaKalkulator() {
   const [plata, setPlata] = useState(100_000)
   const [plataTekst, setPlataTekst] = useState('100.000')
 
-  const [rast, setRast] = useState(3)
+  const [rast, setRast] = useState(5)
   const [inflacija, setInflacija] = useState(4.4)
 
   const uzrastError = penzijaUzrast <= starost
+  // Staž ne može biti duži od godina provedenih u radu (najranije od 15. godine).
+  const stazError = staz > Math.max(0, starost - 15)
 
   const calc = useMemo(() => {
     const godineDoMirovine = Math.max(0, penzijaUzrast - starost)
@@ -162,16 +186,25 @@ export default function PenzijaKalkulator() {
     const netoPlata = netoOdBruto(plata)
     const zamenskaStopa = netoPlata > 0 ? (penzijaDanas / netoPlata) * 100 : 0
 
-    const chartLabels = Array.from({ length: 21 }, (_, i) => `+${i}g`)
-    const nominalneVrednosti = Array.from({ length: 21 }, (_, i) =>
-      Math.round(penzijaDanas * Math.pow(1 + rast / 100, i))
+    // Grafikon prati penziju od odlaska u penziju narednih 20 godina.
+    // Realna vrednost je u današnjim cenama, a prosečna penzija raste istom stopom usklađivanja.
+    const n = GODINE_U_PENZIJI + 1
+    const chartLabels = Array.from({ length: n }, (_, i) => `${penzijaUzrast + i}`)
+    const nominalneVrednosti = Array.from({ length: n }, (_, i) =>
+      Math.round(nominalna * Math.pow(1 + rast / 100, i))
     )
-    const realneVrednosti = Array.from({ length: 21 }, (_, i) =>
-      Math.round(nominalneVrednosti[i] / Math.pow(1 + inflacija / 100, i))
+    const realneVrednosti = Array.from({ length: n }, (_, i) =>
+      Math.round(nominalneVrednosti[i] / Math.pow(1 + inflacija / 100, godineDoMirovine + i))
+    )
+    const prosekVrednosti = Array.from({ length: n }, (_, i) =>
+      Math.round(PROSECNA_PENZIJA * Math.pow(1 + rast / 100, godineDoMirovine + i))
     )
 
-    return { godineDoMirovine, stazPriPenzionisanju, licniBod, penzijaDanas, nominalna, realna, netoPlata, zamenskaStopa, chartLabels, nominalneVrednosti, realneVrednosti }
+    return { godineDoMirovine, stazPriPenzionisanju, licniBod, penzijaDanas, nominalna, realna, netoPlata, zamenskaStopa, chartLabels, nominalneVrednosti, realneVrednosti, prosekVrednosti }
   }, [starost, penzijaUzrast, staz, plata, rast, inflacija])
+
+  const realnoOpada = rast < inflacija
+  const realnoRaste = rast > inflacija
 
   const zamenskaColor =
     calc.zamenskaStopa >= 50 ? 'var(--success-text)' :
@@ -181,7 +214,7 @@ export default function PenzijaKalkulator() {
     calc.zamenskaStopa >= 50
       ? 'Relativno dobra pozicija. Penzija pokriva više od polovine sadašnje neto zarade.'
       : calc.zamenskaStopa >= 30
-      ? 'Srednja zona. Razmislite o dodatnoj privatnoj štednji.'
+      ? 'Srednja zona. Razmisli o dodatnoj privatnoj štednji.'
       : 'Niska zamenska stopa. Bez dodatne štednje ili investiranja, standard života će značajno pasti.'
 
   const chartData = {
@@ -202,7 +235,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Realna penzija',
         data: calc.realneVrednosti,
-        borderColor: '#b86b3d',
+        borderColor: CHART_INFLATION,
         borderDash: [5, 3],
         borderWidth: 2,
         pointRadius: 0,
@@ -213,8 +246,8 @@ export default function PenzijaKalkulator() {
       {
         type: 'line' as const,
         label: 'Prosek Srbije',
-        data: Array(21).fill(PROSECNA_PENZIJA),
-        borderColor: '#c7b08a',
+        data: calc.prosekVrednosti,
+        borderColor: CHART_CONTRIBUTION,
         borderDash: [3, 3],
         borderWidth: 1.5,
         pointRadius: 0,
@@ -228,6 +261,7 @@ export default function PenzijaKalkulator() {
     yMaxTicks: 5,
     yTickCallback: (v) => fmtShort(Number(v)),
     tooltipCallbacks: {
+      title: (items: ChartTooltipContext[]) => `Sa ${items[0]?.label} godina`,
       label: (ctx: ChartTooltipContext) => ` ${ctx.dataset.label}: ${Math.round(Number(ctx.raw)).toLocaleString("sr-RS")} RSD`,
     },
   })
@@ -248,7 +282,15 @@ export default function PenzijaKalkulator() {
           </p>
         </div>
 
-        <NumberInput label="Ukupni penzijski staž" value={staz} onChange={setStaz} min={1} max={45} suffix="god." />
+        <div>
+          <NumberInput label="Dosadašnji penzijski staž" value={staz} onChange={setStaz} min={0} max={45} suffix="god." />
+          <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: stazError ? '6px' : 0 }}>
+            {stazError ? 'Staž je duži od godina rada od 15. godine. Proveri unos.' : ''}
+          </p>
+          <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
+            Do penzije dodajemo još {calc.godineDoMirovine} god. staža (ukupno najviše 45).
+          </p>
+        </div>
 
         <div>
           <label htmlFor={plataId} style={microLabel}>Prosečna mesečna bruto plata</label>
@@ -287,7 +329,7 @@ export default function PenzijaKalkulator() {
           label="Godišnji rast penzija"
           value={rast} onChange={setRast}
           min={0} max={10} step={0.1} suffix="%"
-          helper="Istorijski prosek usklađivanja penzija u Srbiji: oko 5–8% godišnje"
+          helper="Penzije se usklađuju svakog decembra (2026: 7,5%). Dugoročno prate inflaciju i deo rasta zarada."
         />
         <SliderInput
           label="Prosečna inflacija"
@@ -305,7 +347,7 @@ export default function PenzijaKalkulator() {
           stats={
             <>
               <CalculatorBandStat
-                label={`Nominalna za ${calc.godineDoMirovine}g.`}
+                label={`Nominalna za ${godine(calc.godineDoMirovine, 'akuz')}`}
                 vrednost={fmtRSD(calc.nominalna)}
                 dot="var(--brand-navy)"
               />
@@ -323,7 +365,11 @@ export default function PenzijaKalkulator() {
               />
             </>
           }
-          footnote={<>Procena po PIO formuli za {calc.stazPriPenzionisanju} godina staža i platu {fmtRSD(plata)}</>}
+          footnote={
+            calc.stazPriPenzionisanju < MIN_STAZ
+              ? <>Za starosnu penziju potrebno je najmanje {MIN_STAZ} godina staža, a ovde ih je {calc.stazPriPenzionisanju}.</>
+              : <>Procena po PIO formuli za {godine(calc.stazPriPenzionisanju)} staža i platu {fmtRSD(plata)}</>
+          }
         />
 
         <div className="calc-result-body" style={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
@@ -337,7 +383,7 @@ export default function PenzijaKalkulator() {
             </span>
           </p>
 
-          <p style={{ ...calcEyebrowStyle, marginBottom: '10px' }}>Kretanje penzije kroz vreme</p>
+          <p style={{ ...calcEyebrowStyle, marginBottom: '10px' }}>Penzija posle odlaska u penziju</p>
 
           <div className="chart-legend" aria-hidden="true">
             <span>
@@ -368,8 +414,14 @@ export default function PenzijaKalkulator() {
               lineHeight: 1.55,
             }}
           >
-            Projekcija koristi rast penzija od {fmtProcenat(rast)} i inflaciju od {fmtProcenat(inflacija)}.
-            Nominalna vrednost raste, ali realna kupovna moć opada.
+            Grafikon prikazuje penziju od {penzijaUzrast}. do {penzijaUzrast + GODINE_U_PENZIJI}. godine života,
+            uz usklađivanje penzija od {fmtProcenat(rast)} i inflaciju od {fmtProcenat(inflacija)} godišnje.
+            Realna penzija je izražena u današnjim cenama.{' '}
+            {realnoOpada
+              ? 'Pošto usklađivanje zaostaje za inflacijom, realna kupovna moć penzije opada.'
+              : realnoRaste
+              ? 'Pošto je usklađivanje iznad inflacije, realna kupovna moć penzije raste.'
+              : 'Usklađivanje prati inflaciju, pa realna kupovna moć ostaje ista.'}
           </p>
 
           <CalculatorDisclaimer>

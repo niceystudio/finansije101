@@ -44,21 +44,58 @@ function stripFormat(s: string): string {
 const MESECI_KRATKO = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec']
 const MESECI_PUNO = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar']
 
+/**
+ * Godina i mesec (0–11) rate sa indeksom i. Računa se aritmetički, bez Date.setMonth:
+ * setMonth za 31. januar + 1 mesec daje 3. mart, pa bi se meseci ponavljali ili preskakali.
+ * Prazan ili neispravan datum se tretira kao današnji.
+ */
+function mesecRate(dateStr: string, i: number): { godina: number; mesec: number } {
+  const m = /^(\d{4})-(\d{2})/.exec(dateStr)
+  const danas = new Date()
+  const godina0 = m ? Number(m[1]) : danas.getFullYear()
+  const mesec0 = m ? Number(m[2]) - 1 : danas.getMonth()
+  const ukupno = godina0 * 12 + mesec0 + i
+  return { godina: Math.floor(ukupno / 12), mesec: ukupno % 12 }
+}
+
 function monthLabel(dateStr: string, i: number): string {
-  try {
-    const d = new Date(dateStr)
-    d.setMonth(d.getMonth() + i)
-    return `${MESECI_KRATKO[d.getMonth()]} ${String(d.getFullYear()).slice(2)}.`
-  } catch { return `M${i + 1}` }
+  const { godina, mesec } = mesecRate(dateStr, i)
+  return `${MESECI_KRATKO[mesec]} ${String(godina).slice(2)}.`
 }
 
 function lastPaymentLabel(dateStr: string, months: number): string {
-  try {
-    const d = new Date(dateStr)
-    // Prva rata je mesec 0, pa je poslednja na indeksu months - 1.
-    d.setMonth(d.getMonth() + Math.max(0, months - 1))
-    return `${MESECI_PUNO[d.getMonth()]} ${d.getFullYear()}.`
-  } catch { return '' }
+  // Prva rata je mesec 0, pa je poslednja na indeksu months - 1.
+  const { godina, mesec } = mesecRate(dateStr, Math.max(0, months - 1))
+  return `${MESECI_PUNO[mesec]} ${godina}.`
+}
+
+/** Mesečna rata anuiteta. */
+function anuitet(glavnica: number, godisnjaStopa: number, brojRata: number): number {
+  const i = godisnjaStopa / 100 / 12
+  if (brojRata <= 0) return 0
+  if (i === 0) return glavnica / brojRata
+  const c = Math.pow(1 + i, brojRata)
+  return glavnica * (i * c) / (c - 1)
+}
+
+/**
+ * Procena EKS: godišnja stopa pri kojoj je sadašnja vrednost svih rata (sa osiguranjem)
+ * jednaka iznosu koji klijent stvarno dobije (kredit minus naknada za obradu).
+ * Ne uključuje troškove koje kalkulator ne zna (procena, upis hipoteke, NKOSK).
+ */
+function procenaEks(glavnica: number, naknada: number, rata: number, brojRata: number): number | null {
+  const isplaceno = glavnica - naknada
+  if (glavnica <= 0 || isplaceno <= 0 || rata <= 0) return null
+  const pv = (mes: number) => (mes === 0 ? rata * brojRata : rata * (1 - Math.pow(1 + mes, -brojRata)) / mes)
+  let lo = 0
+  let hi = 0.05
+  if (pv(lo) < isplaceno) return 0
+  for (let k = 0; k < 100; k++) {
+    const mid = (lo + hi) / 2
+    if (pv(mid) > isplaceno) lo = mid
+    else hi = mid
+  }
+  return (Math.pow(1 + lo, 12) - 1) * 100
 }
 
 
@@ -124,7 +161,8 @@ export default function StambeniKreditKalkulator() {
   const [downAmtTxt, setDownAmtTxt] = useState('20.000')
   const [downPct, setDownPct] = useState(20)
 
-  const [interestRate, setInterestRate] = useState(3.5)
+  // Decembar 2026: ponude u evrima oko 4–5% nominalno, EKS oko 5,1–5,8%.
+  const [interestRate, setInterestRate] = useState(5)
   const [loanTerm, setLoanTerm] = useState(20)
   const [startDate, setStartDate] = useState<string>(todayISO)
 
@@ -163,30 +201,24 @@ export default function StambeniKreditKalkulator() {
     const monthlyRate = interestRate / 100 / 12
     const paymentCount = loanTerm * 12
 
-    let monthlyPI: number
-    if (monthlyRate === 0 || principal === 0) {
-      monthlyPI = paymentCount > 0 ? principal / paymentCount : 0
-    } else {
-      const compound = Math.pow(1 + monthlyRate, paymentCount)
-      monthlyPI = principal * (monthlyRate * compound) / (compound - 1)
-    }
+    const monthlyPI = anuitet(principal, interestRate, paymentCount)
+    // Većina kredita u evrima ima varijabilnu ili kombinovanu stopu: prikaz rate ako stopa poraste 2 p.p.
+    const monthlyPIStres = anuitet(principal, interestRate + 2, paymentCount)
 
     const monthlyPayment = monthlyPI + insurance
     const totalPaid = monthlyPI * paymentCount + insurance * paymentCount + processingFee
     const totalInterest = Math.max(0, monthlyPI * paymentCount - principal)
     const lastPayment = lastPaymentLabel(startDate, paymentCount)
+    const eks = procenaEks(principal, processingFee, monthlyPI + insurance, paymentCount)
 
     // Monthly amortization
     const schedule: { period: string; year: number; payment: number; interest: number; principal: number; balance: number }[] = []
     let balance = principal
-    const start = startDate ? new Date(startDate) : new Date()
     for (let i = 0; i < paymentCount; i++) {
       const intPmt = balance * monthlyRate
       const prinPmt = Math.min(monthlyPI - intPmt, balance)
       balance = Math.max(0, balance - prinPmt)
-      const d = new Date(start)
-      d.setMonth(d.getMonth() + i)
-      schedule.push({ period: monthLabel(startDate, i), year: d.getFullYear(), payment: monthlyPI, interest: intPmt, principal: prinPmt, balance })
+      schedule.push({ period: monthLabel(startDate, i), year: mesecRate(startDate, i).godina, payment: monthlyPI + insurance, interest: intPmt, principal: prinPmt, balance })
     }
 
     // Yearly aggregation: grupiše se po stvarnoj kalendarskoj godini rate,
@@ -210,7 +242,7 @@ export default function StambeniKreditKalkulator() {
       }
     }
 
-    return { principal, monthlyPI, monthlyPayment, totalPaid, totalInterest, lastPayment, schedule, yearly, paymentCount }
+    return { principal, monthlyPI, monthlyPIStres, monthlyPayment, totalPaid, totalInterest, lastPayment, eks, schedule, yearly, paymentCount }
   }, [homePrice, downAmt, interestRate, loanTerm, insurance, processingFee, startDate])
 
   // ── Donut chart ──
@@ -311,7 +343,7 @@ export default function StambeniKreditKalkulator() {
                   key={t}
                   type="button"
                   aria-pressed={loanTerm === t}
-                  onClick={() => setLoanTerm(t)}
+                  onClick={() => { setLoanTerm(t); setPage(0) }}
                   style={{
                     padding: '8px 14px',
                     borderRadius: 'var(--radius-sm)',
@@ -400,6 +432,12 @@ export default function StambeniKreditKalkulator() {
                 <CalculatorBandStat label="Ukupna kamata" vrednost={fmtEur(calc.totalInterest)} dot="var(--brand-navy)" />
                 <CalculatorBandStat label="Ukupno plaćeno" vrednost={fmtEur(calc.totalPaid)} />
                 <CalculatorBandStat label="Poslednja rata" vrednost={calc.lastPayment} />
+                {calc.eks !== null && (
+                  <CalculatorBandStat
+                    label="EKS (procena)"
+                    vrednost={`${calc.eks.toLocaleString('sr-RS', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`}
+                  />
+                )}
               </>
             }
           />
@@ -412,6 +450,11 @@ export default function StambeniKreditKalkulator() {
             <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginTop: '16px' }}>
               Kamata čini <strong style={{ color: 'var(--text-primary)' }}>{interestSharePct}%</strong> ukupno otplaćenog iznosa kredita
             </p>
+            <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginTop: '8px' }}>
+              Ako kamatna stopa poraste za 2 procentna poena, rata bi bila{' '}
+              <strong style={{ color: 'var(--text-primary)' }}>{fmtEur2(calc.monthlyPIStres + insurance)}</strong>
+              {' '}(+{fmtEur2(calc.monthlyPIStres - calc.monthlyPI)}).
+            </p>
             {processingFee > 0 && (
               <div style={{ marginTop: '16px', padding: '12px 16px', background: 'var(--beige-light)', borderRadius: 'var(--radius-sm)', fontSize: '13px', color: 'var(--text-secondary)' }}>
                 Naknada za obradu kredita: <strong>{fmtEur(processingFee)}</strong> (jednokratno, uračunata u ukupno plaćeno, ali ne i u mesečnu ratu)
@@ -420,8 +463,10 @@ export default function StambeniKreditKalkulator() {
 
             {/* Disclaimer */}
             <CalculatorDisclaimer>
-              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Kalkulator koristi
-              fiksnu nominalnu stopu i ne uključuje sve bankarske troškove.
+              Rezultati su okvirna procena i ne predstavljaju finansijski savet. Kalkulator računa sa
+              fiksnom nominalnom stopom tokom celog roka. Kod varijabilne i kombinovane stope rata se menja sa
+              Euriborom. EKS je procena na osnovu naknade i osiguranja koje uneseš i ne uključuje sve
+              bankarske troškove.
             </CalculatorDisclaimer>
           </div>
         </div>
@@ -464,7 +509,7 @@ export default function StambeniKreditKalkulator() {
             <thead>
               <tr>
                 {planView === 'mesecno'
-                  ? ['Period', 'Rata', 'Kamata', 'Glavnica', 'Ostatak duga'].map((h) => (
+                  ? ['Period', insurance > 0 ? 'Rata (sa osiguranjem)' : 'Rata', 'Kamata', 'Glavnica', 'Ostatak duga'].map((h) => (
                     <th key={h} style={thStyle}>{h}</th>
                   ))
                   : ['Godina', 'Ukupno plaćeno', 'Kamata', 'Glavnica', 'Ostatak duga'].map((h) => (

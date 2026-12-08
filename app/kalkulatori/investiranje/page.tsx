@@ -5,12 +5,12 @@ export const metadata = {
   alternates: { canonical: '/kalkulatori/investiranje' },
   title: 'Investicioni kalkulator: izračunajte rast ulaganja',
   description:
-    'Besplatni investicioni kalkulator: unesite početno ulaganje, mesečne uplate i stopu prinosa i vidite kako vaš novac raste uz složeni kamatni račun. Uporedite oročenu štednju, S&P 500, globalni ETF i bitcoin.',
+    'Besplatni investicioni kalkulator: unesi početno ulaganje, mesečne uplate i stopu prinosa i vidi kako tvoj novac raste uz složeni kamatni račun. Uporedi oročenu štednju, S&P 500, globalni ETF i bitcoin.',
 }
 
 
 const FAQ = [
-    { question: 'Koliko često se pripisuje prinos u ovom kalkulatoru?', answer: 'Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje nešto niže rezultate od mesečnog ili dnevnog kamaćenja.' },
+    { question: 'Koliko često se pripisuje prinos u ovom kalkulatoru?', answer: 'Prinos se obračunava mesečno, po stopi koja za celu godinu daje tačno unetu godišnju stopu. Mesečne uplate ulaze na kraju svakog meseca, pa prinos na njih nije precenjen.' },
     { question: 'Da li kalkulator uzima u obzir poreze na kapitalnu dobit?', answer: 'Ne. Rezultati su prikazani pre poreza. U Srbiji se na kapitalnu dobit ostvarenu od prodaje hartija od vrednosti plaća porez od 15%.' },
     { question: 'Šta znači realni prinos i zašto je bitan?', answer: 'Realni prinos pokazuje koliko tvoj novac vredi u današnjoj kupovnoj moći, nakon oduzimanja uticaja inflacije. Nominalni broj može izgledati impresivno, ali bez tog koraka ne znaš koliko zaista možeš da kupiš za taj novac.' },
     { question: 'Koja je razlika između S&P 500 i globalnog ETF-a poput VWCE?', answer: 'S&P 500 prati 500 najvećih kompanija u SAD. Globalni ETF poput VWCE prati i razvijena i tržišta u razvoju širom sveta. S&P 500 je koncentrisaniji na SAD, dok je VWCE širi i diversifikovaniji.' },
@@ -108,8 +108,9 @@ export default function Page() {
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2>Kako radi investicioni kalkulator</h2>
           <p>
-            Kalkulator koristi formulu složenog kamatnog računa sa godišnjim pripisivanjem
-            prinosa. To znači da svake godine zarađuješ prinos ne samo na osnovno ulaganje,
+            Kalkulator koristi formulu složenog kamatnog računa sa mesečnim obračunom.
+            Godišnja stopa se preračunava u mesečnu tako da je prinos za celu godinu tačno
+            jednak unetoj stopi. To znači da zarađuješ prinos ne samo na osnovno ulaganje,
             već i na sve prethodno ostvarene prinose.
           </p>
           <blockquote>
@@ -126,8 +127,8 @@ export default function Page() {
             <p>Konačna vrednost = Početno ulaganje × (1 + stopa/100) ^ broj godina</p>
           </blockquote>
           <p>
-            Kada se dodaju mesečne uplate, one se ovde konvertuju u godišnje i pripisuju na
-            početku svake godine pre obračuna prinosa. Realna vrednost se dobija deljenjem
+            Kada se dodaju mesečne uplate, svaka uplata se ulaže na kraju meseca i od tada
+            zarađuje prinos. Realna vrednost se dobija deljenjem
             nominalnog bilansa sa kumulativnom inflacijom za isti period.
           </p>
 
@@ -197,8 +198,9 @@ export default function Page() {
           <details className="faq-item">
             <summary>Koliko često se pripisuje prinos u ovom kalkulatoru?</summary>
             <div className="faq-answer">
-              Prinos se pripisuje jednom godišnje. To je konzervativniji pristup koji daje
-              nešto niže rezultate od mesečnog ili dnevnog kamaćenja.
+              Prinos se obračunava mesečno, po stopi koja za celu godinu daje tačno unetu
+              godišnju stopu. Mesečne uplate ulaze na kraju svakog meseca, pa prinos na njih
+              nije precenjen.
             </div>
           </details>
 
