@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
         destination: '/investiranje/stednja-u-banci-vs-investicioni-fondovi',
         permanent: true,
       },
+      // Mesečni pregled štednje: majski tekst zamenjen decembarskim.
+      {
+        source: '/investiranje/orocena-stednja-srbija-maj-2026',
+        destination: '/investiranje/orocena-stednja-srbija-decembar-2026',
+        permanent: true,
+      },
       // Kalkulator je izašao iz /nekretnine/ podfoldera.
       {
         source: '/kalkulatori/nekretnine/iznajmljivanje-vs-kupovina',
