@@ -2,9 +2,9 @@
 
 ---
 
-> Prosečna penzija u Srbiji iznosi oko 56.800 RSD mesečno (PIO, april 2026): to je stopa zamene od oko 50% prosečne neto plate, ispod EU proseka od 60–70%.
+> Prosečna penzija u Srbiji iznosi oko 61.100 RSD mesečno (PIO, posle usklađivanja od decembra 2026): to je stopa zamene od oko 51% prosečne neto plate, ispod EU proseka od 60–70%.
 
-> Razlika od 10 godina staža kod iste plate znači skoro 14.000 RSD manje mesečno: za čitav ostatak života.
+> Razlika od 10 godina staža kod iste plate znači skoro 11.000 RSD manje mesečno: za čitav ostatak života.
 
 > Državna penzija nije dovoljna za većinu zaposlenih da u penziji zadrže životni standard koji imaju tokom radnog veka. To nije mišljenje: to je matematika PIO sistema.
 
@@ -73,15 +73,15 @@ Primeri:
 
 **Konkretan primer:**
 
-Prosečna bruto zarada u Srbiji 2025: oko 120.000 RSD mesečno.
+Prosečna bruto zarada u Srbiji 2026: oko 164.700 RSD mesečno (RZS, januar–septembar 2026).
 
 Zaposleni sa bruto platom od 80.000 RSD:
 
-80.000 ÷ 120.000 = **0,67 ličnih bodova** godišnje
+80.000 ÷ 164.714 = **0,49 ličnih bodova** godišnje
 
 Za 40 godina rada sa istom relativnom platom:
 
-40 × 0,67 = **26,8 ukupnih bodova**
+40 × 0,49 = **19,4 ukupnih bodova**
 
 Maksimalan lični bod koji možete ostvariti u jednoj godini je **3,8** : ni izuzetno visoka zarada ne može kompenzovati kratak staž.
 
@@ -93,38 +93,38 @@ Kada znate ukupan broj bodova, penzija se računa po:
 
 **Penzija = ukupni bodovi × vrednost jednog boda**
 
-Vrednost jednog penzijskog boda od decembra 2025: **1.674,67 RSD**
+Vrednost jednog penzijskog boda od 1. decembra 2026: **1.800,27 RSD**
 
-Vrednost boda se usklađuje dva puta godišnje (april i oktobar) prema tzv. švicarskoj formuli koja uzima u obzir rast plata i rast cena u podjednakim delovima.
+Vrednost boda se usklađuje jednom godišnje, od 1. decembra, prateći rast cena i plata. U decembru 2026. povećana je za 7,5% (sa 1.674,67 RSD).
 
 **Primer korak po korak:**
 
 | Korak | Vrednost |
 |---|---|
 | Bruto plata | 100.000 RSD |
-| Prosek Srbije | 120.000 RSD |
-| Lični bod godišnje | 100.000 ÷ 120.000 = **0,83** |
+| Prosek Srbije | 164.714 RSD |
+| Lični bod godišnje | 100.000 ÷ 164.714 = **0,61** |
 | Godine staža | **40** |
-| Ukupni bodovi | 40 × 0,83 = **33,3** |
-| Penzija | 33,3 × 1.674,67 = **~55.766 RSD mesečno** |
+| Ukupni bodovi | 40 × 0,61 = **24,3** |
+| Penzija | 24,3 × 1.800,27 = **~43.700 RSD mesečno** |
 
-Ista osoba je zarađivala neto oko 68.000–70.000 RSD mesečno. Penzija iznosi oko 80% neto plate : što je iznad proseka, jer je imala stabilan staž od 40 godina.
+Ista osoba je zarađivala neto oko 73.500 RSD mesečno. Penzija iznosi oko 59% neto plate, iako je imala stabilan staž od 40 godina.
 
 **Isti primer sa 30 godina staža:**
 
-30 × 0,83 × 1.674,67 = **~41.823 RSD mesečno**
+30 × 0,61 × 1.800,27 = **~32.800 RSD mesečno**
 
-Razlika od 10 godina staža znači skoro **14.000 RSD manje mesečno** : za čitav ostatak života.
+Razlika od 10 godina staža znači skoro **11.000 RSD manje mesečno**: za čitav ostatak života.
 
-<!-- DEV: Interni link → /kalkulatori/penzijski-kalkulator -->
+<!-- DEV: Interni link → /kalkulatori/penzija -->
 
 ---
 
 ## Kolika je prosečna penzija u Srbiji
 
-Prosečna penzija u Srbiji u 2026. iznosi oko **56.800 RSD mesečno** (podatak PIO fonda za april 2026).
+Prosečna penzija u Srbiji iznosi oko **61.100 RSD mesečno** (PIO fond, posle usklađivanja od 1. decembra 2026).
 
-Prosečna neto zarada u istom periodu iznosi oko 90.000–95.000 RSD. To znači da prosečna penzija predstavlja oko **54–58% prosečne neto plate** : što se naziva stopom zamene.
+Prosečna neto zarada u 2026. iznosi oko 119.400 RSD (RZS, januar–septembar). To znači da prosečna penzija predstavlja oko **51% prosečne neto plate**: što se naziva stopom zamene.
 
 Dva konteksta koja ova cifra ne govori:
 
@@ -160,7 +160,7 @@ Srbija ima sistem dobrovoljnih penzijskih fondova koji funkcionišu kao individu
 
 Za one koji žele veću kontrolu i potencijalno veći prinos, kombinacija indeksnih fondova (poput VWCE ETF-a) i redovnog ulaganja kroz DCA strategiju istorijski nudi bolje prinose od konzervativnih penzijskih fondova.
 
-Razlika između osobe koja počne da ulaže 100 EUR mesečno sa 30 godina i one koja počne sa 45 godina: pri prosečnom prinosu od 7% godišnje: iznosi više od 80.000 EUR do 65. godine.
+Razlika između osobe koja počne da ulaže 100 EUR mesečno sa 30 godina i one koja počne sa 45 godina: pri prosečnom prinosu od 7% godišnje: iznosi oko 128.000 EUR do 65. godine.
 
 ---
 
@@ -198,7 +198,7 @@ Dobra vest je da postoji prostor za akciju, ali samo ako se deluje dovoljno rano
 
 | Anchor tekst | URL |
 |---|---|
-| penzijski kalkulator | `/kalkulatori/penzijski-kalkulator` |
+| penzijski kalkulator | `/kalkulatori/penzija` |
 | koliko novca za penziju | `/blog/penzije/koliko-novca-za-penziju` |
 | treći stub | `/blog/penzije/treci-stub` |
 | kako početi investirati | `/blog/investiranje/kako-poceti-investirati` |
