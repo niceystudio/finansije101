@@ -39,9 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-# Obsidian / local content workspace
+# Obsidian / local content workspace (Hronika vesti iz "Content/4 - Daily News/" se objavljuju, pa nisu ovde)
 Content/.obsidian/
 Content/Templates/
 Content/2 - Kalkulatori/
 Content/3 - Internet content/
-Content/4 - Daily News/
