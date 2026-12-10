@@ -8,6 +8,7 @@ export interface HeroVestiStavka {
   naslov: string
   meta: string
   href: string
+  thumbnail?: string | null
 }
 
 interface Props {
@@ -34,6 +35,7 @@ export function HeroVesti({ naslov, link, stavke }: Props) {
           naslov={s.naslov}
           datum={s.meta}
           href={s.href}
+          thumbnail={s.thumbnail}
           hasBorder={i < stavke.length - 1}
         />
       ))}
