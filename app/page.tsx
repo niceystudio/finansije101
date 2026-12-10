@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import InflacijaMiniDemo from '@/components/InflacijaMiniDemo'
-import { HronikaListItem } from '@/components/HronikaListItem'
+import { TrzisteGrafikon } from '@/components/TrzisteGrafikon'
+import { HeroVesti, type HeroVestiStavka } from '@/components/HeroVesti'
 import { KalkulatorListItem } from '@/components/KalkulatorListItem'
 import { BlogCard } from '@/components/BlogCard'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
-import { EditorialFeaturedCard } from '@/components/EditorialFeaturedCard'
 import { EditorialMetricBlock } from '@/components/EditorialMetricBlock'
 import { EditorialTopicCard } from '@/components/EditorialTopicCard'
-import { getVesti, formatDateShort, formatDate } from '@/lib/hronika'
+import { getVesti, formatDateShort } from '@/lib/hronika'
 import { getBlogPosts } from '@/lib/blog'
 
 export const metadata = {
@@ -81,14 +81,32 @@ const blogPreviewSlugs = [
 ]
 
 export default function Homepage() {
-  const vesti = getVesti()
-  const featuredVest = vesti[0]
-  const sideVesti = vesti.slice(1, 5)
-
   const allPosts = getBlogPosts()
   const blogPreviews = blogPreviewSlugs
     .map((slug) => allPosts.find((post) => post.slug === slug))
     .filter((post): post is NonNullable<typeof post> => Boolean(post))
+
+  // Kolona desno od grafikona: najnovije vesti iz Hronike. Dok Hronika nema
+  // nijednu vest, prikazujemo blog tekstove koji nisu već u sekciji Blog ispod.
+  const vesti = getVesti().slice(0, 5)
+  const heroVesti: HeroVestiStavka[] = vesti.length
+    ? vesti.map((vest) => ({
+        key: vest.slug,
+        tag: vest.tag,
+        naslov: vest.title,
+        meta: formatDateShort(vest.date),
+        href: `/hronika/${vest.slug}`,
+      }))
+    : allPosts
+        .filter((post) => !blogPreviewSlugs.includes(post.slug))
+        .slice(0, 5)
+        .map((post) => ({
+          key: post.slug,
+          tag: post.tag,
+          naslov: post.title,
+          meta: `${post.readTime} min`,
+          href: `/${post.tema}/${post.slug}`,
+        }))
 
   return (
     <main>
@@ -97,7 +115,7 @@ export default function Homepage() {
           background:
             'radial-gradient(circle at top right, rgba(184,150,98,0.14), transparent 34%), var(--surface-card)',
           borderBottom: '1px solid var(--border-subtle)',
-          padding: '88px 24px 96px',
+          padding: '56px 24px 64px',
         }}
       >
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -106,7 +124,7 @@ export default function Homepage() {
           </p>
           <h1
             style={{
-              fontSize: 'clamp(46px, 6vw, 78px)',
+              fontSize: 'clamp(40px, 5vw, 64px)',
               lineHeight: 0.97,
               letterSpacing: '-0.04em',
               maxWidth: '760px',
@@ -122,7 +140,7 @@ export default function Homepage() {
               color: 'var(--text-secondary)',
               lineHeight: 1.75,
               maxWidth: '560px',
-              marginBottom: '36px',
+              marginBottom: '28px',
             }}
           >
             Kalkulatori, vodiči i praktični saveti koji vam pomažu da donosite bolje finansijske odluke.
@@ -135,50 +153,17 @@ export default function Homepage() {
               Kako početi investirati
             </Link>
           </div>
+
+          <div className="hero-trziste-grid" style={{ marginTop: '44px' }}>
+            <TrzisteGrafikon />
+            <HeroVesti
+              naslov={vesti.length ? 'Najnovije vesti' : 'Iz bloga'}
+              link={vesti.length ? { href: '/hronika/', label: 'Sve vesti →' } : { href: '/blog/', label: 'Svi tekstovi →' }}
+              stavke={heroVesti}
+            />
+          </div>
         </div>
       </section>
-
-      {featuredVest ? (
-        <section style={{ padding: '72px 24px' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <EditorialSectionHeader
-              title="Finansijska hronika"
-              link={{ href: '/hronika/', label: 'Sve vesti →' }}
-            />
-
-            <div className="hronika-grid">
-              <EditorialFeaturedCard
-                href={`/hronika/${featuredVest.slug}`}
-                title={featuredVest.title}
-                description={featuredVest.opis}
-                meta={formatDate(featuredVest.date)}
-                tag={featuredVest.tag}
-                imageSrc={featuredVest.heroImage}
-                imageAlt={featuredVest.title}
-              />
-
-              <div
-                className="card"
-                style={{
-                  overflow: 'hidden',
-                  background: 'var(--surface-card)',
-                }}
-              >
-                {sideVesti.map((vest, i) => (
-                  <HronikaListItem
-                    key={vest.slug}
-                    tag={vest.tag}
-                    naslov={vest.title}
-                    datum={formatDateShort(vest.date)}
-                    href={`/hronika/${vest.slug}`}
-                    hasBorder={i < sideVesti.length - 1}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section
         style={{
