@@ -79,19 +79,20 @@ URL: `/`
 - Podnaslov: "Kalkulatori, vodiči i praktični saveti koji vam pomažu da donosite bolje finansijske odluke."
 - CTA primarni: "Isprobajte kalkulatore" → /kalkulatori/
 - CTA sekundarni: "Kako početi investirati" → /investiranje/kako-poceti-investirati/
+- Ispod CTA-ova: grafikon tržišta levo (oko 2/3 širine) i kolona vesti desno (oko 1/3). Na mobilnom vesti idu ispod grafikona.
 
-### Sekcija 2: Finansijska hronika (preview)
+**Grafikon tržišta** (`components/TrzisteGrafikon.tsx`): besplatni TradingView Symbol Overview widget, bez API ključa i plaćenog izvora.
 
-Odmah posle hero sekcije. Prikazuje najnovije vesti iz /hronika/ u formatu nalik Morning Brew modelu:
+- Izbor tržišta: S&P 500, Nasdaq 100, VWCE, Bitcoin, zlato. Sve u dolarima, osim VWCE koji se trguje samo u evrima (Xetra).
+- "Uporedi sa": jedno drugo tržište na istom grafikonu, u procentima. Widget ne podržava više od dva simbola.
+- Periodi su ugrađeni u widget (1D, 1M, 12M, 60M, sve).
+- Ispod grafikona: napomena o volatilnosti kad je prikazan Bitcoin, napomena o CFD-ovima za indekse i link ka TradingView-u (obavezno navođenje izvora).
 
-- Levo: jedna featured vest (veća kartica sa tagom, naslovom i kratkim opisom)
-- Desno: lista od 4-5 najnovijih vesti (tag + naslov + datum/vreme)
-- Naslov sekcije: "Finansijska hronika"
-- Link "Sve vesti →" → /hronika/
+**Kolona vesti** (`components/HeroVesti.tsx`): 5 najnovijih vesti iz /hronika/ sa linkom "Sve vesti →". Dok Hronika nema nijednu vest, kolona prikazuje blog tekstove ("Iz bloga") koji nisu već u sekciji Blog na dnu strane.
 
-Vesti su kratke i aktuelne, za razliku od blog tekstova koji su edukativni i duži.
+Posebna sekcija "Finansijska hronika" ispod heroa je uklonjena, jer vesti sada stoje u heroju.
 
-### Sekcija 3: Kalkulatori (mini-demo)
+### Sekcija 2: Kalkulatori (mini-demo)
 
 - Naslov sekcije: "Koliko zaista vredi vaš novac?"
 - Mini-demo: Kalkulator inflacije u pojednostavljenoj formi
@@ -109,7 +110,7 @@ Lista kalkulatora ispod mini-demo-a:
   - Kalkulator stambenog kredita: "Izračunajte mesečnu ratu i ukupnu cenu stambenog kredita."
   - Kalkulator iznajmljivanje vs kupovina: "Otkrijte šta se više isplati: kupiti stan ili nastaviti sa kirijom."
 
-### Sekcija 4: "Zašto je ovo važno"
+### Sekcija 3: "Zašto je ovo važno"
 
 3 metrik kartice:
 
@@ -122,7 +123,7 @@ Lista kalkulatora ispod mini-demo-a:
 3. **"16,2 milijarde EUR"**
    Toliko građani Srbije drže na deviznoj štednji u bankama. Novac im je "na sigurnom", ali inflacija ga tiho jede.
 
-### Sekcija 5: Teme / Hub preview
+### Sekcija 4: Teme / Hub preview
 
 3 kartice. Investiranje je vizuelno istaknuto (veća kartica, full-width na vrhu). Ostale 2 ispod u redu.
 
@@ -138,7 +139,7 @@ Lista kalkulatora ispod mini-demo-a:
    "Kupovina, izdavanje, kredit: izračunajte šta se više isplati za vašu situaciju."
    → /nekretnine/
 
-### Sekcija 6: Najnoviji blog tekstovi
+### Sekcija 5: Najnoviji blog tekstovi
 
 4 ručno birana teksta sa tag-om teme, naslovom i kratkim opisom.
 
@@ -160,7 +161,7 @@ Lista kalkulatora ispod mini-demo-a:
 
 Ispod: link "Svi tekstovi →" → /blog/
 
-### Sekcija 7: Footer
+### Sekcija 6: Footer
 
 Standardni footer: linkovi ka svim stranicama, disclaimer.
 
