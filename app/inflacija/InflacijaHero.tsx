@@ -24,7 +24,7 @@ const KARTICE: {
         label: 'Zamenska stopa',
         vrednost: '~45% plate',
         tooltip:
-          'Zamenska stopa je odnos penzije i poslednje zarade. U Srbiji prosečna penzija iznosi oko 45% prosečne plate. Što ranije počnete da štedite za penziju, to bolje.',
+          'Zamenska stopa je odnos penzije i poslednje zarade. U Srbiji prosečna penzija iznosi oko 51% prosečne neto plate. Što ranije počneš da štediš za penziju, to bolje.',
       },
       { label: 'Treći stub', vrednost: 'Dobrovoljna penziona štednja' },
       { label: 'Prinos (3. stub)', vrednost: '~4-6% godišnje' },
