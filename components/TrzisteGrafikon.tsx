@@ -140,7 +140,16 @@ export function TrzisteGrafikon() {
         </div>
       </div>
 
-      <div className="tradingview-widget-container trziste-widget" ref={containerRef} />
+      {/* TradingView skripta upisuje settings.height ("100%") kao inline visinu
+          kontejnera i tako pregazi CSS. Zato fiksnu visinu drži spoljni div, a
+          kontejner widgeta samo popunjava 100% od nje. */}
+      <div className="trziste-widget">
+        <div
+          className="tradingview-widget-container"
+          ref={containerRef}
+          style={{ height: '100%', width: '100%' }}
+        />
+      </div>
 
       <div className="trziste-napomene">
         {uporedi ? (
