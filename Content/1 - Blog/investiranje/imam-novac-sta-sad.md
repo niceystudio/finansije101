@@ -26,7 +26,7 @@ Pre nego što uložite i jedan evro, proverite dve stvari. Ako jedna od njih nij
 
 Krizni fond je novac koji držite sa strane za situacije koje ne planirate: gubitak posla, kvar automobila, bolest, hitnu popravku u stanu. Uobičajena preporuka je **3 do 6 meseci troškova domaćinstva**, ne prihoda. Ko ima nesiguran prihod (preduzetnici, honorarci, jedan prihod u porodici) treba da cilja bliže gornjoj granici ili iznad nje.
 
-Krizni fond nije ulaganje i ne treba da zarađuje. Treba da bude dostupan odmah i da ne menja vrednost. Štednja po viđenju ili kratko oročenje u banci su sasvim dovoljni. Depoziti u Srbiji su osigurani do 50.000 evra po osobi u jednoj banci.
+Krizni fond nije ulaganje i ne treba da zarađuje. Treba da bude dostupan odmah i da ne menja vrednost. Štednja po viđenju ili kratko oročenje u banci su sasvim dovoljni. Koliko kratko oročenje donosi kod koje banke možete da uporedite u [kalkulatoru oročene štednje](/kalkulatori/orocena-stednja/). Depoziti u Srbiji su osigurani do 50.000 evra po osobi u jednoj banci.
 
 Zašto je ovo prvi korak? Zato što bez kriznog fonda svaki neočekivani trošak znači da morate da prodate ulaganje, i to obično u najgorem trenutku.
 
@@ -34,7 +34,7 @@ Zašto je ovo prvi korak? Zato što bez kriznog fonda svaki neočekivani trošak
 
 Ako imate keš kredit sa kamatom od 10 do 15%, minus po tekućem računu ili dug na kreditnoj kartici, vraćanje tog duga je najbolje „ulaganje“ koje imate na raspolaganju. Svaki evro kojim vratite kredit od 12% donosi vam sigurnih 12%, bez ikakvog rizika. Nijedno ulaganje ne može to da garantuje.
 
-Pravilo je jednostavno: **ne ulažite dok otplaćujete skupe dugove.** Izuzetak je stambeni kredit sa niskom kamatom, koji je dugoročan i obično ne treba da se vraća pre roka samo da biste mogli da počnete da ulažete.
+Pravilo je jednostavno: **ne ulažite dok otplaćujete skupe dugove.** Izuzetak je stambeni kredit sa niskom kamatom, koji je dugoročan i obično ne treba da se vraća pre roka samo da biste mogli da počnete da ulažete. Koliko vas stambeni kredit zaista košta kroz ceo period otplate pokazuje [kalkulator stambenog kredita](/kalkulatori/stambeni-kredit/).
 
 ---
 
@@ -55,6 +55,8 @@ Ciljeva može biti više i to je u redu. Na primer:
 - dodatak penziji za 25 godina
 - finansijska sigurnost da možete da promenite posao ili uzmete pauzu
 
+Ako je cilj stan, pre odluke proverite [da li je bolje kupiti ili iznajmljivati](/kalkulatori/iznajmljivanje-vs-kupovina/). Ako je cilj penzija, [kalkulator penzije](/kalkulatori/penzija/) pokazuje koliku državnu penziju možete da očekujete i koliko nedostaje do iznosa od kog možete da živite, a o tome koliko je to novca pišemo u tekstu [Koliko novca vam zaista treba za penziju](/inflacija/koliko-novca-za-penziju/).
+
 Svaki cilj dobija svoj deo novca. Najčešća greška je da se ceo iznos posmatra kao jedna celina, pa se novac za stan za dve godine uloži u akcije, ili se novac za penziju za 25 godina drži na štednji koja jedva prati inflaciju.
 
 ### 3. Koliki je vremenski horizont?
@@ -64,6 +66,8 @@ Horizont je vreme do trenutka kada će vam novac zatrebati. To je verovatno najv
 - **Do 3 godine:** novac treba da bude siguran i dostupan. Oročena štednja, štednja po viđenju ili kratkoročne državne obveznice.
 - **3 do 7 godina:** kombinacija sigurnih instrumenata i manjeg dela u akcijama.
 - **Preko 7 do 10 godina:** prostor za akcije, odnosno globalne indeksne ETF-ove, jer na ovom horizontu imate vremena da prebrodite padove.
+
+Razliku između ova dva sveta detaljno smo uporedili u tekstu [Štednja u banci vs. investiranje](/investiranje/stednja-u-banci-vs-investicioni-fondovi/).
 
 Berza je kratkoročno nepredvidiva. Padovi od 30% i više dešavaju se otprilike jednom u deceniji. Ako vam novac treba za dve godine, ne možete da čekate oporavak.
 
@@ -103,7 +107,7 @@ I jedno pravilo koje važi uvek: **ne ulažite u ono što ne razumete.** Ako ne 
 
 Sledeća situacija je izmišljena i služi samo kao ilustracija kako šest pitanja izgledaju u praksi.
 
-**Situacija.** Marko (38) i Jelena (36) imaju sina od 6 godina. Jelena je nasledila stan u drugom gradu koji nisu želeli da izdaju, pa su ga prodali za 100.000 evra. Novac je uplaćen na devizni račun.
+**Situacija.** Marko (38) i Jelena (36) imaju sina od 6 godina. Jelena je nasledila stan u drugom gradu koji nisu želeli da izdaju, pa su ga prodali za 100.000 evra. (Da li je izdavanje moglo da bude bolja opcija, možete da procenite uz tekst [Koliki je realan prinos od izdavanja stana](/nekretnine/prinos-izdavanje-stana/).) Novac je uplaćen na devizni račun.
 
 **Ciljevi.** Za oko 4 godine žele veći stan, za šta im treba 30.000 evra za učešće. Žele da sinu obezbede novac za fakultet i da dugoročno grade dodatak za penziju.
 
@@ -124,7 +128,7 @@ Sledeća situacija je izmišljena i služi samo kao ilustracija kako šest pitan
 
 Uz najbolji EKS za evrsku štednju na 12 meseci u decembru 2026. (3,45%), 30.000 evra za učešće donosi oko 1.035 evra godišnje, uz to da je novac siguran i dostupan kada zatreba.
 
-Ako 58.000 evra u globalnom ETF-u ostvari prosečan prinos od 7% godišnje, za 20 godina vredelo bi oko **224.000 evra**. Uz inflaciju od 3% godišnje, to je oko 124.000 evra današnje kupovne moći. Prinos nije garantovan i u tih 20 godina sigurno će biti godina sa minusom od 20 ili 30%.
+Ako 58.000 evra u globalnom ETF-u ostvari prosečan prinos od 7% godišnje, za 20 godina vredelo bi oko **224.000 evra**. Uz inflaciju od 3% godišnje, to je oko 124.000 evra današnje kupovne moći. Kako inflacija menja vrednost bilo kog iznosa možete da proverite u [kalkulatoru inflacije](/kalkulatori/inflacija/). Prinos nije garantovan i u tih 20 godina sigurno će biti godina sa minusom od 20 ili 30%.
 
 Pošto nikada nisu ulagali, Marko i Jelena ne moraju da ulože 58.000 evra odjednom. Mogu da ga rasporede u nekoliko jednakih delova tokom 6 do 12 meseci, kako bi se navikli na oscilacije. Istorijski, ulaganje celog iznosa odjednom češće daje bolji rezultat, ali postepen ulazak je razumna opcija za nekoga ko bi u suprotnom prodao sve pri prvom padu. Dok čekaju, neuloženi deo stoji na kratkoročnoj štednji. Preostalih 800 evra mesečno mogu delom da nastave da ulažu.
 
@@ -134,11 +138,11 @@ Pošto nikada nisu ulagali, Marko i Jelena ne moraju da ulože 58.000 evra odjed
 
 Šest pitanja važe za svaki iznos, ali se odgovori menjaju.
 
-**1.000 evra.** Prvo pitanje je da li imate krizni fond. Ako nemate, ovo je njegov početak. Ako imate, 1.000 evra je dobar iznos za prvu kupovinu ETF-a i za upoznavanje sa procesom: otvaranje naloga, prvi transfer, prva kupovina. Važnije od ovog iznosa je da počnete redovno da odvajate svakog meseca.
+**1.000 evra.** Prvo pitanje je da li imate krizni fond. Ako nemate, ovo je njegov početak. Ako imate, 1.000 evra je dobar iznos za prvu kupovinu ETF-a i za upoznavanje sa procesom: otvaranje naloga, prvi transfer, prva kupovina. Važnije od ovog iznosa je da počnete redovno da odvajate svakog meseca. Prve korake opisuje tekst [Kako početi investirati u Srbiji](/investiranje/kako-poceti-investirati/).
 
 **10.000 evra.** Najčešći iznos u pitanjima na forumima. Uz rešen krizni fond i bez skupih dugova, za dugoročni cilj jedan globalni indeksni ETF je dovoljan. Ako je cilj kratkoročan, oročena štednja.
 
-**100.000 evra.** Ovde ciljevi postaju presudni, jer je ovo obično novac od prodaje nekretnine ili nasledstva, i uz njega ide više planova odjednom. Krizni fond je verovatno već tu, pa se novac deli po ciljevima kao u primeru iznad. Obratite pažnju na osiguranje depozita: iznad 50.000 evra u jednoj banci novac nije osiguran, pa je razumno rasporediti ga na više banaka. Kod ovog iznosa je i porez važniji, jer razlike postaju velike.
+**100.000 evra.** Ovde ciljevi postaju presudni, jer je ovo obično novac od prodaje nekretnine ili nasledstva, i uz njega ide više planova odjednom. Krizni fond je verovatno već tu, pa se novac deli po ciljevima kao u primeru iznad. Obratite pažnju na osiguranje depozita: iznad 50.000 evra u jednoj banci novac nije osiguran, pa je razumno rasporediti ga na više banaka. Kod ovog iznosa je i porez važniji, jer razlike postaju velike. Ako razmišljate da novac od prodaje vratite u nekretninu, pročitajte [Nekretnine vs ETF](/nekretnine/nekretnine-vs-etf/) i [Da li se ulaganje u nekretnine zaista isplati](/nekretnine/isplativost-nekretnina/).
 
 **1.000.000 evra i više.** Principi ostaju isti, ali rastu pitanja koja ovaj tekst ne pokriva: poreska optimizacija, nasledno planiranje, zaštita imovine, više valuta i više zemalja. Kod ovakvog iznosa ima smisla platiti nezavisnog savetnika koji naplaćuje svoje vreme, a ne proviziju na proizvode koje vam prodaje.
 
@@ -209,11 +213,13 @@ Brojevi u tabeli su nominalni. Inflacija smanjuje kupovnu moć svih iznosa, i za
 
 **ETF** je fond kojim se trguje na berzi. Jednom kupovinom dobijate mali deo stotina ili hiljada kompanija. Globalni indeksni ETF, kao što je [VWCE](/investiranje/sta-je-vwce/), prati skoro 4.000 kompanija iz celog sveta, uz godišnju naknadu od oko 0,2%.
 
+Ako vas zanima kako fondovi funkcionišu uopšte, pogledajte [Šta su investicioni fondovi](/investiranje/sta-su-investicioni-fondovi/).
+
 **Obveznice** su dug: pozajmljujete novac državi ili kompaniji, a ona vam vraća glavnicu uz kamatu. Manje rizične od akcija, ali i sa nižim očekivanim prinosom. Služe za stabilnost portfolija.
 
 **Oročena štednja** je depozit u banci na unapred dogovoren period i uz poznatu kamatu. Važno je znati da prevremeni raskid oročenja obično znači da gubite kamatu, pa novac koji vam može zatrebati ne treba vezivati na duži rok. Aktuelne ponude banaka pratimo u tekstu [Oročena štednja u Srbiji](/investiranje/orocena-stednja-srbija-decembar-2026/).
 
-**Inflacija** je rast cena, odnosno pad kupovne moći novca. Pri inflaciji od 4% godišnje, isti novac za 10 godina kupuje trećinu manje. Više u tekstu [Kako zaštititi novac od inflacije](/inflacija/kako-zastititi-novac-od-inflacije/).
+**Inflacija** je rast cena, odnosno pad kupovne moći novca. Pri inflaciji od 4% godišnje, isti novac za 10 godina kupuje trećinu manje. Više u tekstovima [Šta je inflacija](/inflacija/sta-je-inflacija/) i [Kako zaštititi novac od inflacije](/inflacija/kako-zastititi-novac-od-inflacije/).
 
 ---
 
@@ -223,7 +229,7 @@ Brojevi u tabeli su nominalni. Inflacija smanjuje kupovnu moć svih iznosa, i za
 
 **Ulaganje u ono što ne razumete.** Proizvodi sa obećanim visokim prinosom, „sigurni“ projekti preko poznanika, složeni strukturirani proizvodi. Ako ne razumete odakle dolazi prinos, verovatno ne razumete ni rizik.
 
-**Trgovanje kriptovalutama na poluzi.** Bitcoin i druge kriptovalute su izuzetno volatilni: cena bitcoina je više puta pala za 50% i više u kratkom periodu. Kada se na to doda poluga, odnosno trgovanje pozajmljenim novcem, i manji pad može da izbriše ceo uloženi iznos. Ko je na ovaj način špekulisao, često je izgubio sve. Ako želite da saznate više o bitcoinu, pogledajte [šta je bitcoin i kako funkcioniše](/investiranje/sta-je-bitcoin/).
+**Trgovanje kriptovalutama na poluzi.** Bitcoin i druge kriptovalute su izuzetno volatilni: cena bitcoina je više puta pala za 50% i više u kratkom periodu. Kada se na to doda poluga, odnosno trgovanje pozajmljenim novcem, i manji pad može da izbriše ceo uloženi iznos. Ko je na ovaj način špekulisao, često je izgubio sve. Ako želite da saznate više o bitcoinu, pogledajte [šta je bitcoin i kako funkcioniše](/investiranje/sta-je-bitcoin/) i [da li je kasno za ulaganje u bitcoin](/investiranje/da-li-je-kasno-bitcoin/).
 
 **Ceo iznos u jedan cilj.** Novac za stan za dve godine i novac za penziju za 25 godina ne smeju biti u istom ulaganju.
 
@@ -260,6 +266,14 @@ Pre nego što donesete odluku ili zatražite savet, odgovorite na ova pitanja. A
 „Imam novac, šta da radim?“ ima odgovor, ali on ne počinje imenom ETF-a ili banke. Počinje pitanjima: čemu novac služi, kada vam treba i koliko pada možete da izdržite.
 
 Redosled je skoro uvek isti. Prvo krizni fond. Zatim vraćanje skupih dugova. Onda podela novca po ciljevima: kratkoročni ciljevi na sigurno mesto, dugoročni novac u široko diversifikovano ulaganje koje razumete. I na kraju, doslednost: redovne uplate i strpljenje kada tržište padne.
+
+Kada popunite šablon, brojeve možete odmah da proverite u kalkulatorima:
+
+- [Investicioni kalkulator](/kalkulatori/investiranje/): koliko dugoročno ulaganje može da naraste
+- [Kalkulator oročene štednje](/kalkulatori/orocena-stednja/): gde da držite krizni fond i novac za kratkoročne ciljeve
+- [Kalkulator inflacije](/kalkulatori/inflacija/): koliko novac gubi kada stoji
+- [Kalkulator penzije](/kalkulatori/penzija/): koliko vam nedostaje do penzije od koje možete da živite
+- [Kalkulator stambenog kredita](/kalkulatori/stambeni-kredit/) i [Iznajmljivanje vs. kupovina](/kalkulatori/iznajmljivanje-vs-kupovina/): ako je cilj stan
 
 ---
 
