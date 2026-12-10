@@ -13,6 +13,7 @@ export interface Vest {
   tag: TagTema    // primary display tag
   opis: string    // meta_description used as short description
   heroImage: string | null
+  thumbnail: string | null // prva slika iz teksta vesti, za sličicu na početnoj
 }
 
 export interface VestWithContent extends Vest {
@@ -58,6 +59,21 @@ function extractHeroImage(content: string): string | null {
   return `/images/${encoded}`
 }
 
+// Prva slika u tekstu: markdown ![alt](/assets/...) ili Obsidian ![[fajl]].
+// Vraća javnu putanju samo ako fajl postoji u Content/assets ili public/assets.
+function extractThumbnail(content: string): string | null {
+  const match = content.match(/!\[[^\]]*\]\((\/assets\/[^)\s]+)\)|!\[\[([^\]]+)\]\]/)
+  if (!match) return null
+  const rel = match[1]
+    ? decodeURIComponent(match[1].slice('/assets/'.length))
+    : match[2].trim()
+  const exists = ['Content', 'public'].some((root) =>
+    fs.existsSync(path.join(process.cwd(), root, 'assets', rel))
+  )
+  if (!exists) return null
+  return `/assets/${rel.split('/').map(encodeURIComponent).join('/')}`
+}
+
 function parseVest(filePath: string): Vest | null {
   const raw = fs.readFileSync(filePath, 'utf-8')
   const { data, content } = matter(raw)
@@ -73,6 +89,7 @@ function parseVest(filePath: string): Vest | null {
     tag: resolveTag(tags),
     opis: String(data.meta_description ?? ''),
     heroImage: extractHeroImage(content),
+    thumbnail: extractThumbnail(content),
   }
 }
 
@@ -99,6 +116,7 @@ export function getVest(slug: string): VestWithContent | null {
       tag: resolveTag(tags),
       opis: String(data.meta_description ?? ''),
       heroImage: extractHeroImage(content),
+      thumbnail: extractThumbnail(content),
       content,
     }
   }

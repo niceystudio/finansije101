@@ -96,6 +96,7 @@ export default function Homepage() {
         naslov: vest.title,
         meta: formatDateShort(vest.date),
         href: `/hronika/${vest.slug}`,
+        thumbnail: vest.thumbnail,
       }))
     : allPosts
         .filter((post) => !blogPreviewSlugs.includes(post.slug))
