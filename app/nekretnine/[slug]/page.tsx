@@ -20,6 +20,8 @@ export async function generateMetadata({
     description: post.opis,
     path: `/nekretnine/${slug}`,
     type: 'article',
+    publishedTime: post.published,
+    modifiedTime: post.modified,
   })
 }
 

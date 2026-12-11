@@ -21,8 +21,8 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: '/kalkulatori/iznajmljivanje-vs-kupovina', priority: 0.8, changeFrequency: 'monthly' },
 ]
 
-// lastModified stavljamo samo gde znamo pravi datum izmene (vesti i stranice
-// koje ih prikazuju). Datum builda na svakoj stranici bi Google brzo naučio
+// lastModified stavljamo samo gde znamo pravi datum izmene (vesti, blog
+// tekstovi iz data/blog-dates.json i stranice koje prikazuju vesti). Datum builda na svakoj stranici bi Google brzo naučio
 // da ignoriše, pa je bolje izostaviti ga nego slati netačan.
 export default function sitemap(): MetadataRoute.Sitemap {
   const vesti = getVesti()
@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const postEntries: MetadataRoute.Sitemap = TEME.flatMap((tema) =>
     getBlogPosts(tema).map((post) => ({
       url: `${BASE_URL}/${tema}/${post.slug}`,
+      ...(post.modified ? { lastModified: new Date(post.modified) } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))

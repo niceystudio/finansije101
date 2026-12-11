@@ -14,7 +14,8 @@ interface SeoInput {
   /** Naslov u kartici pregledača bez " | Finansije101" (npr. za početnu). */
   absoluteTitle?: boolean
   type?: 'website' | 'article'
-  publishedTime?: string
+  publishedTime?: string | null
+  modifiedTime?: string | null
 }
 
 export function seoMeta({
@@ -24,6 +25,7 @@ export function seoMeta({
   absoluteTitle = false,
   type = 'website',
   publishedTime,
+  modifiedTime,
 }: SeoInput): Metadata {
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -37,6 +39,7 @@ export function seoMeta({
       title,
       description,
       ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
