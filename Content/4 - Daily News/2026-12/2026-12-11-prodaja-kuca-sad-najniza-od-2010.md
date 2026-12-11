@@ -5,6 +5,7 @@ date: 2026-12-11
 tags: [nekretnine, ekonomija]
 source: "National Association of Realtors (NAR), The Mortgage Reports, Republički geodetski zavod (RGZ), Narodna banka Srbije (NBS)"
 status: objavljeno
+thumbnail: hronika/thumbs/2026-12-11-prodaja-kuca-sad-najniza-od-2010-thumb.jpg
 meta_title: "Prodaja kuća u SAD najniža od 2010: šta to znači za tržište nekretnina u Srbiji"
 meta_description: "Prodaja postojećih kuća u SAD pala je u novembru na 3,49 miliona na godišnjem nivou, najmanje od jula 2010. Kako stoji tržište stanova u Srbiji."
 ---

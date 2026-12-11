@@ -5,6 +5,7 @@ date: 2026-12-11
 tags: [berza, investiranje]
 source: "Longbridge, Investing.com, Yahoo Finance"
 status: objavljeno
+thumbnail: hronika/thumbs/2026-12-11-nvidia-logo-telefon-thumb.jpg
 meta_title: "Nvidia pala preko 6% i izbrisala rast od povratka Huanga na čelo kompanije"
 meta_description: "Akcija Nvidije pala je u toku dana preko 6% i vratila se ispod nivoa pre povratka Jensena Huanga. Od rekorda 6. oktobra izgubila je 47% vrednosti."
 ---

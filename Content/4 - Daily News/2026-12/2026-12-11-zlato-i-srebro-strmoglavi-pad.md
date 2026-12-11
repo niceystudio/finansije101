@@ -5,6 +5,7 @@ date: 2026-12-11
 tags: [investiranje, ekonomija]
 source: "Reuters (preko Wisevoter), Trading Economics, Free Press Journal, Upstox, goldprice.org, CoinNews"
 status: objavljeno
+thumbnail: hronika/thumbs/2026-12-11-zlato-srebro-pad-thumb.jpg
 meta_title: "Zlato i srebro naglo pala: zašto i koliko vrede u odnosu na pre mesec, godinu i 5 godina"
 meta_description: "Zlato je za 14 sati izgubilo oko 4,9%, a srebro oko 9%. Koji su mogući razlozi pada i kako današnje cene stoje u odnosu na pre mesec dana, 6 meseci, godinu i 5 godina."
 ---
