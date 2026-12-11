@@ -21,6 +21,8 @@ Pre dva meseca Nvidia je bila najvrednija kompanija na svetu, vredna preko 5.000
 ## Šta se desilo
 Nvidia, najveći proizvođač čipova za veštačku inteligenciju, pala je u sredu do 124,50 dolara, najniže ove godine, a dan je završila na 125,57 dolara. To je ispod 125,53 dolara, koliko je akcija vredela poslednjeg dana pre nego što se Huang vratio na čelo kompanije. Akcija je pala u 8 od poslednjih 12 dana trgovanja.
 
+![Ruka drži mobilni telefon sa logotipom kompanije Nvidia na ekranu](/assets/hronika/2026-12-11-nvidia-logo-telefon.png)
+
 ## Detalji
 **Ostavka i povratak.** Osnivač i dugogodišnji direktor Jensen Huang podneo je ostavku 12. novembra, posle medijskih izveštaja o njegovoj vezi sa bivšom direktorkom firme koja je pod istragom zbog navodnog preusmeravanja Nvidijinih čipova u Kinu. Akcija je tog dana u jednom trenutku padala i 14%. Upravni odbor ga je 23. novembra, posle 11 dana, jednoglasno vratio na mesto direktora. Akcija je tog dana skočila 31,5%, što je bio najveći jednodnevni rast tržišne vrednosti jedne kompanije u istoriji: oko 950 milijardi dolara.
 
