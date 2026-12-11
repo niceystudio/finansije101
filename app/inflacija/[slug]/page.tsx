@@ -1,5 +1,6 @@
 import { getBlogPosts } from '@/lib/blog'
 import { BlogPostPage } from '@/components/BlogPostPage'
+import { seoMeta } from '@/lib/seo'
 
 export async function generateStaticParams() {
   return getBlogPosts('inflacija').map((p) => ({ slug: p.slug }))
@@ -14,11 +15,12 @@ export async function generateMetadata({
   const { getBlogPost } = await import('@/lib/blog')
   const post = getBlogPost('inflacija', slug)
   if (!post) return {}
-  return {
+  return seoMeta({
     title: post.title,
     description: post.opis,
-    alternates: { canonical: `/inflacija/${slug}` },
-  }
+    path: `/inflacija/${slug}`,
+    type: 'article',
+  })
 }
 
 export default async function Page({

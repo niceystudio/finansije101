@@ -9,15 +9,15 @@ import { EditorialMetricBlock } from '@/components/EditorialMetricBlock'
 import { EditorialTopicCard } from '@/components/EditorialTopicCard'
 import { getVesti, formatDateShort } from '@/lib/hronika'
 import { getBlogPosts } from '@/lib/blog'
+import { optimizedSrc } from '@/lib/slike'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  title: {
-    absolute: 'Finansije101: finansijska pismenost, kalkulatori i vodiči za Srbiju',
-  },
-  description:
-    'Besplatni finansijski kalkulatori, vodiči i analize prilagođene Srbiji: penzija, inflacija, oročena štednja, stambeni krediti i investiranje.',
-  alternates: { canonical: '/' },
-}
+export const metadata = seoMeta({
+  title: 'Finansije101: finansijska pismenost, kalkulatori i vodiči za Srbiju',
+  description: 'Besplatni finansijski kalkulatori, vodiči i analize prilagođene Srbiji: penzija, inflacija, oročena štednja, stambeni krediti i investiranje.',
+  path: '/',
+  absoluteTitle: true,
+})
 
 
 const metrikKartice = [
@@ -96,7 +96,7 @@ export default function Homepage() {
         naslov: vest.title,
         meta: formatDateShort(vest.date),
         href: `/hronika/${vest.slug}`,
-        thumbnail: vest.thumbnail,
+        thumbnail: optimizedSrc(vest.thumbnail),
       }))
     : allPosts
         .filter((post) => !blogPreviewSlugs.includes(post.slug))

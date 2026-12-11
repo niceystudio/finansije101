@@ -3,13 +3,13 @@ import Link from 'next/link'
 import HeroKartice from './HeroTabs'
 import { getBlogPosts } from '@/lib/blog'
 import type { BlogPost } from '@/lib/blog'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/investiranje' },
+export const metadata = seoMeta({
   title: 'Investiranje',
-  description:
-    'Naučite kako da uložite i sačuvate vrednost svog novca: od oročene štednje do ETF fondova i bitcoina.',
-}
+  description: 'Naučite kako da uložite i sačuvate vrednost svog novca: od oročene štednje do ETF fondova i bitcoina.',
+  path: '/investiranje',
+})
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

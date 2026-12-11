@@ -1,6 +1,7 @@
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkHtml from 'remark-html'
+import { optimizeImgTags } from './slike'
 
 export function preprocessObsidian(content: string): string {
   return content
@@ -61,5 +62,5 @@ export async function renderMarkdown(content: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkHtml, { sanitize: false })
     .process(content)
-  return wrapTables(result.toString())
+  return optimizeImgTags(wrapTables(result.toString()))
 }

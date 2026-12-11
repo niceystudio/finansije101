@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import OrocenaStedjnjaKalkulator from './OrocenaStedjnjaKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/orocena-stednja' },
+export const metadata = seoMeta({
   title: 'Kalkulator oročene štednje: poređenje svih banaka',
-  description:
-    'Uporedi ponude banaka za oročenu štednju i izračunaj profit, mesečni prinos i ukupnu isplatu. Poređenje po EKS za RSD i EUR štednju.',
-}
+  description: 'Uporedi ponude banaka za oročenu štednju i izračunaj profit, mesečni prinos i ukupnu isplatu. Poređenje po EKS za RSD i EUR štednju.',
+  path: '/kalkulatori/orocena-stednja',
+})
 
 const FAQ = [
   {

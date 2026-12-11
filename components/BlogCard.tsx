@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
+import { optimizedSrc } from '@/lib/slike'
 import { Tag } from './Tag'
 import type { BlogPost } from '@/lib/blog'
 
@@ -32,8 +33,10 @@ export function BlogCard({ post, href }: Props) {
       {showHero ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
-          src={post.heroImage!}
+          src={optimizedSrc(post.heroImage!)}
           alt={post.title}
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }}
         />
       ) : (

@@ -21,13 +21,16 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: '/kalkulatori/iznajmljivanje-vs-kupovina', priority: 0.8, changeFrequency: 'monthly' },
 ]
 
+// lastModified stavljamo samo gde znamo pravi datum izmene (vesti i stranice
+// koje ih prikazuju). Datum builda na svakoj stranici bi Google brzo naučio
+// da ignoriše, pa je bolje izostaviti ga nego slati netačan.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
   const vesti = getVesti()
+  const poslednjaVest = vesti.length > 0 ? new Date(vesti[0].date) : undefined
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
-    lastModified: now,
+    ...(route.path === '' && poslednjaVest ? { lastModified: poslednjaVest } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
@@ -37,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (vesti.length > 0) {
     staticEntries.push({
       url: `${BASE_URL}/hronika`,
-      lastModified: now,
+      lastModified: poslednjaVest,
       changeFrequency: 'daily',
       priority: 0.9,
     })
@@ -46,7 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const postEntries: MetadataRoute.Sitemap = TEME.flatMap((tema) =>
     getBlogPosts(tema).map((post) => ({
       url: `${BASE_URL}/${tema}/${post.slug}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))

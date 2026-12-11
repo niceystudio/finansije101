@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
+import { optimizedImage } from '@/lib/slike'
 import { Tag } from './Tag'
 import { JsonLd, articleSchema, breadcrumbSchema } from './JsonLd'
 import { extractDeclaredHeroImage, getBlogPost, TEMA_LABEL, type BlogTema } from '@/lib/blog'
@@ -53,6 +54,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
   const html = await renderMarkdown(preprocessed)
   const declaredHeroImage = extractDeclaredHeroImage(post.rawContent)
   const showHero = heroExists(declaredHeroImage)
+  const hero = showHero ? optimizedImage(declaredHeroImage!) : null
 
   const hubName = TEMA_LABEL[tema]
 
@@ -64,7 +66,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
             title: post.title,
             description: post.opis,
             path: `/${tema}/${slug}`,
-            image: post.heroImage,
+            image: post.heroImage ?? `/${tema}/${slug}/opengraph-image`,
             readTime: post.readTime,
           }),
           breadcrumbSchema([
@@ -93,9 +95,12 @@ export async function BlogPostPage({ tema, slug }: Props) {
           <div style={{ maxWidth: '760px', margin: '0 auto' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={declaredHeroImage!}
+              src={hero!.src}
               alt={post.title}
-              style={{ width: '100%', borderRadius: 'var(--radius)', display: 'block' }}
+              width={hero!.width}
+              height={hero!.height}
+              fetchPriority="high"
+              style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)', display: 'block' }}
             />
           </div>
         </div>

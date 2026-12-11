@@ -2,13 +2,13 @@ import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = seoMeta({
   title: 'Blog: vodiči o novcu, investiranju i nekretninama',
-  description:
-    'Svi tekstovi sa Finansije101 na jednom mestu: investiranje, inflacija i penzije, nekretnine. Praktični vodiči zasnovani na podacima iz Srbije.',
-  alternates: { canonical: '/blog' },
-}
+  description: 'Svi tekstovi sa Finansije101 na jednom mestu: investiranje, inflacija i penzije, nekretnine. Praktični vodiči zasnovani na podacima iz Srbije.',
+  path: '/blog',
+})
 
 
 const TEME: { slug: BlogTema; label: string }[] = [

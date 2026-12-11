@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import IznajmljivanjeVsKupovinaKalkulator from './IznajmljivanjeVsKupovinaKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/iznajmljivanje-vs-kupovina' },
+export const metadata = seoMeta({
   title: 'Iznajmljivanje ili kupovina stana: šta se više isplati u Srbiji',
-  description:
-    'Uporedi iznajmljivanje i kupovinu nekretnine kroz realne troškove, tačku preokreta (break-even) i dugoročnu finansijsku poziciju. Kalkulator i objašnjenje za Srbiju.',
-}
+  description: 'Uporedi iznajmljivanje i kupovinu nekretnine kroz realne troškove, tačku preokreta (break-even) i dugoročnu finansijsku poziciju. Kalkulator i objašnjenje za Srbiju.',
+  path: '/kalkulatori/iznajmljivanje-vs-kupovina',
+})
 
 const FAQ = [
   {
