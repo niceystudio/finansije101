@@ -1,0 +1,42 @@
+# Posle svake izmene blog tekstova na master grani osvežava
+# data/blog-dates.json (datum objave i poslednje izmene iz git istorije)
+# i commit-uje ga. Commit napravljen sa GITHUB_TOKEN ne pokreće ponovo
+# ovaj workflow, pa nema petlje; Vercel ga objavi kao običan deploy.
+name: Datumi blog tekstova
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Content/1 - Blog/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-dates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # cela istorija: datumi se čitaju iz git log-a
+
+      - name: Osveži datume
+        run: node scripts/blog-dates.mjs
+
+      - name: Commit ako ima promena
+        run: |
+          if git diff --quiet -- data/blog-dates.json; then
+            echo "Datumi su već ažurni."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog-dates.json
+          git commit -m "Ažurirani datumi blog tekstova"
+          git push
