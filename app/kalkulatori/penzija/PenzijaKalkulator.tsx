@@ -12,7 +12,8 @@ import {
   CalculatorResultBand,
   CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions, CHART_CONTRIBUTION, CHART_INFLATION, CHART_LINE, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { chartPalette, createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { useTema } from '@/lib/tema'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -159,6 +160,8 @@ function SliderInput({
 }
 
 export default function PenzijaKalkulator() {
+  const tema = useTema()
+  const pal = chartPalette(tema)
   const plataId = useId()
   const [starost, setStarost] = useState(35)
   const [penzijaUzrast, setPenzijaUzrast] = useState(65)
@@ -224,7 +227,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Nominalna penzija',
         data: calc.nominalneVrednosti,
-        borderColor: CHART_LINE,
+        borderColor: pal.line,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -235,7 +238,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Realna penzija',
         data: calc.realneVrednosti,
-        borderColor: CHART_INFLATION,
+        borderColor: pal.inflation,
         borderDash: [5, 3],
         borderWidth: 2,
         pointRadius: 0,
@@ -247,7 +250,7 @@ export default function PenzijaKalkulator() {
         type: 'line' as const,
         label: 'Prosek Srbije',
         data: calc.prosekVrednosti,
-        borderColor: CHART_CONTRIBUTION,
+        borderColor: pal.contribution,
         borderDash: [3, 3],
         borderWidth: 1.5,
         pointRadius: 0,
@@ -257,6 +260,7 @@ export default function PenzijaKalkulator() {
   }
 
   const chartOptions = createCartesianChartOptions({
+    tema,
     legend: false,
     yMaxTicks: 5,
     yTickCallback: (v) => fmtShort(Number(v)),

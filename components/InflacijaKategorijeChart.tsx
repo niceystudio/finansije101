@@ -11,6 +11,9 @@ import {
   Tooltip,
 } from 'chart.js'
 
+import { chartFontFamily, chartPalette } from '@/components/calculators/chartTheme'
+import { useTema } from '@/lib/tema'
+
 ChartJS.register(CategoryScale, LinearScale, BarElement, BarController, Tooltip)
 
 const LABELS = [
@@ -28,11 +31,11 @@ const LABELS = [
 const VALUES = [23.6, 18.7, 10.2, 9.6, 9.3, 6.0, 5.7, 2.7, 3.8]
 const AVG = 3.8
 
-const BG_COLORS = VALUES.map((v) =>
-  v > AVG ? 'rgba(184,107,61,0.9)' : 'rgba(38,56,77,0.85)'
-)
-
 export default function InflacijaKategorijeChart() {
+  const tema = useTema()
+  const pal = chartPalette(tema)
+  const family = chartFontFamily()
+  const BG_COLORS = VALUES.map((v) => (v > AVG ? pal.inflation : pal.lineFill))
   const data = {
     labels: LABELS,
     datasets: [
@@ -53,14 +56,12 @@ export default function InflacijaKategorijeChart() {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#ffffff',
-        titleColor: '#252728',
-        bodyColor: 'rgba(37,39,40,0.7)',
-        borderColor: 'rgba(37,39,40,0.12)',
-        borderWidth: 1,
+        backgroundColor: pal.tooltipBg,
+        titleColor: pal.tooltipTitle,
+        bodyColor: pal.tooltipBody,
         padding: 12,
-        bodyFont: { family: 'DM Sans, sans-serif' },
-        titleFont: { family: 'DM Sans, sans-serif' },
+        bodyFont: { family },
+        titleFont: { family },
         callbacks: {
           label: (ctx: { parsed: { x: number } }) =>
             ` +${ctx.parsed.x.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
@@ -69,11 +70,11 @@ export default function InflacijaKategorijeChart() {
     },
     scales: {
       x: {
-        grid: { color: 'rgba(37,39,40,0.06)' },
+        grid: { color: pal.grid },
         border: { display: false },
         ticks: {
-          color: 'rgba(37,39,40,0.6)',
-          font: { size: 12, family: 'DM Sans, sans-serif' },
+          color: pal.axis,
+          font: { size: 12, family },
           callback: (v: string | number) => `+${v}%`,
         },
       },
@@ -81,8 +82,8 @@ export default function InflacijaKategorijeChart() {
         grid: { display: false },
         border: { display: false },
         ticks: {
-          color: '#252728',
-          font: { size: 12, family: 'DM Sans, sans-serif' },
+          color: pal.axis,
+          font: { size: 12, family },
           autoSkip: false,
         },
       },
@@ -99,7 +100,7 @@ export default function InflacijaKategorijeChart() {
 
       <div style={{ display: 'flex', gap: '16px', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)' }}>
-          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: 'rgba(38,56,77,0.85)', display: 'inline-block', flexShrink: 0 }} />
+          <span style={{ width: '10px', height: '10px', borderRadius: '2px', background: 'var(--brand-navy)', display: 'inline-block', flexShrink: 0 }} />
           Prosečna inflacija 2025: 3,8%
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--text-muted)' }}>

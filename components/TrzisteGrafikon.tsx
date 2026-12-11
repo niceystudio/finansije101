@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { bodyFontFamily, cssVar, useTema } from '@/lib/tema'
 
 // Besplatni TradingView "Symbol Overview" widget. Podaci i grafikon dolaze od
 // TradingView-a, pa nam ne treba API ključ ni plaćeni izvor. Widget poredi
@@ -24,16 +25,15 @@ const AKTIVE: Aktiva[] = [
 const WIDGET_SRC = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js'
 
 // Widget radi u iframe-u i ne vidi naše CSS varijable, pa im čitamo vrednosti
-// u trenutku crtanja i prosleđujemo ih kao konkretne boje.
-function cssVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-}
+// (cssVar) u trenutku crtanja i prosleđujemo ih kao konkretne boje. Kad se
+// promeni svetli/tamni režim, widget se crta ponovo sa novim bojama.
 
 export function TrzisteGrafikon() {
   const [glavnaId, setGlavnaId] = useState('sp500')
   const [uporediId, setUporediId] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
   const selectId = useId()
+  const tema = useTema()
 
   const glavna = AKTIVE.find((a) => a.id === glavnaId) ?? AKTIVE[0]
   const uporedi = AKTIVE.find((a) => a.id === uporediId && a.id !== glavnaId) ?? null
@@ -51,12 +51,12 @@ export function TrzisteGrafikon() {
       height: '100%',
       autosize: true,
       locale: 'en',
-      colorTheme: 'light',
+      colorTheme: tema,
       isTransparent: false,
       backgroundColor: cssVar('--surface-card'),
       gridLineColor: cssVar('--border-subtle'),
       widgetFontColor: cssVar('--text-primary'),
-      fontFamily: 'DM Sans, system-ui, -apple-system, sans-serif',
+      fontFamily: bodyFontFamily(),
       fontSize: '11',
       headerFontSize: 'medium',
       showVolume: false,
@@ -103,7 +103,7 @@ export function TrzisteGrafikon() {
     return () => {
       container.innerHTML = ''
     }
-  }, [glavna, uporedi])
+  }, [glavna, uporedi, tema])
 
   return (
     <div className="card trziste-grafikon">

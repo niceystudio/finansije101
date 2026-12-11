@@ -15,7 +15,7 @@ const GRUPE: {
 }[] = [
   {
     label: 'Investiranje',
-    hoverBg: 'rgba(38,56,77,0.05)',
+    hoverBg: 'color-mix(in srgb, var(--brand-navy) 5%, transparent)',
     kalkulatori: [
       {
         naziv: 'Investicioni kalkulator',
@@ -31,7 +31,7 @@ const GRUPE: {
   },
   {
     label: 'Inflacija i penzije',
-    hoverBg: 'rgba(192,98,42,0.04)',
+    hoverBg: 'color-mix(in srgb, var(--warning) 4%, transparent)',
     kalkulatori: [
       {
         naziv: 'Kalkulator inflacije',
@@ -47,7 +47,7 @@ const GRUPE: {
   },
   {
     label: 'Nekretnine',
-    hoverBg: 'rgba(214,195,170,0.12)',
+    hoverBg: 'var(--wash-gold)',
     kalkulatori: [
       {
         naziv: 'Kalkulator stambenog kredita',
@@ -77,10 +77,10 @@ export default function KalkulatoriPage() {
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <h1
             style={{
-              fontFamily: "'DM Serif Display', serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(36px, 5vw, 56px)',
-              fontWeight: 400,
-              color: 'var(--grey-dark)',
+              fontWeight: 600,
+              color: 'var(--text-primary)',
               lineHeight: 1.1,
               marginBottom: '16px',
             }}
@@ -126,7 +126,7 @@ export default function KalkulatoriPage() {
                 >
                   {grupa.label}
                 </span>
-                <div style={{ flex: 1, height: '1px', background: 'rgba(37,39,40,0.10)' }} />
+                <div style={{ flex: 1, height: '1px', background: 'color-mix(in srgb, var(--text-primary) 10%, transparent)' }} />
               </div>
 
               {/* Kartice */}
@@ -140,9 +140,9 @@ export default function KalkulatoriPage() {
                   >
                     <span
                       style={{
-                        fontFamily: "'DM Serif Display', serif",
+                        fontFamily: 'var(--font-display)',
                         fontSize: '22px',
-                        fontWeight: 400,
+                        fontWeight: 600,
                         color: 'var(--text-primary)',
                         lineHeight: 1.25,
                         marginBottom: '10px',

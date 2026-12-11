@@ -24,50 +24,50 @@
 }
 
 :root {
-  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  --brand-ivory: #f6f0e8;
-  --brand-paper: #fbf8f3;
-  --brand-charcoal: #232323;
-  /* Zlatna se koristi i kao tekst na svetloj podlozi: #b89662 je davao 2,8:1.
-     #a48557 prelazi 3:1 i na beloj i na bež podlozi, uz isti ton. */
-  --brand-gold: #a48557;
+  --brand-ivory: #f2eee6;
+  --brand-paper: #faf8f4;
+  --brand-charcoal: #16191f;
+  /* Zlatna se koristi i kao tekst na svetloj podlozi: #8c6a36 prelazi 4,5:1
+     i na beloj i na bež podlozi. */
+  --brand-gold: #8c6a36;
   /* Original, za dekorativne linije i pozadine gde kontrast teksta nije bitan. */
   --brand-gold-soft: #b89662;
-  --brand-gold-dark: #8f7048;
-  --brand-navy: #26384d;
-  --brand-navy-hover: #1d2c3d;
+  --brand-gold-dark: #6f5328;
+  --brand-navy: #1e4a78;
+  --brand-navy-hover: #173a60;
 
-  --surface-page: #fdfcf9;
+  --surface-page: #faf8f4;
   --surface-paper: #ffffff;
   --surface-card: #ffffff;
-  --surface-soft: #f6f0e8;
-  --surface-muted: #ece6da;
-  --surface-inset: #faf6ef;
-  --surface-callout: #fdf6ea;
+  --surface-soft: #f2eee6;
+  --surface-muted: #e8e2d6;
+  --surface-inset: #f7f4ee;
+  --surface-callout: #fbf5ea;
 
-  --text-primary: #232323;
-  --text-secondary: rgba(35, 35, 35, 0.72);
+  --text-primary: #16191f;
+  --text-secondary: rgba(22, 25, 31, 0.78);
   /* 0.54 je davalo 3,3:1 na svetlim podlogama: ispod WCAG AA praga od 4,5:1.
      0.68 drži isti vizuelni "muted" ton, ali prelazi 4,5:1 na svim površinama. */
-  --text-muted: rgba(35, 35, 35, 0.68);
+  --text-muted: rgba(22, 25, 31, 0.68);
   --text-muted-inverse: rgba(255, 255, 255, 0.62);
-  --text-inverse: #fbf8f3;
+  --text-inverse: #faf8f4;
 
-  --border-subtle: #eae5dc;
-  --border-medium: #d9d2c6;
-  --border-strong: rgba(35, 35, 35, 0.24);
+  --border-subtle: #e6e1d7;
+  --border-medium: #d6cfc2;
+  --border-strong: rgba(22, 25, 31, 0.24);
   --border-gold: rgba(184, 150, 98, 0.45);
 
-  --success: #4c7556;
+  --success: #1c7350;
   --success-soft: #e8f1e7;
-  --warning: #995933;
+  --warning: #a4532a;
   --warning-soft: #f6e7dc;
-  --danger: #a64a3c;
+  --danger: #b03f2b;
   --danger-soft: #f3dfdc;
-  --info: #4d6e87;
+  --info: #3d6385;
   /* Tamne hero sekcije: prigušene varijante padaju ispod 4,5:1 na #232323. */
   --warning-on-dark: #e0a074;
   --success-on-dark: #8fc79f;
@@ -79,23 +79,23 @@
   --danger-text: #8c3a2e;
   --gold-text: #6f5636;
 
-  --chart-etf: #4f708a;
+  --chart-etf: #3d6385;
   --chart-contribution: #c7b08a;
-  --chart-growth: #4f7a5a;
-  --chart-inflation: #b86b3d;
+  --chart-growth: #1c7350;
+  --chart-inflation: #b8642f;
   --chart-real-estate: #8a6f4f;
   --chart-cash: #9b9387;
-  --chart-negative: #a64a3c;
-  --chart-grid: rgba(35, 35, 35, 0.08);
+  --chart-negative: #b03f2b;
+  --chart-grid: rgba(22, 25, 31, 0.08);
   /* 0.48 je davalo 2,98:1 na beloj i 2,89:1 na bez podlozi: oznake na osama su
      sitan tekst i traze 4,5:1. 0.66 prelazi prag na svim povrsinama grafikona,
      a ostaje svetlije od --text-muted, pa hijerarhija ostaje ista. */
-  --chart-axis: rgba(35, 35, 35, 0.66);
+  --chart-axis: rgba(22, 25, 31, 0.66);
   /* Hero grafikon tržišta (TradingView widget čita ove vrednosti u trenutku crtanja). */
-  --chart-line-primary: #26384d;
-  --chart-line-compare: #a48557;
-  --chart-area-top: rgba(38, 56, 77, 0.16);
-  --chart-area-bottom: rgba(38, 56, 77, 0);
+  --chart-line-primary: #1e4a78;
+  --chart-line-compare: #8c6a36;
+  --chart-area-top: rgba(30, 74, 120, 0.16);
+  --chart-area-bottom: rgba(30, 74, 120, 0);
 
   --grey-dark: var(--brand-charcoal);
   --blue-primary: var(--brand-navy);
@@ -109,6 +109,23 @@
   --orange: var(--warning);
   --orange-light: var(--warning-soft);
   --red: var(--danger);
+
+  /* Uvek tamne sekcije (hero tema, footer) u oba režima. */
+  --surface-inverse: #16191f;
+  --text-on-inverse: #ffffff;
+  /* Poluprovidna pozadina lepljivog menija. */
+  --surface-overlay: rgba(250, 248, 244, 0.88);
+  /* Blage podloge za hover i aktivna stanja, izvedene iz tokena da rade i u tamnom režimu. */
+  --wash-accent: color-mix(in srgb, var(--brand-navy) 6%, transparent);
+  --wash-accent-soft: color-mix(in srgb, var(--brand-navy) 4%, transparent);
+  --wash-gold: color-mix(in srgb, var(--brand-gold-soft) 8%, transparent);
+  --wash-neutral: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  --border-hairline: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  --border-control: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  --tooltip-bg: #1e232b;
+  --tooltip-title: #e8dccf;
+  --tooltip-body: rgba(255, 255, 255, 0.85);
+  color-scheme: light;
 
   --text-xs: 12px;
   --text-sm: 13px;
@@ -152,10 +169,10 @@
   --radius-pill: 999px;
   --radius: var(--radius-md);
 
-  --shadow-xs: 0 1px 2px rgba(35, 35, 35, 0.04);
-  --shadow-sm: 0 2px 8px rgba(35, 35, 35, 0.06);
-  --shadow-md: 0 8px 24px rgba(35, 35, 35, 0.08);
-  --shadow-lg: 0 16px 48px rgba(35, 35, 35, 0.12);
+  --shadow-xs: 0 1px 2px rgba(22, 25, 31, 0.04);
+  --shadow-sm: 0 2px 8px rgba(22, 25, 31, 0.06);
+  --shadow-md: 0 8px 24px rgba(22, 25, 31, 0.08);
+  --shadow-lg: 0 16px 48px rgba(22, 25, 31, 0.12);
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -177,6 +194,80 @@
   --tooltip-negative: #d98176;
 }
 
+/* Tamni režim: data-theme postavlja skripta u app/layout.tsx (izbor korisnika
+   ili podešavanje sistema). Menjaju se samo tokeni; komponente ostaju iste. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand-ivory: #1e232b;
+  --brand-paper: #0f1216;
+  --brand-charcoal: #0a0c0f;
+  --brand-gold: #d6b47a;
+  --brand-gold-soft: #c9a86e;
+  --brand-gold-dark: #e3c48e;
+  --brand-navy: #8db5e6;
+  --brand-navy-hover: #a9c8ee;
+
+  --surface-page: #0f1216;
+  --surface-paper: #171b21;
+  --surface-card: #171b21;
+  --surface-soft: #1e232b;
+  --surface-muted: #262c35;
+  --surface-inset: #1a1f26;
+  --surface-callout: #221f1a;
+  --surface-inverse: #0a0c0f;
+  --surface-overlay: rgba(15, 18, 22, 0.86);
+
+  --text-primary: #eceef1;
+  --text-secondary: rgba(236, 238, 241, 0.8);
+  --text-muted: rgba(236, 238, 241, 0.66);
+  --text-inverse: #0f1216;
+
+  --border-subtle: #2a3039;
+  --border-medium: #3a424d;
+  --border-strong: rgba(236, 238, 241, 0.24);
+  --border-gold: rgba(214, 180, 122, 0.4);
+
+  --success: #5cc593;
+  --success-soft: rgba(92, 197, 147, 0.14);
+  --warning: #e8a06f;
+  --warning-soft: rgba(232, 160, 111, 0.14);
+  --danger: #f28b76;
+  --danger-soft: rgba(242, 139, 118, 0.14);
+  --info: #8db5e6;
+  --info-soft: rgba(141, 181, 230, 0.14);
+  --success-text: #7fd3a8;
+  --warning-text: #edb089;
+  --info-text: #a9c8ee;
+  --danger-text: #f5a595;
+  --gold-text: #d6b47a;
+
+  --chart-etf: #8db5e6;
+  --chart-contribution: #c9a86e;
+  --chart-growth: #5cc593;
+  --chart-inflation: #e8a06f;
+  --chart-real-estate: #c4a17a;
+  --chart-cash: #8e949c;
+  --chart-negative: #f28b76;
+  --chart-grid: rgba(236, 238, 241, 0.08);
+  --chart-axis: rgba(236, 238, 241, 0.66);
+  --chart-line-primary: #8db5e6;
+  --chart-line-compare: #d6b47a;
+  --chart-area-top: rgba(141, 181, 230, 0.22);
+  --chart-area-bottom: rgba(141, 181, 230, 0);
+
+  --wash-accent: color-mix(in srgb, var(--brand-navy) 12%, transparent);
+  --wash-accent-soft: color-mix(in srgb, var(--brand-navy) 7%, transparent);
+  --wash-gold: color-mix(in srgb, var(--brand-gold-soft) 12%, transparent);
+  --wash-neutral: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  --tooltip-bg: #262c35;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
 *,
 *::before,
 *::after {
@@ -187,6 +278,7 @@ html {
   font-family: var(--font-body);
   background: var(--surface-page);
   color: var(--text-primary);
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
@@ -204,7 +296,7 @@ body {
 }
 
 ::selection {
-  background: rgba(184, 150, 98, 0.28);
+  background: color-mix(in srgb, var(--brand-gold-soft) 28%, transparent);
   color: var(--text-primary);
 }
 
@@ -225,20 +317,31 @@ h3,
 .display-font {
   margin-top: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   color: var(--text-primary);
+}
+
+/* Cifre iste širine: iznosi u kalkulatorima, tabelama i rezultatima se ne
+   pomeraju dok se kucaju i lepo se poravnavaju u kolonama. */
+input,
+select,
+table,
+.tabular,
+[class*="calc-"],
+[class*="metric"] {
+  font-variant-numeric: tabular-nums;
 }
 
 h1 {
   font-size: var(--text-3xl);
   line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 h2 {
   font-size: var(--text-2xl);
   line-height: var(--leading-heading);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 h3 {
@@ -330,7 +433,7 @@ textarea:focus-visible {
 .card-hover:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(184, 150, 98, 0.38);
+  border-color: color-mix(in srgb, var(--brand-gold-soft) 38%, transparent);
 }
 
 .btn-primary,
@@ -377,7 +480,7 @@ textarea:focus-visible {
 
 .btn-secondary:hover {
   border-color: var(--brand-navy);
-  background: rgba(38, 56, 77, 0.04);
+  background: color-mix(in srgb, var(--brand-navy) 4%, transparent);
 }
 
 .btn-ghost {
@@ -388,7 +491,7 @@ textarea:focus-visible {
 
 .btn-ghost:hover {
   color: var(--brand-navy) !important;
-  background: rgba(38, 56, 77, 0.04);
+  background: color-mix(in srgb, var(--brand-navy) 4%, transparent);
 }
 
 .btn-full {
@@ -585,7 +688,7 @@ textarea:focus {
 }
 
 .prose tr:hover td {
-  background: rgba(184, 150, 98, 0.06);
+  background: color-mix(in srgb, var(--brand-gold-soft) 6%, transparent);
 }
 
 .article-cta {
@@ -610,6 +713,7 @@ textarea:focus {
 .article-cta__title {
   margin: 0 0 6px;
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 28px;
   line-height: 1.12;
   color: var(--text-primary);
@@ -767,7 +871,7 @@ textarea:focus {
 }
 
 .feed-item:hover {
-  background: rgba(184, 150, 98, 0.05);
+  background: color-mix(in srgb, var(--brand-gold-soft) 5%, transparent);
 }
 
 .feed-item:hover h2 {
@@ -867,7 +971,7 @@ textarea:focus {
   min-height: 40px;
   padding: 9px 18px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid rgba(35, 35, 35, 0.14);
+  border: 1.5px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
   background: var(--surface-card);
   color: var(--text-primary);
   font-size: 14px;
@@ -888,7 +992,7 @@ textarea:focus {
 .calc-chip-btn.is-active,
 .calc-chip-btn[aria-pressed="true"] {
   border-color: var(--brand-navy);
-  background: rgba(38, 56, 77, 0.07);
+  background: color-mix(in srgb, var(--brand-navy) 7%, transparent);
   color: var(--brand-navy-hover);
   font-weight: 700;
 }
@@ -1062,7 +1166,7 @@ textarea:focus {
 .hero-card:hover {
   background: rgba(255, 255, 255, 0.1) !important;
   transform: translateY(-2px);
-  border-color: rgba(184, 150, 98, 0.4) !important;
+  border-color: color-mix(in srgb, var(--brand-gold-soft) 40%, transparent) !important;
 }
 
 .kategorija-2kol {
@@ -1162,14 +1266,14 @@ textarea:focus {
 .blog-tab:hover {
   color: var(--text-primary);
   border-color: var(--border-medium);
-  background: rgba(35, 35, 35, 0.04);
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
 }
 
 .blog-tab-active {
   color: var(--text-inverse) !important;
   border-color: var(--brand-navy);
   background: var(--brand-navy);
-  box-shadow: 0 10px 24px rgba(38, 56, 77, 0.18);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--brand-navy) 18%, transparent);
 }
 
 .blog-tab-active:hover {
@@ -1189,7 +1293,7 @@ textarea:focus {
   display: inline-block;
   padding: 12px 24px;
   background: var(--brand-navy);
-  color: #ffffff !important;
+  color: var(--text-inverse) !important;
   border-radius: var(--radius-sm);
   font-size: 15px;
   font-weight: 700;
@@ -1220,14 +1324,14 @@ textarea:focus {
 
 .reference-card:hover {
   border-color: var(--brand-navy);
-  background: rgba(38, 56, 77, 0.04);
+  background: color-mix(in srgb, var(--brand-navy) 4%, transparent);
   transform: translateX(2px);
 }
 
 .reference-card.is-active,
 .reference-card[aria-pressed="true"] {
   border-color: var(--brand-navy);
-  background: rgba(38, 56, 77, 0.07);
+  background: color-mix(in srgb, var(--brand-navy) 7%, transparent);
 }
 
 .reference-card-title {
@@ -1267,7 +1371,7 @@ textarea:focus {
 
 .breadcrumb-separator {
   margin: 0 6px;
-  color: rgba(35, 35, 35, 0.36);
+  color: color-mix(in srgb, var(--text-primary) 36%, transparent);
 }
 
 .divider {
@@ -1560,4 +1664,27 @@ textarea:focus {
   .hero-vesti > a:nth-of-type(n + 4) {
     display: none;
   }
+}
+
+/* Dugme za svetli/tamni režim u meniju */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
 }

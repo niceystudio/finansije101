@@ -40,10 +40,10 @@ export default function Page() {
           <h1
             style={{
               marginBottom: '12px',
-              fontFamily: "'DM Serif Display', serif",
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(36px, 5vw, 52px)',
-              fontWeight: 400,
-              color: 'var(--grey-dark)',
+              fontWeight: 600,
+              color: 'var(--text-primary)',
               lineHeight: 1.1,
             }}
           >

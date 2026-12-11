@@ -12,10 +12,10 @@ export const tagStil: Record<TagTema, { bg: string; color: string }> = {
   Investiranje: { bg: 'var(--info-soft)', color: 'var(--info-text)' },
   ETF: { bg: 'var(--info-soft)', color: 'var(--info-text)' },
   Inflacija: { bg: 'var(--warning-soft)', color: 'var(--warning-text)' },
-  Nekretnine: { bg: 'rgba(184,150,98,0.18)', color: 'var(--gold-text)' },
+  Nekretnine: { bg: 'color-mix(in srgb, var(--brand-gold-soft) 18%, transparent)', color: 'var(--gold-text)' },
   Penzija: { bg: 'var(--success-soft)', color: 'var(--success-text)' },
   Berza: { bg: 'var(--info-soft)', color: 'var(--info-text)' },
-  Ekonomija: { bg: 'rgba(35,35,35,0.06)', color: 'var(--text-secondary)' },
+  Ekonomija: { bg: 'color-mix(in srgb, var(--text-primary) 6%, transparent)', color: 'var(--text-secondary)' },
   Bitcoin: { bg: 'var(--warning-soft)', color: 'var(--warning-text)' },
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -7,20 +7,26 @@ import Footer from "@/components/Footer";
 import AgentationWidget from "@/components/AgentationWidget";
 import { JsonLd, organizationSchema, websiteSchema } from "@/components/JsonLd";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+// Inter (tekst i UI) i Source Serif 4 (naslovi): besplatni Google fontovi sa
+// punom podrškom za srpsku latinicu (č, ć, đ, š, ž) i ćirilicu.
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
 });
 
-const dmSerifDisplay = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: ["400"],
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
-  variable: "--font-dm-serif",
+  variable: "--font-source-serif",
   display: "swap",
 });
+
+// Postavlja temu pre prvog iscrtavanja da tamni režim ne bi "trepnuo" svetlom.
+// Redosled: izbor sačuvan dugmetom, pa podešavanje sistema.
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('tema');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 const SITE_URL = "https://finansije101.rs";
 const DEFAULT_TITLE = "Finansije101 | Finansijska pismenost za svakoga";
@@ -57,8 +63,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sr-Latn" className={`${dmSans.variable} ${dmSerifDisplay.variable}`}>
+    <html lang="sr-Latn" className={`${inter.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV3GZ49E1B"
           strategy="afterInteractive"
@@ -73,7 +80,7 @@ export default function RootLayout({
         </Script>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </head>
-      <body className={dmSans.className}>
+      <body>
         <a href="#sadrzaj" className="skip-link">
           Preskoči na sadržaj
         </a>

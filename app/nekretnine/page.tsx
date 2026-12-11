@@ -64,9 +64,9 @@ function KalkulatorKartica({ href, naziv, opis }: { href: string; naziv: string;
       <p style={{ ...microLabel, color: 'var(--blue-dark)', marginBottom: '14px' }}>Kalkulator</p>
       <p
         style={{
-          fontFamily: "'DM Serif Display', serif",
+          fontFamily: 'var(--font-display)',
           fontSize: '22px',
-          fontWeight: 400,
+          fontWeight: 600,
           color: 'var(--text-primary)',
           lineHeight: 1.25,
           marginBottom: '10px',
@@ -88,7 +88,7 @@ function KalkulatorKartica({ href, naziv, opis }: { href: string; naziv: string;
 }
 
 function Divider() {
-  return <hr style={{ border: 'none', borderTop: '1px solid rgba(37,39,40,0.10)', margin: '56px 0' }} />
+  return <hr style={{ border: 'none', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 10%, transparent)', margin: '56px 0' }} />
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -146,14 +146,14 @@ export default function NekretninaHub() {
                     key={post.slug}
                     href={`/nekretnine/${post.slug}`}
                     className="blog-lista-item"
-                    style={{ borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none' }}
+                    style={{ borderTop: i > 0 ? '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)' : 'none' }}
                   >
                     <span
                       className="blog-lista-naslov"
                       style={{
-                        fontFamily: "'DM Serif Display', serif",
+                        fontFamily: 'var(--font-display)',
                         fontSize: '17px',
-                        fontWeight: 400,
+                        fontWeight: 600,
                         lineHeight: 1.35,
                         flex: 1,
                       }}
@@ -173,7 +173,7 @@ export default function NekretninaHub() {
                     </span>
                   </Link>
                 ))}
-                <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(37,39,40,0.08)' }}>
+                <div style={{ paddingTop: '16px', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)' }}>
                   <Link
                     href="/blog/?tab=nekretnine"
                     className="link-underline"

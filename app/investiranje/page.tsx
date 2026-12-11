@@ -71,9 +71,9 @@ function KalkulatorKartica({
       <p style={{ ...microLabel, color: 'var(--blue-dark)', marginBottom: '14px' }}>Kalkulator</p>
       <p
         style={{
-          fontFamily: "'DM Serif Display', serif",
+          fontFamily: 'var(--font-display)',
           fontSize: '22px',
-          fontWeight: 400,
+          fontWeight: 600,
           color: 'var(--text-primary)',
           lineHeight: 1.25,
           marginBottom: '10px',
@@ -118,15 +118,15 @@ function BlogLista({
             href={`/investiranje/${post.slug}`}
             className="blog-lista-item"
             style={{
-              borderTop: i > 0 ? '1px solid rgba(37,39,40,0.08)' : 'none',
+              borderTop: i > 0 ? '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)' : 'none',
             }}
           >
             <span
               className="blog-lista-naslov"
               style={{
-                fontFamily: "'DM Serif Display', serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '17px',
-                fontWeight: 400,
+                fontWeight: 600,
                 lineHeight: 1.35,
                 flex: 1,
               }}
@@ -147,7 +147,7 @@ function BlogLista({
           </Link>
         ))}
       </div>
-      <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(37,39,40,0.08)' }}>
+      <div style={{ paddingTop: '16px', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)' }}>
         <Link
           href={sviHref}
           className="link-underline"
@@ -166,7 +166,7 @@ function BlogLista({
 }
 
 function Divider() {
-  return <hr style={{ border: 'none', borderTop: '1px solid rgba(37,39,40,0.10)', margin: '56px 0' }} />
+  return <hr style={{ border: 'none', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 10%, transparent)', margin: '56px 0' }} />
 }
 
 // ─── Page ─────────────────────────────────────────────────────────────────────

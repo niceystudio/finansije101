@@ -11,7 +11,7 @@ Uvek pročitaj ova dva fajla pre nego što kreiraš ili menjaš bilo koju strani
 - Next.js 16, React 19, App Router
 - Tailwind CSS 4
 - TypeScript
-- Fontovi: DM Serif Display (naslovi), DM Sans (body/UI)
+- Fontovi: Source Serif 4 (naslovi), Inter (body/UI); oba besplatna, sa latinicom i ćirilicom
 
 ## URL struktura
 finansije101.rs/
@@ -38,8 +38,9 @@ finansije101.rs/hronika/[slug]/
 ## Design pravila
 - CSS varijable su definisane u `app/globals.css`
 - Boje, senke i radius koristiti isključivo kroz CSS varijable, ne hardcoded vrednosti
-- H1, H2, H3 koriste DM Serif Display automatski (definisano u globals.css)
-- Sve ostalo koristi DM Sans
+- H1, H2, H3 koriste Source Serif 4 automatski (definisano u globals.css); u inline stilovima uvek var(--font-display)
+- Sve ostalo koristi Inter
+- Tamni režim: tokeni u :root[data-theme="dark"] u globals.css; vidi DESIGN.md, odeljak 4a
 
 ## Komponente
 Shared komponente idu u `components/` folder:

@@ -24,7 +24,7 @@ export function HronikaListItem({ tag, naslov, datum, href, hasBorder, thumbnail
         borderBottom: hasBorder ? '1px solid var(--border-subtle)' : 'none',
         transition: 'background var(--transition-base)',
       }}
-      onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(184,150,98,0.05)')}
+      onMouseEnter={(e) => (e.currentTarget.style.background = 'color-mix(in srgb, var(--brand-gold-soft) 5%, transparent)')}
       onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>

@@ -114,7 +114,7 @@ export default function Homepage() {
       <section
         style={{
           background:
-            'radial-gradient(circle at top right, rgba(184,150,98,0.14), transparent 34%), var(--surface-card)',
+            'radial-gradient(circle at top right, color-mix(in srgb, var(--brand-gold-soft) 14%, transparent), transparent 34%), var(--surface-card)',
           borderBottom: '1px solid var(--border-subtle)',
           padding: '56px 24px 64px',
         }}

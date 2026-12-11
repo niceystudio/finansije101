@@ -222,7 +222,7 @@ export default function InflacijaKalkulator() {
                     border: '1.5px solid',
                     borderColor: aktivan ? 'var(--brand-navy)' : 'var(--border-medium)',
                     borderRadius: 'var(--radius-sm)',
-                    background: aktivan ? 'rgba(38,56,77,0.06)' : 'var(--surface-card)',
+                    background: aktivan ? 'color-mix(in srgb, var(--brand-navy) 6%, transparent)' : 'var(--surface-card)',
                     cursor: 'pointer',
                     textAlign: 'center',
                     transition: 'border-color 0.15s, background 0.15s',
@@ -298,7 +298,7 @@ export default function InflacijaKalkulator() {
             <div
               style={{
                 height: '10px',
-                background: 'rgba(37,39,40,0.08)',
+                background: 'color-mix(in srgb, var(--text-primary) 8%, transparent)',
                 borderRadius: '5px',
                 overflow: 'hidden',
               }}
