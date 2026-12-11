@@ -3,8 +3,8 @@ import path from 'path'
 import { notFound } from 'next/navigation'
 import { optimizedImage } from '@/lib/slike'
 import { Tag } from './Tag'
-import { JsonLd, articleSchema, breadcrumbSchema } from './JsonLd'
-import { extractDeclaredHeroImage, getBlogPost, TEMA_LABEL, type BlogTema } from '@/lib/blog'
+import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from './JsonLd'
+import { extractDeclaredHeroImage, extractFaq, getBlogPost, TEMA_LABEL, type BlogTema } from '@/lib/blog'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
 
@@ -57,6 +57,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
   const hero = showHero ? optimizedImage(declaredHeroImage!) : null
 
   const hubName = TEMA_LABEL[tema]
+  const faq = extractFaq(post.rawContent)
 
   return (
     <main>
@@ -76,6 +77,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
             { name: hubName, path: `/${tema}` },
             { name: post.title, path: `/${tema}/${slug}` },
           ]),
+          ...(faq.length > 0 ? [faqSchema(faq)] : []),
         ]}
       />
 
