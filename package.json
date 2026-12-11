@@ -5,13 +5,14 @@
   "scripts": {
     "validate:assets": "node scripts/validate-content-assets.mjs",
     "sync:assets": "node scripts/sync-content-assets.mjs",
-    "prebuild": "npm run validate:assets && npm run sync:assets",
-    "predev": "npm run validate:assets && npm run sync:assets",
+    "prebuild": "npm run validate:assets && npm run sync:assets && npm run optimize:images",
+    "predev": "npm run validate:assets && npm run sync:assets && npm run optimize:images",
     "dev": "next dev",
     "build": "next build",
-    "prestart": "npm run validate:assets && npm run sync:assets",
+    "prestart": "npm run validate:assets && npm run sync:assets && npm run optimize:images",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "chart.js": "^4.5.1",
@@ -33,6 +34,7 @@
     "agentation": "^3.0.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

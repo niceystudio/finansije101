@@ -44,3 +44,6 @@ Content/.obsidian/
 Content/Templates/
 Content/2 - Kalkulatori/
 Content/3 - Internet content/
+
+# WebP kopije slika, prave se pri buildu (scripts/optimize-images.mjs)
+/public/opt/

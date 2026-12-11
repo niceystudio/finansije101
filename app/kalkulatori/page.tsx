@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori' },
+export const metadata = seoMeta({
   title: 'Kalkulatori',
-  description:
-    'Besplatni finansijski kalkulatori za investiranje, penziju, inflaciju i nekretnine. Donosite bolje odluke o novcu.',
-}
+  description: 'Besplatni finansijski kalkulatori za investiranje, penziju, inflaciju i nekretnine. Donosite bolje odluke o novcu.',
+  path: '/kalkulatori',
+})
 
 const GRUPE: {
   label: string

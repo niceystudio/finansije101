@@ -89,6 +89,35 @@ export function articleSchema({
   }
 }
 
+// Vest iz Hronike: NewsArticle sa datumom objave, da je Google prepozna kao vest.
+export function newsArticleSchema({
+  title,
+  description,
+  path,
+  datePublished,
+  image,
+}: {
+  title: string
+  description: string
+  path: string
+  datePublished: string
+  image: string
+}): JsonLdValue {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: title,
+    description,
+    inLanguage: 'sr-Latn-RS',
+    datePublished,
+    dateModified: datePublished,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    image: `${SITE_URL}${image}`,
+  }
+}
+
 export function faqSchema(items: { question: string; answer: string }[]): JsonLdValue {
   return {
     '@context': 'https://schema.org',

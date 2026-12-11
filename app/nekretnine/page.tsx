@@ -2,13 +2,13 @@ import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
 import NekretninaHero from './NekretninaHero'
 import { getBlogPosts } from '@/lib/blog'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/nekretnine' },
+export const metadata = seoMeta({
   title: 'Nekretnine',
-  description:
-    'Kupovina, izdavanje ili kirija: izračunajte šta se isplati za vašu situaciju.',
-}
+  description: 'Kupovina, izdavanje ili kirija: izračunajte šta se isplati za vašu situaciju.',
+  path: '/nekretnine',
+})
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

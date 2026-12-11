@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import InvesticioniKalkulator from './InvesticioniKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/investiranje' },
+export const metadata = seoMeta({
   title: 'Investicioni kalkulator: izračunajte rast ulaganja',
-  description:
-    'Besplatni investicioni kalkulator: unesi početno ulaganje, mesečne uplate i stopu prinosa i vidi kako tvoj novac raste uz složeni kamatni račun. Uporedi oročenu štednju, S&P 500, globalni ETF i bitcoin.',
-}
+  description: 'Besplatni investicioni kalkulator: unesi početno ulaganje, mesečne uplate i stopu prinosa i vidi kako tvoj novac raste uz složeni kamatni račun. Uporedi oročenu štednju, S&P 500, globalni ETF i bitcoin.',
+  path: '/kalkulatori/investiranje',
+})
 
 
 const FAQ = [

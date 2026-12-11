@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { getVesti, formatDate } from '@/lib/hronika'
 import { Tag } from '@/components/Tag'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = seoMeta({
   title: 'Finansijska hronika: vesti o kamatama, inflaciji i tržištu',
-  description:
-    'Kratki dnevni pregled finansijskih vesti iz Srbije i sveta: kamatne stope, inflacija, kursevi i tržišna kretanja.',
-  alternates: { canonical: '/hronika' },
-}
+  description: 'Kratki dnevni pregled finansijskih vesti iz Srbije i sveta: kamatne stope, inflacija, kursevi i tržišna kretanja.',
+  path: '/hronika',
+})
 
 
 export default function HronikaPage() {

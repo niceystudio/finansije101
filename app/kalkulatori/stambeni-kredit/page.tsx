@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import StambeniKreditKalkulator from './StambeniKreditKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/stambeni-kredit' },
+export const metadata = seoMeta({
   title: 'Kalkulator stambenog kredita: mesečna rata, kamata i plan otplate',
-  description:
-    'Izračunaj mesečnu ratu stambenog kredita, ukupnu kamatu i plan otplate. Jednostavan kalkulator za Srbiju uz objašnjenje učešća, roka i kamatne stope.',
-}
+  description: 'Izračunaj mesečnu ratu stambenog kredita, ukupnu kamatu i plan otplate. Jednostavan kalkulator za Srbiju uz objašnjenje učešća, roka i kamatne stope.',
+  path: '/kalkulatori/stambeni-kredit',
+})
 
 const FAQ = [
   {

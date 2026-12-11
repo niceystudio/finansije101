@@ -3,13 +3,13 @@ import Link from 'next/link'
 import InflacijaHero from './InflacijaHero'
 import { getBlogPosts } from '@/lib/blog'
 import type { BlogPost } from '@/lib/blog'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/inflacija' },
+export const metadata = seoMeta({
   title: 'Inflacija i penzija',
-  description:
-    'Naučite šta je inflacija, kako utiče na vašu penziju, i kako da zaštitite vrednost svog novca.',
-}
+  description: 'Naučite šta je inflacija, kako utiče na vašu penziju, i kako da zaštitite vrednost svog novca.',
+  path: '/inflacija',
+})
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

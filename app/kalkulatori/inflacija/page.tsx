@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import InflacijaKalkulator from './InflacijaKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/inflacija' },
+export const metadata = seoMeta({
   title: 'Kalkulator inflacije: koliko će tvoj novac vredeti za 10 godina',
-  description:
-    'Izračunaj koliko će tvoj novac realno vredeti za nekoliko godina i koliko kupovne moći gubiš zbog inflacije. Jednostavan kalkulator sa primerima i objašnjenjem.',
-}
+  description: 'Izračunaj koliko će tvoj novac realno vredeti za nekoliko godina i koliko kupovne moći gubiš zbog inflacije. Jednostavan kalkulator sa primerima i objašnjenjem.',
+  path: '/kalkulatori/inflacija',
+})
 
 
 const FAQ = [

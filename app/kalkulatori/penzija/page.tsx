@@ -1,12 +1,12 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import PenzijaKalkulator from './PenzijaKalkulator'
+import { seoMeta } from '@/lib/seo'
 
-export const metadata = {
-  alternates: { canonical: '/kalkulatori/penzija' },
+export const metadata = seoMeta({
   title: 'Kalkulator penzije: proceni kolika će biti tvoja penzija',
-  description:
-    'Proceni kolika bi mogla biti tvoja penzija po pravilima PIO sistema u Srbiji. Izračunaj lični bod, zamensku stopu i realnu vrednost buduće penzije.',
-}
+  description: 'Proceni kolika bi mogla biti tvoja penzija po pravilima PIO sistema u Srbiji. Izračunaj lični bod, zamensku stopu i realnu vrednost buduće penzije.',
+  path: '/kalkulatori/penzija',
+})
 
 const FAQ = [
   {
