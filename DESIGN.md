@@ -34,14 +34,15 @@ Primarni izvor istine za shared kalkulator UI je:
 
 ## 2. Vizuelni pravac
 
-Trenutni pravac je NerdWallet-inspirisana disciplina boja na toploj editorial osnovi (odluka iz avgusta 2026, canvas: "Finansije101 pravci dizajna", artboard "Finalni pravac"):
+Trenutni pravac je "Moderni urednički" (pravac A, odluka iz decembra 2026): ista disciplina boja na toploj editorial osnovi, ali sa modernijim fontovima, dubljom navy bojom, tekstualnim logom i tamnim režimom.
 
-- skoro bela topla pozadina (`#fdfcf9`) umesto ivory pozadine
-- ivory (`#f6f0e8`) je degradiran sa pozadine na akcentne panele (npr. rezultat traka kalkulatora)
+- topla skoro bela pozadina (`#faf8f4`)
+- ivory (`#f2eee6`) je akcentni panel (npr. rezultat traka kalkulatora)
 - charcoal tekst
 - navy je JEDINA akciona boja (CTA, linkovi, aktivna stanja, primarna chart serija)
 - gold je sveden na sitne detalje (logo akcenat, sekundarna chart serija, mali akcenti); ne koristi se za bordere, dividere i hover efekte svuda
-- serif (DM Serif Display) je rezervisan za H1, hero brojke i rezultat kalkulatora; sve ostale naslove nosi DM Sans kroz debljinu
+- serif (Source Serif 4, debljina 600) je rezervisan za H1, hero brojke i rezultat kalkulatora; sve ostale naslove nosi Inter kroz debljinu
+- logo je tekstualni (`components/Wordmark.tsx`): "Finansije" u boji teksta, "101" u zlatnoj, pa radi u oba režima
 - tonirani paneli umesto okvira svuda: sadrzaj se odvaja povrsinom, ne borderom
 
 Kljucevi dizajna:
@@ -60,11 +61,13 @@ Kljucevi dizajna:
 
 | Uloga | Token | Font |
 |---|---|---|
-| Display / naslovi | `--font-display` | DM Serif Display |
-| Body / UI | `--font-body` | DM Sans |
+| Display / naslovi | `--font-display` | Source Serif 4 (variable, opsz) |
+| Body / UI | `--font-body` | Inter (variable, opsz) |
 | Mono | `--font-mono` | sistemski mono stack |
 
-Fontovi su povezani kroz `app/layout.tsx`, a ne kroz stari direktni HTML import obrazac.
+Fontovi su povezani kroz `app/layout.tsx` (`next/font/google`, subsets latin + latin-ext). Oba fonta su besplatna (Google Fonts, OFL) i imaju srpsku latinicu i ćirilicu. U inline stilovima uvek `var(--font-display)`, nikad ime fonta, jer ga next/font preimenuje.
+
+Cifre su iste širine (`font-variant-numeric: tabular-nums`) na inputima, tabelama, `calc-*` i `metric*` klasama i uz klasu `.tabular`.
 
 ### Implementirana skala
 
@@ -92,8 +95,8 @@ Fontovi su povezani kroz `app/layout.tsx`, a ne kroz stari direktni HTML import 
 
 ### Pravila
 
-- `DM Serif Display` ide SAMO na H1, hero brojke i rezultat kalkulatora.
-- `DM Sans` nosi sve ostalo, ukljucujuci H2/H3 u sadrzaju (`.prose h2` = 26px/700, `.prose h3` = 19px/700).
+- `Source Serif 4` ide SAMO na H1, hero brojke i rezultat kalkulatora (debljina 600).
+- `Inter` nosi sve ostalo, ukljucujuci H2/H3 u sadrzaju (`.prose h2` = 26px/700, `.prose h3` = 19px/700).
 - Input labeli u kalkulatorima: 13px / 600 / `--text-primary`, bez uppercase (`calcMicroLabelStyle`).
 - Uppercase muted eyebrow (`calcEyebrowStyle`, `.micro-label`) je rezervisan za eyebrow iznad rezultata, breadcrumb i meta redove, NE za input labele.
 
@@ -120,26 +123,31 @@ U kalkulatorima se za input labele koristi `calcMicroLabelStyle` (13px/600, tamn
 ### Brand tokeni
 
 ```css
---brand-ivory: #f6f0e8;
---brand-paper: #fbf8f3;
---brand-charcoal: #232323;
---brand-gold: #b89662;
---brand-gold-dark: #8f7048;
---brand-navy: #26384d;
---brand-navy-hover: #1d2c3d;
+--brand-ivory: #f2eee6;
+--brand-paper: #faf8f4;
+--brand-charcoal: #16191f;
+--brand-gold: #8c6a36;      /* zlatna kao tekst, prelazi 4,5:1 */
+--brand-gold-soft: #b89662; /* dekorativna zlatna */
+--brand-gold-dark: #6f5328;
+--brand-navy: #1e4a78;
+--brand-navy-hover: #173a60;
 ```
 
 ### Surface tokeni
 
 ```css
---surface-page: #fdfcf9;
+--surface-page: #faf8f4;
 --surface-paper: #ffffff;
 --surface-card: #ffffff;
---surface-soft: #f6f0e8;
---surface-muted: #ece6da;
---surface-inset: #faf6ef;
---surface-callout: #fdf6ea;
+--surface-soft: #f2eee6;
+--surface-muted: #e8e2d6;
+--surface-inset: #f7f4ee;
+--surface-callout: #fbf5ea;
+--surface-inverse: #16191f;  /* uvek tamne sekcije: hero tema, footer */
+--surface-overlay: rgba(250, 248, 244, 0.88); /* lepljivi meni */
 ```
+
+Podloge za hover i aktivna stanja su izvedene iz tokena kroz `color-mix`, pa rade i u tamnom režimu: `--wash-accent`, `--wash-accent-soft`, `--wash-gold`, `--wash-neutral`, `--border-hairline`, `--border-control`. Ne pisati nove `rgba(38,56,77,…)` literale: koristiti `color-mix(in srgb, var(--brand-navy) X%, transparent)` ili ove tokene.
 
 Uloge:
 
@@ -150,10 +158,11 @@ Uloge:
 ### Text tokeni
 
 ```css
---text-primary: #232323;
---text-secondary: rgba(35, 35, 35, 0.72);
---text-muted: rgba(35, 35, 35, 0.54);
---text-inverse: #fbf8f3;
+--text-primary: #16191f;
+--text-secondary: rgba(22, 25, 31, 0.78);
+--text-muted: rgba(22, 25, 31, 0.68);
+--text-inverse: #faf8f4;   /* tekst na navy dugmetu; u tamnom režimu je taman */
+--text-on-inverse: #ffffff; /* tekst na --surface-inverse, isti u oba režima */
 ```
 
 ### Border tokeni
@@ -200,6 +209,15 @@ Postoji i kompatibilni legacy map koji jos hrane starije komponente:
 ```
 
 Ovo je namerno ostavljeno aktivno da bi inline stilovi i starije TSX komponente ostale kompatibilne.
+
+---
+
+## 4a. Tamni režim
+
+- Tema je atribut `data-theme="light|dark"` na `<html>`. Postavlja ga inline skripta u `app/layout.tsx` pre prvog iscrtavanja: prvo izbor sačuvan u `localStorage` (ključ `tema`), inače podešavanje sistema (`prefers-color-scheme`).
+- Dugme u meniju je `components/ThemeToggle.tsx`; logika je u `lib/tema.ts` (`useTema`, `postaviTemu`, `cssVar`).
+- Tamne vrednosti tokena su u bloku `:root[data-theme="dark"]` u `app/globals.css`. Komponente ne znaju za temu: menjaju se samo tokeni.
+- Izuzetak su canvas i iframe grafikoni (Chart.js, TradingView) koji ne vide CSS promenljive: oni zovu `useTema()` i biraju paletu iz `chartPalette(tema)` u `components/calculators/chartTheme.ts`. Nove boje grafikona dodati u obe palete.
 
 ---
 

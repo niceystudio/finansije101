@@ -61,8 +61,8 @@ export default async function BlogPage({
       <section
         style={{
           background:
-            'radial-gradient(circle at top, rgba(184, 150, 98, 0.15), transparent 48%), var(--white)',
-          borderBottom: '1px solid rgba(37,39,40,0.08)',
+            'radial-gradient(circle at top, color-mix(in srgb, var(--brand-gold-soft) 15%, transparent), transparent 48%), var(--white)',
+          borderBottom: '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)',
           padding: '72px 24px 48px',
         }}
       >

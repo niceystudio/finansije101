@@ -32,14 +32,14 @@ const KARTICE: {
 
 export default function NekretninaHero() {
   return (
-    <section style={{ background: 'var(--grey-dark)', padding: '96px 24px 80px' }}>
+    <section style={{ background: 'var(--surface-inverse)', padding: '96px 24px 80px' }}>
 
       {/* H1 */}
       <h1
         style={{
-          fontFamily: "'DM Serif Display', serif",
+          fontFamily: 'var(--font-display)',
           fontSize: 'clamp(52px, 8vw, 96px)',
-          fontWeight: 400,
+          fontWeight: 600,
           lineHeight: 0.95,
           textAlign: 'center',
           marginBottom: '28px',
@@ -89,9 +89,9 @@ export default function NekretninaHero() {
             {/* Naziv */}
             <p
               style={{
-                fontFamily: "'DM Serif Display', serif",
+                fontFamily: 'var(--font-display)',
                 fontSize: '22px',
-                fontWeight: 400,
+                fontWeight: 600,
                 color: '#ffffff',
                 marginBottom: '20px',
               }}

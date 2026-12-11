@@ -2,8 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import ThemeToggle from '@/components/ThemeToggle'
+import Wordmark from '@/components/Wordmark'
 
 const temeLinks = [
   { label: 'Investiranje', href: '/investiranje/' },
@@ -27,7 +28,7 @@ function DropdownItem({ href, label }: { href: string; label: string }) {
       onMouseEnter={(e) => {
         const el = e.currentTarget
         el.style.borderLeftColor = 'var(--brand-gold)'
-        el.style.background = 'rgba(184,150,98,0.08)'
+        el.style.background = 'color-mix(in srgb, var(--brand-gold-soft) 8%, transparent)'
         el.style.transform = 'translateX(2px)'
         el.style.color = 'var(--brand-navy)'
       }}
@@ -124,7 +125,7 @@ export default function Navbar() {
         if (e.key === 'Escape' && mobileOpen) setMobileOpen(false)
       }}
       style={{
-        background: 'rgba(255,255,255,0.92)',
+        background: 'var(--surface-overlay)',
         borderBottom: '1px solid var(--border-subtle)',
         backdropFilter: 'blur(12px)',
         position: 'sticky',
@@ -153,20 +154,10 @@ export default function Navbar() {
           }}
           aria-label="Finansije101 početna"
         >
-          <Image
-            src="/logo-transparent.png"
-            alt="Finansije101"
-            width={977}
-            height={272}
-            priority
-            style={{
-              width: 'auto',
-              height: '44px',
-              display: 'block',
-            }}
-          />
+          <Wordmark size={26} />
         </Link>
 
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center" style={{ gap: '32px' }}>
           {/* Kalkulatori — plain link */}
@@ -266,6 +257,8 @@ export default function Navbar() {
           </Link>
         </nav>
 
+        <ThemeToggle />
+
         {/* Mobile hamburger */}
         <button
           type="button"
@@ -292,6 +285,7 @@ export default function Navbar() {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

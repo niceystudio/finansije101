@@ -53,7 +53,7 @@ export default function Page() {
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px', fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--grey-dark)' }}>Oročena štednja: poređenje svih banaka</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)' }}>Oročena štednja: poređenje svih banaka</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.6 }}>
             Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu za tvoju štednju.
           </p>

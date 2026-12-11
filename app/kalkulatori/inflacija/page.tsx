@@ -38,7 +38,7 @@ export default function Page() {
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px', fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--grey-dark)', lineHeight: 1.1 }}>Kalkulator inflacije</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>Kalkulator inflacije</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '560px', lineHeight: 1.6 }}>
             Unesi iznos, period i stopu inflacije da vidiš koliko će tvoj novac realno vredeti u budućnosti.
           </p>

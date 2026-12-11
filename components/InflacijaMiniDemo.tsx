@@ -18,7 +18,7 @@ function fmt(n: number): string {
 
 function barBoja(procenat: number): string {
   if (procenat >= 80) return 'var(--green)'
-  if (procenat >= 60) return '#C09A2A'
+  if (procenat >= 60) return 'var(--brand-gold-soft)'
   return 'var(--orange)'
 }
 
@@ -79,7 +79,7 @@ export default function InflacijaMiniDemo() {
             style={{
               width: '100%',
               padding: '11px 14px 11px 30px',
-              border: '1.5px solid rgba(37,39,40,0.15)',
+              border: '1.5px solid color-mix(in srgb, var(--text-primary) 15%, transparent)',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--bg-light)',
               fontSize: '15px',
@@ -151,9 +151,9 @@ export default function InflacijaMiniDemo() {
         </p>
         <p
           style={{
-            fontFamily: "'DM Serif Display', serif",
+            fontFamily: 'var(--font-display)',
             fontSize: '30px',
-            fontWeight: 400,
+            fontWeight: 600,
             color: 'var(--text-primary)',
             marginBottom: '4px',
             transition: 'all 0.3s ease',
@@ -171,7 +171,7 @@ export default function InflacijaMiniDemo() {
         <div
           style={{
             height: '8px',
-            background: 'rgba(37,39,40,0.08)',
+            background: 'color-mix(in srgb, var(--text-primary) 8%, transparent)',
             borderRadius: '4px',
             overflow: 'hidden',
           }}

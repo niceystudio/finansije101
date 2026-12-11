@@ -14,7 +14,8 @@ import {
   calcSoftPanelStyle,
 } from '@/components/calculators/CalculatorPrimitives'
 import { TooltipIcon } from '@/components/TooltipIcon'
-import { createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { chartPalette, createCartesianChartOptions } from '@/components/calculators/chartTheme'
+import { useTema } from '@/lib/tema'
 import type { ChartData, ChartOptions } from 'chart.js'
 import {
   BarController,
@@ -107,6 +108,8 @@ interface YearData {
 }
 
 export default function InvesticioniKalkulator() {
+  const tema = useTema()
+  const pal = chartPalette(tema)
   const initialId = useId()
   const monthlyId = useId()
   const yearsId = useId()
@@ -161,7 +164,7 @@ export default function InvesticioniKalkulator() {
         type: 'bar' as const,
         label: 'Ukupne uplate',
         data: yearlyData.map((d) => d.contributions),
-        backgroundColor: 'rgba(199,176,138,0.9)',
+        backgroundColor: pal.contribution,
         stack: 'main',
         borderWidth: 0,
         order: 3,
@@ -170,7 +173,7 @@ export default function InvesticioniKalkulator() {
         type: 'bar' as const,
         label: 'Prinos',
         data: yearlyData.map((d) => d.gains),
-        backgroundColor: 'rgba(38,56,77,0.85)',
+        backgroundColor: pal.lineFill,
         stack: 'main',
         borderWidth: 0,
         order: 2,
@@ -181,8 +184,8 @@ export default function InvesticioniKalkulator() {
               type: 'line' as const,
               label: 'Realna kupovna vrednost',
               data: yearlyData.map((d) => d.realValue),
-              borderColor: '#b86b3d',
-              backgroundColor: '#b86b3d',
+              borderColor: pal.inflation,
+              backgroundColor: pal.inflation,
               borderDash: [8, 4],
               borderWidth: 3,
               pointRadius: 0,
@@ -198,6 +201,7 @@ export default function InvesticioniKalkulator() {
   }
 
   const chartOptions = createCartesianChartOptions({
+    tema,
     stacked: true,
     legend: false,
     yMaxTicks: 4,
@@ -372,7 +376,7 @@ export default function InvesticioniKalkulator() {
                     border: '1.5px solid',
                     borderColor: aktivan ? 'var(--brand-navy)' : 'var(--border-medium)',
                     borderRadius: 'var(--radius-sm)',
-                    background: aktivan ? 'rgba(38,56,77,0.06)' : 'var(--surface-card)',
+                    background: aktivan ? 'color-mix(in srgb, var(--brand-navy) 6%, transparent)' : 'var(--surface-card)',
                     cursor: 'pointer',
                     textAlign: 'center',
                     transition: 'border-color 0.15s, background 0.15s',
@@ -462,7 +466,7 @@ export default function InvesticioniKalkulator() {
                 height: '24px',
                 borderRadius: '12px',
                 border: 'none',
-                background: inflacijaOn ? 'var(--brand-navy)' : 'rgba(37,39,40,0.2)',
+                background: inflacijaOn ? 'var(--brand-navy)' : 'color-mix(in srgb, var(--text-primary) 20%, transparent)',
                 cursor: 'pointer',
                 transition: 'background 0.2s',
                 flexShrink: 0,

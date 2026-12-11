@@ -14,9 +14,9 @@ export function EditorialMetricBlock({ label, value, unit, accent, description }
       </p>
       <p
         style={{
-          fontFamily: "'DM Serif Display', serif",
+          fontFamily: 'var(--font-display)',
           fontSize: 'clamp(42px, 4vw, 66px)',
-          fontWeight: 400,
+          fontWeight: 600,
           lineHeight: 0.95,
           color: accent,
           marginBottom: unit ? '6px' : '18px',

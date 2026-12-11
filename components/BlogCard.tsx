@@ -52,9 +52,9 @@ export function BlogCard({ post, href }: Props) {
         </div>
         <h3
           style={{
-            fontFamily: "'DM Serif Display', serif",
+            fontFamily: 'var(--font-display)',
             fontSize: '20px',
-            fontWeight: 400,
+            fontWeight: 600,
             color: 'var(--text-primary)',
             lineHeight: 1.3,
             marginBottom: '10px',

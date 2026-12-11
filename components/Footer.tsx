@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import Wordmark from '@/components/Wordmark'
 
 const kalkulatoriLinks = [
   { label: 'Kalkulator inflacije', href: '/kalkulatori/inflacija/' },
@@ -50,7 +50,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer style={{ background: 'var(--grey-dark)' }}>
+    <footer style={{ background: 'var(--surface-inverse)' }}>
       <div
         style={{
           maxWidth: '1100px',
@@ -72,35 +72,15 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              style={{
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                padding: '10px 14px',
-                background: 'rgba(251,248,243,0.96)',
-                border: '1px solid rgba(184,150,98,0.22)',
-                borderRadius: '14px',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
-                marginBottom: '14px',
-              }}
+              style={{ textDecoration: 'none', display: 'inline-flex', marginBottom: '14px' }}
               aria-label="Finansije101 početna"
             >
-              <Image
-                src="/logo.png"
-                alt="Finansije101"
-                width={993}
-                height={288}
-                style={{
-                  width: 'auto',
-                  height: '42px',
-                  display: 'block',
-                }}
-              />
+              <Wordmark size={28} inverse />
             </Link>
             <p
               style={{
                 fontSize: '14px',
-                color: 'rgba(255,255,255,0.65)',
+                color: 'var(--text-muted-inverse)',
                 lineHeight: 1.6,
                 maxWidth: '200px',
               }}

@@ -64,7 +64,7 @@ export function TooltipIcon({ tekst, on = 'dark', label, align = 'center' }: Pro
             width: `${circleSize}px`,
             height: `${circleSize}px`,
             borderRadius: '50%',
-            border: dark ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(35,35,35,0.3)',
+            border: dark ? '1px solid rgba(255,255,255,0.4)' : '1px solid color-mix(in srgb, var(--text-primary) 30%, transparent)',
             background: dark ? 'rgba(255,255,255,0.1)' : 'transparent',
             fontSize: dark ? '10px' : '8px',
             fontWeight: dark ? 600 : 700,
@@ -87,8 +87,8 @@ export function TooltipIcon({ tekst, on = 'dark', label, align = 'center' }: Pro
             ...(align === 'right'
               ? { right: 0 }
               : { left: '50%', transform: 'translateX(-50%)' }),
-            background: '#3c3e40',
-            color: 'rgba(255,255,255,0.85)',
+            background: 'var(--tooltip-bg)',
+            color: 'var(--tooltip-body)',
             padding: '12px 16px',
             borderRadius: 'var(--radius-sm)',
             boxShadow: 'var(--shadow-lg)',

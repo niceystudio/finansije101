@@ -292,14 +292,14 @@ export default function OrocenaStedjnjaKalkulator() {
       {/* ── Kompletna tabela: ispod kartice ── */}
       {rezultati.length > 0 && (
         <div className="calc-table-wrap" style={{ marginTop: '24px' }}>
-          <div style={{ padding: '14px 16px', borderBottom: '1px solid rgba(37,39,40,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ padding: '14px 16px', borderBottom: '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <p style={{ ...calcMicroLabelStyle, marginBottom: 0 }}>Sve ponude</p>
             <span style={{
               fontSize: '12px',
               fontWeight: 600,
               color: 'var(--blue-dark)',
-              background: 'rgba(38,56,77,0.07)',
-              border: '1px solid rgba(38,56,77,0.35)',
+              background: 'color-mix(in srgb, var(--brand-navy) 7%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--brand-navy) 35%, transparent)',
               borderRadius: '20px',
               padding: '3px 10px',
               letterSpacing: '0.03em',
@@ -337,8 +337,8 @@ export default function OrocenaStedjnjaKalkulator() {
                 {rezultati.map((r, i) => (
                   <tr
                     key={r.banka}
-                    style={{ borderBottom: '1px solid rgba(37,39,40,0.07)' }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(38,56,77,0.04)' }}
+                    style={{ borderBottom: '1px solid color-mix(in srgb, var(--text-primary) 7%, transparent)' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.background = 'color-mix(in srgb, var(--brand-navy) 4%, transparent)' }}
                     onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                   >
                     <td style={{ padding: '13px 16px', color: 'var(--text-primary)' }}>{r.banka}</td>
@@ -361,7 +361,7 @@ export default function OrocenaStedjnjaKalkulator() {
           </div>
 
           {/* Footer tabele */}
-          <div style={{ padding: '10px 16px', borderTop: '1px solid rgba(37,39,40,0.07)', background: 'var(--bg-light)' }}>
+          <div style={{ padding: '10px 16px', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 7%, transparent)', background: 'var(--bg-light)' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ponude su indikativne. Prevremeni raskid oročenja rezultuje nultom kamatom. Kamata na dinarsku štednju ne oporezuje se, dok je porez od 15% na deviznu štednju već uračunat u EKS koji banke objavljuju.
             </p>

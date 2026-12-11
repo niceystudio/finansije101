@@ -81,22 +81,22 @@ const calloutTones: Record<Tone, CSSProperties> = {
   },
   info: {
     background: 'var(--info-soft)',
-    border: '1px solid rgba(79,112,138,0.2)',
+    border: '1px solid color-mix(in srgb, var(--info) 20%, transparent)',
     color: 'var(--text-primary)',
   },
   success: {
     background: 'var(--success-soft)',
-    border: '1px solid rgba(79,122,90,0.22)',
+    border: '1px solid color-mix(in srgb, var(--success) 22%, transparent)',
     color: 'var(--text-primary)',
   },
   warning: {
     background: 'var(--warning-soft)',
-    border: '1px solid rgba(184,107,61,0.22)',
+    border: '1px solid color-mix(in srgb, var(--warning) 22%, transparent)',
     color: 'var(--text-primary)',
   },
   danger: {
     background: 'var(--danger-soft)',
-    border: '1px solid rgba(166,74,60,0.22)',
+    border: '1px solid color-mix(in srgb, var(--danger) 22%, transparent)',
     color: 'var(--text-primary)',
   },
 }
@@ -180,7 +180,7 @@ export function CalculatorStatCard({
         style={{
           fontFamily: 'var(--font-display)',
           fontSize: valueSize ?? 'clamp(20px, 2.5vw, 28px)',
-          fontWeight: 400,
+          fontWeight: 600,
           color: color ?? 'var(--text-primary)',
           lineHeight: 1.08,
           marginBottom: note ? '6px' : 0,
@@ -270,7 +270,7 @@ export function CalculatorResultBand({
         style={{
           fontFamily: 'var(--font-display)',
           fontSize: figureSize === 'lg' ? 'clamp(34px, 4.5vw, 52px)' : 'clamp(26px, 3.5vw, 40px)',
-          fontWeight: 400,
+          fontWeight: 600,
           color: 'var(--text-primary)',
           lineHeight: figureSize === 'lg' ? 1.05 : 1.1,
           margin: '8px 0 0',

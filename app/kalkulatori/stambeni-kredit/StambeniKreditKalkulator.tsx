@@ -11,7 +11,8 @@ import {
   calcTableCellStyle,
   calcTableHeaderStyle,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createDoughnutChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { chartPalette, createDoughnutChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { useTema } from '@/lib/tema'
 import type { ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
@@ -147,6 +148,8 @@ function EurField({
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function StambeniKreditKalkulator() {
+  const tema = useTema()
+  const pal = chartPalette(tema)
   const ucesceId = useId()
   const rateId = useId()
   const termId = useId()
@@ -250,13 +253,14 @@ export default function StambeniKreditKalkulator() {
     labels: ['Glavnica', 'Kamata'],
     datasets: [{
       data: [calc.principal, calc.totalInterest],
-      backgroundColor: ['rgba(199,176,138,0.9)', 'rgba(38,56,77,0.85)'],
+      backgroundColor: [pal.contribution, pal.lineFill],
       borderWidth: 0,
       hoverOffset: 6,
     }],
   }
 
   const donutOptions = createDoughnutChartOptions({
+    tema,
     cutout: '68%',
     tooltipCallbacks: { label: (ctx: ChartTooltipContext) => ` ${ctx.label}: ${fmtEur(Number(ctx.raw))}` },
   })
@@ -347,8 +351,8 @@ export default function StambeniKreditKalkulator() {
                   style={{
                     padding: '8px 14px',
                     borderRadius: 'var(--radius-sm)',
-                    border: `1.5px solid ${loanTerm === t ? 'var(--blue-primary)' : 'rgba(37,39,40,0.15)'}`,
-                    background: loanTerm === t ? 'rgba(38,56,77,0.06)' : 'var(--white)',
+                    border: `1.5px solid ${loanTerm === t ? 'var(--blue-primary)' : 'color-mix(in srgb, var(--text-primary) 15%, transparent)'}`,
+                    background: loanTerm === t ? 'color-mix(in srgb, var(--brand-navy) 6%, transparent)' : 'var(--white)',
                     color: loanTerm === t ? 'var(--blue-dark)' : 'var(--text-primary)',
                     fontSize: '13px', fontWeight: loanTerm === t ? 600 : 400,
                     cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s',
@@ -489,9 +493,9 @@ export default function StambeniKreditKalkulator() {
                 onClick={() => { setPlanView(v); setPage(0) }}
                 style={{
                   padding: '7px 16px',
-                  border: `1.5px solid ${planView === v ? 'var(--blue-primary)' : 'rgba(37,39,40,0.15)'}`,
+                  border: `1.5px solid ${planView === v ? 'var(--blue-primary)' : 'color-mix(in srgb, var(--text-primary) 15%, transparent)'}`,
                   borderRadius: 'var(--radius-sm)',
-                  background: planView === v ? 'rgba(38,56,77,0.06)' : 'transparent',
+                  background: planView === v ? 'color-mix(in srgb, var(--brand-navy) 6%, transparent)' : 'transparent',
                   color: planView === v ? 'var(--blue-dark)' : 'var(--text-primary)',
                   fontSize: '13px', fontWeight: planView === v ? 600 : 400,
                   cursor: 'pointer', fontFamily: 'inherit',
@@ -525,7 +529,7 @@ export default function StambeniKreditKalkulator() {
                     const isFirst = globalIdx === 0
                     return (
                       <tr key={globalIdx}
-                        onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(38,56,77,0.04)' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.background = 'color-mix(in srgb, var(--brand-navy) 4%, transparent)' }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                       >
                         <td style={tdStyle}>{row.period}</td>
@@ -538,7 +542,7 @@ export default function StambeniKreditKalkulator() {
                   })
                 : calc.yearly.map((row, idx) => (
                     <tr key={idx}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(38,56,77,0.04)' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'color-mix(in srgb, var(--brand-navy) 4%, transparent)' }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                     >
                       <td style={tdStyle}>{row.year}</td>
@@ -563,12 +567,12 @@ export default function StambeniKreditKalkulator() {
               <button
                 onClick={() => setPage(Math.max(0, page - 1))}
                 disabled={page === 0}
-                style={{ padding: '6px 12px', border: '1.5px solid rgba(37,39,40,0.15)', borderRadius: 'var(--radius-sm)', background: 'transparent', fontSize: '13px', cursor: page === 0 ? 'default' : 'pointer', color: page === 0 ? 'var(--text-muted)' : 'var(--text-primary)', fontFamily: 'inherit' }}
+                style={{ padding: '6px 12px', border: '1.5px solid color-mix(in srgb, var(--text-primary) 15%, transparent)', borderRadius: 'var(--radius-sm)', background: 'transparent', fontSize: '13px', cursor: page === 0 ? 'default' : 'pointer', color: page === 0 ? 'var(--text-muted)' : 'var(--text-primary)', fontFamily: 'inherit' }}
               >← Preth.</button>
               <button
                 onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
                 disabled={page === totalPages - 1}
-                style={{ padding: '6px 12px', border: '1.5px solid rgba(37,39,40,0.15)', borderRadius: 'var(--radius-sm)', background: 'transparent', fontSize: '13px', cursor: page === totalPages - 1 ? 'default' : 'pointer', color: page === totalPages - 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontFamily: 'inherit' }}
+                style={{ padding: '6px 12px', border: '1.5px solid color-mix(in srgb, var(--text-primary) 15%, transparent)', borderRadius: 'var(--radius-sm)', background: 'transparent', fontSize: '13px', cursor: page === totalPages - 1 ? 'default' : 'pointer', color: page === totalPages - 1 ? 'var(--text-muted)' : 'var(--text-primary)', fontFamily: 'inherit' }}
               >Sled. →</button>
             </div>
           </div>

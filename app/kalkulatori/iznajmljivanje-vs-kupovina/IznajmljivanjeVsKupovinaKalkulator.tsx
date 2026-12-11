@@ -12,7 +12,8 @@ import {
   CalculatorResultBand,
   CalculatorDisclaimer,
 } from '@/components/calculators/CalculatorPrimitives'
-import { createCartesianChartOptions, CHART_INFLATION, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { chartPalette, createCartesianChartOptions, type ChartTooltipContext } from '@/components/calculators/chartTheme'
+import { useTema } from '@/lib/tema'
 import type { Chart as ChartInstance, ChartData, ChartOptions } from 'chart.js'
 import {
   Chart as ChartJS,
@@ -109,6 +110,8 @@ interface YearSnap {
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function IznajmljivanjeVsKupovinaKalkulator() {
+  const tema = useTema()
+  const pal = chartPalette(tema)
   const rentId = useId()
   const depositId = useId()
   const priceId = useId()
@@ -245,12 +248,12 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
       ctx.moveTo(xPos, yAxis.top)
       ctx.lineTo(xPos, yAxis.bottom)
       ctx.lineWidth = 1.5
-      ctx.strokeStyle = CHART_INFLATION
+      ctx.strokeStyle = pal.inflation
       ctx.setLineDash([4, 4])
       ctx.stroke()
       ctx.restore()
     },
-  }), [sim.breakEven])
+  }), [sim.breakEven, pal.inflation])
 
   const chartData = {
     labels,
@@ -259,7 +262,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         type: 'line' as const,
         label: 'Kupovina',
         data: buyLine,
-        borderColor: '#26384d',
+        borderColor: pal.line,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -270,7 +273,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
         type: 'line' as const,
         label: 'Iznajmljivanje',
         data: rentLine,
-        borderColor: '#4f7a5a',
+        borderColor: pal.growth,
         borderWidth: 2,
         pointRadius: 0,
         pointHoverRadius: 4,
@@ -281,6 +284,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
   }
 
   const chartOptions = createCartesianChartOptions({
+    tema,
     interactionMode: 'index',
     legend: false,
     xMaxTicks: 10,
@@ -295,7 +299,7 @@ export default function IznajmljivanjeVsKupovinaKalkulator() {
     padding: '8px 12px',
     borderRadius: 'var(--radius-sm)',
     border: `1.5px solid ${active ? 'var(--brand-navy)' : 'var(--border-medium)'}`,
-    background: active ? 'rgba(38,56,77,0.06)' : 'var(--surface-card)',
+    background: active ? 'color-mix(in srgb, var(--brand-navy) 6%, transparent)' : 'var(--surface-card)',
     color: active ? 'var(--brand-navy)' : 'var(--text-primary)',
     fontSize: '13px', fontWeight: active ? 600 : 400,
     cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s',
