@@ -5,6 +5,7 @@ date: 2026-12-10
 tags: [berza, ekonomija]
 source: "AP/Yahoo News, Anadolu (aNews), JPMorgan Chase, Redfin"
 status: objavljeno
+thumbnail: hronika/thumbs/2026-12-10-fjucersi-sp500-nasdaq-thumb.jpg
 meta_title: "Senat blokirao finansiranje vlade SAD, Fed najavljuje rast kamata u 2027."
 meta_description: "Fjučersi na S&P 500 pali su oko 1%, a na Nasdaq oko 1,5% posle neuspešnog glasanja u Senatu i signala Feda da kamate rastu i 2027."
 ---

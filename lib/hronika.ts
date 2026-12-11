@@ -61,17 +61,31 @@ function extractHeroImage(content: string): string | null {
 
 // Prva slika u tekstu: markdown ![alt](/assets/...) ili Obsidian ![[fajl]].
 // Vraća javnu putanju samo ako fajl postoji u Content/assets ili public/assets.
+function assetUrl(rel: string): string | null {
+  const exists = ['Content', 'public'].some((root) =>
+    fs.existsSync(path.join(process.cwd(), root, 'assets', rel))
+  )
+  if (!exists) return null
+  return `/assets/${rel.split('/').map(encodeURIComponent).join('/')}`
+}
+
+// Sličica za početnu: polje `thumbnail` u frontmatter-u (mala isečena slika,
+// npr. hronika/thumbs/x-thumb.jpg), a ako ga nema, prva slika iz teksta.
+function resolveThumbnail(data: Record<string, unknown>, content: string): string | null {
+  if (typeof data.thumbnail === 'string' && data.thumbnail.trim()) {
+    const fromFrontmatter = assetUrl(data.thumbnail.trim().replace(/^\/?assets\//, ''))
+    if (fromFrontmatter) return fromFrontmatter
+  }
+  return extractThumbnail(content)
+}
+
 function extractThumbnail(content: string): string | null {
   const match = content.match(/!\[[^\]]*\]\((\/assets\/[^)\s]+)\)|!\[\[([^\]]+)\]\]/)
   if (!match) return null
   const rel = match[1]
     ? decodeURIComponent(match[1].slice('/assets/'.length))
     : match[2].trim()
-  const exists = ['Content', 'public'].some((root) =>
-    fs.existsSync(path.join(process.cwd(), root, 'assets', rel))
-  )
-  if (!exists) return null
-  return `/assets/${rel.split('/').map(encodeURIComponent).join('/')}`
+  return assetUrl(rel)
 }
 
 function parseVest(filePath: string): Vest | null {
@@ -89,7 +103,7 @@ function parseVest(filePath: string): Vest | null {
     tag: resolveTag(tags),
     opis: String(data.meta_description ?? ''),
     heroImage: extractHeroImage(content),
-    thumbnail: extractThumbnail(content),
+    thumbnail: resolveThumbnail(data, content),
   }
 }
 
@@ -116,7 +130,7 @@ export function getVest(slug: string): VestWithContent | null {
       tag: resolveTag(tags),
       opis: String(data.meta_description ?? ''),
       heroImage: extractHeroImage(content),
-      thumbnail: extractThumbnail(content),
+      thumbnail: resolveThumbnail(data, content),
       content,
     }
   }
