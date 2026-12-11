@@ -211,3 +211,36 @@ export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent |
     rawContent: raw,
   }
 }
+
+/**
+ * Pitanja i odgovori iz odeljka "## Česta pitanja..." za FAQPage schema.
+ * Pitanje je ili podnaslov (### Pitanje?) ili podebljan red (**Pitanje?**),
+ * a odgovor je tekst do sledećeg pitanja.
+ */
+export function extractFaq(raw: string): { question: string; answer: string }[] {
+  const section = raw.match(/^##\s+Česta pitanja[^\n]*\n([\s\S]*?)(?=^##\s|^---\s*$|$(?![\s\S]))/m)
+  if (!section) return []
+  const items: { question: string; answer: string }[] = []
+  let current: { question: string; lines: string[] } | null = null
+  const flush = () => {
+    if (!current) return
+    const answer = current.lines
+      .join(' ')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (answer) items.push({ question: current.question, answer })
+  }
+  for (const line of section[1].split('\n')) {
+    const q = line.match(/^###\s+(.+?)\s*$/) ?? line.match(/^\*\*(.+\?)\*\*\s*$/)
+    if (q) {
+      flush()
+      current = { question: q[1].replace(/[*_`]/g, '').trim(), lines: [] }
+    } else if (current && line.trim()) {
+      current.lines.push(line.trim())
+    }
+  }
+  flush()
+  return items
+}
