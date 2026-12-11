@@ -12,7 +12,8 @@
     "prestart": "npm run validate:assets && npm run sync:assets && npm run optimize:images",
     "start": "next start",
     "lint": "eslint",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "blog:dates": "node scripts/blog-dates.mjs"
   },
   "dependencies": {
     "chart.js": "^4.5.1",

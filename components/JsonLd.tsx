@@ -68,12 +68,16 @@ export function articleSchema({
   path,
   image,
   readTime,
+  datePublished,
+  dateModified,
 }: {
   title: string
   description: string
   path: string
   image?: string | null
   readTime?: number
+  datePublished?: string | null
+  dateModified?: string | null
 }): JsonLdValue {
   return {
     '@context': 'https://schema.org',
@@ -86,6 +90,8 @@ export function articleSchema({
     publisher: { '@id': `${SITE_URL}/#organization` },
     ...(image ? { image: `${SITE_URL}${image}` } : {}),
     ...(readTime ? { timeRequired: `PT${readTime}M` } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified || datePublished ? { dateModified: dateModified || datePublished } : {}),
   }
 }
 

@@ -68,6 +68,8 @@ export async function BlogPostPage({ tema, slug }: Props) {
             path: `/${tema}/${slug}`,
             image: post.heroImage ?? `/${tema}/${slug}/opengraph-image`,
             readTime: post.readTime,
+            datePublished: post.published,
+            dateModified: post.modified,
           }),
           breadcrumbSchema([
             { name: 'Početna', path: '/' },

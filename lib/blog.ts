@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import type { TagTema } from '@/components/Tag'
+import blogDates from '@/data/blog-dates.json'
 
 const BLOG_DIR = path.join(process.cwd(), 'Content', '1 - Blog')
 
@@ -15,6 +16,9 @@ export interface BlogPost {
   opis: string
   heroImage: string | null
   readTime: number
+  /** Datum objave i poslednje izmene (YYYY-MM-DD), iz data/blog-dates.json. */
+  published: string | null
+  modified: string | null
 }
 
 export interface BlogPostWithContent extends BlogPost {
@@ -128,6 +132,13 @@ export function extractHeroImage(raw: string): string | null {
   return declaredHero
 }
 
+const DATES = blogDates as Record<string, { published: string; modified: string }>
+
+function postDates(tema: BlogTema, slug: string) {
+  const d = DATES[`${tema}/${slug}`]
+  return { published: d?.published ?? null, modified: d?.modified ?? null }
+}
+
 function estimateReadTime(raw: string): number {
   const words = raw
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -174,6 +185,7 @@ export function getBlogPosts(tema?: BlogTema): BlogPost[] {
         opis: extractOpis(raw),
         heroImage: extractHeroImage(raw),
         readTime: estimateReadTime(raw),
+        ...postDates(t, slug),
       })
     }
   }
@@ -195,6 +207,7 @@ export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent |
     opis: extractOpis(raw),
     heroImage: extractHeroImage(raw),
     readTime: estimateReadTime(raw),
+    ...postDates(tema, slug),
     rawContent: raw,
   }
 }
