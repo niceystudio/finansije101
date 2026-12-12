@@ -3613,3 +3613,140 @@ textarea:focus {
     min-width: 0;
   }
 }
+
+/* Mere iz programa: kartica po meri, boja po vrsti polja */
+
+.pc-mere {
+  display: grid;
+  gap: 14px;
+}
+
+.prose .pc-mere-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0 0 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .pc-mere-legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+}
+
+.pc-mere-legenda li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--pc-boja);
+}
+
+.pc-mera {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.pc-mera-zaglavlje {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pc-mera-broj {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-navy);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.prose .pc-mera-naslov {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pc-mera-mreza {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pc-mera-polje--danas { --pc-boja: var(--info); --pc-pozadina: var(--info-soft); --pc-tekst: var(--info-text); }
+.pc-mera-polje--predlog { --pc-boja: var(--success); --pc-pozadina: var(--success-soft); --pc-tekst: var(--success-text); }
+.pc-mera-polje--obuhvata { --pc-boja: var(--border-strong); --pc-pozadina: var(--surface-inset); --pc-tekst: var(--text-secondary); }
+.pc-mera-polje--nepoznato { --pc-boja: var(--warning); --pc-pozadina: var(--warning-soft); --pc-tekst: var(--warning-text); }
+
+.pc-mera-polje {
+  padding: 10px 12px 11px;
+  border-left: 3px solid var(--pc-boja);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--pc-pozadina) 70%, var(--surface-card));
+}
+
+.prose .pc-mera-oznaka {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--pc-tekst);
+}
+
+.prose .pc-mera-tekst {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.pc-mera-ostalo {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.pc-mera-ostalo div {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+}
+
+.pc-mera-ostalo dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pc-mera-ostalo dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .pc-mera-mreza {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

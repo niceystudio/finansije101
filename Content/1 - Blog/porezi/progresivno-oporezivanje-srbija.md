@@ -34,61 +34,13 @@ Ovaj tekst ne ocenjuje da li je predlog dobar ili loš. Pokazuje kako funkcioni�
 
 ## Šta zapravo predlaže Studentska lista?
 
-Poreske promene su u programu opisane u nekoliko rečenica, u odeljku „Porezi“. Ispod su grupisane po oblastima. Za svaku je navedeno kako je danas, šta se predlaže i šta još nije precizirano.
+Poreske promene su u programu opisane u nekoliko rečenica, u odeljku „Porezi“. Ispod je svaka mera na jednoj kartici. Boje uvek znače isto: plavo je važeći zakon, zeleno predlog iz programa, a narandžasto ono što još nije precizirano.
 
-**Važno:** sve što je označeno kao „Predlog“ deo je izbornog programa. Ništa od toga nije usvojeno i ne primenjuje se.
+**Važno:** ništa od predloženog nije usvojeno i ne primenjuje se.
 
-### 1. Oporezivanje zarada i drugih prihoda
+<!-- CHART:porez-mere -->
 
-**Danas:** porez na zaradu je jedinstven, 10%. Plaća se na bruto zaradu umanjenu za neoporezivi iznos. Ko ima visok godišnji dohodak, posle isteka godine plaća i godišnji porez na dohodak.
-
-**Predlog:** „godišnji porez se ukida“, a porez se obračunava po razredima na mesečnu zaradu, na izvoru (poslodavac ga obračunava pri isplati, kao i danas).
-
-**Koga obuhvata:** sve zaposlene. Godišnji porez danas plaća mali broj ljudi sa najvišim prihodima.
-
-**Nije precizirano:** šta se dešava sa prihodima koji danas ulaze u godišnji porez, a nisu zarada (honorari, frilens, autorski prihodi, prihodi preduzetnika). Program pominje samo zaradu.
-
-### 2. Progresivne stope i poreski razredi
-
-**Danas:** jedna stopa od 10% za sve zarade.
-
-**Predlog:** „uvodi se više razreda za progresivno oporezivanje dohotka“.
-
-**Nije precizirano:** koliko razreda, gde su granice i kolike su stope. Bez tih brojeva nije moguće reći ko bi plaćao više, a ko manje.
-
-### 3. Neoporezivi deo zarade
-
-**Danas:** neoporezivi iznos je 34.221 dinar mesečno u 2026. godini, a od 1. januara 2027. biće 37.369 dinara. Program navodi da je to oko 23% prosečne zarade.
-
-**Predlog:** neoporezivi deo raste na 35% prosečne zarade. Uz prosečnu bruto zaradu iz septembra 2026. (164.746 dinara, RZS) to bi bilo oko 57.661 dinar mesečno.
-
-**Šta je poznato:** ovo je jedina mera za zarade koja u programu ima konkretan broj. Sama za sebe ona smanjuje porez svima koji primaju zaradu, jer se manji deo plate oporezuje.
-
-**Nije precizirano:** od kog proseka se računa (bruto ili neto, kog meseca ili godine) i kako se usklađuje.
-
-### 4. Porez na imovinu i nekretnine
-
-**Danas:** porez na imovinu plaća se opštini. Skala je progresivna (do 0,4%, 0,6%, 1% i 2% zavisno od vrednosti), ali se nekretnine sabiraju samo u okviru iste opštine.
-
-**Predlog:** „porez na imovinu će se računati progresivno, ne promenom stopa, već računanjem svih nekretnina zbirno“. Zbirni obračun vodila bi Poreska uprava, a prihod bi i dalje pripadao opštinama. Gradovi bi mogli da uvedu dodatni namet za stanove koji stoje prazni duže od 12 meseci.
-
-**Koga obuhvata:** vlasnike više nekretnina, naročito u različitim opštinama.
-
-**Nije precizirano:** visina dodatnog nameta za prazne stanove, kako se dokazuje da je stan prazan i da li se drugačije tretiraju izdati stanovi.
-
-### 5. Porez na nasleđe
-
-**Danas:** prvi nasledni red (deca, unuci), supružnik i roditelji su oslobođeni. Drugi nasledni red plaća 1,5%, a ostali 2,5%.
-
-**Predlog:** „uvećaće se stope poreza na velika nasledstva“. Supružnik, porodični dom i „visok neoporezivi iznos po nasledniku“ ostaju izvan poreza. Program kaže da cilj nije prihod za budžet, već otežavanje utaje: prijavljeno nasledstvo postaje dokaz porekla imovine.
-
-**Nije precizirano:** nove stope, visina neoporezivog iznosa i da li deca i roditelji ostaju oslobođeni kao danas.
-
-### 6. Ostale relevantne promene
-
-- **Akcize:** program navodi da ne planira da ih snižava, jer bi to promenilo navike nagore, već da menja poresku politiku na drugim mestima.
-- **Poreska kontrola:** inspekcija bi se slala na osnovu elektronske analize rizika, a kontrola mimo tog sistema morala bi da ima pisano obrazloženje.
-- **Podsticaji:** subvencija po radnom mestu se ukida (uz poštovanje postojećih), a podsticaj dobijaju projekti koji podižu prosek zarada.
+### Pregled na jednom mestu
 
 | Oblast | Danas (zakon) | Predlog (program) | Šta nedostaje |
 |---|---|---|---|

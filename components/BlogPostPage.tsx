@@ -19,6 +19,7 @@ import RazrediGrafikon from './porezi-clanak/RazrediGrafikon'
 import Scenariji from './porezi-clanak/Scenariji'
 import NekretnineAB from './porezi-clanak/NekretnineAB'
 import Profili from './porezi-clanak/Profili'
+import Mere from './porezi-clanak/Mere'
 import { ClanakZaglavlje } from './clanak/ClanakZaglavlje'
 import { NapredakCitanja, SadrzajSaStrane, SadrzajSklopiv } from './clanak/ClanakSadrzaj'
 import { Podeli } from './clanak/Podeli'
@@ -46,6 +47,7 @@ const CHART_COMPONENTS: Record<string, React.ComponentType> = {
   'porez-scenariji': Scenariji,
   'porez-nekretnine': NekretnineAB,
   'porez-profili': Profili,
+  'porez-mere': Mere,
 }
 
 function parseContentParts(html: string): ContentPart[] {
