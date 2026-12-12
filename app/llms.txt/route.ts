@@ -44,7 +44,7 @@ export function GET() {
   for (const tema of TEME) {
     const posts = getBlogPosts(tema)
     if (posts.length === 0) continue
-    lines.push('', `## ${TEMA_LABEL[tema]}`, '', link(`Pregled teme: ${TEMA_LABEL[tema]}`, `/${tema}`))
+    lines.push('', `## ${TEMA_LABEL[tema]}`, '')
     const bitcoin = posts.filter((p) => p.subtema === 'Bitcoin')
     lines.push(...posts.filter((p) => p.subtema !== 'Bitcoin').map(postLine))
     if (bitcoin.length > 0) {

@@ -1,98 +1,14 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ThemeToggle from '@/components/ThemeToggle'
 import Wordmark from '@/components/Wordmark'
 
-const temeLinks = [
-  { label: 'Investiranje', href: '/investiranje/' },
-  { label: 'Inflacija', href: '/inflacija/' },
-  { label: 'Nekretnine', href: '/nekretnine/' },
-]
-
-function DropdownItem({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      style={{
-        display: 'block',
-        padding: '12px 18px',
-        fontSize: '14px',
-        fontWeight: 500,
-        color: 'var(--text-primary)',
-        borderLeft: '3px solid transparent',
-        transition: 'border-color var(--transition-base), background var(--transition-base), transform var(--transition-fast), color var(--transition-base)',
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget
-        el.style.borderLeftColor = 'var(--brand-gold)'
-        el.style.background = 'color-mix(in srgb, var(--brand-gold-soft) 8%, transparent)'
-        el.style.transform = 'translateX(2px)'
-        el.style.color = 'var(--brand-navy)'
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget
-        el.style.borderLeftColor = 'transparent'
-        el.style.background = 'transparent'
-        el.style.transform = 'translateX(0)'
-        el.style.color = 'var(--text-primary)'
-      }}
-    >
-      {label}
-    </Link>
-  )
-}
-
-function ChevronDown({ size = 14 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      style={{ flexShrink: 0 }}
-    >
-      <path
-        d="M3 5L7 9L11 5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileTemeOpen, setMobileTemeOpen] = useState(false)
-  // Dropdown se otvarao samo na hover: tastatura i dodir nisu imali pristup.
-  const [temeOpen, setTemeOpen] = useState(false)
-  const temeRef = useRef<HTMLDivElement>(null)
-  const temeMenuId = useId()
   const pathname = usePathname()
-
-  // Zatvori meni kada fokus ili klik odu van njega.
-  useEffect(() => {
-    if (!temeOpen) return
-    const close = (e: Event) => {
-      if (!temeRef.current?.contains(e.target as Node)) setTemeOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setTemeOpen(false)
-    }
-    document.addEventListener('pointerdown', close)
-    document.addEventListener('focusin', close)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', close)
-      document.removeEventListener('focusin', close)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [temeOpen])
 
   const isActive = (prefix: string) => {
     // rute nemaju kosu crtu na kraju, pa je normalizujemo pre poređenja
@@ -174,74 +90,6 @@ export default function Navbar() {
             Kalkulatori
           </Link>
 
-          {/* Teme — dropdown */}
-          <div
-            className="group relative"
-            ref={temeRef}
-            onMouseEnter={() => setTemeOpen(true)}
-            onMouseLeave={() => setTemeOpen(false)}
-          >
-            <button
-              type="button"
-              aria-haspopup="true"
-              aria-expanded={temeOpen}
-              aria-controls={temeMenuId}
-              // Hover vec otvara meni, pa bi obican toggle na klik mishem odmah
-              // zatvorio ono sto je hover otvorio. detail === 0 znaci aktivaciju
-              // sa tastature (Enter/Space), gde hovera nema i toggle je ispravan.
-              onClick={(e) => setTemeOpen((v) => (e.detail === 0 ? !v : true))}
-              style={{
-                ...navLinkStyle(
-                  isActive('/investiranje/') || isActive('/inflacija/') || isActive('/nekretnine/')
-                ),
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-              }}
-            >
-              Teme
-              <ChevronDown />
-            </button>
-            <div
-              id={temeMenuId}
-              hidden={!temeOpen}
-              style={{
-                position: 'absolute',
-                top: 'calc(100% + 8px)',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                background: 'var(--surface-card)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--shadow-sm)',
-                minWidth: '200px',
-                padding: '8px 0',
-                zIndex: 100,
-                overflow: 'hidden',
-              }}
-            >
-              <p
-                style={{
-                  padding: '8px 16px 4px',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                Teme
-              </p>
-              {temeLinks.map((item) => (
-                <DropdownItem key={item.href} href={item.href} label={item.label} />
-              ))}
-            </div>
-          </div>
-
           {/* Blog */}
           <Link
             href="/blog"
@@ -302,57 +150,6 @@ export default function Navbar() {
           >
             Kalkulatori
           </Link>
-
-          {/* Teme — accordion */}
-          <div style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-            <button
-              onClick={() => setMobileTemeOpen(!mobileTemeOpen)}
-              style={{
-                display: 'flex',
-                width: '100%',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '16px 24px',
-                fontSize: '15px',
-                fontWeight: 500,
-                color: 'var(--text-primary)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-            >
-              Teme
-              <span
-                style={{
-                  transform: mobileTemeOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.2s ease',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                <ChevronDown />
-              </span>
-            </button>
-            {mobileTemeOpen && (
-              <div style={{ paddingBottom: '8px' }}>
-                {temeLinks.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    style={{
-                      display: 'block',
-                      padding: '10px 32px',
-                      fontSize: '14px',
-                      color: 'var(--text-secondary)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
 
           {/* Blog */}
           <Link
