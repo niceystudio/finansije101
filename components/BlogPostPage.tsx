@@ -15,6 +15,10 @@ import { formatDate } from '@/lib/hronika'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 import { dodajIdNaslovima, inlineTekst, izdvojiUvod, pitanjaNaKlik } from '@/lib/clanak'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
+import RazrediGrafikon from './porezi-clanak/RazrediGrafikon'
+import Scenariji from './porezi-clanak/Scenariji'
+import NekretnineAB from './porezi-clanak/NekretnineAB'
+import Profili from './porezi-clanak/Profili'
 import { ClanakZaglavlje } from './clanak/ClanakZaglavlje'
 import { NapredakCitanja, SadrzajSaStrane, SadrzajSklopiv } from './clanak/ClanakSadrzaj'
 import { Podeli } from './clanak/Podeli'
@@ -37,6 +41,10 @@ type ContentPart = { type: 'html'; content: string } | { type: 'chart'; id: stri
 
 const CHART_COMPONENTS: Record<string, React.ComponentType> = {
   'inflacija-kategorije': InflacijaKategorijeChart,
+  'porez-razredi': RazrediGrafikon,
+  'porez-scenariji': Scenariji,
+  'porez-nekretnine': NekretnineAB,
+  'porez-profili': Profili,
 }
 
 function parseContentParts(html: string): ContentPart[] {
@@ -73,6 +81,9 @@ interface Props {
 
 /** Kalkulator koji najviše odgovara temi teksta. */
 function kalkulatorZa(post: BlogPost): KalkulatorPreporuka {
+  if (post.tema === 'porezi') {
+    return { href: '/kalkulatori/progresivno-oporezivanje', naziv: 'Kalkulator progresivnog oporezivanja', pitanje: 'Kako bi predlog uticao na vaš porez?' }
+  }
   if (post.subtema === 'Štednja u banci') {
     return { href: '/kalkulatori/orocena-stednja/', naziv: 'Kalkulator oročene štednje', pitanje: 'Koliko bi vam donela oročena štednja?' }
   }

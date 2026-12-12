@@ -7,7 +7,7 @@ import { getVesti } from '@/lib/hronika'
 export const dynamic = 'force-static'
 
 const BASE_URL = 'https://finansije101.rs'
-const TEME: BlogTema[] = ['investiranje', 'inflacija', 'nekretnine']
+const TEME: BlogTema[] = ['investiranje', 'inflacija', 'nekretnine', 'porezi']
 const BROJ_VESTI = 20
 
 const KALKULATORI = [

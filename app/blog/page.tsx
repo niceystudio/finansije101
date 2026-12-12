@@ -15,6 +15,7 @@ const TEME: { slug: BlogTema; label: string }[] = [
   { slug: 'investiranje', label: 'Investiranje' },
   { slug: 'inflacija', label: 'Inflacija i penzije' },
   { slug: 'nekretnine', label: 'Nekretnine' },
+  { slug: 'porezi', label: 'Porezi' },
 ]
 
 const microLabel: React.CSSProperties = {
@@ -26,7 +27,7 @@ const microLabel: React.CSSProperties = {
 }
 
 function getActiveTema(tab?: string): BlogTema {
-  return tab === 'inflacija' || tab === 'nekretnine' ? tab : 'investiranje'
+  return tab === 'inflacija' || tab === 'nekretnine' || tab === 'porezi' ? tab : 'investiranje'
 }
 
 function orderPostsForBlogTab(posts: BlogPost[], tema: BlogTema): BlogPost[] {

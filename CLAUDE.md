@@ -26,6 +26,7 @@ finansije101.rs/kalkulatori/progresivno-oporezivanje/
 finansije101.rs/investiranje/
 finansije101.rs/inflacija/
 finansije101.rs/nekretnine/
+finansije101.rs/porezi/[slug]/ (tema bez sopstvene stranice, /porezi vodi na /blog?tab=porezi)
 finansije101.rs/blog/
 finansije101.rs/hronika/
 finansije101.rs/hronika/[slug]/
