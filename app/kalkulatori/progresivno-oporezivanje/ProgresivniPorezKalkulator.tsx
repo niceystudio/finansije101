@@ -22,7 +22,7 @@ import ModulImovina from './ModulImovina'
 import ModulNasledstvo from './ModulNasledstvo'
 import ModulUkupno from './ModulUkupno'
 import ModulZarada from './ModulZarada'
-import { OznakaPretpostavka, fmtBroj, fmtIznos, fmtProcenat, fmtRazlika } from './polja'
+import { OznakaPretpostavka, bojaRazlike, fmtBroj, fmtIznos, fmtProcenat, fmtRazlika } from './polja'
 
 const MODULI: { id: Modul; broj: number; kratko: string; naslov: string; opis: string }[] = [
   {
@@ -128,11 +128,37 @@ export default function ProgresivniPorezKalkulator() {
     ...(nasledstvoOk ? [] : ['Modul Nasledstvo nije uključen: proverite unete podatke.']),
   ]
 
+  // Promena modula: ako je korisnik skrolovao ispod početka modula (zalepljene
+  // kartice na telefonu), vrati ga na vrh novog modula.
+  const promeniModul = (m: Modul) => {
+    setModul(m)
+    const el = document.getElementById('pp-moduli')
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+  }
+
+  const traka = (() => {
+    if (modul === 'zarada')
+      return zaradaOk
+        ? { label: 'Razlika u porezu, mesečno', vrednost: `≈ ${fmtRazlika(rezZarada.razlikaMesecno, 'RSD', 1, 100)}`, iznos: rezZarada.razlikaMesecno }
+        : null
+    if (modul === 'imovina')
+      return imovinaOk
+        ? { label: 'Razlika u porezu na imovinu, godišnje', vrednost: `≈ ${fmtRazlika(rezImovina.razlika, 'RSD', 1, 100)}`, iznos: rezImovina.razlika }
+        : null
+    if (modul === 'nasledstvo')
+      return nasledstvoOk
+        ? { label: 'Hipotetički porez (danas ' + fmtIznos(rezNasledstvo.danas.porez, 'RSD', 1, 1000) + ')', vrednost: fmtIznos(rezNasledstvo.predlog.porez, 'RSD', 1, 1000), iznos: rezNasledstvo.razlika }
+        : null
+    return rezUkupno.stavke.some((x) => !x.jednokratno)
+      ? { label: 'Ukupna godišnja razlika', vrednost: `≈ ${fmtRazlika(rezUkupno.godisnjaRazlika, 'RSD', 1, 100)}`, iznos: rezUkupno.godisnjaRazlika }
+      : null
+  })()
+
   const ucitajPrimer = (id: string) => {
     const p = PRIMERI.find((x) => x.id === id)
     if (!p) return
     setStanje((s) => p.primeni(s))
-    setModul(p.modul)
+    promeniModul(p.modul)
     setAktivniPrimer(id)
     setPoruka(`Učitan ilustrativni primer: ${p.naziv}.`)
   }
@@ -170,7 +196,7 @@ export default function ProgresivniPorezKalkulator() {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
     e.preventDefault()
     const sledeci = MODULI[(i + (e.key === 'ArrowRight' ? 1 : MODULI.length - 1)) % MODULI.length]
-    setModul(sledeci.id)
+    promeniModul(sledeci.id)
     document.getElementById(`pp-tab-${sledeci.id}`)?.focus()
   }
 
@@ -179,7 +205,7 @@ export default function ProgresivniPorezKalkulator() {
   return (
     <div className="pp-kalkulator">
       {/* Ilustrativni primeri */}
-      <div className="pp-ne-stampaj" style={{ marginBottom: '24px' }}>
+      <div className="pp-ne-stampaj pp-primeri" style={{ marginBottom: '24px' }}>
         <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '10px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           Učitajte primer jednim klikom <OznakaPretpostavka>Ilustrativne vrednosti</OznakaPretpostavka>
         </p>
@@ -188,7 +214,7 @@ export default function ProgresivniPorezKalkulator() {
             <button
               key={p.id}
               type="button"
-              className="calc-chip-btn"
+              className={`calc-chip-btn${modul !== 'ukupno' && p.modul !== modul ? ' pp-primer-van-modula' : ''}`}
               aria-pressed={aktivniPrimer === p.id}
               onClick={() => ucitajPrimer(p.id)}
               title={p.opis}
@@ -206,7 +232,7 @@ export default function ProgresivniPorezKalkulator() {
       </div>
 
       {/* Moduli */}
-      <div className="pp-ne-stampaj" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div id="pp-moduli" className="pp-ne-stampaj pp-tabovi-traka" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div role="tablist" aria-label="Moduli kalkulatora" className="calc-segmented pp-tabovi" style={{ flex: '1 1 420px', maxWidth: '640px' }}>
           {MODULI.map((m, i) => (
             <button
@@ -218,14 +244,15 @@ export default function ProgresivniPorezKalkulator() {
               aria-controls={`pp-panel-${m.id}`}
               tabIndex={modul === m.id ? 0 : -1}
               className={modul === m.id ? 'is-active' : undefined}
-              onClick={() => setModul(m.id)}
+              onClick={() => promeniModul(m.id)}
               onKeyDown={(e) => naTastaturu(e, i)}
             >
-              {m.broj}. {m.kratko}
+              <span className="pp-tab-broj">{m.broj}. </span>
+              {m.kratko}
             </button>
           ))}
         </div>
-        <button type="button" className="calc-chip-btn" onClick={resetuj} style={{ minHeight: '38px', padding: '7px 14px', fontSize: '13px' }}>
+        <button type="button" className="calc-chip-btn pp-desk-only" onClick={resetuj} style={{ minHeight: '38px', padding: '7px 14px', fontSize: '13px' }}>
           Resetuj sve
         </button>
       </div>
@@ -259,13 +286,32 @@ export default function ProgresivniPorezKalkulator() {
 
         {modul !== 'ukupno' ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '16px' }}>
-            <button type="button" className="calc-chip-btn" onClick={() => setModul(MODULI[MODULI.findIndex((m) => m.id === modul) + 1].id)}>
+            <button type="button" className="calc-chip-btn" onClick={() => promeniModul(MODULI[MODULI.findIndex((m) => m.id === modul) + 1].id)}>
               Sledeći modul: {MODULI[MODULI.findIndex((m) => m.id === modul) + 1].kratko} →
             </button>
             <button type="button" className="calc-chip-btn" onClick={stampaj}>Štampaj / sačuvaj PDF</button>
             <button type="button" className="calc-chip-btn" onClick={kopirajLink}>Kopiraj link sa rezultatima</button>
+            <button type="button" className="calc-chip-btn" onClick={resetuj}>Resetuj sve</button>
           </div>
         ) : null}
+      </div>
+
+      {/* Traka sa rezultatom na dnu ekrana, samo na telefonu */}
+      <div className="pp-mob-traka pp-ne-stampaj" aria-live="polite">
+        <div style={{ minWidth: 0 }}>
+          <p style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 600, lineHeight: 1.3 }}>{traka ? traka.label : 'Proverite unete podatke'}</p>
+          <p style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.25, color: traka ? bojaRazlike(traka.iznos) : 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}>
+            {traka ? traka.vrednost : 'Nema rezultata'}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="calc-chip-btn"
+          onClick={() => document.getElementById(`pp-rezultat-${modul}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          style={{ minHeight: '36px', padding: '6px 12px', fontSize: '13px', flexShrink: 0 }}
+        >
+          Detalji ↓
+        </button>
       </div>
 
       {/* Sažetak za štampu: vidi se samo pri štampanju */}

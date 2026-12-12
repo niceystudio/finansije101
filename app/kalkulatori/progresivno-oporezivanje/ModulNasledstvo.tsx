@@ -12,6 +12,7 @@ import { proveriNasledstvo, type ObracunNasledstvo, type Srodstvo, type VrstaImo
 import {
   BrojPolje,
   Izbor,
+  MobilnoSklopivo,
   Odeljak,
   OznakaPretpostavka,
   PoredjenjeTraka,
@@ -65,14 +66,13 @@ export default function ModulNasledstvo({
   const izuzetUPredlogu = s.supruznik || (s.danasOslobodjeniOstaju && (s.srodstvo === 'potomak' || s.srodstvo === 'roditelj'))
 
   return (
-    <div className="calc-joined-card calc-joined-grid">
-      <div className="calc-joined-inputs">
+    <div className="calc-joined-card pp-modul-grid">
+      <div className="calc-joined-inputs pp-osn">
         <Odeljak naslov="Nasledstvo">
           <div>
             <p style={{ fontSize: '13px', fontWeight: 600, marginBottom: '7px' }}>Valuta unosa</p>
             <Segment label="Valuta unosa" value={s.valuta} onChange={(v) => set({ valuta: v })} opcije={[{ value: 'EUR', label: 'EUR' }, { value: 'RSD', label: 'RSD' }]} />
           </div>
-          <Izbor label="Vrsta imovine" value={s.vrstaImovine} onChange={(v) => set({ vrstaImovine: v, ...(v !== 'stan_kuca' ? { porodicniDom: false } : {}) })} opcije={VRSTE} />
           <BrojPolje
             label="Vrednost nasledstva"
             value={s.vrednost}
@@ -82,21 +82,12 @@ export default function ModulNasledstvo({
             sufiks={s.valuta}
             tooltip="Tržišna vrednost imovine izabrane vrste, za ceo predmet nasledstva (pre podele na naslednike)."
           />
-          <Prekidac
-            label="Predmet nasledstva je porodični dom"
-            checked={s.porodicniDom}
-            onChange={(v) => set({ porodicniDom: v })}
-            disabled={s.vrstaImovine !== 'stan_kuca'}
-            tooltip="Program navodi da porodični dom ostaje izvan poreza. Ne definiše šta se tačno smatra porodičnim domom."
-          />
-          <BrojPolje
-            label="Vrednost ostale nasleđene imovine"
-            value={s.ostalaImovina}
-            onChange={(v) => set({ ostalaImovina: v })}
-            min={0}
-            max={1e12}
-            sufiks={s.valuta}
-            pomoc="Novac, vozila, druge nekretnine i slično."
+          <Izbor
+            label="Srodstvo naslednika sa ostaviocem"
+            value={s.srodstvo}
+            onChange={(v) => set({ srodstvo: v })}
+            opcije={SRODSTVA}
+            tooltip="Nasledni red određuje da li se danas plaća porez i po kojoj stopi. Obračun se prikazuje za jednog naslednika sa ovim srodstvom."
           />
           <BrojPolje
             label="Broj naslednika"
@@ -106,58 +97,75 @@ export default function ModulNasledstvo({
             max={20}
             pomoc="Pretpostavka: imovina se deli na jednake delove."
           />
-          <Izbor
-            label="Srodstvo naslednika sa ostaviocem"
-            value={s.srodstvo}
-            onChange={(v) => set({ srodstvo: v })}
-            opcije={SRODSTVA}
-            tooltip="Nasledni red određuje da li se danas plaća porez i po kojoj stopi. Obračun se prikazuje za jednog naslednika sa ovim srodstvom."
-          />
-          <Prekidac label="Naslednik je supružnik" checked={s.supruznik} onChange={(v) => set({ supruznik: v })} />
-          {s.srodstvo === 'drugi_red' && !s.supruznik ? (
-            <Prekidac
-              label="Naslednik je sa ostaviocem živeo najmanje godinu dana"
-              checked={s.ziveoSaOstaviocem}
-              onChange={(v) => set({ ziveoSaOstaviocem: v })}
-              tooltip="Danas je naslednik drugog reda oslobođen poreza za jedan stan ako je sa ostaviocem neprekidno živeo u zajedničkom domaćinstvu najmanje godinu dana."
-            />
-          ) : null}
-        </Odeljak>
-
-        <Odeljak naslov="Parametri simulacije" oznaka={<OznakaPretpostavka>Ilustrativno</OznakaPretpostavka>}>
-          <BrojPolje
-            label="Neoporezivi iznos po nasledniku"
-            value={s.neoporeziviPoNaslednikuRsd}
-            onChange={(v) => set({ neoporeziviPoNaslednikuRsd: v })}
-            min={0}
-            max={1e12}
-            sufiks="RSD"
-            pomoc={<>≈ {fmtBroj(Math.round(s.neoporeziviPoNaslednikuRsd / kursEur / 1000) * 1000)} EUR. Program kaže samo da je iznos „visok“.</>}
-          />
-          <details>
-            <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}>
-              Napredna podešavanja: razredi i stope
-            </summary>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '8px 0 12px', lineHeight: 1.5 }}>
-              Trenutno: {s.razredi.map((r, i) => `${r.do === null ? (i === 0 ? 'cela osnovica' : 'iznad') : `do ${fmtBroj(r.do)} RSD`} ${fmtBroj(r.stopa, 2)}%`).join(', ')}.
-            </p>
-            <RazrediEditor
-              naslov="Razredi na deo iznad neoporezivog iznosa"
-              razredi={s.razredi}
-              onChange={(r) => set({ razredi: r })}
-              korakGranice={50_000_000}
-            />
-          </details>
-          <Prekidac
-            label="Potomci i roditelji ostaju oslobođeni kao danas"
-            checked={s.danasOslobodjeniOstaju}
-            onChange={(v) => set({ danasOslobodjeniOstaju: v })}
-            tooltip="Program ne kaže da li postojeća oslobođenja ostaju. Pominje samo supružnika, porodični dom i neoporezivi iznos po nasledniku. Uključite ovo ako želite da pretpostavite da i deca i roditelji ostaju oslobođeni."
-          />
         </Odeljak>
       </div>
+      <div className="calc-joined-inputs pp-vise">
+        <MobilnoSklopivo naslov="Više opcija i parametri simulacije">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <Odeljak naslov="Detalji nasledstva">
+              <Izbor label="Vrsta imovine" value={s.vrstaImovine} onChange={(v) => set({ vrstaImovine: v, ...(v !== 'stan_kuca' ? { porodicniDom: false } : {}) })} opcije={VRSTE} />
+              <Prekidac
+                label="Predmet nasledstva je porodični dom"
+                checked={s.porodicniDom}
+                onChange={(v) => set({ porodicniDom: v })}
+                disabled={s.vrstaImovine !== 'stan_kuca'}
+                tooltip="Program navodi da porodični dom ostaje izvan poreza. Ne definiše šta se tačno smatra porodičnim domom."
+              />
+              <BrojPolje
+                label="Vrednost ostale nasleđene imovine"
+                value={s.ostalaImovina}
+                onChange={(v) => set({ ostalaImovina: v })}
+                min={0}
+                max={1e12}
+                sufiks={s.valuta}
+                pomoc="Novac, vozila, druge nekretnine i slično."
+              />
+              <Prekidac label="Naslednik je supružnik" checked={s.supruznik} onChange={(v) => set({ supruznik: v })} />
+              {s.srodstvo === 'drugi_red' && !s.supruznik ? (
+                <Prekidac
+                  label="Naslednik je sa ostaviocem živeo najmanje godinu dana"
+                  checked={s.ziveoSaOstaviocem}
+                  onChange={(v) => set({ ziveoSaOstaviocem: v })}
+                  tooltip="Danas je naslednik drugog reda oslobođen poreza za jedan stan ako je sa ostaviocem neprekidno živeo u zajedničkom domaćinstvu najmanje godinu dana."
+                />
+              ) : null}
+            </Odeljak>
+            <Odeljak naslov="Parametri simulacije" oznaka={<OznakaPretpostavka>Ilustrativno</OznakaPretpostavka>}>
+              <BrojPolje
+                label="Neoporezivi iznos po nasledniku"
+                value={s.neoporeziviPoNaslednikuRsd}
+                onChange={(v) => set({ neoporeziviPoNaslednikuRsd: v })}
+                min={0}
+                max={1e12}
+                sufiks="RSD"
+                pomoc={<>≈ {fmtBroj(Math.round(s.neoporeziviPoNaslednikuRsd / kursEur / 1000) * 1000)} EUR. Program kaže samo da je iznos „visok“.</>}
+              />
+              <details>
+                <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}>
+                  Napredna podešavanja: razredi i stope
+                </summary>
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '8px 0 12px', lineHeight: 1.5 }}>
+                  Trenutno: {s.razredi.map((r, i) => `${r.do === null ? (i === 0 ? 'cela osnovica' : 'iznad') : `do ${fmtBroj(r.do)} RSD`} ${fmtBroj(r.stopa, 2)}%`).join(', ')}.
+                </p>
+                <RazrediEditor
+                  naslov="Razredi na deo iznad neoporezivog iznosa"
+                  razredi={s.razredi}
+                  onChange={(r) => set({ razredi: r })}
+                  korakGranice={50_000_000}
+                />
+              </details>
+              <Prekidac
+                label="Potomci i roditelji ostaju oslobođeni kao danas"
+                checked={s.danasOslobodjeniOstaju}
+                onChange={(v) => set({ danasOslobodjeniOstaju: v })}
+                tooltip="Program ne kaže da li postojeća oslobođenja ostaju. Pominje samo supružnika, porodični dom i neoporezivi iznos po nasledniku. Uključite ovo ako želite da pretpostavite da i deca i roditelji ostaju oslobođeni."
+              />
+            </Odeljak>
+          </div>
+        </MobilnoSklopivo>
+      </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <div className="pp-rez" id="pp-rezultat-nasledstvo">
         {!spremno ? (
           <div className="calc-result-body">
             <Poruke poruke={[...poruke, ...greskeRazreda]} />
@@ -198,7 +206,8 @@ export default function ModulNasledstvo({
                 ]}
               />
 
-              <div>
+              <MobilnoSklopivo naslov="Detaljan obračun">
+<div>
                 <p style={{ ...calcEyebrowStyle, marginBottom: '10px' }}>Detaljan obračun za jednog naslednika</p>
                 <TabelaPoredjenja
                   redovi={[
@@ -238,6 +247,7 @@ export default function ModulNasledstvo({
                   </li>
                 </ul>
               </div>
+              </MobilnoSklopivo>
             </div>
           </>
         )}

@@ -498,7 +498,7 @@ export function TabelaPoredjenja({
 }) {
   return (
     <div className="calc-table-wrap" style={{ overflowX: 'auto', boxShadow: 'none' }}>
-      <table className="calc-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+      <table className="calc-table pp-tabela" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
         {naslov ? <caption style={{ textAlign: 'left', padding: '12px 14px 4px', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)' }}>{naslov}</caption> : null}
         <thead>
           <tr>
@@ -509,7 +509,7 @@ export function TabelaPoredjenja({
         </thead>
         <tbody>
           {redovi.map((r, i) => (
-            <tr key={i} style={r.istaknuto ? { background: 'var(--surface-inset)' } : undefined}>
+            <tr key={i} className={r.istaknuto ? 'pp-istaknuto' : undefined} style={r.istaknuto ? { background: 'var(--surface-inset)' } : undefined}>
               <th
                 scope="row"
                 style={{
@@ -522,8 +522,8 @@ export function TabelaPoredjenja({
               >
                 {r.label}
               </th>
-              <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: r.istaknuto ? 700 : 500 }}>{r.danas}</td>
-              <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: r.istaknuto ? 700 : 500 }}>{r.predlog}</td>
+              <td data-label="Danas" style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: r.istaknuto ? 700 : 500 }}>{r.danas}</td>
+              <td data-label="Hipotetički" style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: r.istaknuto ? 700 : 500 }}>{r.predlog}</td>
             </tr>
           ))}
         </tbody>
@@ -584,5 +584,44 @@ export function Poruke({ poruke, ton = 'warning' }: { poruke: string[]; ton?: 'w
         <p key={p}>{p}</p>
       ))}
     </div>
+  )
+}
+
+// ── Prikaz na telefonu ────────────────────────────────────────────────────
+
+/**
+ * Na desktopu uvek otvoreno (dugme se ne vidi). Ispod 860px sadržaj je
+ * sklopljen iza dugmeta, da bi rezultat bio bliže vrhu. Radi samo kroz CSS
+ * klase, pa server i pregledač iscrtavaju isto.
+ */
+export function MobilnoSklopivo({
+  naslov,
+  children,
+  pocetnoOtvoreno = false,
+}: {
+  naslov: string
+  children: ReactNode
+  pocetnoOtvoreno?: boolean
+}) {
+  const [otvoreno, setOtvoreno] = useState(pocetnoOtvoreno)
+  const id = useId()
+  return (
+    <>
+      <button
+        type="button"
+        className="pp-mob-only pp-sklopi-dugme"
+        aria-expanded={otvoreno}
+        aria-controls={id}
+        onClick={() => setOtvoreno(!otvoreno)}
+      >
+        <span>{naslov}</span>
+        <span aria-hidden="true" style={{ transform: otvoreno ? 'rotate(180deg)' : 'none', transition: 'transform var(--transition-base)' }}>
+          ▾
+        </span>
+      </button>
+      <div id={id} className={`pp-sklopivo${otvoreno ? '' : ' pp-zatvoreno'}`}>
+        {children}
+      </div>
+    </>
   )
 }

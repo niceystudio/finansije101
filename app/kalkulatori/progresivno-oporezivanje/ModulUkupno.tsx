@@ -64,7 +64,7 @@ export default function ModulUkupno({
   })
 
   return (
-    <div className="calc-joined-card">
+    <div className="calc-joined-card" id="pp-rezultat-ukupno">
       {godisnje.length > 0 ? (
         <CalculatorResultBand
           eyebrow="Ukupna godišnja razlika (zarada i imovina)"
@@ -112,7 +112,7 @@ export default function ModulUkupno({
               </div>
             </div>
             <div className="calc-table-wrap" style={{ overflowX: 'auto', boxShadow: 'none' }}>
-              <table className="calc-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+              <table className="calc-table pp-tabela" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                 <thead>
                   <tr>
                     <th scope="col" style={{ textAlign: 'left' }}>Porez</th>
@@ -126,19 +126,19 @@ export default function ModulUkupno({
                   {rez.stavke.map((s) => (
                     <tr key={s.kljuc}>
                       <th scope="row" style={{ textAlign: 'left', fontWeight: 500, whiteSpace: 'normal' }}>{s.naziv}</th>
-                      <td style={{ textAlign: 'right' }}>{fmtIznos(s.danas, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right' }}>{fmtIznos(s.predlog, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right', color: bojaRazlike(s.razlika), fontWeight: 600 }}>{fmtRazlika(s.razlika, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right' }}>{s.razlikaPct === null ? (s.predlog > 0 ? 'novo' : '0%') : fmtProcenat(s.razlikaPct)}</td>
+                      <td data-label="Danas" style={{ textAlign: 'right' }}>{fmtIznos(s.danas, 'RSD', 1, KORAK)}</td>
+                      <td data-label="Hipotetički" style={{ textAlign: 'right' }}>{fmtIznos(s.predlog, 'RSD', 1, KORAK)}</td>
+                      <td data-label="Razlika" style={{ textAlign: 'right', color: bojaRazlike(s.razlika), fontWeight: 600 }}>{fmtRazlika(s.razlika, 'RSD', 1, KORAK)}</td>
+                      <td data-label="%" style={{ textAlign: 'right' }}>{s.razlikaPct === null ? (s.predlog > 0 ? 'novo' : '0%') : fmtProcenat(s.razlikaPct)}</td>
                     </tr>
                   ))}
                   {godisnje.length > 0 ? (
                     <tr style={{ background: 'var(--surface-inset)' }}>
                       <th scope="row" style={{ textAlign: 'left', fontWeight: 700 }}>Ukupno godišnje</th>
-                      <td style={{ textAlign: 'right', fontWeight: 700 }}>{fmtIznos(rez.godisnjeDanas, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right', fontWeight: 700 }}>{fmtIznos(rez.godisnjePredlog, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right', fontWeight: 700, color: bojaRazlike(rez.godisnjaRazlika) }}>{fmtRazlika(rez.godisnjaRazlika, 'RSD', 1, KORAK)}</td>
-                      <td style={{ textAlign: 'right', fontWeight: 700 }}>{fmtProcenat(rez.godisnjaRazlikaPct)}</td>
+                      <td data-label="Danas" style={{ textAlign: 'right', fontWeight: 700 }}>{fmtIznos(rez.godisnjeDanas, 'RSD', 1, KORAK)}</td>
+                      <td data-label="Hipotetički" style={{ textAlign: 'right', fontWeight: 700 }}>{fmtIznos(rez.godisnjePredlog, 'RSD', 1, KORAK)}</td>
+                      <td data-label="Razlika" style={{ textAlign: 'right', fontWeight: 700, color: bojaRazlike(rez.godisnjaRazlika) }}>{fmtRazlika(rez.godisnjaRazlika, 'RSD', 1, KORAK)}</td>
+                      <td data-label="%" style={{ textAlign: 'right', fontWeight: 700 }}>{fmtProcenat(rez.godisnjaRazlikaPct)}</td>
                     </tr>
                   ) : null}
                 </tbody>
