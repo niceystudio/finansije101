@@ -19,6 +19,12 @@ import InflacijaKategorijeChart from './InflacijaKategorijeChart'
 import { ClanakZaglavlje } from './clanak/ClanakZaglavlje'
 import { NapredakCitanja, SadrzajSaStrane, SadrzajSklopiv } from './clanak/ClanakSadrzaj'
 import { Podeli } from './clanak/Podeli'
+import { Lightbox } from './clanak/Lightbox'
+import { NaVrh } from './clanak/NaVrh'
+import { KljucniPodaci } from './clanak/KljucniPodaci'
+import { SerijaDalje } from './clanak/Serija'
+import { serijaZa } from '@/lib/serije'
+import { kljucniPodaciZa } from '@/lib/kljucni-podaci'
 import {
   ClanakNapomena,
   KalkulatorCta,
@@ -101,6 +107,19 @@ function povezaniTekstovi(post: BlogPost) {
   }))
 }
 
+/** Serija u kojoj je tekst, sa naslovima svih delova. */
+function serijaSaNaslovima(post: BlogPost) {
+  const nadjena = serijaZa(post.tema, post.slug)
+  if (!nadjena) return null
+  const svi = getBlogPosts()
+  const delovi = nadjena.serija.delovi.map((d) => ({
+    href: `/${d.tema}/${d.slug}`,
+    kratko: d.kratko,
+    naslov: svi.find((p) => p.tema === d.tema && p.slug === d.slug)?.title ?? d.kratko,
+  }))
+  return { naziv: nadjena.serija.naziv, delovi, indeks: nadjena.indeks }
+}
+
 export async function BlogPostPage({ tema, slug }: Props) {
   const post = getBlogPost(tema, slug)
   if (!post) notFound()
@@ -122,6 +141,8 @@ export async function BlogPostPage({ tema, slug }: Props) {
 
   const hubName = TEMA_LABEL[tema]
   const faq = extractFaq(post.rawContent)
+  const serija = serijaSaNaslovima(post)
+  const podaci = kljucniPodaciZa(tema, slug)
 
   return (
     <main>
@@ -183,6 +204,8 @@ export async function BlogPostPage({ tema, slug }: Props) {
               </section>
             )}
 
+            {podaci && <KljucniPodaci podaci={podaci} />}
+
             <SadrzajSklopiv toc={toc} />
 
             <div className="prose">
@@ -195,16 +218,19 @@ export async function BlogPostPage({ tema, slug }: Props) {
               })}
             </div>
 
+            {serija && <SerijaDalje {...serija} />}
             {!imaCta && <KalkulatorCta k={kalkulatorZa(post)} />}
             <Podeli url={`${SITE_URL}/${tema}/${slug}`} naslov={post.title} />
             <ClanakNapomena />
           </article>
 
-          <SadrzajSaStrane toc={toc} />
+          <SadrzajSaStrane toc={toc} minuta={post.readTime} />
         </div>
 
         <ProcitajteIOvo stavke={povezaniTekstovi(post)} />
       </div>
+      <Lightbox />
+      <NaVrh />
     </main>
   )
 }

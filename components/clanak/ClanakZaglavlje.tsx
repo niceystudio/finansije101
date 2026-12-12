@@ -21,7 +21,7 @@ export function ClanakZaglavlje({ putanja, tag, meta, naslov, podnaslov }: Props
           ))}
         </ol>
       </nav>
-      <h1>{naslov}</h1>
+      <h1 tabIndex={-1}>{naslov}</h1>
       {podnaslov ? <p className="clanak-podnaslov">{podnaslov}</p> : null}
       <div className="clanak-meta">
         {tag ? <Tag tema={tag} /> : null}

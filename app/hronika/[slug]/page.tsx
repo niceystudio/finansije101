@@ -5,6 +5,8 @@ import { izdvojiUvod, omotajSekciju } from '@/lib/clanak'
 import { ClanakZaglavlje } from '@/components/clanak/ClanakZaglavlje'
 import { NapredakCitanja } from '@/components/clanak/ClanakSadrzaj'
 import { Podeli } from '@/components/clanak/Podeli'
+import { Lightbox } from '@/components/clanak/Lightbox'
+import { NaVrh } from '@/components/clanak/NaVrh'
 import { ClanakNapomena, ProcitajteIOvo } from '@/components/clanak/ClanakKraj'
 import { seoMeta } from '@/lib/seo'
 import { JsonLd, newsArticleSchema, breadcrumbSchema } from '@/components/JsonLd'
@@ -103,6 +105,8 @@ export default async function VestPage({
 
         <ProcitajteIOvo naslov="Još iz Hronike" stavke={josVesti} />
       </div>
+      <Lightbox />
+      <NaVrh />
     </main>
   )
 }

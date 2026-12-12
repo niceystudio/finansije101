@@ -26,7 +26,9 @@ const sourceSerif = Source_Serif_4({
 
 // Postavlja temu pre prvog iscrtavanja da tamni režim ne bi "trepnuo" svetlom.
 // Redosled: izbor sačuvan dugmetom, pa podešavanje sistema.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('tema');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
+// Tema pre prvog iscrtavanja: sačuvan izbor (svetla/tamna) ili tema sistema.
+// Bez sačuvanog izbora tema prati i kasnije promene sistema.
+const THEME_SCRIPT = `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var s=function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='light'&&t!=='dark'){t=m.matches?'dark':'light'}document.documentElement.dataset.theme=t};s();m.addEventListener('change',function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='light'&&t!=='dark')s()})}catch(e){}})()`;
 
 const SITE_URL = "https://finansije101.rs";
 const DEFAULT_TITLE = "Finansije101 | Finansijska pismenost za svakoga";

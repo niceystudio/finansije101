@@ -387,6 +387,12 @@ Od decembra 2026. obe vrste članaka koriste isti raspored (`components/clanak/`
 - *Kurziv* odmah ispod slike prikazuje se kao potpis slike.
 - Kraj članka: kartica sa povezanim kalkulatorom (samo ako tekst već nema `.article-cta`), dugmad za deljenje (obični linkovi, bez skripti trećih strana), napomena i "Pročitajte i ovo" / "Još iz Hronike".
 - Hronika: `## Izvori` sitnijim tekstom, `## Povezano` kao kartice sa strelicom.
+- Serije (`lib/serije.ts`): tekst koji je deo serije dobija "Prethodni / Sledeći deo" na kraju (bez čipova na vrhu, po odluci iz decembra 2026). Novi deo serije se dodaje u taj fajl, redom čitanja.
+- "Ključni podaci" (`lib/kljucni-podaci.ts`): kartica sa nekoliko brojeva iznad teksta (zlatna linija gore). Vrednosti moraju da se slažu sa tekstom; kad se tekst ažurira, ažurirati i karticu.
+- Sadržaj teksta pokazuje i napredak: traka i "Još oko N min" na računaru, tanka linija ispod lepljive trake na telefonu.
+- Slike u tekstu se uvećavaju na klik, dodir ili Enter (`Lightbox`, `<dialog>`; strelice za sledeću sliku, Esc zatvara). Slike koje su već link se ne diraju.
+- Dugme "Idi na vrh" se pojavljuje posle dva ekrana skrola.
+- Prekidač teme u meniju ima tri stanja: svetla, tamna i "kao na uređaju" (bez sačuvanog izbora tema prati sistem i kad se on promeni).
 
 ---
 

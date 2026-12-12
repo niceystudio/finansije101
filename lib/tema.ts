@@ -23,13 +23,50 @@ export function useTema(): Tema {
   return useSyncExternalStore(pretplati, citaj, () => 'light')
 }
 
-export function postaviTemu(tema: Tema) {
+/** Šta je čitalac izabrao: svetlu, tamnu ili da prati podešavanje sistema. */
+export type IzborTeme = Tema | 'system'
+
+const IZBOR_DOGADJAJ = 'tema-izbor'
+
+function citajIzbor(): IzborTeme {
+  try {
+    const t = localStorage.getItem('tema')
+    return t === 'light' || t === 'dark' ? t : 'system'
+  } catch {
+    return 'system'
+  }
+}
+
+function pretplatiIzbor(onChange: () => void) {
+  window.addEventListener(IZBOR_DOGADJAJ, onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    window.removeEventListener(IZBOR_DOGADJAJ, onChange)
+    window.removeEventListener('storage', onChange)
+  }
+}
+
+export function useIzborTeme(): IzborTeme {
+  return useSyncExternalStore(pretplatiIzbor, citajIzbor, () => 'system')
+}
+
+// Kad nema sačuvanog izbora, skripta u app/layout.tsx prati promenu teme
+// sistema (matchMedia), pa ovde treba samo obrisati izbor i postaviti temu.
+export function postaviIzborTeme(izbor: IzborTeme) {
+  const tema: Tema =
+    izbor === 'system'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : izbor
   document.documentElement.dataset.theme = tema
   try {
-    localStorage.setItem('tema', tema)
+    if (izbor === 'system') localStorage.removeItem('tema')
+    else localStorage.setItem('tema', izbor)
   } catch {
     // privatni režim pregledača: tema važi do zatvaranja stranice
   }
+  window.dispatchEvent(new Event(IZBOR_DOGADJAJ))
 }
 
 /** Vrednost CSS promenljive u trenutnoj temi (za canvas i iframe widgete). */
