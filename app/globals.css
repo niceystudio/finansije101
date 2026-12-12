@@ -2611,3 +2611,71 @@ textarea:focus {
     transition: none;
   }
 }
+
+/* ── Kalkulator progresivnog oporezivanja ── */
+.pp-poznato-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pp-samo-stampa {
+  display: none;
+}
+
+/* Tabele u ovom kalkulatoru imaju zaglavlje reda (th scope="row") radi pristupačnosti. */
+.pp-kalkulator .calc-table tbody th {
+  padding: 11px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pp-kalkulator .calc-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+@media (max-width: 700px) {
+  .pp-poznato-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-tabovi button {
+    flex: 1 1 40%;
+  }
+
+  .pp-tabovi {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  body:has(.pp-stranica) header,
+  body:has(.pp-stranica) footer,
+  .pp-ne-stampaj {
+    display: none !important;
+  }
+
+  .pp-samo-stampa {
+    display: block;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .pp-samo-stampa table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 16px;
+  }
+
+  .pp-samo-stampa th,
+  .pp-samo-stampa td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+    text-align: left;
+  }
+
+  .pp-samo-stampa ul {
+    padding-left: 18px;
+    list-style: disc;
+  }
+}

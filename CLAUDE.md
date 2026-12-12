@@ -22,6 +22,7 @@ finansije101.rs/kalkulatori/penzija/
 finansije101.rs/kalkulatori/stambeni-kredit/
 finansije101.rs/kalkulatori/iznajmljivanje-vs-kupovina/
 finansije101.rs/kalkulatori/investiranje/
+finansije101.rs/kalkulatori/progresivno-oporezivanje/
 finansije101.rs/investiranje/
 finansije101.rs/inflacija/
 finansije101.rs/nekretnine/

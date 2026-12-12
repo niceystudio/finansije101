@@ -16,6 +16,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: '/kalkulatori/investiranje', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/kalkulatori/stambeni-kredit', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/kalkulatori/iznajmljivanje-vs-kupovina', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/kalkulatori/progresivno-oporezivanje', priority: 0.7, changeFrequency: 'monthly' },
 ]
 
 // lastModified stavljamo samo gde znamo pravi datum izmene (vesti, blog
