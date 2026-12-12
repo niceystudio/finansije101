@@ -2,11 +2,31 @@ import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
 import { optimizedImage } from '@/lib/slike'
-import { Tag } from './Tag'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from './JsonLd'
-import { extractDeclaredHeroImage, extractFaq, getBlogPost, TEMA_LABEL, type BlogTema } from '@/lib/blog'
+import {
+  extractDeclaredHeroImage,
+  extractFaq,
+  getBlogPost,
+  getBlogPosts,
+  TEMA_LABEL,
+  type BlogPost,
+  type BlogTema,
+} from '@/lib/blog'
+import { formatDate } from '@/lib/hronika'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
+import { dodajIdNaslovima, inlineTekst, izdvojiUvod, pitanjaNaKlik } from '@/lib/clanak'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
+import { ClanakZaglavlje } from './clanak/ClanakZaglavlje'
+import { NapredakCitanja, SadrzajSaStrane, SadrzajSklopiv } from './clanak/ClanakSadrzaj'
+import { Podeli } from './clanak/Podeli'
+import {
+  ClanakNapomena,
+  KalkulatorCta,
+  ProcitajteIOvo,
+  type KalkulatorPreporuka,
+} from './clanak/ClanakKraj'
+
+const SITE_URL = 'https://finansije101.rs'
 
 type ContentPart = { type: 'html'; content: string } | { type: 'chart'; id: string }
 
@@ -46,12 +66,56 @@ interface Props {
   slug: string
 }
 
+/** Kalkulator koji najviše odgovara temi teksta. */
+function kalkulatorZa(post: BlogPost): KalkulatorPreporuka {
+  if (post.subtema === 'Štednja u banci') {
+    return { href: '/kalkulatori/orocena-stednja/', naziv: 'Kalkulator oročene štednje', pitanje: 'Koliko bi vam donela oročena štednja?' }
+  }
+  if (post.tag === 'Penzija') {
+    return { href: '/kalkulatori/penzija/', naziv: 'Kalkulator penzije', pitanje: 'Kolika bi mogla da bude vaša penzija?' }
+  }
+  if (post.tag === 'Inflacija') {
+    return { href: '/kalkulatori/inflacija/', naziv: 'Kalkulator inflacije', pitanje: 'Koliko inflacija pojede od vaše ušteđevine?' }
+  }
+  if (post.tema === 'nekretnine') {
+    return {
+      href: '/kalkulatori/iznajmljivanje-vs-kupovina/',
+      naziv: 'Iznajmljivanje vs kupovina',
+      pitanje: 'Šta se vama više isplati: stan ili kirija?',
+    }
+  }
+  return { href: '/kalkulatori/investiranje/', naziv: 'Investicioni kalkulator', pitanje: 'Koliko bi vaše ulaganje moglo da naraste?' }
+}
+
+/** Tri teksta za kraj: prvo iz iste teme, pa iz ostalih. */
+function povezaniTekstovi(post: BlogPost) {
+  const svi = getBlogPosts().filter((p) => !(p.tema === post.tema && p.slug === post.slug))
+  // najbliži prvo: ista oznaka, pa ista tema, pa ostalo; u okviru grupe prvo tekstovi sa slikom
+  const blizina = (p: BlogPost) => (p.tag === post.tag ? 0 : p.tema === post.tema ? 1 : 2) + (p.heroImage ? 0 : 0.5)
+  return [...svi].sort((a, b) => blizina(a) - blizina(b)).slice(0, 3).map((p) => ({
+    href: `/${p.tema}/${p.slug}`,
+    naslov: p.title,
+    tag: p.tag,
+    slika: p.heroImage,
+    meta: `${p.readTime} min čitanja`,
+  }))
+}
+
 export async function BlogPostPage({ tema, slug }: Props) {
   const post = getBlogPost(tema, slug)
   if (!post) notFound()
 
-  const preprocessed = preprocessBlogContent(post.rawContent)
-  const html = await renderMarkdown(preprocessed)
+  const uvod = izdvojiUvod(preprocessBlogContent(post.rawContent))
+  const rendered = await renderMarkdown(uvod.telo)
+  const { html: saIdjevima, toc } = dodajIdNaslovima(rendered)
+  const html = pitanjaNaKlik(saIdjevima)
+  const [podnaslov, ...ukratko] = uvod.istaknuto.map(inlineTekst)
+  const imaCta = html.includes('article-cta')
+  const datumi = [
+    post.published ? `Objavljeno ${formatDate(post.published)}` : null,
+    post.modified && post.modified !== post.published ? `Ažurirano ${formatDate(post.modified)}` : null,
+    `${post.readTime} min čitanja`,
+  ].filter((d): d is string => d !== null)
   const declaredHeroImage = extractDeclaredHeroImage(post.rawContent)
   const showHero = heroExists(declaredHeroImage)
   const hero = showHero ? optimizedImage(declaredHeroImage!) : null
@@ -81,64 +145,66 @@ export async function BlogPostPage({ tema, slug }: Props) {
         ]}
       />
 
-      {/* Article meta */}
-      <div style={{ padding: '48px 24px 0' }}>
-        <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Tag tema={post.tag} />
-            <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-              {post.readTime} min čitanja
-            </span>
-          </div>
+      <NapredakCitanja />
+      <div className="clanak">
+        <ClanakZaglavlje
+          putanja={[
+            { label: 'Početna', href: '/' },
+            { label: hubName, href: `/${tema}` },
+          ]}
+          tag={post.tag}
+          meta={datumi}
+          naslov={uvod.naslov ?? post.title}
+          podnaslov={podnaslov}
+        />
+
+        {showHero && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="clanak-naslovna"
+            src={hero!.src}
+            alt={post.title}
+            width={hero!.width}
+            height={hero!.height}
+            fetchPriority="high"
+          />
+        )}
+
+        <div className="clanak-grid">
+          <article className="clanak-telo" data-clanak-telo>
+            {ukratko.length > 0 && (
+              <section className="clanak-ukratko" aria-labelledby="ukratko">
+                <h2 id="ukratko">Ukratko</h2>
+                <ul>
+                  {ukratko.map((u) => (
+                    <li key={u}>{u}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <SadrzajSklopiv toc={toc} />
+
+            <div className="prose">
+              {parseContentParts(html).map((part, i) => {
+                if (part.type === 'html') {
+                  return <div key={i} dangerouslySetInnerHTML={{ __html: part.content }} />
+                }
+                const ChartComp = CHART_COMPONENTS[part.id]
+                return ChartComp ? <ChartComp key={i} /> : null
+              })}
+            </div>
+
+            {!imaCta && <KalkulatorCta k={kalkulatorZa(post)} />}
+            <Podeli url={`${SITE_URL}/${tema}/${slug}`} naslov={post.title} />
+            <ClanakNapomena />
+          </article>
+
+          <SadrzajSaStrane toc={toc} />
         </div>
+
+        <ProcitajteIOvo stavke={povezaniTekstovi(post)} />
       </div>
-
-      {/* Hero image */}
-      {showHero && (
-        <div style={{ padding: '28px 24px 0' }}>
-          <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={hero!.src}
-              alt={post.title}
-              width={hero!.width}
-              height={hero!.height}
-              fetchPriority="high"
-              style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)', display: 'block' }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Article content */}
-      <article style={{ padding: '40px 24px 88px' }}>
-        <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
-          {parseContentParts(html).map((part, i) => {
-            if (part.type === 'html') {
-              return <div key={i} dangerouslySetInnerHTML={{ __html: part.content }} />
-            }
-            const ChartComp = CHART_COMPONENTS[part.id]
-            return ChartComp ? <ChartComp key={i} /> : null
-          })}
-        </div>
-
-        {/* Disclaimer */}
-        <div
-          style={{
-            maxWidth: '760px',
-            margin: '48px auto 0',
-            padding: '16px 20px',
-            background: 'var(--surface-inset)',
-            borderLeft: '3px solid var(--brand-gold)',
-            borderRadius: '0 var(--radius-sm) var(--radius-sm) 0',
-            fontSize: '13px',
-            color: 'var(--text-muted)',
-            lineHeight: 1.7,
-          }}
-        >
-          Sadržaj je informativnog karaktera i ne predstavlja finansijski savet.
-        </div>
-      </article>
     </main>
   )
 }
