@@ -15,6 +15,11 @@ import { formatDate } from '@/lib/hronika'
 import { preprocessBlogContent, renderMarkdown } from '@/lib/markdown'
 import { dodajIdNaslovima, inlineTekst, izdvojiUvod, pitanjaNaKlik } from '@/lib/clanak'
 import InflacijaKategorijeChart from './InflacijaKategorijeChart'
+import RazrediGrafikon from './porezi-clanak/RazrediGrafikon'
+import Scenariji from './porezi-clanak/Scenariji'
+import NekretnineAB from './porezi-clanak/NekretnineAB'
+import Profili from './porezi-clanak/Profili'
+import Mere from './porezi-clanak/Mere'
 import { ClanakZaglavlje } from './clanak/ClanakZaglavlje'
 import { NapredakCitanja, SadrzajSaStrane, SadrzajSklopiv } from './clanak/ClanakSadrzaj'
 import { Podeli } from './clanak/Podeli'
@@ -23,6 +28,7 @@ import { NaVrh } from './clanak/NaVrh'
 import { KljucniPodaci } from './clanak/KljucniPodaci'
 import { SerijaDalje } from './clanak/Serija'
 import { serijaZa } from '@/lib/serije'
+import { povezaniPoSadrzaju } from '@/lib/povezani'
 import { kljucniPodaciZa } from '@/lib/kljucni-podaci'
 import {
   ClanakNapomena,
@@ -37,6 +43,11 @@ type ContentPart = { type: 'html'; content: string } | { type: 'chart'; id: stri
 
 const CHART_COMPONENTS: Record<string, React.ComponentType> = {
   'inflacija-kategorije': InflacijaKategorijeChart,
+  'porez-razredi': RazrediGrafikon,
+  'porez-scenariji': Scenariji,
+  'porez-nekretnine': NekretnineAB,
+  'porez-profili': Profili,
+  'porez-mere': Mere,
 }
 
 function parseContentParts(html: string): ContentPart[] {
@@ -73,6 +84,9 @@ interface Props {
 
 /** Kalkulator koji najviše odgovara temi teksta. */
 function kalkulatorZa(post: BlogPost): KalkulatorPreporuka {
+  if (post.tema === 'porezi') {
+    return { href: '/kalkulatori/progresivno-oporezivanje', naziv: 'Kalkulator progresivnog oporezivanja', pitanje: 'Kako bi predlog uticao na vaš porez?' }
+  }
   if (post.subtema === 'Štednja u banci') {
     return { href: '/kalkulatori/orocena-stednja/', naziv: 'Kalkulator oročene štednje', pitanje: 'Koliko bi vam donela oročena štednja?' }
   }
@@ -92,12 +106,9 @@ function kalkulatorZa(post: BlogPost): KalkulatorPreporuka {
   return { href: '/kalkulatori/investiranje/', naziv: 'Investicioni kalkulator', pitanje: 'Koliko bi vaše ulaganje moglo da naraste?' }
 }
 
-/** Tri teksta za kraj: prvo iz iste teme, pa iz ostalih. */
+/** Do tri teksta za kraj, najsličnija po sadržaju (lib/povezani.ts). */
 function povezaniTekstovi(post: BlogPost) {
-  const svi = getBlogPosts().filter((p) => !(p.tema === post.tema && p.slug === post.slug))
-  // najbliži prvo: ista oznaka, pa ista tema, pa ostalo; u okviru grupe prvo tekstovi sa slikom
-  const blizina = (p: BlogPost) => (p.tag === post.tag ? 0 : p.tema === post.tema ? 1 : 2) + (p.heroImage ? 0 : 0.5)
-  return [...svi].sort((a, b) => blizina(a) - blizina(b)).slice(0, 3).map((p) => ({
+  return povezaniPoSadrzaju(post).map(({ post: p }) => ({
     href: `/${p.tema}/${p.slug}`,
     naslov: p.title,
     tag: p.tag,

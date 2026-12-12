@@ -4,7 +4,7 @@ import { getVesti } from '@/lib/hronika'
 
 const BASE_URL = 'https://finansije101.rs'
 
-const TEME: BlogTema[] = ['investiranje', 'inflacija', 'nekretnine']
+const TEME: BlogTema[] = ['investiranje', 'inflacija', 'nekretnine', 'porezi']
 
 const STATIC_ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '', priority: 1.0, changeFrequency: 'daily' },

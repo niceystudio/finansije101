@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
         destination: '/blog',
         permanent: false,
       })),
+      // Tema "Porezi" nema svoju stranicu: vodi na tab bloga.
+      { source: '/porezi', destination: '/blog?tab=porezi', permanent: false },
       // Tekst kome se promenio i slug, ne samo kategorija: mora pre opštih pravila.
       {
         source: '/blog/ostalo/tednja-u-banci-vs-investicioni-fondovi',

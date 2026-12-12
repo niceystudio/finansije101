@@ -5,7 +5,7 @@ import blogDates from '@/data/blog-dates.json'
 
 const BLOG_DIR = path.join(process.cwd(), 'Content', '1 - Blog')
 
-export type BlogTema = 'investiranje' | 'inflacija' | 'nekretnine'
+export type BlogTema = 'investiranje' | 'inflacija' | 'nekretnine' | 'porezi'
 
 export interface BlogPost {
   slug: string
@@ -14,6 +14,9 @@ export interface BlogPost {
   subtema: string | null
   tag: TagTema
   opis: string
+  /** Naslov i opis za pretraživače iz "## SEO blok" (Page Title, Meta Description), ako postoje. */
+  seoNaslov: string | null
+  seoOpis: string | null
   heroImage: string | null
   readTime: number
   /** Datum objave i poslednje izmene (YYYY-MM-DD), iz data/blog-dates.json. */
@@ -29,11 +32,13 @@ const TEMA_LABEL: Record<BlogTema, string> = {
   investiranje: 'Investiranje',
   inflacija: 'Inflacija i penzije',
   nekretnine: 'Nekretnine',
+  porezi: 'Porezi',
 }
 export { TEMA_LABEL }
 
 function resolveTag(tema: BlogTema, subtema: string | null, slug: string): TagTema {
   if (tema === 'nekretnine') return 'Nekretnine'
+  if (tema === 'porezi') return 'Porezi'
   if (tema === 'inflacija') {
     if (slug.includes('penzij') || slug === 'treci-stub' || slug.includes('koliko-novca')) return 'Penzija'
     return 'Inflacija'
@@ -62,6 +67,13 @@ function extractTitle(raw: string): string {
 function extractOpis(raw: string): string {
   const m = raw.match(/^>\s+(.+)$/m)
   return m ? m[1].trim() : ''
+}
+
+function seoPolje(raw: string, polje: string): string | null {
+  const blok = raw.match(/^##\s+SEO blok[\s\S]*$/m)
+  if (!blok) return null
+  const m = blok[0].match(new RegExp(`^\\*\\*${polje}:\\*\\*\\s*(.+)$`, 'm'))
+  return m ? m[1].trim() : null
 }
 
 function assetExists(assetPath: string | null): assetPath is string {
@@ -170,7 +182,7 @@ function collectFiles(dir: string, subtema: string | null): FileEntry[] {
 }
 
 export function getBlogPosts(tema?: BlogTema): BlogPost[] {
-  const temas: BlogTema[] = tema ? [tema] : ['investiranje', 'inflacija', 'nekretnine']
+  const temas: BlogTema[] = tema ? [tema] : ['investiranje', 'inflacija', 'nekretnine', 'porezi']
   const all: BlogPost[] = []
   for (const t of temas) {
     for (const { slug, filePath, subtema } of collectFiles(path.join(BLOG_DIR, t), null)) {
@@ -183,6 +195,8 @@ export function getBlogPosts(tema?: BlogTema): BlogPost[] {
         subtema,
         tag: t === 'investiranje' ? resolveInvestingTag(title, subtema) : resolveTag(t, subtema, slug),
         opis: extractOpis(raw),
+        seoNaslov: seoPolje(raw, 'Page Title'),
+        seoOpis: seoPolje(raw, 'Meta Description'),
         heroImage: extractHeroImage(raw),
         readTime: estimateReadTime(raw),
         ...postDates(t, slug),
@@ -205,6 +219,8 @@ export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent |
     subtema: found.subtema,
     tag: tema === 'investiranje' ? resolveInvestingTag(title, found.subtema) : resolveTag(tema, found.subtema, slug),
     opis: extractOpis(raw),
+    seoNaslov: seoPolje(raw, 'Page Title'),
+    seoOpis: seoPolje(raw, 'Meta Description'),
     heroImage: extractHeroImage(raw),
     readTime: estimateReadTime(raw),
     ...postDates(tema, slug),

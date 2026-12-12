@@ -7,6 +7,7 @@ export type TagTema =
   | 'Berza'
   | 'Ekonomija'
   | 'Bitcoin'
+  | 'Porezi'
 
 export const tagStil: Record<TagTema, { bg: string; color: string }> = {
   Investiranje: { bg: 'var(--info-soft)', color: 'var(--info-text)' },
@@ -17,6 +18,7 @@ export const tagStil: Record<TagTema, { bg: string; color: string }> = {
   Berza: { bg: 'var(--info-soft)', color: 'var(--info-text)' },
   Ekonomija: { bg: 'color-mix(in srgb, var(--text-primary) 6%, transparent)', color: 'var(--text-secondary)' },
   Bitcoin: { bg: 'var(--warning-soft)', color: 'var(--warning-text)' },
+  Porezi: { bg: 'var(--success-soft)', color: 'var(--success-text)' },
 }
 
 export function Tag({ tema }: { tema: TagTema }) {
