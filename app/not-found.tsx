@@ -9,8 +9,7 @@ export const metadata = {
 const preporuke = [
   { href: '/kalkulatori', label: 'Kalkulatori', opis: 'Inflacija, penzija, štednja, kredit i nekretnine.' },
   { href: '/blog', label: 'Blog', opis: 'Vodiči o investiranju, inflaciji i nekretninama.' },
-  { href: '/investiranje', label: 'Investiranje', opis: 'Od oročene štednje do ETF fondova.' },
-  { href: '/inflacija', label: 'Inflacija i penzije', opis: 'Kako inflacija jede vrednost novca.' },
+  { href: '/hronika', label: 'Hronika', opis: 'Kratke vesti o kamatama, inflaciji i tržištu.' },
 ]
 
 export default function NotFound() {

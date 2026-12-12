@@ -9,12 +9,6 @@ const kalkulatoriLinks = [
   { label: 'Iznajmljivanje vs kupovina', href: '/kalkulatori/iznajmljivanje-vs-kupovina/' },
 ]
 
-const temeLinks = [
-  { label: 'Investiranje', href: '/investiranje/' },
-  { label: 'Inflacija i penzije', href: '/inflacija/' },
-  { label: 'Nekretnine', href: '/nekretnine/' },
-]
-
 const osajtLinks = [
   { label: 'Blog', href: '/blog/' },
   { label: 'Finansijska hronika', href: '/hronika/' },
@@ -58,11 +52,11 @@ export default function Footer() {
           padding: '48px 24px 0',
         }}
       >
-        {/* 4-kolone grid */}
+        {/* 3-kolone grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '40px',
             paddingBottom: '48px',
           }}
@@ -92,10 +86,7 @@ export default function Footer() {
           {/* Kolona 2: Kalkulatori */}
           <FooterColumn title="Kalkulatori" links={kalkulatoriLinks} />
 
-          {/* Kolona 3: Teme */}
-          <FooterColumn title="Teme" links={temeLinks} />
-
-          {/* Kolona 4: O sajtu */}
+          {/* Kolona 3: O sajtu */}
           <FooterColumn title="O sajtu" links={osajtLinks} />
         </div>
 

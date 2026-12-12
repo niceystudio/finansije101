@@ -8,7 +8,6 @@ import {
   extractFaq,
   getBlogPost,
   getBlogPosts,
-  TEMA_LABEL,
   type BlogPost,
   type BlogTema,
 } from '@/lib/blog'
@@ -139,7 +138,6 @@ export async function BlogPostPage({ tema, slug }: Props) {
   const showHero = heroExists(declaredHeroImage)
   const hero = showHero ? optimizedImage(declaredHeroImage!) : null
 
-  const hubName = TEMA_LABEL[tema]
   const faq = extractFaq(post.rawContent)
   const serija = serijaSaNaslovima(post)
   const podaci = kljucniPodaciZa(tema, slug)
@@ -159,7 +157,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
           }),
           breadcrumbSchema([
             { name: 'Početna', path: '/' },
-            { name: hubName, path: `/${tema}` },
+            { name: 'Blog', path: '/blog' },
             { name: post.title, path: `/${tema}/${slug}` },
           ]),
           ...(faq.length > 0 ? [faqSchema(faq)] : []),
@@ -171,7 +169,7 @@ export async function BlogPostPage({ tema, slug }: Props) {
         <ClanakZaglavlje
           putanja={[
             { label: 'Početna', href: '/' },
-            { label: hubName, href: `/${tema}` },
+            { label: 'Blog', href: '/blog' },
           ]}
           tag={post.tag}
           meta={datumi}

@@ -6,7 +6,6 @@ import { KalkulatorListItem } from '@/components/KalkulatorListItem'
 import { BlogCard } from '@/components/BlogCard'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
 import { EditorialMetricBlock } from '@/components/EditorialMetricBlock'
-import { EditorialTopicCard } from '@/components/EditorialTopicCard'
 import { getVesti, formatDateShort } from '@/lib/hronika'
 import { getBlogPosts } from '@/lib/blog'
 import { optimizedSrc } from '@/lib/slike'
@@ -217,49 +216,10 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section
-        style={{
-          padding: '72px 24px',
-          background: 'var(--surface-card)',
-          borderTop: '1px solid var(--border-subtle)',
-          borderBottom: '1px solid var(--border-subtle)',
-        }}
-      >
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <EditorialSectionHeader kicker="03 / Teme" title="Istraži teme" />
-
-          <div style={{ marginBottom: '16px' }}>
-            <EditorialTopicCard
-              href="/investiranje"
-              eyebrow="Istaknuta tema"
-              title="Investiranje"
-              description="Kako da uložite novac pametno: od oročene štednje do ETF fondova i bitcoina."
-              accent="var(--blue-primary)"
-              featured
-            />
-          </div>
-
-          <div className="tema-2-grid">
-            <EditorialTopicCard
-              href="/inflacija"
-              title="Inflacija i penzije"
-              description="Šta je inflacija, koliko zaista iznosi u Srbiji i kako da zaštitite svoju kupovnu moć."
-              accent="var(--orange)"
-            />
-            <EditorialTopicCard
-              href="/nekretnine"
-              title="Nekretnine"
-              description="Kupovina, izdavanje, kredit: izračunajte šta se više isplati za vašu situaciju."
-              accent="var(--beige)"
-            />
-          </div>
-        </div>
-      </section>
-
       <section style={{ padding: '72px 24px 88px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <EditorialSectionHeader
-            kicker="04 / Blog"
+            kicker="03 / Blog"
             title="Najnoviji blog tekstovi"
             link={{ href: '/blog/', label: 'Svi tekstovi →' }}
           />

@@ -18,6 +18,15 @@ const BLOG_REDIRECTS: { from: string; to: string }[] = [
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Stranice tema (/investiranje, /inflacija, /nekretnine) su privremeno
+      // skrivene: vode na /blog. Tekstovi pod /[tema]/[slug] i dalje rade.
+      // Kod stranica je ostao u app/[tema]/page.tsx; za vraćanje obriši ova
+      // tri pravila i vrati linkove u Navbar, Footer, sitemap i llms.txt.
+      ...['investiranje', 'inflacija', 'nekretnine'].map((tema) => ({
+        source: `/${tema}`,
+        destination: '/blog',
+        permanent: false,
+      })),
       // Tekst kome se promenio i slug, ne samo kategorija: mora pre opštih pravila.
       {
         source: '/blog/ostalo/tednja-u-banci-vs-investicioni-fondovi',
