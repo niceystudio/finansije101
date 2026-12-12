@@ -1,8 +1,13 @@
 import { notFound } from 'next/navigation'
 import { getVest, getVesti, formatDate } from '@/lib/hronika'
 import { preprocessObsidian, renderMarkdown } from '@/lib/markdown'
-import { EditorialDisclaimer } from '@/components/EditorialDisclaimer'
-import { EditorialMetaRow } from '@/components/EditorialMetaRow'
+import { izdvojiUvod, omotajSekciju } from '@/lib/clanak'
+import { ClanakZaglavlje } from '@/components/clanak/ClanakZaglavlje'
+import { NapredakCitanja } from '@/components/clanak/ClanakSadrzaj'
+import { Podeli } from '@/components/clanak/Podeli'
+import { Lightbox } from '@/components/clanak/Lightbox'
+import { NaVrh } from '@/components/clanak/NaVrh'
+import { ClanakNapomena, ProcitajteIOvo } from '@/components/clanak/ClanakKraj'
 import { seoMeta } from '@/lib/seo'
 import { JsonLd, newsArticleSchema, breadcrumbSchema } from '@/components/JsonLd'
 
@@ -43,7 +48,22 @@ export default async function VestPage({
   const vest = getVest(slug)
   if (!vest) notFound()
 
-  const html = await renderMarkdown(preprocessObsidian(vest.content))
+  const uvod = izdvojiUvod(preprocessObsidian(vest.content))
+  let html = await renderMarkdown(uvod.telo)
+  html = omotajSekciju(html, /Ukratko/, 'clanak-ukratko')
+  html = omotajSekciju(html, /Izvori/, 'clanak-izvori')
+  html = omotajSekciju(html, /Povezano/, 'clanak-linkovi')
+
+  const josVesti = getVesti()
+    .filter((v) => v.slug !== slug)
+    .slice(0, 3)
+    .map((v) => ({
+      href: `/hronika/${v.slug}`,
+      naslov: v.title,
+      tag: v.tag,
+      slika: v.heroImage ?? v.thumbnail,
+      meta: formatDate(v.date),
+    }))
 
   return (
     <main>
@@ -63,21 +83,30 @@ export default async function VestPage({
           ]),
         ]}
       />
-      <div style={{ padding: '48px 24px 0' }}>
-        <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-          <EditorialMetaRow tag={vest.tag} meta={formatDate(vest.date)} />
-        </div>
-      </div>
-
-      <article style={{ padding: '40px 24px 88px' }}>
-        <div
-          className="prose"
-          style={{ maxWidth: '760px', margin: '0 auto' }}
-          dangerouslySetInnerHTML={{ __html: html }}
+      <NapredakCitanja />
+      <div className="clanak">
+        <ClanakZaglavlje
+          putanja={[
+            { label: 'Početna', href: '/' },
+            { label: 'Finansijska hronika', href: '/hronika' },
+          ]}
+          tag={vest.tag}
+          meta={[formatDate(vest.date)]}
+          naslov={uvod.naslov ?? vest.title}
         />
 
-        <EditorialDisclaimer />
-      </article>
+        <div className="clanak-grid clanak-grid-jedna">
+          <article className="clanak-telo" data-clanak-telo>
+            <div className="prose clanak-vest" dangerouslySetInnerHTML={{ __html: html }} />
+            <Podeli url={`https://finansije101.rs/hronika/${slug}`} naslov={vest.title} />
+            <ClanakNapomena />
+          </article>
+        </div>
+
+        <ProcitajteIOvo naslov="Još iz Hronike" stavke={josVesti} />
+      </div>
+      <Lightbox />
+      <NaVrh />
     </main>
   )
 }
