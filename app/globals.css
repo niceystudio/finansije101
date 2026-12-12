@@ -1977,18 +1977,46 @@ textarea:focus {
 }
 
 .clanak-toc-sklopiv {
+  position: sticky;
+  top: 76px; /* ispod lepljivog menija (68px) */
+  z-index: 40;
   margin: 0 0 32px;
-  padding: 4px 16px;
+  padding: 0 16px;
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.clanak-toc-sklopiv > .clanak-toc-lista {
+  max-height: 55vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.clanak-toc-sklopiv-naslov {
+  flex-shrink: 0;
+}
+
+.clanak-toc-sklopiv-trenutna {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
 }
 
 .clanak-toc-sklopiv > summary {
   margin: 0;
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
+  gap: 12px;
   justify-content: space-between;
   cursor: pointer;
   list-style: none;
@@ -2013,6 +2041,13 @@ textarea:focus {
 
 .clanak-toc-sklopiv[open] {
   padding-bottom: 12px;
+}
+
+/* Kad je traka otvorena, sidra ne smeju da završe ispod nje i menija. */
+@media (max-width: 1079px) {
+  .clanak-telo .prose h2 {
+    scroll-margin-top: 140px;
+  }
 }
 
 /* Česta pitanja na klik */

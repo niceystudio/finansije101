@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { TocStavka } from '@/lib/clanak'
 
 // Traka napretka čitanja i sadržaj teksta koji označava sekciju koja se čita.
@@ -46,7 +46,7 @@ function useAktivnaSekcija(toc: TocStavka[]): string | null {
     const izracunaj = () => {
       let trenutna: string | null = null
       for (const el of naslovi) {
-        if (el.getBoundingClientRect().top <= 120) trenutna = el.id
+        if (el.getBoundingClientRect().top <= 160) trenutna = el.id
       }
       setAktivna(trenutna)
     }
@@ -58,12 +58,20 @@ function useAktivnaSekcija(toc: TocStavka[]): string | null {
   return aktivna
 }
 
-function Lista({ toc, aktivna }: { toc: TocStavka[]; aktivna: string | null }) {
+function Lista({
+  toc,
+  aktivna,
+  onIzbor,
+}: {
+  toc: TocStavka[]
+  aktivna: string | null
+  onIzbor?: () => void
+}) {
   return (
     <ol className="clanak-toc-lista">
       {toc.map((t) => (
         <li key={t.id}>
-          <a href={`#${t.id}`} aria-current={aktivna === t.id ? 'location' : undefined}>
+          <a href={`#${t.id}`} aria-current={aktivna === t.id ? 'location' : undefined} onClick={onIzbor}>
             {t.naslov}
           </a>
         </li>
@@ -83,12 +91,27 @@ export function SadrzajSaStrane({ toc }: { toc: TocStavka[] }) {
   )
 }
 
+// Na telefonu: traka koja se lepi ispod menija dok se čita tekst, pokazuje
+// trenutnu sekciju i otvara ceo sadržaj na dodir. Izbor sekcije je zatvara.
 export function SadrzajSklopiv({ toc }: { toc: TocStavka[] }) {
+  const aktivna = useAktivnaSekcija(toc)
+  const ref = useRef<HTMLDetailsElement>(null)
   if (toc.length < 3) return null
+  const trenutna = toc.find((t) => t.id === aktivna)?.naslov
+
   return (
-    <details className="clanak-toc clanak-toc-sklopiv">
-      <summary>U ovom tekstu</summary>
-      <Lista toc={toc} aktivna={null} />
+    <details ref={ref} className="clanak-toc clanak-toc-sklopiv">
+      <summary>
+        <span className="clanak-toc-sklopiv-naslov">U ovom tekstu</span>
+        {trenutna ? <span className="clanak-toc-sklopiv-trenutna">{trenutna}</span> : null}
+      </summary>
+      <Lista
+        toc={toc}
+        aktivna={aktivna}
+        onIzbor={() => {
+          if (ref.current) ref.current.open = false
+        }}
+      />
     </details>
   )
 }
