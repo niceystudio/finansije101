@@ -41,7 +41,7 @@ Trenutni pravac je "Moderni urednički" (pravac A, odluka iz decembra 2026): ist
 - charcoal tekst
 - navy je JEDINA akciona boja (CTA, linkovi, aktivna stanja, primarna chart serija)
 - gold je sveden na sitne detalje (logo akcenat, sekundarna chart serija, mali akcenti); ne koristi se za bordere, dividere i hover efekte svuda
-- serif (Source Serif 4, debljina 600) je rezervisan za H1, hero brojke i rezultat kalkulatora; sve ostale naslove nosi Inter kroz debljinu
+- serif (Source Serif 4, debljina 600) je rezervisan za H1, hero brojke, rezultat kalkulatora i H2 u tekstu članka; sve ostale naslove nosi Inter kroz debljinu
 - logo je tekstualni (`components/Wordmark.tsx`): "Finansije" u boji teksta, "101" u zlatnoj, pa radi u oba režima
 - tonirani paneli umesto okvira svuda: sadrzaj se odvaja povrsinom, ne borderom
 
@@ -372,6 +372,21 @@ Ako post nema sliku:
 - ne generise se lazna hero slika
 
 Ovo je deo content/render pipeline-a, ali utice i na vizuelnu konzistentnost blog listinga.
+
+---
+
+### Stranice članaka (blog i Hronika)
+
+Od decembra 2026. obe vrste članaka koriste isti raspored (`components/clanak/`, stilovi `.clanak-*` u `app/globals.css`, obrada sadržaja u `lib/clanak.ts`):
+
+- Zaglavlje (`ClanakZaglavlje`): putanja, H1, podnaslov, oznaka teme i datumi (objava, ažuriranje, vreme čitanja). H1 se uzima iz markdown-a i ne ponavlja se u tekstu.
+- Blog: prvi citat sa vrha teksta (`> ...`) je podnaslov, ostali uvodni citati idu u karticu "Ukratko". Hronika: sekcija `## Ukratko` dobija isti izgled kartice.
+- Tekst je 18px u koloni do 680px. H2 u tekstu članka su u serifu (Source Serif 4, 600). Razdelnici `---` se ne crtaju kao linije, ostaju samo razmak.
+- Sadržaj teksta (iz H2) stoji sa strane i prati skrol od 1080px naviše, a ispod toga je sklopiv blok "U ovom tekstu". Na vrhu ekrana je traka napretka čitanja.
+- "Česta pitanja" se pretvaraju u `<details>` (radi bez JavaScript-a, tastaturom i na dodir).
+- *Kurziv* odmah ispod slike prikazuje se kao potpis slike.
+- Kraj članka: kartica sa povezanim kalkulatorom (samo ako tekst već nema `.article-cta`), dugmad za deljenje (obični linkovi, bez skripti trećih strana), napomena i "Pročitajte i ovo" / "Još iz Hronike".
+- Hronika: `## Izvori` sitnijim tekstom, `## Povezano` kao kartice sa strelicom.
 
 ---
 
