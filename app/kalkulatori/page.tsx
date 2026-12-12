@@ -61,6 +61,17 @@ const GRUPE: {
       },
     ],
   },
+  {
+    label: 'Porezi',
+    hoverBg: 'color-mix(in srgb, var(--info) 5%, transparent)',
+    kalkulatori: [
+      {
+        naziv: 'Kalkulator progresivnog oporezivanja',
+        opis: 'Simulacija predloga poreske reforme: zarada, nekretnine i nasledstvo. Predlog nije usvojen.',
+        href: '/kalkulatori/progresivno-oporezivanje/',
+      },
+    ],
+  },
 ]
 
 export default function KalkulatoriPage() {

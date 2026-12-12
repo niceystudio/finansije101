@@ -20,6 +20,7 @@ finansije101.rs/kalkulatori/orocena-stednja/        → Kalkulator oročene šte
 finansije101.rs/kalkulatori/penzija/                → Kalkulator penzije
 finansije101.rs/kalkulatori/stambeni-kredit/        → Kalkulator stambenog kredita
 finansije101.rs/kalkulatori/iznajmljivanje-vs-kupovina/ → Kalkulator iznajmljivanje vs kupovina
+finansije101.rs/kalkulatori/progresivno-oporezivanje/ → Kalkulator progresivnog oporezivanja (simulacija predloga, 4 modula)
 
 finansije101.rs/investiranje/                       → Hub: Investiranje
 finansije101.rs/inflacija/                          → Hub: Inflacija i penzije

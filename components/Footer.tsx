@@ -7,6 +7,7 @@ const kalkulatoriLinks = [
   { label: 'Kalkulator penzije', href: '/kalkulatori/penzija/' },
   { label: 'Kalkulator stambenog kredita', href: '/kalkulatori/stambeni-kredit/' },
   { label: 'Iznajmljivanje vs kupovina', href: '/kalkulatori/iznajmljivanje-vs-kupovina/' },
+  { label: 'Progresivno oporezivanje', href: '/kalkulatori/progresivno-oporezivanje/' },
 ]
 
 const osajtLinks = [

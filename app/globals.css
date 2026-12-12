@@ -2611,3 +2611,275 @@ textarea:focus {
     transition: none;
   }
 }
+
+/* ── Kalkulator progresivnog oporezivanja ── */
+.pp-poznato-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pp-samo-stampa {
+  display: none;
+}
+
+/* Tabele u ovom kalkulatoru imaju zaglavlje reda (th scope="row") radi pristupačnosti. */
+.pp-kalkulator .calc-table tbody th {
+  padding: 11px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pp-kalkulator .calc-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+@media (max-width: 700px) {
+  .pp-poznato-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Raspored modula: osnovni unos i ostale opcije levo, rezultati desno.
+   Na telefonu: osnovni unos, pa odmah rezultat, pa ostale opcije. */
+.pp-modul-grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  grid-template-areas:
+    "osn rez"
+    "vise rez";
+  grid-template-rows: auto 1fr;
+}
+
+.pp-modul-grid > .pp-osn {
+  grid-area: osn;
+  padding-bottom: 20px;
+}
+
+.pp-modul-grid > .pp-vise {
+  grid-area: vise;
+  padding-top: 0;
+}
+
+.pp-modul-grid > .pp-rez {
+  grid-area: rez;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pp-mob-only,
+.pp-mob-traka {
+  display: none;
+}
+
+.pp-sklopi-dugme {
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--surface-inset);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+[id^="pp-rezultat-"],
+#pp-moduli {
+  scroll-margin-top: 130px;
+}
+
+@media (max-width: 860px) {
+  .pp-modul-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "osn"
+      "rez"
+      "vise";
+    grid-template-rows: auto;
+  }
+
+  .pp-modul-grid > .pp-osn {
+    border-bottom: none;
+  }
+
+  .pp-modul-grid > .pp-vise {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: none;
+  }
+
+  .pp-mob-only {
+    display: flex;
+  }
+
+  .pp-desk-only {
+    display: none !important;
+  }
+
+  .pp-sklopivo.pp-zatvoreno {
+    display: none !important;
+  }
+
+  .pp-sklopivo:not(.pp-zatvoreno) {
+    margin-top: 12px;
+  }
+
+  /* Primeri: jedan red koji se prevlači, samo za otvoren modul */
+  .pp-primeri .calc-chip-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -24px;
+    padding: 2px 24px 6px;
+    scrollbar-width: none;
+  }
+
+  .pp-primeri .calc-chip-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pp-primeri .calc-chip-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .pp-primer-van-modula {
+    display: none;
+  }
+
+  /* Kartice modula zalepljene ispod menija */
+  .pp-tabovi-traka {
+    position: sticky;
+    top: 68px;
+    z-index: 40;
+    background: var(--surface-page);
+    margin: 0 -24px 16px !important;
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pp-tabovi-traka .pp-tabovi {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+    flex-wrap: nowrap;
+  }
+
+  .pp-tabovi button {
+    font-size: 13px;
+    min-height: 36px;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  .pp-tab-broj {
+    display: none;
+  }
+
+  /* Traka sa rezultatom na dnu */
+  .pp-mob-traka {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface-card);
+    border-top: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pp-stranica {
+    padding-bottom: 76px;
+  }
+
+  /* Tabele kao kartice: naziv gore, vrednosti jedna pored druge */
+  .pp-tabela thead {
+    display: none;
+  }
+
+  .pp-tabela caption {
+    padding: 12px 12px 4px !important;
+  }
+
+  .pp-tabela tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pp-tabela tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .pp-kalkulator .pp-tabela tbody th {
+    grid-column: 1 / -1;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: normal;
+  }
+
+  .pp-tabela tbody td {
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  .pp-tabela tbody td:empty {
+    display: none;
+  }
+
+  .pp-tabela tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+
+@media print {
+  body:has(.pp-stranica) header,
+  body:has(.pp-stranica) footer,
+  .pp-ne-stampaj {
+    display: none !important;
+  }
+
+  .pp-samo-stampa {
+    display: block;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .pp-samo-stampa table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 16px;
+  }
+
+  .pp-samo-stampa th,
+  .pp-samo-stampa td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+    text-align: left;
+  }
+
+  .pp-samo-stampa ul {
+    padding-left: 18px;
+    list-style: disc;
+  }
+}
