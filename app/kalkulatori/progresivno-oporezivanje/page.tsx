@@ -13,9 +13,6 @@ export const metadata = seoMeta({
   path: PUTANJA,
 })
 
-const NAPOMENA =
-  'Ovaj kalkulator prikazuje informativne simulacije na osnovu javno objavljenog studentskog predloga poreske reforme. Predlog ne definiše sve poreske stope, pragove i detalje obračuna. Rezultati hipotetičkih scenarija nisu zvaničan poreski obračun niti predstavljaju usvojene zakonske promene.'
-
 const POZNATO = [
   'Uvodi se više razreda za progresivno oporezivanje dohotka.',
   'Razredi se primenjuju na mesečnu zaradu, prilikom isplate (na izvoru).',
@@ -109,23 +106,6 @@ export default function Page() {
       {/* Edukativna napomena */}
       <div style={{ padding: '0 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div
-            role="note"
-            style={{
-              background: 'var(--warning-soft)',
-              border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
-              borderLeft: '4px solid var(--warning)',
-              borderRadius: 'var(--radius-md)',
-              padding: '16px 20px',
-              fontSize: '14px',
-              lineHeight: 1.65,
-              color: 'var(--text-primary)',
-            }}
-          >
-            <p style={{ fontWeight: 700, marginBottom: '6px' }}>Važno: ovo je simulacija predloga, ne važeći zakon</p>
-            <p>{NAPOMENA}</p>
-          </div>
-
           <details className="pp-poznato pp-ne-stampaj calc-panel" style={{ padding: '16px 20px' }}>
             <summary style={{ cursor: 'pointer', fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)' }}>
               Šta je poznato, a šta još nije definisano?
