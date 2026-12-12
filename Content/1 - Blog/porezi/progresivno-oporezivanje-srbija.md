@@ -373,3 +373,7 @@ Brojke su proverene 12. decembra 2026.
 **Sekundarni keywords:** progresivno oporezivanje, porez na zaradu, porez na imovinu, porez na nekretnine, porez na nasleđe, poreska reforma Srbija, Studentska lista program
 
 **Canonical URL:** https://finansije101.rs/porezi/progresivno-oporezivanje-srbija
+
+**Povezani tekstovi:** ručno izabrani u komentaru ispod.
+
+<!-- POVEZANO: nekretnine/prinos-izdavanje-stana, nekretnine/isplativost-nekretnina, investiranje/imam-novac-sta-sad -->
