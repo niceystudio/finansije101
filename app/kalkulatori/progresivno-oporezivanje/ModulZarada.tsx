@@ -289,12 +289,19 @@ export default function ModulZarada({
               {MODELI_ZARADA.find((m) => m.id === izabraniModel)?.opis ?? 'Sopstveni razredi.'}
             </p>
           </div>
-          <RazrediEditor
-            naslov="Razredi na mesečnu poresku osnovicu"
-            razredi={s.razredi}
-            onChange={(r) => set({ razredi: r })}
-            korakGranice={100_000}
-          />
+          <details>
+            <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}>
+              Napredna podešavanja: sopstveni razredi i stope
+            </summary>
+            <div style={{ marginTop: '12px' }}>
+              <RazrediEditor
+                naslov="Razredi na mesečnu poresku osnovicu"
+                razredi={s.razredi}
+                onChange={(r) => set({ razredi: r })}
+                korakGranice={100_000}
+              />
+            </div>
+          </details>
         </Odeljak>
       </div>
 

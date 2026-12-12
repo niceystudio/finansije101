@@ -134,12 +134,20 @@ export default function ModulNasledstvo({
             sufiks="RSD"
             pomoc={<>≈ {fmtBroj(Math.round(s.neoporeziviPoNaslednikuRsd / kursEur / 1000) * 1000)} EUR. Program kaže samo da je iznos „visok“.</>}
           />
-          <RazrediEditor
-            naslov="Razredi na deo iznad neoporezivog iznosa"
-            razredi={s.razredi}
-            onChange={(r) => set({ razredi: r })}
-            korakGranice={50_000_000}
-          />
+          <details>
+            <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}>
+              Napredna podešavanja: razredi i stope
+            </summary>
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '8px 0 12px', lineHeight: 1.5 }}>
+              Trenutno: {s.razredi.map((r, i) => `${r.do === null ? (i === 0 ? 'cela osnovica' : 'iznad') : `do ${fmtBroj(r.do)} RSD`} ${fmtBroj(r.stopa, 2)}%`).join(', ')}.
+            </p>
+            <RazrediEditor
+              naslov="Razredi na deo iznad neoporezivog iznosa"
+              razredi={s.razredi}
+              onChange={(r) => set({ razredi: r })}
+              korakGranice={50_000_000}
+            />
+          </details>
           <Prekidac
             label="Potomci i roditelji ostaju oslobođeni kao danas"
             checked={s.danasOslobodjeniOstaju}
