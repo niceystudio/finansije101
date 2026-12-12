@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <title>Progresivni porez: bruto plata od 300.000 dinara podeljena na neoporezivi deo i tri hipotetička razreda sa stopama od 10, 15 i 20 odsto</title>
+
+  <defs>
+    <style>
+      .h   { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+      .b   { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+      .mut { fill: #5f5f5f; }
+      .st  { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-weight: 700; fill: #ffffff; }
+    </style>
+    <pattern id="sraf" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#efe9df"/>
+      <rect width="6" height="14" fill="#dcd3c4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="#fbf8f3"/>
+
+  <!-- Zaglavlje -->
+  <text class="h" x="80" y="96" font-size="54">Kako progresivni porez deli platu</text>
+  <text class="b mut" x="80" y="142" font-size="28">Viša stopa važi samo za deo plate iznad granice razreda</text>
+  <rect x="80" y="162" width="72" height="4" fill="#a48557"/>
+
+  <!-- Stepenice: širina = iznos u razredu (bruto 300.000 RSD), visina = stopa -->
+  <!-- neoporezivo 57.661 | 100.000 | 100.000 | 42.339 ; skala 1040 px = 300.000 -->
+  <rect x="80" y="550" width="198" height="40" fill="url(#sraf)"/>
+  <rect x="282" y="440" width="343" height="150" fill="#1c7350"/>
+  <rect x="629" y="365" width="343" height="225" fill="#3d6385"/>
+  <rect x="976" y="290" width="144" height="300" fill="#b8642f"/>
+
+  <text class="b" x="179" y="532" font-size="40" font-weight="700" text-anchor="middle" fill="#5f5f5f">0%</text>
+  <text class="st" x="453" y="500" font-size="48" text-anchor="middle">10%</text>
+  <text class="st" x="800" y="425" font-size="48" text-anchor="middle">15%</text>
+  <text class="st" x="1048" y="350" font-size="48" text-anchor="middle">20%</text>
+
+  <rect x="80" y="590" width="1040" height="2" fill="#232323"/>
+
+  <text class="b mut" x="179" y="626" font-size="22" text-anchor="middle">neoporezivo</text>
+  <text class="b mut" x="453" y="626" font-size="22" text-anchor="middle">do 100.000</text>
+  <text class="b mut" x="800" y="626" font-size="22" text-anchor="middle">100.000 do 200.000</text>
+  <text class="b mut" x="1048" y="626" font-size="22" text-anchor="middle">iznad</text>
+
+  <text class="b mut" x="1120" y="660" font-size="18" text-anchor="end">Bruto 300.000 RSD mesečno. Razredi su hipotetički, predlog ih ne navodi.</text>
+</svg>
