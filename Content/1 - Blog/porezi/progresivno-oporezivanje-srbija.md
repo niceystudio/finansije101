@@ -12,6 +12,12 @@
 
 ---
 
+![Bruto plata od 300.000 dinara podeljena na neoporezivi deo i tri hipotetička razreda: 10% do 100.000, 15% od 100.000 do 200.000 i 20% iznad. Viša stopa važi samo za deo iznad granice.](/assets/progresivno-oporezivanje-razredi.svg)
+
+*Razredi na slici su ilustracija. Program Studentske liste ne navodi stope ni granice razreda.*
+
+---
+
 Progresivno oporezivanje znači da onaj ko zarađuje ili poseduje više plaća veći procenat poreza. Ne plaća samo veći iznos, nego i veću stopu na deo iznad određene granice.
 
 O tome se u Srbiji ponovo govori jer je Studentska lista u svom programu, u delu „Privreda i finansije“, predložila drugačiju poresku politiku. Cilj koji navode je da se rad oporezuje manje, a velika imovina više.
