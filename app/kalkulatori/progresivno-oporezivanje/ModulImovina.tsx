@@ -196,67 +196,77 @@ export default function ModulImovina({
             sufiks="RSD"
             pomoc="Srednji kurs NBS 4.12.2026: 117,65 RSD. Koristi se i u modulu Nasledstvo."
           />
-          <BrojPolje
-            label="Poreska osnovica kao % tržišne vrednosti"
-            value={s.odnosOsnovicePct}
-            onChange={(v) => set({ odnosOsnovicePct: v })}
-            min={1}
-            max={100}
-            decimale={1}
-            sufiks="%"
-            tooltip="Pretpostavka za nekretnine bez rešenja. Zakonska osnovica je obično niža od tržišne vrednosti jer se računa po prosečnoj ceni kvadrata u zoni i može se umanjiti za amortizaciju do 40%."
-            pomoc={<><OznakaPretpostavka /> Koristi se samo kada nije upisana osnovica iz rešenja.</>}
-          />
-          <div>
-            <p style={{ fontSize: '13px', fontWeight: 600, marginBottom: '7px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-              Kako se skala primenjuje danas <OznakaPretpostavka />
-            </p>
-            <Segment
-              label="Kako se skala primenjuje danas"
-              value={s.nacinDanas}
-              onChange={(v) => set({ nacinDanas: v })}
-              opcije={[
-                { value: 'opstina', label: 'Zbir po opštini' },
-                { value: 'pojedinacno', label: 'Svaka posebno' },
-              ]}
-            />
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-              Danas svaka opština obračunava porez samo za nekretnine na svojoj teritoriji. Program predlaže zbir svih nekretnina vlasnika.
-            </p>
-          </div>
           <details>
-            <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>Stope danas (zakonski maksimum) <OznakaIzvor>Zakon</OznakaIzvor></summary>
-            <div style={{ marginTop: '10px' }}>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px', lineHeight: 1.5 }}>
-                Opština određuje stopu do ovog maksimuma. Ako znate stope svoje opštine, upišite ih.
-              </p>
-              <RazrediEditor naslov="Stope za trenutni scenario" razredi={s.razrediDanas} onChange={(r) => set({ razrediDanas: r })} korakGranice={10_000_000} />
+            <summary style={{ fontSize: '13px', fontWeight: 600, cursor: 'pointer', color: 'var(--text-primary)' }}>
+              Napredna podešavanja: osnovica, stope i namet na prazne stanove
+            </summary>
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '8px 0 12px', lineHeight: 1.5 }}>
+              Trenutno: osnovica {fmtBroj(s.odnosOsnovicePct, 1)}% tržišne vrednosti, danas {s.nacinDanas === 'opstina' ? 'zbir po opštini' : 'svaka nekretnina posebno'}, u predlogu {s.sopstveneStope ? 'sopstvene stope' : 'iste stope kao danas na zbir svih nekretnina'}, dodatni namet na prazne {fmtBroj(s.dodatniPorezPrazniPct, 2)}% (ilustrativno).
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <BrojPolje
+                label="Poreska osnovica kao % tržišne vrednosti"
+                value={s.odnosOsnovicePct}
+                onChange={(v) => set({ odnosOsnovicePct: v })}
+                min={1}
+                max={100}
+                decimale={1}
+                sufiks="%"
+                tooltip="Pretpostavka za nekretnine bez rešenja. Zakonska osnovica je obično niža od tržišne vrednosti jer se računa po prosečnoj ceni kvadrata u zoni i može se umanjiti za amortizaciju do 40%."
+                pomoc={<><OznakaPretpostavka /> Koristi se samo kada nije upisana osnovica iz rešenja.</>}
+              />
+              <div>
+                <p style={{ fontSize: '13px', fontWeight: 600, marginBottom: '7px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  Kako se skala primenjuje danas <OznakaPretpostavka />
+                </p>
+                <Segment
+                  label="Kako se skala primenjuje danas"
+                  value={s.nacinDanas}
+                  onChange={(v) => set({ nacinDanas: v })}
+                  opcije={[
+                    { value: 'opstina', label: 'Zbir po opštini' },
+                    { value: 'pojedinacno', label: 'Svaka posebno' },
+                  ]}
+                />
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
+                  Danas svaka opština obračunava porez samo za nekretnine na svojoj teritoriji. Program predlaže zbir svih nekretnina vlasnika.
+                </p>
+              </div>
+              <div>
+                <p style={{ fontSize: '13px', fontWeight: 600, marginBottom: '7px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  Stope danas (zakonski maksimum) <OznakaIzvor>Zakon</OznakaIzvor>
+                </p>
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '10px', lineHeight: 1.5 }}>
+                  Opština određuje stopu do ovog maksimuma. Ako znate stope svoje opštine, upišite ih.
+                </p>
+                <RazrediEditor naslov="Stope za trenutni scenario" razredi={s.razrediDanas} onChange={(r) => set({ razrediDanas: r })} korakGranice={10_000_000} />
+              </div>
+              <Prekidac
+                label="Zadaj sopstvene hipotetičke stope"
+                checked={s.sopstveneStope}
+                onChange={(v) => set({ sopstveneStope: v, ...(v ? { razrediPredlog: s.razrediDanas.map((r) => ({ ...r })) } : {}) })}
+                tooltip="Program kaže da se porez na imovinu menja zbirnim obračunom, a ne promenom stopa. Zato su podrazumevano iste stope kao danas."
+              />
+              {s.sopstveneStope ? (
+                <RazrediEditor naslov="Hipotetičke stope na zbirnu osnovicu" razredi={s.razrediPredlog} onChange={(r) => set({ razrediPredlog: r })} korakGranice={10_000_000} />
+              ) : (
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                  Hipotetički scenario koristi iste stope kao danas, ali na zbir svih nekretnina.
+                </p>
+              )}
+              <BrojPolje
+                label="Dodatni namet na prazne stanove"
+                value={s.dodatniPorezPrazniPct}
+                onChange={(v) => set({ dodatniPorezPrazniPct: v })}
+                min={0}
+                max={10}
+                decimale={2}
+                sufiks="%"
+                tooltip="Program kaže da gradovi mogu da uvedu dodatni namet na stanove prazne duže od 12 meseci, ali ne navodi iznos. Ovde je to godišnji procenat poreske osnovice."
+                pomoc={<><OznakaPretpostavka>Ilustrativno</OznakaPretpostavka> Godišnje, na osnovicu praznog stana.</>}
+              />
             </div>
           </details>
-          <Prekidac
-            label="Zadaj sopstvene hipotetičke stope"
-            checked={s.sopstveneStope}
-            onChange={(v) => set({ sopstveneStope: v, ...(v ? { razrediPredlog: s.razrediDanas.map((r) => ({ ...r })) } : {}) })}
-            tooltip="Program kaže da se porez na imovinu menja zbirnim obračunom, a ne promenom stopa. Zato su podrazumevano iste stope kao danas."
-          />
-          {s.sopstveneStope ? (
-            <RazrediEditor naslov="Hipotetičke stope na zbirnu osnovicu" razredi={s.razrediPredlog} onChange={(r) => set({ razrediPredlog: r })} korakGranice={10_000_000} />
-          ) : (
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-              Hipotetički scenario koristi iste stope kao danas, ali na zbir svih nekretnina.
-            </p>
-          )}
-          <BrojPolje
-            label="Dodatni namet na prazne stanove"
-            value={s.dodatniPorezPrazniPct}
-            onChange={(v) => set({ dodatniPorezPrazniPct: v })}
-            min={0}
-            max={10}
-            decimale={2}
-            sufiks="%"
-            tooltip="Program kaže da gradovi mogu da uvedu dodatni namet na stanove prazne duže od 12 meseci, ali ne navodi iznos. Ovde je to godišnji procenat poreske osnovice."
-            pomoc={<><OznakaPretpostavka>Ilustrativno</OznakaPretpostavka> Godišnje, na osnovicu praznog stana.</>}
-          />
         </Odeljak>
       </div>
 
