@@ -1,26 +1,24 @@
 import type { BlogTema } from '@/lib/blog'
 
-// Serije tekstova koji se čitaju redom. Članak koji je u seriji dobija čipove
-// sa svim delovima na vrhu i "prethodni / sledeći" na kraju. Redosled u nizu
+// Serije tekstova koji se čitaju redom. Članak koji je u seriji dobija
+// "prethodni / sledeći deo" na kraju. Redosled u nizu
 // je redosled čitanja. Novi deo serije: dodati ga ovde, na pravo mesto.
 
 export interface DeoSerije {
   tema: BlogTema
   slug: string
-  /** Kratak naziv za čip (2 do 4 reči). */
+  /** Kratak naziv dela (2 do 4 reči). */
   kratko: string
 }
 
 export interface Serija {
   naziv: string
-  opis?: string
   delovi: DeoSerije[]
 }
 
 export const SERIJE: Serija[] = [
   {
     naziv: 'Bitcoin od nule',
-    opis: 'Bitcoin je veoma volatilan: cena može za nekoliko meseci da padne ili poraste i za više od polovine.',
     delovi: [
       { tema: 'investiranje', slug: 'sta-je-bitcoin', kratko: 'Šta je Bitcoin' },
       { tema: 'investiranje', slug: 'kako-kupiti-bitcoin', kratko: 'Kako ga kupiti' },

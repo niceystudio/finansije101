@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
-// Članak koji je deo serije: čipovi sa svim delovima iznad teksta i
-// "prethodni / sledeći" na kraju. Podaci o serijama su u lib/serije.ts.
+// Članak koji je deo serije dobija "prethodni / sledeći deo" na kraju.
+// Podaci o serijama su u lib/serije.ts.
 
 export interface DeoZaPrikaz {
   href: string
@@ -11,41 +11,8 @@ export interface DeoZaPrikaz {
 
 interface Props {
   naziv: string
-  opis?: string
   delovi: DeoZaPrikaz[]
   indeks: number
-}
-
-export function SerijaCipovi({ naziv, opis, delovi, indeks }: Props) {
-  return (
-    <nav className="serija" aria-label={`Serija: ${naziv}`}>
-      <p className="serija-naslov">
-        Serija <span>{naziv}</span>
-        <span className="serija-brojac">
-          {' '}
-          · deo {indeks + 1} od {delovi.length}
-        </span>
-      </p>
-      <ol className="serija-cipovi">
-        {delovi.map((d, i) => (
-          <li key={d.href}>
-            {i === indeks ? (
-              <span className="serija-cip" aria-current="page">
-                <span className="serija-cip-broj" aria-hidden="true">{i + 1}</span>
-                {d.kratko}
-              </span>
-            ) : (
-              <Link className="serija-cip" href={d.href} title={d.naslov}>
-                <span className="serija-cip-broj" aria-hidden="true">{i + 1}</span>
-                {d.kratko}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ol>
-      {opis ? <p className="serija-opis">{opis}</p> : null}
-    </nav>
-  )
 }
 
 export function SerijaDalje({ naziv, delovi, indeks }: Props) {

@@ -22,7 +22,7 @@ import { Podeli } from './clanak/Podeli'
 import { Lightbox } from './clanak/Lightbox'
 import { NaVrh } from './clanak/NaVrh'
 import { KljucniPodaci } from './clanak/KljucniPodaci'
-import { SerijaCipovi, SerijaDalje } from './clanak/Serija'
+import { SerijaDalje } from './clanak/Serija'
 import { serijaZa } from '@/lib/serije'
 import { kljucniPodaciZa } from '@/lib/kljucni-podaci'
 import {
@@ -117,7 +117,7 @@ function serijaSaNaslovima(post: BlogPost) {
     kratko: d.kratko,
     naslov: svi.find((p) => p.tema === d.tema && p.slug === d.slug)?.title ?? d.kratko,
   }))
-  return { naziv: nadjena.serija.naziv, opis: nadjena.serija.opis, delovi, indeks: nadjena.indeks }
+  return { naziv: nadjena.serija.naziv, delovi, indeks: nadjena.indeks }
 }
 
 export async function BlogPostPage({ tema, slug }: Props) {
@@ -178,8 +178,6 @@ export async function BlogPostPage({ tema, slug }: Props) {
           naslov={uvod.naslov ?? post.title}
           podnaslov={podnaslov}
         />
-
-        {serija && <SerijaCipovi {...serija} />}
 
         {showHero && (
           // eslint-disable-next-line @next/next/no-img-element

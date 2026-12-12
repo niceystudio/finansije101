@@ -2283,95 +2283,9 @@ textarea:focus {
 }
 
 /* ==========================================================================
-   Stranice članaka, drugi korak: serije, ključni podaci, napredak u sadržaju,
+   Stranice članaka, drugi korak: serije (prethodni / sledeći), ključni podaci, napredak u sadržaju,
    uvećavanje slika i dugme "Idi na vrh"
    ========================================================================== */
-
-/* Serija: čipovi sa delovima iznad teksta */
-.serija {
-  max-width: 760px;
-  margin: 28px 0 32px;
-}
-
-.serija-naslov {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.serija-naslov > span:first-child {
-  color: var(--brand-gold);
-}
-
-.serija-brojac {
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.serija-cipovi {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.serija-cip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 14px 6px 6px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
-  color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-
-a.serija-cip:hover {
-  border-color: var(--brand-navy);
-  background: var(--wash-accent-soft);
-}
-
-.serija-cip[aria-current] {
-  border-color: var(--brand-navy);
-  background: var(--wash-accent);
-  color: var(--brand-navy);
-  font-weight: 600;
-}
-
-.serija-cip-broj {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-pill);
-  background: var(--wash-neutral);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.serija-cip[aria-current] .serija-cip-broj {
-  background: var(--brand-navy);
-  color: var(--text-inverse);
-}
-
-.serija-opis {
-  margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
 
 /* Serija: prethodni / sledeći deo na kraju teksta */
 .serija-dalje {
