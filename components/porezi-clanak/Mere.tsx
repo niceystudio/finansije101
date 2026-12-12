@@ -1,13 +1,16 @@
 /**
  * „Šta zapravo predlaže Studentska lista?“: svaka mera kao kartica sa četiri
  * obojena polja (danas, predlog, koga obuhvata, nije precizirano), da se
- * važeći zakon i predlog ne mešaju. Sav sadržaj je vidljiv bez klika.
+ * važeći zakon i predlog ne mešaju. Stavke su padajuće (<details>): naslov i
+ * jedna rečenica rezimea su uvek vidljivi, a tabela ispod daje pregled.
  */
 import { Ikona, type IkonaIme } from './ikone'
 
 interface Mera {
   ikona: IkonaIme
   naslov: string
+  /** Jedna rečenica koja se vidi i kad je stavka zatvorena. */
+  ukratko: string
   danas: string
   predlog: string
   obuhvata?: string
@@ -18,6 +21,7 @@ const MERE: Mera[] = [
   {
     ikona: 'novcanik',
     naslov: 'Oporezivanje zarada i drugih prihoda',
+    ukratko: 'Godišnji porez se ukida, porez se računa po razredima na mesečnu zaradu.',
     danas:
       'Porez na zaradu je jedinstven, 10%, na bruto zaradu umanjenu za neoporezivi iznos. Ko ima visok godišnji dohodak, posle isteka godine plaća i godišnji porez na dohodak.',
     predlog:
@@ -29,6 +33,7 @@ const MERE: Mera[] = [
   {
     ikona: 'grafik',
     naslov: 'Progresivne stope i poreski razredi',
+    ukratko: 'Umesto jedne stope od 10%, više razreda. Stope nisu objavljene.',
     danas: 'Jedna stopa od 10% za sve zarade.',
     predlog: '„Uvodi se više razreda za progresivno oporezivanje dohotka.“',
     obuhvata: 'Sve zaposlene, ali različito: zavisi od toga u koji razred ulazi plata.',
@@ -37,6 +42,7 @@ const MERE: Mera[] = [
   {
     ikona: 'osoba',
     naslov: 'Neoporezivi deo zarade',
+    ukratko: 'Raste sa oko 23% na 35% prosečne zarade, oko 57.661 RSD.',
     danas:
       'Neoporezivi iznos je 34.221 RSD mesečno u 2026, a od 1. januara 2027. biće 37.369 RSD. Program navodi da je to oko 23% prosečne zarade.',
     predlog:
@@ -47,6 +53,7 @@ const MERE: Mera[] = [
   {
     ikona: 'kuce',
     naslov: 'Porez na imovinu i nekretnine',
+    ukratko: 'Iste stope, ali se sabiraju sve nekretnine vlasnika; mogući namet na prazne stanove.',
     danas:
       'Plaća se opštini. Skala je progresivna (do 0,4%, 0,6%, 1% i 2%), ali se nekretnine sabiraju samo u okviru iste opštine.',
     predlog:
@@ -57,6 +64,7 @@ const MERE: Mera[] = [
   {
     ikona: 'kljuc',
     naslov: 'Porez na nasleđe',
+    ukratko: 'Više stope za velika nasledstva; supružnik i porodični dom ostaju izvan poreza.',
     danas: 'Deca i unuci, supružnik i roditelji su oslobođeni. Drugi nasledni red plaća 1,5%, ostali 2,5%.',
     predlog:
       '„Uvećaće se stope poreza na velika nasledstva.“ Supružnik, porodični dom i visok neoporezivi iznos po nasledniku ostaju izvan poreza. Cilj je dokaz porekla imovine, ne prihod budžeta.',
@@ -91,35 +99,37 @@ export default function Mere() {
       </ul>
 
       {MERE.map((m, i) => (
-        <section key={m.naslov} className="pc-mera" aria-labelledby={`pc-mera-${i}`}>
-          <div className="pc-mera-zaglavlje">
+        <details key={m.naslov} className="pc-mera" open={i === 0}>
+          <summary className="pc-mera-zaglavlje">
             <span className="pc-mera-broj" aria-hidden="true">
               {i + 1}
             </span>
             <Ikona ime={m.ikona} velicina={24} />
-            <h3 id={`pc-mera-${i}`} className="pc-mera-naslov">
-              {m.naslov}
-            </h3>
-          </div>
+            <span className="pc-mera-sazetak">
+              <span className="pc-mera-naslov">{m.naslov}</span>
+              <span className="pc-mera-ukratko">{m.ukratko}</span>
+            </span>
+          </summary>
           <div className="pc-mera-mreza">
             <Polje vrsta="danas" naslov="Danas" tekst={m.danas} />
             <Polje vrsta="predlog" naslov="Predlog" tekst={m.predlog} />
             {m.obuhvata && <Polje vrsta="obuhvata" naslov="Koga obuhvata" tekst={m.obuhvata} />}
             <Polje vrsta="nepoznato" naslov="Nije precizirano" tekst={m.nepoznato} />
           </div>
-        </section>
+        </details>
       ))}
 
-      <section className="pc-mera" aria-labelledby="pc-mera-ostalo">
-        <div className="pc-mera-zaglavlje">
+      <details className="pc-mera">
+        <summary className="pc-mera-zaglavlje">
           <span className="pc-mera-broj" aria-hidden="true">
             {MERE.length + 1}
           </span>
           <Ikona ime="zgrada" velicina={24} />
-          <h3 id="pc-mera-ostalo" className="pc-mera-naslov">
-            Ostale relevantne promene
-          </h3>
-        </div>
+          <span className="pc-mera-sazetak">
+            <span className="pc-mera-naslov">Ostale relevantne promene</span>
+            <span className="pc-mera-ukratko">Akcize, poreska kontrola i podsticaji.</span>
+          </span>
+        </summary>
         <dl className="pc-mera-ostalo">
           {OSTALO.map(([k, v]) => (
             <div key={k}>
@@ -128,7 +138,7 @@ export default function Mere() {
             </div>
           ))}
         </dl>
-      </section>
+      </details>
     </div>
   )
 }

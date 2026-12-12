@@ -34,7 +34,7 @@ Ovaj tekst ne ocenjuje da li je predlog dobar ili loš. Pokazuje kako funkcioni�
 
 ## Šta zapravo predlaže Studentska lista?
 
-Poreske promene su u programu opisane u nekoliko rečenica, u odeljku „Porezi“. Ispod je svaka mera na jednoj kartici. Boje uvek znače isto: plavo je važeći zakon, zeleno predlog iz programa, a narandžasto ono što još nije precizirano.
+Poreske promene su u programu opisane u nekoliko rečenica, u odeljku „Porezi“. Kliknite na meru da vidite detalje. Boje uvek znače isto: plavo je važeći zakon, zeleno predlog iz programa, a narandžasto ono što još nije precizirano.
 
 **Važno:** ništa od predloženog nije usvojeno i ne primenjuje se.
 

@@ -3750,3 +3750,81 @@ textarea:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Mere kao padajuće stavke */
+
+.pc-mera > summary {
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0;
+}
+
+.pc-mera > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pc-mera > summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 0 auto;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform var(--transition-fast);
+}
+
+.pc-mera[open] > summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.pc-mera[open] > summary {
+  margin-bottom: 12px;
+}
+
+.pc-mera > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.pc-mera:has(> summary:hover) {
+  border-color: var(--border-strong);
+}
+
+.pc-mera-sazetak {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pc-mera-naslov {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.pc-mera-ukratko {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.pc-mera[open] .pc-mera-ukratko {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-mera > summary::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pc-mera-zaglavlje .pc-ikona {
+    display: none;
+  }
+}
