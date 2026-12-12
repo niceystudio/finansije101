@@ -151,7 +151,7 @@ export default function Page() {
       </div>
 
       {/* Scroll indikator */}
-      <div className="pp-ne-stampaj" style={{ textAlign: 'center', marginTop: '48px', marginBottom: '48px' }}>
+      <div className="pp-ne-stampaj" style={{ textAlign: 'center', marginTop: '40px', marginBottom: '16px' }}>
         <a href="#seo" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '6px', textDecoration: 'none' }}>
           <span style={{ fontSize: '13px', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
             Saznajte više o kalkulatoru
@@ -161,7 +161,7 @@ export default function Page() {
       </div>
 
       {/* Objašnjenje i FAQ */}
-      <div id="seo" className="pp-ne-stampaj" style={{ padding: '64px 24px 80px' }}>
+      <div id="seo" className="pp-ne-stampaj" style={{ padding: '16px 24px 80px', scrollMarginTop: '80px' }}>
         <div className="prose" style={{ maxWidth: '760px', margin: '0 auto' }}>
           <h2>Kako kalkulator funkcioniše</h2>
           <p>
