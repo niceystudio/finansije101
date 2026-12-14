@@ -1,7 +1,16 @@
 'use client'
 
-import { useId, useState, useMemo } from 'react'
+import { useId, useState, useMemo, useSyncExternalStore } from 'react'
 import ponudeData from '@/data/banke-ponude.json'
+import {
+  danasBeograd,
+  dostupne,
+  obracunaj,
+  ogranici,
+  procitajIznos,
+  type Ponuda,
+  type Valuta,
+} from '@/lib/orocena/obracun'
 import {
   CalculatorBandStat,
   CalculatorCallout,
@@ -12,15 +21,7 @@ import {
   getRangeStyle,
 } from '@/components/calculators/CalculatorPrimitives'
 
-type Valuta = 'EUR' | 'RSD'
-
-interface Rezultat {
-  banka: string
-  eks: number
-  profit: number
-  mesecniProfit: number
-  ukupnaIsplata: number
-}
+const PONUDE = ponudeData.ponude as Ponuda[]
 
 const PERIODI = [3, 6, 12, 25]
 
@@ -42,6 +43,50 @@ function fmtIznos(n: number, valuta: Valuta): string {
 
 function fmtEks(n: number): string {
   return n.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'
+}
+
+/** Napomena uz banku kada je stvarni rok drugačiji od izabranog (npr. 24 umesto 25 meseci). */
+function rokNapomena(meseci: number, period: number): string | null {
+  return meseci !== period ? `rok ${meseci} meseca` : null
+}
+
+function granicaTekst(o: { minIznos?: number; maxIznos?: number }, valuta: Valuta): string {
+  if (o.minIznos !== undefined) return `od ${fmtIznosKratko(o.minIznos, valuta)}`
+  if (o.maxIznos !== undefined) return `do ${fmtIznosKratko(o.maxIznos, valuta)}`
+  return ''
+}
+
+function fmtIznosKratko(n: number, valuta: Valuta): string {
+  return valuta === 'EUR' ? `€${fmtBroj(n)}` : `${fmtBroj(n)} RSD`
+}
+
+// Današnji datum se zna tek u pregledaču: na serveru (statički build) je null,
+// pa se istekle ponude sklanjaju posle hidratacije, bez neslaganja HTML-a.
+const bezPretplate = () => () => {}
+function useDanas(): string | null {
+  return useSyncExternalStore(bezPretplate, danasBeograd, () => null)
+}
+
+function NepotvrdjenoOznaka() {
+  return (
+    <span
+      style={{
+        display: 'inline-block',
+        marginLeft: '6px',
+        fontSize: '11px',
+        fontWeight: 500,
+        color: 'var(--text-muted)',
+        border: '1px solid var(--border-subtle)',
+        borderRadius: 'var(--radius-sm)',
+        padding: '0 5px',
+        lineHeight: 1.5,
+        verticalAlign: 'middle',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      nepotvrđeno
+    </span>
+  )
 }
 
 function periodLabel(p: number): string {
@@ -75,50 +120,45 @@ export default function OrocenaStedjnjaKalkulator() {
   const [valuta, setValuta] = useState<Valuta>('EUR')
   const [iznos, setIznos] = useState(5_000)
   const [period, setPeriod] = useState(12)
+  // Tekst u polju dok korisnik kuca; null kada polje nije u izmeni.
+  // Iznos se svodi u opseg tek po izlasku iz polja, da bi moglo da se upiše npr. 8.000.
+  const [iznosTekst, setIznosTekst] = useState<string | null>(null)
+  const danas = useDanas()
 
   const cfg = CFG[valuta]
 
   const aktivniPeriodi = useMemo(
-    () =>
-      PERIODI.filter((p) =>
-        ponudeData.ponude.some((o) => o.valuta === valuta && o.period === p && o.eks !== null)
-      ),
-    [valuta]
+    () => PERIODI.filter((p) => dostupne(PONUDE, valuta, p, danas).length > 0),
+    [valuta, danas]
   )
+
+  // Ako izabrani period nema nijednu važeću ponudu (npr. posle isteka akcija), prikaži prvi koji ima.
+  const efektivniPeriod = aktivniPeriodi.includes(period) ? period : (aktivniPeriodi[0] ?? period)
 
   const handleValutaChange = (v: Valuta) => {
     setValuta(v)
     setIznos(CFG[v].default)
-    const valid = ponudeData.ponude.some((o) => o.valuta === v && o.period === period && o.eks !== null)
-    if (!valid) {
-      const fallback = PERIODI.find((p) =>
-        ponudeData.ponude.some((o) => o.valuta === v && o.period === p && o.eks !== null)
-      )
+    setIznosTekst(null)
+    if (dostupne(PONUDE, v, efektivniPeriod, danas).length === 0) {
+      const fallback = PERIODI.find((p) => dostupne(PONUDE, v, p, danas).length > 0)
       if (fallback) setPeriod(fallback)
+    } else {
+      setPeriod(efektivniPeriod)
     }
   }
 
-  const rezultati = useMemo<Rezultat[]>(
-    () =>
-      ponudeData.ponude
-        .filter((o) => o.valuta === valuta && o.period === period && o.eks !== null)
-        .map((o) => {
-          const eks = o.eks as number
-          // EKS je efektivna GODIŠNJA stopa: već sadrži pripis kamate.
-          // Zato se za period različit od 12 meseci mora ukamaćivati,
-          // a ne linearno deliti (to bi precenilo kratke i potcenilo duge rokove).
-          const profit = iznos * (Math.pow(1 + eks / 100, period / 12) - 1)
-          return {
-            banka: o.banka,
-            eks,
-            profit,
-            mesecniProfit: profit / period,
-            ukupnaIsplata: iznos + profit,
-          }
-        })
-        .sort((a, b) => b.eks - a.eks),
-    [valuta, period, iznos]
+  const potvrdiIznos = () => {
+    if (iznosTekst === null) return
+    const v = procitajIznos(iznosTekst)
+    if (v !== null) setIznos(ogranici(v, cfg.min, cfg.max))
+    setIznosTekst(null)
+  }
+
+  const { rezultati, vanIznosa } = useMemo(
+    () => obracunaj(PONUDE, valuta, efektivniPeriod, iznos, danas),
+    [valuta, efektivniPeriod, iznos, danas]
   )
+  const imaNepotvrdjenih = rezultati.some((r) => !r.provereno)
 
   const top3 = rezultati.slice(0, 3)
   const best = rezultati[0]
@@ -166,7 +206,10 @@ export default function OrocenaStedjnjaKalkulator() {
               max={cfg.max}
               step={cfg.step}
               value={iznos}
-              onChange={(e) => setIznos(Number(e.target.value))}
+              onChange={(e) => {
+                setIznos(Number(e.target.value))
+                setIznosTekst(null)
+              }}
               className="range-slider"
               style={{ ...getRangeStyle(iznos, cfg.min, cfg.max), width: '100%', marginBottom: '10px' }}
             />
@@ -184,12 +227,17 @@ export default function OrocenaStedjnjaKalkulator() {
                 aria-label={valuta === 'EUR' ? 'Iznos štednje u evrima' : 'Iznos štednje u dinarima'}
                 type="text"
                 inputMode="numeric"
-                value={iznos.toLocaleString('sr-RS')}
+                value={iznosTekst ?? fmtBroj(iznos)}
                 onChange={(e) => {
-                  const raw = e.target.value.replace(/\./g, '').replace(/[^\d]/g, '')
-                  if (raw === '') return
-                  const v = Number(raw)
-                  if (!isNaN(v)) setIznos(Math.min(Math.max(v, cfg.min), cfg.max))
+                  const tekst = e.target.value
+                  setIznosTekst(tekst)
+                  // Rezultati se osvežavaju dok se kuca, ali samo za iznos u dozvoljenom opsegu.
+                  const v = procitajIznos(tekst)
+                  if (v !== null && v >= cfg.min && v <= cfg.max) setIznos(v)
+                }}
+                onBlur={potvrdiIznos}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') potvrdiIznos()
                 }}
                 style={{
                   ...calcInputStyle,
@@ -210,7 +258,7 @@ export default function OrocenaStedjnjaKalkulator() {
             <span id={`${periodId}-label`} style={calcMicroLabelStyle}>Period oročenja</span>
             <div className="calc-chip-group" role="group" aria-labelledby={`${periodId}-label`}>
               {aktivniPeriodi.map((p) => {
-                const aktivan = period === p
+                const aktivan = efektivniPeriod === p
                 return (
                   <button
                     key={p}
@@ -262,9 +310,11 @@ export default function OrocenaStedjnjaKalkulator() {
                     <div style={{ minWidth: 0 }}>
                       <p style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', margin: 0, lineHeight: 1.35 }}>
                         {r.banka}
+                        {!r.provereno && <NepotvrdjenoOznaka />}
                       </p>
                       <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0' }}>
                         EKS {fmtEks(r.eks)} godišnje
+                        {rokNapomena(r.meseci, efektivniPeriod) && `, ${rokNapomena(r.meseci, efektivniPeriod)}`}
                       </p>
                     </div>
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
@@ -280,8 +330,15 @@ export default function OrocenaStedjnjaKalkulator() {
               </div>
             ) : (
               <CalculatorCallout style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                Nema ponuda za izabranu valutu i period.
+                Nema ponuda za izabranu valutu, period i iznos.
               </CalculatorCallout>
+            )}
+
+            {vanIznosa.length > 0 && (
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '12px 0 0', lineHeight: 1.5 }}>
+                Za ovaj iznos nisu prikazane:{' '}
+                {vanIznosa.map((o) => `${o.banka} (${granicaTekst(o, valuta)})`).join(', ')}.
+              </p>
             )}
 
             <CalculatorDisclaimer />
@@ -341,7 +398,15 @@ export default function OrocenaStedjnjaKalkulator() {
                     onMouseEnter={(e) => { e.currentTarget.style.background = 'color-mix(in srgb, var(--brand-navy) 4%, transparent)' }}
                     onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                   >
-                    <td style={{ padding: '13px 16px', color: 'var(--text-primary)' }}>{r.banka}</td>
+                    <td style={{ padding: '13px 16px', color: 'var(--text-primary)' }}>
+                      {r.banka}
+                      {!r.provereno && <NepotvrdjenoOznaka />}
+                      {rokNapomena(r.meseci, efektivniPeriod) && (
+                        <span style={{ display: 'block', fontSize: '12px', color: 'var(--text-muted)' }}>
+                          {rokNapomena(r.meseci, efektivniPeriod)}
+                        </span>
+                      )}
+                    </td>
                     <td style={{ padding: '13px 16px', fontWeight: i === 0 ? 600 : 400, color: i === 0 ? 'var(--green)' : 'var(--text-primary)', whiteSpace: 'nowrap' }}>
                       {fmtEks(r.eks)}
                     </td>
@@ -364,6 +429,7 @@ export default function OrocenaStedjnjaKalkulator() {
           <div style={{ padding: '10px 16px', borderTop: '1px solid color-mix(in srgb, var(--text-primary) 7%, transparent)', background: 'var(--bg-light)' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ponude su indikativne. Prevremeni raskid oročenja rezultuje nultom kamatom. Kamata na dinarsku štednju ne oporezuje se, dok je porez od 15% na deviznu štednju već uračunat u EKS koji banke objavljuju.
+              {imaNepotvrdjenih && ' Oznaka „nepotvrđeno“ znači da stopa nije potvrđena na sajtu banke, već je preuzeta iz agregatora ili procenjena iz nominalne stope.'}
             </p>
           </div>
         </div>

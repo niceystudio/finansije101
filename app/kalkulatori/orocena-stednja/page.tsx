@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: 'Da li oročena štednja prati inflaciju?',
-    a: 'Obično ne. Srpska prosečna inflacija u periodu 2015-2024 iznosi oko 4,4% godišnje, a kamate na deviznu štednju su 2-3%, a na dinarsku 3-5%. To znači da realna kupovna moć vaše štednje u većini perioda opada. Oročena štednja je sigurna i likvidna, ali nije zaštita od inflacije na dugi rok.',
+    a: 'Obično ne. Srpska prosečna inflacija u periodu 2015-2024 iznosi oko 4,4% godišnje, a kamate na deviznu štednju su oko 2-3,5%, a na dinarsku oko 4-6%. To znači da realna kupovna moć vaše štednje u većini perioda opada. Oročena štednja je sigurna i likvidna, ali nije zaštita od inflacije na dugi rok.',
   },
 ]
 
@@ -88,7 +88,7 @@ export default function Page() {
 
           <h2>Kako koristiti kalkulator</h2>
           <p>
-            Izaberite valutu (EUR ili RSD), unesite iznos koji planirate da oročite i odaberite period. Kalkulator automatski filtrira ponude banaka za tu kombinaciju, sortira ih po EKS-u i prikazuje top 3 kao istaknute kartice, a sve ostale u preglednoj tabeli.
+            Izaberite valutu (EUR ili RSD), unesite iznos koji planirate da oročite i odaberite period. Kalkulator automatski filtrira ponude banaka za tu kombinaciju, sortira ih po EKS-u i prikazuje top 3 kao istaknute kartice, a sve ostale u preglednoj tabeli. Ponude koje banka daje tek od određenog iznosa (ili samo do određenog iznosa) ne ulaze u poređenje ako vaš iznos nije u tim granicama, a akcijske ponude kojima je istekao rok se ne prikazuju.
           </p>
           <p>
             Tabela prikazuje profit, mesečni profit i ukupnu isplatu za svaku banku pri iznosu koji ste uneli. Najveća kamatna stopa je automatski označena zelenom bojom.
@@ -115,10 +115,10 @@ export default function Page() {
 
           <h2>Dinarska ili devizna štednja</h2>
           <p>
-            Dinarska oročena štednja nosi višu kamatnu stopu (tipično 3-5% EKS), ali je izložena valutnom riziku. Ako dinar oslabi prema evru, realni prinos pada, a ukoliko imate planove vezane za evro, štednja u dinarima može doneti manje nego što broj pokazuje.
+            Dinarska oročena štednja nosi višu kamatnu stopu (tipično 4-6% EKS), ali je izložena valutnom riziku. Ako dinar oslabi prema evru, realni prinos pada, a ukoliko imate planove vezane za evro, štednja u dinarima može doneti manje nego što broj pokazuje.
           </p>
           <p>
-            Devizna štednja u evrima ima niži prinos (2-3% EKS), ali nudi stabilnost za one koji buduće troškove planiraju u evrima: nekretnine, školovanje, putovanja. Izbor valute trebalo bi da prati valutu u kojoj planirate trošiti.
+            Devizna štednja u evrima ima niži prinos (tipično 2-3,5% EKS), ali nudi stabilnost za one koji buduće troškove planiraju u evrima: nekretnine, školovanje, putovanja. Izbor valute trebalo bi da prati valutu u kojoj planirate trošiti.
           </p>
 
           <h2>Šta znače profit, mesečni profit i ukupna isplata</h2>
