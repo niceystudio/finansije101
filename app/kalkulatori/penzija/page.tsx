@@ -18,6 +18,10 @@ const FAQ = [
     a: 'Lični bod je odnos tvoje bruto plate i prosečne bruto plate u Srbiji u toj godini. Ako zarađuješ tačno prosek, lični bod je 1,0. Ako zarađuješ duplo više, bod je 2,0. Gornji limit je 3,8. Za svaku godinu staža, lični bod se sabira u ukupan zbir koji se množi sa vrednošću opšteg boda.',
   },
   {
+    q: 'Koliko se umanjuje penzija ako odem ranije?',
+    a: 'Prevremena starosna penzija moguća je sa najmanje 60 godina i 40 godina staža. Za svaki mesec odlaska pre propisane starosne granice penzija se trajno umanjuje za 0,34%, a najviše za 20,4%, što je odlazak pet godina ranije. Sa 45 godina staža penzija se dobija bez umanjenja, bez obzira na godine.',
+  },
+  {
     q: 'Šta je zamenska stopa?',
     a: 'Zamenska stopa pokazuje koliki procenat tvoje sadašnje neto zarade će penzija da zameni. Ako zarađuješ 100.000 RSD neto, a penzija bi bila 40.000 RSD, zamenska stopa je 40%. OECD prosek je oko 58%, dok je u Srbiji tipično niži, između 30% i 50% za prosečnog zaposlenog.',
   },
@@ -61,7 +65,7 @@ export default function Page() {
             Kolika će biti tvoja penzija?
           </h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '520px', lineHeight: 1.6 }}>
-            Tri kratka koraka do procene po srpskom PIO sistemu.
+            Tri kratka koraka do procene po srpskom PIO sistemu, u današnjem novcu.
           </p>
         </div>
       </div>
@@ -122,6 +126,14 @@ export default function Page() {
           <h2>Vrednost opšteg boda</h2>
           <p>
             Vrednost opšteg boda je iznos koji PIO fond određuje i redovno usklađuje. Od 1. decembra 2026. vrednost je 1.800,27 RSD po bodu. Usklađuje se jednom godišnje, u decembru, prateći rast plata i inflaciju. U kalkulatoru je korišćena poslednja zvanična vrednost.
+          </p>
+
+          <h2>Kada možeš u penziju</h2>
+          <p>
+            Za starosnu penziju potrebno je 65 godina života i najmanje 15 godina staža. Za žene je granica u 2026. 64 godine i svake godine raste za dva meseca, dok se 2032. ne izjednači sa muškarcima. Ko ima 45 godina staža, u penziju može bez obzira na godine.
+          </p>
+          <p>
+            Ranije se može u prevremenu starosnu penziju: sa najmanje 60 godina i 40 godina staža. Tada se penzija trajno umanjuje za 0,34% za svaki mesec ranijeg odlaska, najviše za 20,4%. Umanjenje ostaje i posle 65. godine. Ako penzija po formuli ispadne niža od najnižeg iznosa penzije (33.424 RSD od decembra 2026), isplaćuje se najniži iznos.
           </p>
 
           <h2>Nominalna i realna penzija</h2>
