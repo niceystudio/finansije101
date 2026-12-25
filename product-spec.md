@@ -34,6 +34,7 @@ finansije101.rs/investiranje/stednja-u-banci-vs-investicioni-fondovi/
 finansije101.rs/investiranje/sta-je-bitcoin/
 finansije101.rs/investiranje/kako-kupiti-bitcoin/
 finansije101.rs/investiranje/da-li-je-kasno-bitcoin/
+finansije101.rs/investiranje/sberbank-bitcoin-u-banci/
 finansije101.rs/investiranje/orocena-stednja-u-srbiji/
 
 finansije101.rs/inflacija/sta-je-inflacija/
@@ -200,6 +201,7 @@ Organizovano u 3 kategorije + 1 tekst na nivou hub-a:
   - Šta je Bitcoin
   - Kako kupiti Bitcoin
   - Da li je kasno za ulaganje u Bitcoin
+  - Sberbank uveo kupovinu Bitcoina: šta se menja kada kripto prodaje banka
 
 **Kategorija 3: Štednja u banci**
 - Opis: "Najsigurnija opcija za čuvanje novca: oročeni depoziti, kamatne stope i šta možete da očekujete."
@@ -394,6 +396,7 @@ Bitcoin:
 - sta-je-bitcoin
 - kako-kupiti-bitcoin
 - da-li-je-kasno-bitcoin
+- sberbank-bitcoin-u-banci
 
 Štednja u banci:
 - orocena-stednja-u-srbiji
