@@ -28,7 +28,7 @@ Ovaj tekst objašnjava **šta inflacija zapravo jeste**, kako se meri, šta konk
 
 Inflacija je opšti rast cena dobara i usluga tokom vremena. Kada cene rastu, svaka jedinica novca (dinar, euro, dolar) kupuje manje nego pre.
 
-Najjednostavniji primer: kilogram hleba koji je pre deset godina koštao 60 dinara, danas košta 120 dinara. Vaš novac nije nestao, ali njegova kupovna moć je prepolovljena.
+Najjednostavniji primer: kilogram belog hleba je u novembru 2016. u proseku koštao 85 dinara, a u novembru 2026. košta 129 dinara. Vaš novac nije nestao, ali za isti iznos danas dobijate oko trećinu manje hleba. Kako su se menjale cene mleka, mesa i ulja, pogledajte na stranici [Cene nekad i sad](/inflacija/cene-nekad-i-sad).
 
 Ekonomisti mere inflaciju kroz **Indeks potrošačkih cena (IPC ili CPI)**. To je prosek promena cena korpe proizvoda i usluga koje prosečno domaćinstvo kupuje svakodnevno: hrana, gorivo, stanarina, zdravstvo, obrazovanje. Kada se IPC poveća, ekonomisti kažu da imamo inflaciju. Kada se smanji, govorimo o deflaciji.
 

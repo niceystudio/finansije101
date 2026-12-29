@@ -213,6 +213,19 @@ export default function Homepage() {
               />
             ))}
           </div>
+
+          <div className="article-cta" style={{ marginTop: '48px', marginBottom: 0 }}>
+            <span className="article-cta__eyebrow">Cene nekad i sad</span>
+            <h3 className="article-cta__title">Koliko je 2011. koštao litar mleka?</h3>
+            <p className="article-cta__body">
+              Pogodite cene osnovnih namirnica pre 5, 10 i 15 godina i vidite koliko su do danas poskupele.
+            </p>
+            <div className="article-cta__actions">
+              <Link href="/inflacija/cene-nekad-i-sad" className="btn-primary">
+                Pogodite cene
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

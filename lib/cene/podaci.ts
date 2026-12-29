@@ -13,7 +13,8 @@
 export const SADA = 2026
 export const PERIODI = [5, 10, 15] as const
 export type Period = (typeof PERIODI)[number]
-export type Godina = 2011 | 2016 | 2021 | 2026
+export const GODINE = [2011, 2016, 2021, 2026] as const
+export type Godina = (typeof GODINE)[number]
 
 export const IZVOR_CENE = 'https://must.gov.rs/extfile/sr/23401/Indeksi%20novembar%202026.pdf'
 export const IZVOR_ZARADA = 'https://www.socijalnoekonomskisavet.rs/lat/minimalna%20zarada%20lat.htm'

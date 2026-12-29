@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import { EditorialDisclaimer } from '@/components/EditorialDisclaimer'
 import { seoMeta } from '@/lib/seo'
-import { IZVOR_CENE, IZVOR_ZARADA } from '@/lib/cene/podaci'
+import { GODINE, IZVOR_CENE, IZVOR_ZARADA, NAMIRNICE, SATNICA } from '@/lib/cene/podaci'
+import { broj, promenaCene, promenaTekst } from '@/lib/cene/obracun'
 import CeneNekadSad from './CeneNekadSad'
 
 const PUTANJA = '/inflacija/cene-nekad-i-sad'
@@ -54,6 +55,60 @@ export default function Page() {
 
       <CeneNekadSad />
 
+      {/* Na serveru, za sve godine odjednom: pretraživači i AI alati ne klikću dugmad. */}
+      <section className="cene-sve-godine" aria-labelledby="cene-tabela">
+        <h2 id="cene-tabela">Cene namirnica u Srbiji po godinama</h2>
+        <p>Prosečne maloprodajne cene u dinarima, novembar svake godine, i minimalna satnica koja je tada važila.</p>
+        <div className="calc-table-wrap cene-tabela" role="region" aria-labelledby="cene-tabela" tabIndex={0}>
+          <table className="calc-table">
+            <thead>
+              <tr>
+                <th scope="col">Namirnica</th>
+                {GODINE.map((g) => (
+                  <th key={g} scope="col">
+                    {g}.
+                  </th>
+                ))}
+                <th scope="col">Od 2011.</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NAMIRNICE.map((x) => (
+                <tr key={x.id}>
+                  <th scope="row">
+                    {x.naziv}, 1&nbsp;{x.jedinica}
+                  </th>
+                  {GODINE.map((g) => (
+                    <td key={g}>{broj(x.cene[g], 2)}</td>
+                  ))}
+                  <td>{promenaTekst(promenaCene(x, 2011))}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Minimalna satnica, neto</th>
+                {GODINE.map((g) => (
+                  <td key={g}>{broj(SATNICA[g], 2)}</td>
+                ))}
+                <td>{promenaTekst(Math.round((SATNICA[2026] / SATNICA[2011] - 1) * 100))}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p className="cene-izvor">
+          Izvor: RZS, preko{' '}
+          <a href={IZVOR_CENE} target="_blank" rel="noopener noreferrer">
+            ministarstva trgovine
+          </a>
+          , i{' '}
+          <a href={IZVOR_ZARADA} target="_blank" rel="noopener noreferrer">
+            Socijalno-ekonomski savet
+          </a>
+          . Od 1. januara 2027. minimalna satnica je 405 dinara.
+        </p>
+      </section>
+
       <EditorialDisclaimer text="Rezultati su okvirna procena i ne predstavljaju finansijski savet. Cene su republički proseci, pa se u tvojoj prodavnici mogu razlikovati." />
 
       <div className="prose cene-tekst">
@@ -84,8 +139,8 @@ export default function Page() {
           <a href={IZVOR_ZARADA} target="_blank" rel="noopener noreferrer">
             Socijalno-ekonomskog saveta
           </a>{' '}
-          koji su važili u novembru te godine. Minute računamo ovako: cena podeljena satnicom, puta 60. Cene na
-          stranici su zaokružene na ceo dinar.
+          koji su važili u novembru te godine. Minute računamo ovako: cena podeljena satnicom, puta 60. Cene u
+          igri i na karticama su zaokružene na ceo dinar.
         </p>
 
         <h2>Česta pitanja</h2>
