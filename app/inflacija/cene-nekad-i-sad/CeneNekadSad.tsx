@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { IGRA, NAMIRNICE, PERIODI, SADA, SATNICA, type Godina, type Period } from '@/lib/cene/podaci'
 import {
   broj, godinaZa, jePogodak, kolicinaZa, minutaRada, opsegKlizaca, procitajPeriod,
-  promenaCene, promenaTekst, satnicaPuta, trajanje,
+  promenaCene, promenaTekst, trajanje,
 } from '@/lib/cene/obracun'
 import { getRangeStyle } from '@/components/calculators/CalculatorPrimitives'
 
@@ -34,7 +34,6 @@ function postaviPeriod(p: Period) {
 
 export default function CeneNekadSad() {
   const period = useSyncExternalStore(pretplati, citajPeriod, () => 15 as Period)
-  const [prikaz, setPrikaz] = useState<'dinari' | 'minuti'>('minuti')
   const godina = godinaZa(period)
 
   return (
@@ -51,46 +50,36 @@ export default function CeneNekadSad() {
       <Igra key={period} period={period} />
 
       <section aria-labelledby="cene-poredjenje">
-        <div className="cene-naslov">
-          <h2 id="cene-poredjenje">Sve cene: {godina}. i danas</h2>
-          <div className="calc-segmented" role="group" aria-label="Prikaz cena">
-            <button type="button" aria-pressed={prikaz === 'minuti'} onClick={() => setPrikaz('minuti')}>
-              U minutima rada
-            </button>
-            <button type="button" aria-pressed={prikaz === 'dinari'} onClick={() => setPrikaz('dinari')}>
-              U dinarima
-            </button>
-          </div>
-        </div>
+        <h2 id="cene-poredjenje">Koliko je šta poskupelo od {godina}.</h2>
         <p className="cene-opis">
-          {prikaz === 'minuti'
-            ? `Koliko se radi za minimalac da bi se kupila jedna namirnica. Minimalna satnica: ${broj(SATNICA[godina])} din ${godina}. i ${broj(SATNICA[danas])} din danas, ${broj(satnicaPuta(godina), 1)} puta više.`
-            : `Prosečna maloprodajna cena u Srbiji, novembar ${godina}. i novembar ${SADA}.`}
+          Prosečna maloprodajna cena u Srbiji, novembar {godina}. i novembar {SADA}. Ispod cene je koliko se za namirnicu
+          radi za minimalac: satnica je tada bila {broj(SATNICA[godina])} din, a danas je {broj(SATNICA[danas])} din.
         </p>
         <ul className="cene-kartice">
           {NAMIRNICE.map((x) => {
             const promena = promenaCene(x, godina)
-            const razlika = minutaRada(x, godina) - minutaRada(x, danas)
             return (
               <li key={x.id} className="card cene-kartica">
-                <h3>
-                  {x.naziv} <span>1 {x.jedinica}</span>
-                </h3>
+                <div className="cene-vrh">
+                  <h3>
+                    {x.naziv} <span>1 {x.jedinica}</span>
+                  </h3>
+                  <p className={promena > 0 ? 'cene-vise' : 'cene-manje'}>{promenaTekst(promena)}</p>
+                </div>
                 <dl>
                   <div>
                     <dt>{godina}.</dt>
-                    <dd>{prikaz === 'minuti' ? trajanje(minutaRada(x, godina)) : `${broj(x.cene[godina])} din`}</dd>
+                    <dd>{broj(x.cene[godina])} din</dd>
                   </div>
                   <div className="cene-sada">
                     <dt>Danas</dt>
-                    <dd>{prikaz === 'minuti' ? trajanje(minutaRada(x, danas)) : `${broj(x.cene[danas])} din`}</dd>
+                    <dd>{broj(x.cene[danas])} din</dd>
                   </div>
                 </dl>
-                {prikaz === 'minuti' ? (
-                  <p className="cene-manje">{trajanje(razlika)} rada manje</p>
-                ) : (
-                  <p className={promena > 0 ? 'cene-vise' : 'cene-manje'}>{promenaTekst(promena)}</p>
-                )}
+                <p className="cene-rad">
+                  Za minimalac: {trajanje(minutaRada(x, godina))} <span aria-hidden="true">→</span>
+                  <span className="sr-only"> tada, a danas </span> {trajanje(minutaRada(x, danas))} rada
+                </p>
               </li>
             )
           })}
@@ -129,6 +118,7 @@ function Igra({ period }: { period: Period }) {
                   <th scope="col">Namirnica</th>
                   <th scope="col">Tvoja procena</th>
                   <th scope="col">Prava cena {godina}.</th>
+                  <th scope="col">Do danas</th>
                 </tr>
               </thead>
               <tbody>
@@ -139,6 +129,7 @@ function Igra({ period }: { period: Period }) {
                       {broj(procene[i])} din {jePogodak(procene[i], x.cene[godina]) ? '✓' : ''}
                     </td>
                     <td>{broj(x.cene[godina])} din</td>
+                    <td>{promenaTekst(promenaCene(x, godina))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -208,7 +199,8 @@ function Igra({ period }: { period: Period }) {
               <strong>
                 {jePogodak(vrednost, prava) ? 'Pogodak!' : vrednost > prava ? 'Bilo je jeftinije.' : 'Bilo je skuplje.'}
               </strong>{' '}
-              Prava cena: {broj(prava)} din. Za minimalac se tada radilo {trajanje(minutaRada(x, godina))}, a danas{' '}
+              Prava cena: {broj(prava)} din. Promena do danas:{' '}
+              <strong>{promenaTekst(promenaCene(x, godina))}</strong>. Za minimalac se tada radilo {trajanje(minutaRada(x, godina))}, a danas{' '}
               {trajanje(minutaRada(x, danas))}.
             </p>
           )}

@@ -45,7 +45,7 @@ const GRUPE: {
       },
       {
         naziv: 'Cene nekad i sad',
-        opis: 'Pogodite cene namirnica pre 5, 10 i 15 godina i vidite koliko se za njih radilo za minimalac.',
+        opis: 'Pogodite cene namirnica pre 5, 10 i 15 godina i vidite koliko su do danas poskupele.',
         href: '/inflacija/cene-nekad-i-sad/',
       },
     ],

@@ -36,10 +36,6 @@ export function opsegKlizaca(danas: number): { max: number; korak: number } {
   return { max: Math.ceil((danas * 1.5) / 10) * 10, korak }
 }
 
-export function satnicaPuta(od: Godina): number {
-  return SATNICA[SADA as Godina] / SATNICA[od]
-}
-
 // Zapis bez toLocaleString: isti rezultat na serveru i u pregledaču.
 export function broj(v: number, decimale = 0): string {
   const [ceo, dec] = v.toFixed(decimale).split('.')

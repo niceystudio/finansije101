@@ -8,10 +8,10 @@ import CeneNekadSad from './CeneNekadSad'
 
 const PUTANJA = '/inflacija/cene-nekad-i-sad'
 const OPIS =
-  'Pogodi koliko su mleko, hleb i meso koštali pre 5, 10 i 15 godina, i vidi koliko se za njih radilo za minimalac u Srbiji.'
+  'Pogodi koliko su mleko, hleb i meso koštali pre 5, 10 i 15 godina i vidi koliko su poskupeli u Srbiji, u dinarima i procentima.'
 
 export const metadata = seoMeta({
-  title: 'Cene nekad i sad: koliko se radi za litar mleka',
+  title: 'Cene nekad i sad: koliko su poskupele namirnice u Srbiji',
   description: OPIS,
   path: PUTANJA,
 })
@@ -48,8 +48,8 @@ export default function Page() {
         ]}
       />
       <header>
-        <h1>Koliko se radi za litar mleka?</h1>
-        <p>Pogodi cene osnovnih namirnica pre 5, 10 i 15 godina, pa vidi koliko sati minimalca su koštale tada, a koliko danas.</p>
+        <h1>Cene nekad i sad</h1>
+        <p>Pogodi cene osnovnih namirnica pre 5, 10 i 15 godina, pa vidi koliko su do danas poskupele i koliko se za njih radi za minimalac.</p>
       </header>
 
       <CeneNekadSad />
@@ -59,9 +59,9 @@ export default function Page() {
       <div className="prose cene-tekst">
         <h2>Šta ove brojke govore, a šta ne</h2>
         <p>
-          Od novembra 2011. do novembra 2026. minimalna satnica je porasla 3,6 puta, a cene ovih 10 namirnica najviše
-          2,6 puta. Zato se za svaku od njih danas radi kraće. Najviše su poskupeli junetina (158%) i sveže
-          mleko (133%). Šećer je danas čak jeftiniji nego 2011.
+          Od novembra 2011. do novembra 2026. najviše su poskupeli junetina (158%) i sveže mleko (133%), a šećer je
+          pojeftinio za 6%. Minimalna satnica je za to vreme porasla 3,6 puta, brže od svake od ovih 10 cena, pa se za
+          sve njih danas radi kraće.
         </p>
         <p>To ipak nije cela slika:</p>
         <ul>

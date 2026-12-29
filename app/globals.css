@@ -3901,7 +3901,7 @@ textarea:focus {
 
 /* Rezervisana visina: dugme ne skače kada se otkrije cena. */
 .cene-otkrivanje {
-  min-height: 74px;
+  min-height: 80px;
   padding: 14px 0 10px;
 }
 
@@ -3935,14 +3935,6 @@ textarea:focus {
   font-size: 14px;
 }
 
-.cene-naslov {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
 .cene-opis {
   max-width: 680px;
   margin: 12px 0 20px;
@@ -3969,6 +3961,7 @@ textarea:focus {
 }
 
 .cene-kartica h3 span {
+  white-space: nowrap;
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -3999,8 +3992,21 @@ textarea:focus {
 
 .cene-kartica p {
   margin: 0;
-  font-size: 14px;
-  font-weight: 600;
+}
+
+.cene-vrh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cene-vrh p {
+  flex-shrink: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .cene-kartica .cene-manje {
@@ -4009,6 +4015,13 @@ textarea:focus {
 
 .cene-kartica .cene-vise {
   color: var(--warning-text);
+}
+
+.cene-kartica .cene-rad {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .cene-hiljadarka dl {
@@ -4055,12 +4068,23 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 
+  /* Sve četiri kolone staju na telefon: procenat ne sme da ostane van ekrana. */
+  .cene-tabela .calc-table thead th,
+  .cene-tabela .calc-table tbody td {
+    padding: 10px 5px;
+    letter-spacing: 0;
+  }
+
+  .cene-tabela .calc-table thead th {
+    text-transform: none;
+  }
+
+  .cene-tabela .calc-table tbody td:first-child {
+    white-space: normal;
+  }
+
   .cene .calc-segmented button {
     padding: 0 4px;
     font-size: 13px;
-  }
-
-  .cene-naslov .calc-segmented {
-    width: 100%;
   }
 }
