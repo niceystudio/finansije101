@@ -25,6 +25,7 @@ finansije101.rs/kalkulatori/investiranje/
 finansije101.rs/kalkulatori/progresivno-oporezivanje/
 finansije101.rs/investiranje/
 finansije101.rs/inflacija/
+finansije101.rs/inflacija/cene-nekad-i-sad/ (podaci u lib/cene/podaci.ts, ažurirati jednom godišnje po izveštaju za novembar)
 finansije101.rs/nekretnine/
 finansije101.rs/porezi/[slug]/ (tema bez sopstvene stranice, /porezi vodi na /blog?tab=porezi)
 finansije101.rs/blog/

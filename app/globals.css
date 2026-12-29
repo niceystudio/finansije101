@@ -3828,3 +3828,318 @@ textarea:focus {
     display: none;
   }
 }
+
+/* ── Cene nekad i sad (/inflacija/cene-nekad-i-sad) ── */
+.cene-strana {
+  max-width: 1148px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.cene-strana > header h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+.cene-strana > header p {
+  max-width: 600px;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.cene {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.cene-igra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cene-igra .calc-result-band,
+.cene-igra .calc-result-body {
+  padding: 20px 24px;
+}
+
+.cene-rezultati {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cene-rezultati h2 {
+  font-size: 18px;
+}
+
+.cene-rezultati .cene-vrh p {
+  color: var(--text-primary);
+}
+
+.cene-rezultati .calc-table td,
+.cene-rezultati .calc-table th {
+  padding-inline: 10px;
+}
+
+.cene-rezultati .calc-table td:last-child {
+  font-weight: 700;
+}
+
+.cene-rezultati .calc-table .cene-ceka td {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.cene .cene-sitno {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cene-igra .clanak-podeli {
+  margin-top: 0;
+}
+
+.cene-period {
+  width: 100%;
+  max-width: 460px;
+  margin-bottom: -28px;
+}
+
+.cene .calc-segmented button {
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.cene h2 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
+.cene .cene-pitanje,
+.cene .cene-kraj h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 30px);
+  margin: 6px 0 8px;
+}
+
+.cene-danas,
+.cene-kraj p {
+  margin-bottom: 0;
+}
+
+.cene-procena {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.cene-procena strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rezervisana visina: dugme ne skače kada se otkrije cena. */
+.cene-otkrivanje {
+  min-height: 98px;
+  padding: 12px 0 10px;
+}
+
+.cene-otkrivanje p {
+  margin: 0;
+}
+
+.cene-otkrivanje strong {
+  color: var(--text-primary);
+}
+
+.cene-tabela {
+  overflow-x: auto;
+}
+
+.cene-tabela .calc-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.clanak-podeli .cene-podeli-glavno,
+.clanak-podeli .cene-podeli-glavno:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: var(--text-inverse);
+}
+
+.cene-status {
+  min-height: 24px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.cene-opis {
+  max-width: 680px;
+  margin: 12px 0 20px;
+}
+
+.cene-kartice {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cene-kartica {
+  padding: 20px;
+}
+
+.cene-kartica h3 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.cene-kartica h3 span {
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.cene-kartica dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.cene-kartica dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cene-kartica dd {
+  margin: 0;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.cene-kartica .cene-sada dd {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cene-kartica p {
+  margin: 0;
+}
+
+.cene-vrh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cene-vrh p {
+  flex-shrink: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.cene .cene-manje {
+  color: var(--success-text);
+}
+
+.cene .cene-vise {
+  color: var(--warning-text);
+}
+
+.cene-kartica .cene-rad {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cene-hiljadarka dl {
+  margin: 0 0 20px;
+}
+
+.cene-hiljadarka dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cene-hiljadarka dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cene-hiljadarka dt,
+.cene-hiljadarka dd strong {
+  color: var(--text-primary);
+}
+
+.cene-linkovi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.cene-tekst {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .cene-igra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .cene-strana {
+    padding: 36px 16px 64px;
+  }
+
+  .cene-kartice {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sve četiri kolone staju na telefon: procenat ne sme da ostane van ekrana. */
+  .cene-rezultati .calc-table thead th,
+  .cene-rezultati .calc-table tbody td {
+    padding: 10px 5px;
+    letter-spacing: 0;
+  }
+
+  .cene-tabela .calc-table thead th {
+    text-transform: none;
+  }
+
+  .cene-tabela .calc-table tbody td:first-child {
+    white-space: normal;
+  }
+
+  .cene .calc-segmented button {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}

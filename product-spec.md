@@ -24,6 +24,7 @@ finansije101.rs/kalkulatori/progresivno-oporezivanje/ → Kalkulator progresivno
 
 finansije101.rs/investiranje/                       → Hub: Investiranje
 finansije101.rs/inflacija/                          → Hub: Inflacija i penzije
+finansije101.rs/inflacija/cene-nekad-i-sad/         → Cene nekad i sad: igra pogađanja i poređenje sa minimalcem
 finansije101.rs/nekretnine/                         → Hub: Nekretnine
 
 finansije101.rs/investiranje/kako-poceti-investirati/
