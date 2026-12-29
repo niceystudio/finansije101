@@ -43,6 +43,11 @@ const GRUPE: {
         opis: 'Saznajte koliku penziju možete da očekujete na osnovu vaših primanja.',
         href: '/kalkulatori/penzija/',
       },
+      {
+        naziv: 'Cene nekad i sad',
+        opis: 'Pogodite cene namirnica pre 5, 10 i 15 godina i vidite koliko se za njih radilo za minimalac.',
+        href: '/inflacija/cene-nekad-i-sad/',
+      },
     ],
   },
   {
