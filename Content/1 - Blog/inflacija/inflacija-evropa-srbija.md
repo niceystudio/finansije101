@@ -131,7 +131,7 @@ Za novac koji vam ne treba 10 i više godina, kamata na štednju istorijski jedv
 
 ## Šta to znači za plate i penzije?
 
-Inflacija nije problem sama po sebi ako primanja rastu brže od cena. Problem je kada plate kasne za cenama, kao u 2022. godini, kada su cene hrane rasle znatno brže od prosečne plate i mnoga domaćinstva su realno osiromašila uprkos povišicama.
+Inflacija nije problem sama po sebi ako primanja rastu brže od cena. Problem je kada plate kasne za cenama, kao u 2022. godini, kada su cene hrane rasle znatno brže od prosečne plate i mnoga domaćinstva su realno osiromašila uprkos povišicama. Koliko se za hleb, mleko ili meso radilo za minimalac 2011, a koliko danas, pogledajte na stranici [Cene nekad i sad](/inflacija/cene-nekad-i-sad).
 
 Dve praktične posledice:
 

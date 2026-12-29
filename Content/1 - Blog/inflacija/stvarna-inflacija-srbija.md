@@ -61,6 +61,8 @@ Konkretni primeri iz srpskog tržišta:
 
 Zato isti broj koji objavljuje RZS može biti tačan na nivou cele ekonomije, a istovremeno potpuno nereprezentativan za vaše domaćinstvo.
 
+Razlike postoje i među samim namirnicama: od 2011. do 2026. junetina je poskupela 158%, hleb 46%, a šećer je pojeftinio. Sve [cene namirnica pre 5, 10 i 15 godina](/inflacija/cene-nekad-i-sad) možete da uporedite sa današnjim.
+
 ---
 
 ## Zašto ljudi misle da je inflacija veća nego što jeste

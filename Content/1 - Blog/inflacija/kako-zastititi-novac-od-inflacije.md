@@ -26,6 +26,8 @@ Uzmimo konkretan primer. Imate 10.000 € na tekućem računu. Pri prosečnoj go
 
 To znači da je "stajanje u mestu" u stvari tihi gubitak od oko 32% u deceniji: bez ijednog lošeg ulaganja, bez ijedne pogrešne odluke. Samo od inflacije.
 
+U prodavnici to izgleda ovako: za 1.000 dinara ste 2016. u proseku kupovali 11,4 litra svežeg mleka, a danas 6,8 litara. Više primera je na stranici [Cene nekad i sad](/inflacija/cene-nekad-i-sad).
+
 
 ![Linijski grafikon pada kupovne moći: iznos od 100.000 evra u 2022. godini sveden je na 54.379 evra do 2042. godine.](/assets/pad%20vrednosti%20evra.png)
 
