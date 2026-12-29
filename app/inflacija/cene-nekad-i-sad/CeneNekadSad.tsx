@@ -97,71 +97,56 @@ function Igra({ period }: { period: Period }) {
   const [procene, setProcene] = useState<number[]>([])
   const [vrednost, setVrednost] = useState(Math.round(IGRA[0].cene[danas]))
 
-  const kraj = korak >= IGRA.length
-  const pogodaka = procene.filter((p, i) => jePogodak(p, IGRA[i].cene[godina])).length
-
-  if (kraj) {
-    return (
-      <section className="calc-joined-card" aria-labelledby="igra-kraj">
-        <div className="calc-result-band cene-kraj">
-          <p className="micro-label">Tvoj rezultat</p>
-          <h2 id="igra-kraj">
-            Pogođeno {pogodaka} od {IGRA.length}
-          </h2>
-          <p>Računa se svaka procena koja je do 15% od prave cene.</p>
-        </div>
-        <div className="calc-result-body">
-          <div className="cene-tabela" role="region" aria-label="Tvoje procene i prave cene" tabIndex={0}>
-            <table className="calc-table">
-              <thead>
-                <tr>
-                  <th scope="col">Namirnica</th>
-                  <th scope="col">Tvoja procena</th>
-                  <th scope="col">Prava cena {godina}.</th>
-                  <th scope="col">Do danas</th>
-                </tr>
-              </thead>
-              <tbody>
-                {IGRA.map((x, i) => (
-                  <tr key={x.id}>
-                    <td>{x.naziv}</td>
-                    <td>
-                      {broj(procene[i])} din {jePogodak(procene[i], x.cene[godina]) ? '✓' : ''}
-                    </td>
-                    <td>{broj(x.cene[godina])} din</td>
-                    <td>{promenaTekst(promenaCene(x, godina))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <PodeliRezultat period={period} pogodaka={pogodaka} />
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => {
-              setKorak(0)
-              setProcene([])
-              setVrednost(Math.round(IGRA[0].cene[danas]))
-            }}
-          >
-            Igraj ponovo
-          </button>
-        </div>
-      </section>
-    )
+  const naKorak = (k: number) => {
+    setKorak(k)
+    if (k < IGRA.length) setVrednost(Math.round(IGRA[k].cene[danas]))
   }
 
+  return (
+    <div className="cene-igra">
+      {korak < IGRA.length ? (
+        <Pitanje
+          godina={godina}
+          korak={korak}
+          vrednost={vrednost}
+          otkriveno={procene.length > korak}
+          onVrednost={setVrednost}
+          onOtkrij={() => setProcene([...procene, vrednost])}
+          onDalje={() => naKorak(korak + 1)}
+        />
+      ) : (
+        <Kraj
+          period={period}
+          pogodaka={brojPogodaka(procene, godina)}
+          onPonovo={() => {
+            setProcene([])
+            naKorak(0)
+          }}
+        />
+      )}
+      <Rezultati godina={godina} procene={procene} />
+    </div>
+  )
+}
+
+function brojPogodaka(procene: number[], godina: Godina): number {
+  return procene.filter((p, i) => jePogodak(p, IGRA[i].cene[godina])).length
+}
+
+function Pitanje({
+  godina, korak, vrednost, otkriveno, onVrednost, onOtkrij, onDalje,
+}: {
+  godina: Godina
+  korak: number
+  vrednost: number
+  otkriveno: boolean
+  onVrednost: (v: number) => void
+  onOtkrij: () => void
+  onDalje: () => void
+}) {
   const x = IGRA[korak]
   const prava = x.cene[godina]
-  const otkriveno = procene.length > korak
   const { max, korak: korakKlizaca } = opsegKlizaca(x.cene[danas])
-
-  const dalje = () => {
-    const sledeci = korak + 1
-    setKorak(sledeci)
-    if (sledeci < IGRA.length) setVrednost(Math.round(IGRA[sledeci].cene[danas]))
-  }
 
   return (
     <section className="calc-joined-card" aria-labelledby="igra-pitanje">
@@ -190,31 +175,113 @@ function Igra({ period }: { period: Period }) {
           value={vrednost}
           disabled={otkriveno}
           aria-valuetext={`${broj(vrednost)} dinara`}
-          onChange={(e) => setVrednost(Number(e.target.value))}
+          onChange={(e) => onVrednost(Number(e.target.value))}
           style={getRangeStyle(vrednost, 0, max)}
         />
         <div aria-live="polite" className="cene-otkrivanje">
           {otkriveno && (
-            <p>
-              <strong>
-                {jePogodak(vrednost, prava) ? 'Pogodak!' : vrednost > prava ? 'Bilo je jeftinije.' : 'Bilo je skuplje.'}
-              </strong>{' '}
-              Prava cena: {broj(prava)} din. Promena do danas:{' '}
-              <strong>{promenaTekst(promenaCene(x, godina))}</strong>. Za minimalac se tada radilo {trajanje(minutaRada(x, godina))}, a danas{' '}
-              {trajanje(minutaRada(x, danas))}.
-            </p>
+            <>
+              <p>
+                <strong>
+                  {jePogodak(vrednost, prava) ? 'Pogodak!' : vrednost > prava ? 'Bilo je jeftinije.' : 'Bilo je skuplje.'}
+                </strong>{' '}
+                Prava cena: <strong>{broj(prava)} din</strong>, do danas{' '}
+                <strong>{promenaTekst(promenaCene(x, godina))}</strong>.
+              </p>
+              <p className="cene-sitno">
+                Za minimalac: {trajanje(minutaRada(x, godina))} rada tada, {trajanje(minutaRada(x, danas))} danas.
+              </p>
+            </>
           )}
         </div>
         {otkriveno ? (
-          <button key="dalje" type="button" className="btn-primary" onClick={dalje}>
+          <button key="dalje" type="button" className="btn-primary" onClick={onDalje}>
             {korak + 1 < IGRA.length ? 'Sledeća namirnica' : 'Vidi rezultat'}
           </button>
         ) : (
-          <button key="otkrij" type="button" className="btn-primary" onClick={() => setProcene([...procene, vrednost])}>
+          <button key="otkrij" type="button" className="btn-primary" onClick={onOtkrij}>
             Otkrij pravu cenu
           </button>
         )}
       </div>
+    </section>
+  )
+}
+
+function Kraj({ period, pogodaka, onPonovo }: { period: Period; pogodaka: number; onPonovo: () => void }) {
+  return (
+    <section className="calc-joined-card" aria-labelledby="igra-kraj">
+      <div className="calc-result-band cene-kraj">
+        <p className="micro-label">Kraj igre</p>
+        <h2 id="igra-kraj">
+          Pogođeno {pogodaka} od {IGRA.length}
+        </h2>
+        <p>Pošalji izazov dalje: slika ne otkriva stare cene.</p>
+      </div>
+      <div className="calc-result-body">
+        <PodeliRezultat period={period} pogodaka={pogodaka} />
+        <button type="button" className="btn-secondary" onClick={onPonovo}>
+          Igraj ponovo
+        </button>
+      </div>
+    </section>
+  )
+}
+
+/** Tabela pored pitanja: popunjava se posle svake procene. */
+function Rezultati({ godina, procene }: { godina: Godina; procene: number[] }) {
+  return (
+    <section className="calc-panel cene-rezultati" aria-labelledby="igra-rezultati">
+      <div className="cene-vrh">
+        <h2 id="igra-rezultati">Tvoji rezultati</h2>
+        <p>
+          {brojPogodaka(procene, godina)} / {IGRA.length}
+        </p>
+      </div>
+      <div className="cene-tabela" role="region" aria-label="Tvoje procene i prave cene" tabIndex={0}>
+        <table className="calc-table">
+          <thead>
+            <tr>
+              <th scope="col">Namirnica</th>
+              <th scope="col">Tvoja procena</th>
+              <th scope="col">Cena {godina}.</th>
+              <th scope="col">Do danas</th>
+            </tr>
+          </thead>
+          <tbody>
+            {IGRA.map((x, i) => {
+              const procena = procene[i]
+              if (procena === undefined) {
+                return (
+                  <tr key={x.id} className="cene-ceka">
+                    <td>{x.naziv}</td>
+                    <td>?</td>
+                    <td>?</td>
+                    <td>?</td>
+                  </tr>
+                )
+              }
+              const promena = promenaCene(x, godina)
+              return (
+                <tr key={x.id}>
+                  <td>{x.naziv}</td>
+                  <td>
+                    {broj(procena)} din{' '}
+                    {jePogodak(procena, x.cene[godina]) && (
+                      <span className="cene-manje" role="img" aria-label="pogodak">
+                        ✓
+                      </span>
+                    )}
+                  </td>
+                  <td>{broj(x.cene[godina])} din</td>
+                  <td className={promena > 0 ? 'cene-vise' : 'cene-manje'}>{promenaTekst(promena)}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="cene-sitno">Pogodak je procena do 15% od prave cene.</p>
     </section>
   )
 }

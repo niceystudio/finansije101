@@ -3854,6 +3854,55 @@ textarea:focus {
   gap: 48px;
 }
 
+.cene-igra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cene-igra .calc-result-band,
+.cene-igra .calc-result-body {
+  padding: 20px 24px;
+}
+
+.cene-rezultati {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cene-rezultati h2 {
+  font-size: 18px;
+}
+
+.cene-rezultati .cene-vrh p {
+  color: var(--text-primary);
+}
+
+.cene-rezultati .calc-table td,
+.cene-rezultati .calc-table th {
+  padding-inline: 10px;
+}
+
+.cene-rezultati .calc-table td:last-child {
+  font-weight: 700;
+}
+
+.cene-rezultati .calc-table .cene-ceka td {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.cene .cene-sitno {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cene-igra .clanak-podeli {
+  margin-top: 0;
+}
+
 .cene-period {
   width: 100%;
   max-width: 460px;
@@ -3878,8 +3927,8 @@ textarea:focus {
 .cene .cene-kraj h2 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(26px, 4vw, 38px);
-  margin: 8px 0 10px;
+  font-size: clamp(24px, 3vw, 30px);
+  margin: 6px 0 8px;
 }
 
 .cene-danas,
@@ -3901,8 +3950,8 @@ textarea:focus {
 
 /* Rezervisana visina: dugme ne skače kada se otkrije cena. */
 .cene-otkrivanje {
-  min-height: 80px;
-  padding: 14px 0 10px;
+  min-height: 98px;
+  padding: 12px 0 10px;
 }
 
 .cene-otkrivanje p {
@@ -4009,11 +4058,11 @@ textarea:focus {
   font-variant-numeric: tabular-nums;
 }
 
-.cene-kartica .cene-manje {
+.cene .cene-manje {
   color: var(--success-text);
 }
 
-.cene-kartica .cene-vise {
+.cene .cene-vise {
   color: var(--warning-text);
 }
 
@@ -4059,6 +4108,12 @@ textarea:focus {
   margin: 0 auto;
 }
 
+@media (max-width: 860px) {
+  .cene-igra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 460px) {
   .cene-strana {
     padding: 36px 16px 64px;
@@ -4069,8 +4124,8 @@ textarea:focus {
   }
 
   /* Sve četiri kolone staju na telefon: procenat ne sme da ostane van ekrana. */
-  .cene-tabela .calc-table thead th,
-  .cene-tabela .calc-table tbody td {
+  .cene-rezultati .calc-table thead th,
+  .cene-rezultati .calc-table tbody td {
     padding: 10px 5px;
     letter-spacing: 0;
   }
