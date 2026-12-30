@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import InstagramLink from '@/components/InstagramLink'
 import Wordmark from '@/components/Wordmark'
 
 const kalkulatoriLinks = [
@@ -82,6 +83,7 @@ export default function Footer() {
             >
               Finansijska pismenost za svakoga.
             </p>
+            <InstagramLink className="footer-link footer-social" />
           </div>
 
           {/* Kolona 2: Kalkulatori */}

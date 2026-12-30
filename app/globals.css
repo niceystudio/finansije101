@@ -540,6 +540,17 @@ textarea:focus {
   color: #ffffff;
 }
 
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--text-on-inverse) 18%, transparent);
+}
+
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -1682,6 +1693,34 @@ textarea:focus {
     background var(--transition-base),
     border-color var(--transition-base),
     color var(--transition-base);
+}
+
+.navbar-inner {
+  padding: 0 24px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Na najužim telefonima logo, dve ikonice i meni moraju da stanu u red. */
+@media (max-width: 360px) {
+  .navbar-inner {
+    padding: 0 16px;
+  }
+
+  .navbar-actions,
+  .navbar-icons {
+    gap: 4px;
+  }
 }
 
 .theme-toggle:hover {
