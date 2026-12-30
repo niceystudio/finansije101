@@ -4201,3 +4201,77 @@ textarea:focus {
     font-size: 13px;
   }
 }
+
+/* Tekst "Koliko vam ostaje od plate": procenat i iznos u istoj ćeliji, tamnija
+   podloga znači veći deo plate. Četiri kolone staju na telefon bez skrola. */
+.table-scroll > table.plate-tabela {
+  width: 100%;
+}
+
+.prose .plate-tabela :is(thead th, td):not(:first-child) {
+  text-align: center;
+}
+
+.prose .plate-tabela tbody th {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose .plate-tabela tbody th span,
+.prose .plate-tabela td span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.prose .plate-tabela td {
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .plate-tabela td span {
+  color: var(--text-secondary);
+}
+
+.prose .plate-tabela td strong {
+  font-size: 16px;
+}
+
+.prose .plate-tabela tr .pl-1 { background: transparent; }
+.prose .plate-tabela tr .pl-2 { background: color-mix(in srgb, var(--brand-navy) 6%, transparent); }
+.prose .plate-tabela tr .pl-3 { background: color-mix(in srgb, var(--brand-navy) 11%, transparent); }
+.prose .plate-tabela tr .pl-4 { background: color-mix(in srgb, var(--brand-navy) 17%, transparent); }
+.prose .plate-tabela tr .pl-5 { background: color-mix(in srgb, var(--brand-navy) 24%, transparent); }
+.prose .plate-tabela tr .pl-6 { background: color-mix(in srgb, var(--brand-navy) 32%, transparent); }
+
+.prose .plate-tabela .plate-srbija th {
+  box-shadow: inset 3px 0 0 var(--brand-navy);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .table-scroll > table.plate-tabela {
+    table-layout: fixed;
+  }
+
+  .prose .plate-tabela thead th {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .prose .plate-tabela :is(th, td),
+  .prose .plate-tabela tbody th {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .prose .plate-tabela thead th:first-child {
+    width: 34%;
+  }
+}

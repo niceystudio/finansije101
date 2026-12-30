@@ -419,6 +419,11 @@ Bitcoin:
 - stan-ili-kirija
 - stan-na-kredit-investicija
 
+### Porezi (2 teksta)
+
+- progresivno-oporezivanje-srbija
+- koliko-ostaje-od-plate
+
 ---
 
 ## Design system
