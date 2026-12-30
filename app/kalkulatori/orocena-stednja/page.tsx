@@ -1,10 +1,20 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
 import OrocenaStedjnjaKalkulator from './OrocenaStedjnjaKalkulator'
 import { seoMeta } from '@/lib/seo'
+import ponudeData from '@/data/banke-ponude.json'
+import { danasBeograd, najvisiPotvrdjenEks, type Ponuda, type Valuta } from '@/lib/orocena/obracun'
+
+// Stope u opisu za Google se čitaju iz podataka. Uzimaju se samo potvrđene ponude koje
+// važe još bar 14 dana, da opis ne reklamira akciju koja ističe pre nego što ga Google osveži.
+const zaDveNedelje = danasBeograd(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000))
+function eksDo(valuta: Valuta): string {
+  const eks = najvisiPotvrdjenEks(ponudeData.ponude as Ponuda[], valuta, zaDveNedelje)
+  return eks === null ? '' : ` do ${eks.toLocaleString('sr-Latn-RS', { minimumFractionDigits: 2 })}%`
+}
 
 export const metadata = seoMeta({
-  title: 'Kalkulator oročene štednje: poređenje svih banaka',
-  description: 'Uporedi ponude banaka za oročenu štednju i izračunaj profit, mesečni prinos i ukupnu isplatu. Poređenje po EKS za RSD i EUR štednju.',
+  title: 'Kalkulator oročene štednje u evrima i dinarima',
+  description: `Uporedi aktuelne kamate banaka na oročenu štednju: EKS u evrima${eksDo('EUR')}, u dinarima${eksDo('RSD')}. Unesi iznos i rok i odmah vidi zaradu posle poreza.`,
   path: '/kalkulatori/orocena-stednja',
 })
 
@@ -53,9 +63,9 @@ export default function Page() {
       {/* Header */}
       <div style={{ padding: '48px 24px 32px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <h1 style={{ marginBottom: '12px', fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)' }}>Oročena štednja: poređenje svih banaka</h1>
+          <h1 style={{ marginBottom: '12px', fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 600, color: 'var(--text-primary)' }}>Kalkulator oročene štednje u evrima i dinarima</h1>
           <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.6 }}>
-            Unesi iznos i period i vidi koje banke nude najbolju kamatnu stopu za tvoju štednju.
+            Unesi iznos i period i uporedi aktuelne kamate banaka na štednju u evrima i dinarima.
           </p>
         </div>
       </div>
