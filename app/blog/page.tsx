@@ -15,7 +15,7 @@ const TEME: { slug: BlogTema; label: string }[] = [
   { slug: 'investiranje', label: 'Investiranje' },
   { slug: 'inflacija', label: 'Inflacija i penzije' },
   { slug: 'nekretnine', label: 'Nekretnine' },
-  { slug: 'porezi', label: 'Porezi' },
+  { slug: 'porezi', label: 'Porezi i troškovi' },
 ]
 
 const microLabel: React.CSSProperties = {
