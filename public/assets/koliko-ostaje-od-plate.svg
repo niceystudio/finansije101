@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+  <title>Koliko ostaje od prosečne bruto plate samcu bez dece: Češka 78,1%, Irska 76,2%, Srbija 72,2%, EU, prosek 68,6%, Hrvatska 68,6%, Austrija 67,6%, Holandija 67,3%, Mađarska 66,5%, Nemačka 63,0%, Slovenija 62,3%, Rumunija 58,5%</title>
+  <defs><style>
+    .h { font-family: Georgia, "Times New Roman", serif; fill: #232323; }
+    .b { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #232323; }
+    .mut { fill: #5f5f5f; } .j { font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="675" fill="#fbf8f3"/>
+  <text class="h" x="80" y="84" font-size="48">Koliko ostaje od prosečne bruto plate</text>
+  <text class="b mut" x="80" y="124" font-size="24">Samac bez dece, prosečna plata u svakoj zemlji, posle poreza i doprinosa</text>
+  <rect x="80" y="142" width="72" height="4" fill="#a48557"/>
+  <text class="b" x="250" y="190" font-size="22" text-anchor="end">Češka</text><rect x="270" y="168" width="750" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="1034" y="190" font-size="22">78,1%</text>
+  <text class="b" x="250" y="231" font-size="22" text-anchor="end">Irska</text><rect x="270" y="209" width="732" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="1016" y="231" font-size="22">76,2%</text>
+  <text class="b j" x="250" y="272" font-size="22" text-anchor="end">Srbija</text><rect x="270" y="250" width="693" height="30" rx="4" fill="#2a6fb5"/><text class="b j" x="977" y="272" font-size="22">72,2%</text>
+  <text class="b" x="250" y="313" font-size="22" text-anchor="end">EU, prosek</text><rect x="270" y="291" width="659" height="30" rx="4" fill="#8c8577"/><text class="b" x="943" y="313" font-size="22">68,6%</text>
+  <text class="b" x="250" y="354" font-size="22" text-anchor="end">Hrvatska</text><rect x="270" y="332" width="659" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="943" y="354" font-size="22">68,6%</text>
+  <text class="b" x="250" y="395" font-size="22" text-anchor="end">Austrija</text><rect x="270" y="373" width="649" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="933" y="395" font-size="22">67,6%</text>
+  <text class="b" x="250" y="436" font-size="22" text-anchor="end">Holandija</text><rect x="270" y="414" width="646" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="930" y="436" font-size="22">67,3%</text>
+  <text class="b" x="250" y="477" font-size="22" text-anchor="end">Mađarska</text><rect x="270" y="455" width="638" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="922" y="477" font-size="22">66,5%</text>
+  <text class="b" x="250" y="518" font-size="22" text-anchor="end">Nemačka</text><rect x="270" y="496" width="605" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="889" y="518" font-size="22">63,0%</text>
+  <text class="b" x="250" y="559" font-size="22" text-anchor="end">Slovenija</text><rect x="270" y="537" width="598" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="882" y="559" font-size="22">62,3%</text>
+  <text class="b" x="250" y="600" font-size="22" text-anchor="end">Rumunija</text><rect x="270" y="578" width="562" height="30" rx="4" fill="#c9c0b0"/><text class="b" x="846" y="600" font-size="22">58,5%</text>
+  <text class="b mut" x="80" y="648" font-size="18">Izvor: Eurostat (2025); Srbija: obračun Finansije101 po pravilima za 2026.</text>
+</svg>
