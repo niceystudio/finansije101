@@ -4275,3 +4275,25 @@ textarea:focus {
     width: 34%;
   }
 }
+
+/* Tabele sa više teksta: ćelije se prelamaju, pa su sve kolone vidljive bez skrola. */
+.table-scroll > table.tekst-tabela {
+  width: 100%;
+}
+
+.prose .tekst-tabela :is(th, td) {
+  vertical-align: top;
+}
+
+@media (max-width: 640px) {
+  .prose .tekst-tabela :is(th, td) {
+    padding: 10px 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .prose .tekst-tabela thead th {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

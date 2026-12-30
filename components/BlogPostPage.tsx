@@ -84,6 +84,10 @@ interface Props {
 
 /** Kalkulator koji najviše odgovara temi teksta. */
 function kalkulatorZa(post: BlogPost): KalkulatorPreporuka {
+  // Tekst o karticama je u temi "Porezi i troškovi", ali poreski kalkulator tu nema smisla.
+  if (post.slug === 'dina-kartica-visa-mastercard') {
+    return { href: '/kalkulatori/inflacija/', naziv: 'Kalkulator inflacije', pitanje: 'Koliko inflacija pojede od vaše ušteđevine?' }
+  }
   if (post.tema === 'porezi') {
     return { href: '/kalkulatori/progresivno-oporezivanje', naziv: 'Kalkulator progresivnog oporezivanja', pitanje: 'Kako bi predlog uticao na vaš porez?' }
   }

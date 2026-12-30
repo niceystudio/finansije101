@@ -67,7 +67,7 @@ const GRUPE: {
     ],
   },
   {
-    label: 'Porezi',
+    label: 'Porezi i troškovi',
     hoverBg: 'color-mix(in srgb, var(--info) 5%, transparent)',
     kalkulatori: [
       {

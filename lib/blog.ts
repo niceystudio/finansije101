@@ -32,13 +32,13 @@ const TEMA_LABEL: Record<BlogTema, string> = {
   investiranje: 'Investiranje',
   inflacija: 'Inflacija i penzije',
   nekretnine: 'Nekretnine',
-  porezi: 'Porezi',
+  porezi: 'Porezi i troškovi',
 }
 export { TEMA_LABEL }
 
 function resolveTag(tema: BlogTema, subtema: string | null, slug: string): TagTema {
   if (tema === 'nekretnine') return 'Nekretnine'
-  if (tema === 'porezi') return 'Porezi'
+  if (tema === 'porezi') return 'Porezi i troškovi'
   if (tema === 'inflacija') {
     if (slug.includes('penzij') || slug === 'treci-stub' || slug.includes('koliko-novca')) return 'Penzija'
     return 'Inflacija'
