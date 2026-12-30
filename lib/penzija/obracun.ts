@@ -29,9 +29,8 @@ export const MAX_KOEFICIJENT = 3.8
 // Staž koji ulazi u obračun, najviše 45 godina.
 export const MAX_STAZ = 45
 
-// Uslovi za penziju (2026). Za žene je granica za starosnu penziju 64 godine
-// i raste za 2 meseca godišnje do 65 u 2032; kalkulator nema izbor pola i
-// računa sa 65, što je opisano u napomeni ispod polja.
+// Uslovi za penziju (Zakon o PIO, članovi 19 i 19b). Za žene do 2032. važi
+// niža starosna granica, vidi granicaMeseci.
 export const STAROSNA_GODINE = 65
 export const MIN_STAZ = 15
 export const PREVREMENA_GODINE = 60
@@ -41,6 +40,18 @@ export const STAZ_BEZ_GODINA = 45
 // Prevremena penzija: trajno umanjenje 0,34% po mesecu ranijeg odlaska, najviše 20,4%.
 export const UMANJENJE_PO_MESECU = 0.0034
 export const MAX_UMANJENJE = 0.204
+
+export type Pol = 'zena' | 'muskarac'
+
+/**
+ * Starosna granica (u mesecima) za penziju bez umanjenja, za odlazak u datoj godini.
+ * Član 19a: za žene 64 godine u 2026, pa po dva meseca više svake godine do 65 u 2032.
+ */
+export function granicaMeseci(pol: Pol, godinaOdlaska: number): number {
+  const puna = STAROSNA_GODINE * 12
+  if (pol === 'muskarac') return puna
+  return Math.min(puna, 64 * 12 + 2 * Math.max(0, godinaOdlaska - 2026))
+}
 
 // Neto zarada se ne dobija množenjem fiksnim faktorom: porez se plaća samo na
 // deo iznad neoporezivog iznosa, pa odnos neto/bruto raste kako plata pada.
@@ -65,20 +76,24 @@ export interface Uslov {
   vrsta: VrstaPenzije
   /** Trajno umanjenje kao udeo (0,204 = 20,4%). */
   umanjenje: number
-  /** Meseci ranijeg odlaska u odnosu na 65 godina (samo za prevremenu). */
+  /** Meseci ranijeg odlaska u odnosu na starosnu granicu (samo za prevremenu). */
   meseciRanije: number
 }
 
-/** Da li se sa datim godinama i ukupnim stažom stiče pravo na penziju, i uz koje umanjenje. */
-export function uslovPenzije(uzrast: number, stazUkupno: number): Uslov {
-  if (uzrast >= STAROSNA_GODINE && stazUkupno >= MIN_STAZ) {
+/**
+ * Da li se sa datim godinama i ukupnim stažom stiče pravo na penziju, i uz koje umanjenje.
+ * Granica je starosna granica u mesecima (granicaMeseci); umanjenje se računa do nje
+ * (članovi 70a i 70b), pa je ženama do 2032. manje nego muškarcima istih godina.
+ */
+export function uslovPenzije(uzrast: number, stazUkupno: number, granica = STAROSNA_GODINE * 12): Uslov {
+  if (uzrast * 12 >= granica && stazUkupno >= MIN_STAZ) {
     return { vrsta: 'starosna', umanjenje: 0, meseciRanije: 0 }
   }
   if (stazUkupno >= STAZ_BEZ_GODINA) {
     return { vrsta: 'staz45', umanjenje: 0, meseciRanije: 0 }
   }
-  if (uzrast >= PREVREMENA_GODINE && uzrast < STAROSNA_GODINE && stazUkupno >= PREVREMENA_STAZ) {
-    const meseciRanije = Math.round((STAROSNA_GODINE - uzrast) * 12)
+  if (uzrast >= PREVREMENA_GODINE && uzrast * 12 < granica && stazUkupno >= PREVREMENA_STAZ) {
+    const meseciRanije = Math.round(granica - uzrast * 12)
     return {
       vrsta: 'prevremena',
       umanjenje: Math.min(meseciRanije * UMANJENJE_PO_MESECU, MAX_UMANJENJE),
@@ -92,14 +107,21 @@ export function uslovPenzije(uzrast: number, stazUkupno: number): Uslov {
  * Najmanji uzrast (od planiranog naviše, do 75) sa kojim se stiče pravo na penziju
  * (bilo koje vrste), ako se radi bez prekida. Null ako ga nema do 75.
  */
-export function najranijiUzrast(starost: number, staz: number, odUzrasta: number): number | null {
+export function najranijiUzrast(
+  starost: number, staz: number, odUzrasta: number, pol: Pol = 'muskarac', godinaDanas = 2026
+): number | null {
   for (let u = Math.max(odUzrasta, starost); u <= 75; u++) {
-    if (uslovPenzije(u, staz + (u - starost)).vrsta !== 'nema') return u
+    const granica = granicaMeseci(pol, godinaDanas + (u - starost))
+    if (uslovPenzije(u, staz + (u - starost), granica).vrsta !== 'nema') return u
   }
   return null
 }
 
 export interface Ulaz {
+  /** Bez pola se računa granica za muškarce (65). */
+  pol?: Pol
+  /** Tekuća kalendarska godina; od nje zavisi granica za žene. */
+  godinaDanas?: number
   starost: number
   penzijaUzrast: number
   /** Dosadašnji staž u godinama. */
@@ -149,7 +171,11 @@ export function obracunaj(u: Ulaz): Rezultat {
   const stazObracun = Math.min(stazUkupno, MAX_STAZ)
   const osnovica = Math.max(u.plata, MIN_OSNOVICA)
   const licniKoeficijent = Math.min(osnovica / PROSECNA_BRUTO, MAX_KOEFICIJENT)
-  const uslov = uslovPenzije(u.penzijaUzrast, stazUkupno)
+  const uslov = uslovPenzije(
+    u.penzijaUzrast,
+    stazUkupno,
+    granicaMeseci(u.pol ?? 'muskarac', (u.godinaDanas ?? 2026) + godineDoPenzije)
+  )
 
   const poFormuli = licniKoeficijent * stazObracun * VREDNOST_BODA
   const umanjena = poFormuli * (1 - uslov.umanjenje)

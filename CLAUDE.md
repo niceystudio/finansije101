@@ -19,6 +19,7 @@ finansije101.rs/kalkulatori/
 finansije101.rs/kalkulatori/inflacija/
 finansije101.rs/kalkulatori/orocena-stednja/
 finansije101.rs/kalkulatori/penzija/
+finansije101.rs/kalkulatori/kada-u-penziju/
 finansije101.rs/kalkulatori/stambeni-kredit/
 finansije101.rs/kalkulatori/iznajmljivanje-vs-kupovina/
 finansije101.rs/kalkulatori/investiranje/

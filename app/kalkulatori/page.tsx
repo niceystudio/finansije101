@@ -44,6 +44,11 @@ const GRUPE: {
         href: '/kalkulatori/penzija/',
       },
       {
+        naziv: 'Kada mogu u penziju',
+        opis: 'Saznajte najraniji datum odlaska u penziju prema datumu rođenja i stažu.',
+        href: '/kalkulatori/kada-u-penziju/',
+      },
+      {
         naziv: 'Cene nekad i sad',
         opis: 'Pogodite cene namirnica pre 5, 10 i 15 godina i vidite koliko su do danas poskupele.',
         href: '/inflacija/cene-nekad-i-sad/',

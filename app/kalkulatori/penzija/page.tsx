@@ -1,4 +1,5 @@
 import { JsonLd, breadcrumbSchema, faqSchema, webApplicationSchema } from '@/components/JsonLd'
+import Link from 'next/link'
 import PenzijaKalkulator from './PenzijaKalkulator'
 import { seoMeta } from '@/lib/seo'
 
@@ -19,7 +20,7 @@ const FAQ = [
   },
   {
     q: 'Koliko se umanjuje penzija ako odem ranije?',
-    a: 'Prevremena starosna penzija moguća je sa najmanje 60 godina i 40 godina staža. Za svaki mesec odlaska pre propisane starosne granice penzija se trajno umanjuje za 0,34%, a najviše za 20,4%, što je odlazak pet godina ranije. Sa 45 godina staža penzija se dobija bez umanjenja, bez obzira na godine.',
+    a: 'Prevremena starosna penzija moguća je sa najmanje 60 godina i 40 godina staža. Za svaki mesec odlaska pre starosne granice (65 godina, a za žene do 2032. nešto manje) penzija se trajno umanjuje za 0,34%, a najviše za 20,4%. Sa 45 godina staža penzija se dobija bez umanjenja, bez obzira na godine.',
   },
   {
     q: 'Šta je zamenska stopa?',
@@ -130,10 +131,13 @@ export default function Page() {
 
           <h2>Kada možeš u penziju</h2>
           <p>
-            Za starosnu penziju potrebno je 65 godina života i najmanje 15 godina staža. Za žene je granica u 2026. 64 godine i svake godine raste za dva meseca, dok se 2032. ne izjednači sa muškarcima. Ko ima 45 godina staža, u penziju može bez obzira na godine.
+            To zavisi od pola, datuma rođenja i staža, a raniji odlazak trajno umanjuje iznos. Tačan datum i umanjenje daje kalkulator{' '}
+            <Link href="/kalkulatori/kada-u-penziju/">Kada mogu u penziju</Link>.
           </p>
+
+          <h2>Najniža penzija</h2>
           <p>
-            Ranije se može u prevremenu starosnu penziju: sa najmanje 60 godina i 40 godina staža. Tada se penzija trajno umanjuje za 0,34% za svaki mesec ranijeg odlaska, najviše za 20,4%. Umanjenje ostaje i posle 65. godine. Ako penzija po formuli ispadne niža od najnižeg iznosa penzije (33.424 RSD od decembra 2026), isplaćuje se najniži iznos.
+            Ako penzija po formuli ispadne niža od najnižeg iznosa penzije (33.424 RSD od decembra 2026), isplaćuje se najniži iznos.
           </p>
 
           <h2>Nominalna i realna penzija</h2>

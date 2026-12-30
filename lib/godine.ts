@@ -16,3 +16,12 @@ export function godinaRec(n: number, padez: 'nom' | 'akuz' = 'nom'): string {
 export function godine(n: number, padez: 'nom' | 'akuz' = 'nom'): string {
   return `${n} ${godinaRec(n, padez)}`
 }
+
+/** Pravilan oblik reči "mesec" uz broj: 1, 21 mesec; 2–4, 22–24 meseca; ostalo meseci. */
+export function mesecaRec(n: number): string {
+  const n10 = Math.abs(n) % 10
+  const n100 = Math.abs(n) % 100
+  if (n10 === 1 && n100 !== 11) return 'mesec'
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return 'meseca'
+  return 'meseci'
+}

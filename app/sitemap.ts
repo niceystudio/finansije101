@@ -11,6 +11,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: '/blog', priority: 0.9, changeFrequency: 'daily' },
   { path: '/kalkulatori', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/kalkulatori/penzija', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/kalkulatori/kada-u-penziju', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/kalkulatori/inflacija', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/inflacija/cene-nekad-i-sad', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/kalkulatori/orocena-stednja', priority: 0.8, changeFrequency: 'monthly' },

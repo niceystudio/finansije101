@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { obracunaj, uslovPenzije, najranijiUzrast, netoOdBruto, procitajIznos, NAJNIZA_PENZIJA, type Ulaz } from '../lib/penzija/obracun.ts'
+import { obracunaj, granicaMeseci, uslovPenzije, najranijiUzrast, netoOdBruto, procitajIznos, NAJNIZA_PENZIJA, type Ulaz } from '../lib/penzija/obracun.ts'
 
 const osnovno: Ulaz = { starost: 35, penzijaUzrast: 65, staz: 15, plata: 100_000, rast: 5, inflacija: 4.4, godineUPenziji: 20 }
 
@@ -82,4 +82,24 @@ test('neto i čitanje iznosa', () => {
   assert.equal(procitajIznos('100.000'), 100_000)
   assert.equal(procitajIznos('12.345,67'), 12_345)
   assert.equal(procitajIznos(''), null)
+})
+
+test('žene: granica raste sa 64 (2026) na 65 (2032), umanjenje se računa do nje', () => {
+  assert.equal(granicaMeseci('zena', 2026), 64 * 12)
+  assert.equal(granicaMeseci('zena', 2027), 64 * 12 + 2)
+  assert.equal(granicaMeseci('zena', 2031), 64 * 12 + 10)
+  assert.equal(granicaMeseci('zena', 2032), 65 * 12)
+  assert.equal(granicaMeseci('zena', 2040), 65 * 12)
+  assert.equal(granicaMeseci('muskarac', 2026), 65 * 12)
+
+  // 60 godina i 40 staža u 2026: 48 × 0,34% = 16,32%, a muškarcu 20,4%.
+  const zena = obracunaj({ ...osnovno, pol: 'zena', godinaDanas: 2025, starost: 59, penzijaUzrast: 60, staz: 39 })
+  assert.equal(zena.uslov.meseciRanije, 48)
+  assert.ok(Math.abs(zena.uslov.umanjenje - 0.1632) < 1e-9)
+  const muskarac = obracunaj({ ...osnovno, pol: 'muskarac', godinaDanas: 2025, starost: 59, penzijaUzrast: 60, staz: 39 })
+  assert.ok(Math.abs(muskarac.uslov.umanjenje - 0.204) < 1e-9)
+
+  // Sa 64 u 2026. ima pravo, a sa 64 u 2028. još nema (granica 64 i 4 meseca).
+  assert.equal(najranijiUzrast(63, 20, 64, 'zena', 2025), 64)
+  assert.equal(najranijiUzrast(62, 20, 64, 'zena', 2026), 65)
 })

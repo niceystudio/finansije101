@@ -18,6 +18,7 @@ finansije101.rs/kalkulatori/                        → Kalkulatori index
 finansije101.rs/kalkulatori/inflacija/              → Kalkulator inflacije
 finansije101.rs/kalkulatori/orocena-stednja/        → Kalkulator oročene štednje
 finansije101.rs/kalkulatori/penzija/                → Kalkulator penzije
+finansije101.rs/kalkulatori/kada-u-penziju/         → Kada mogu u penziju (datum odlaska)
 finansije101.rs/kalkulatori/stambeni-kredit/        → Kalkulator stambenog kredita
 finansije101.rs/kalkulatori/iznajmljivanje-vs-kupovina/ → Kalkulator iznajmljivanje vs kupovina
 finansije101.rs/kalkulatori/progresivno-oporezivanje/ → Kalkulator progresivnog oporezivanja (simulacija predloga, 4 modula)
