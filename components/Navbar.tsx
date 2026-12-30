@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import InstagramLink from '@/components/InstagramLink'
 import ThemeToggle from '@/components/ThemeToggle'
 import Wordmark from '@/components/Wordmark'
 
@@ -50,11 +51,11 @@ export default function Navbar() {
       }}
     >
       <div
+        className="navbar-inner"
         style={{
           maxWidth: '1100px',
           margin: '0 auto',
           height: '68px',
-          padding: '0 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -73,7 +74,7 @@ export default function Navbar() {
           <Wordmark size={26} />
         </Link>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        <div className="navbar-actions">
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center" style={{ gap: '32px' }}>
           {/* Kalkulatori — plain link */}
@@ -105,7 +106,10 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        <ThemeToggle />
+        <div className="navbar-icons">
+          <InstagramLink className="theme-toggle" />
+          <ThemeToggle />
+        </div>
 
         {/* Mobile hamburger */}
         <button
