@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Tag } from './Tag'
 import { heroExists } from './BlogCard'
-import { TEMA_LABEL, type BlogPost, type BlogTema } from '@/lib/blog'
+import type { BlogPost } from '@/lib/blog'
 import { formatDateShort } from '@/lib/hronika'
 import { optimizedSrc } from '@/lib/slike'
 
@@ -38,14 +38,6 @@ export function BlogPregled({ najnoviji, zaPocetak }: Props) {
 
   return (
     <>
-      <nav aria-label="Teme bloga" className="blog-filter-row blog-pregled__teme">
-        {(Object.keys(TEMA_LABEL) as BlogTema[]).map((tema) => (
-          <Link key={tema} href={`/blog?tab=${tema}`} className="blog-tab">
-            {TEMA_LABEL[tema]}
-          </Link>
-        ))}
-      </nav>
-
       <div className="blog-pregled">
         <Link href={href(glavni)} className="card card-interactive blog-pregled__glavni">
           <Slika post={glavni} className="blog-pregled__slika" />

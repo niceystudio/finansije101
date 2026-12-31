@@ -147,7 +147,6 @@ Lista kalkulatora ispod mini-demo-a:
 
 Komponenta `components/BlogPregled.tsx`. Tekstovi se biraju automatski po datumu objave iz `data/blog-dates.json`.
 
-- Dugmad tema: Investiranje | Inflacija i penzije | Nekretnine | Porezi i troškovi → `/blog?tab=...`
 - Najnoviji tekst: velika kartica sa slikom, tag-om teme, naslovom, opisom i datumom
 - Sledeća 4 teksta: lista sa sličicom, tag-om, naslovom i datumom
 - Red "Za početak": 4 ručno birana osnovna vodiča (`zaPocetakSlugs` u `app/page.tsx`)

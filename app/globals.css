@@ -1151,15 +1151,6 @@ textarea:focus {
   gap: 24px;
 }
 
-.blog-filter-row.blog-pregled__teme {
-  justify-content: flex-start;
-  margin: -16px 0 28px;
-}
-
-.blog-pregled__teme .blog-tab {
-  border-color: var(--border-medium);
-}
-
 .blog-pregled {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
