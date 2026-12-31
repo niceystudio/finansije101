@@ -7,7 +7,7 @@ import { BlogCard } from '@/components/BlogCard'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
 import { EditorialMetricBlock } from '@/components/EditorialMetricBlock'
 import { getVesti, formatDateShort } from '@/lib/hronika'
-import { getBlogPosts } from '@/lib/blog'
+import { getNajnovijiBlogPosts } from '@/lib/blog'
 import { optimizedSrc } from '@/lib/slike'
 import { seoMeta } from '@/lib/seo'
 
@@ -77,18 +77,8 @@ const ostaliKalkulatori = [
   },
 ]
 
-const blogPreviewSlugs = [
-  'kako-poceti-investirati',
-  'stvarna-inflacija-srbija',
-  'stan-ili-kirija',
-  'kako-se-racuna-penzija-u-srbiji',
-]
-
 export default function Homepage() {
-  const allPosts = getBlogPosts()
-  const blogPreviews = blogPreviewSlugs
-    .map((slug) => allPosts.find((post) => post.slug === slug))
-    .filter((post): post is NonNullable<typeof post> => Boolean(post))
+  const blogPreviews = getNajnovijiBlogPosts(4)
 
   // Kolona desno od grafikona: najnovije vesti iz Hronike. Dok Hronika nema
   // nijednu vest, prikazujemo blog tekstove koji nisu već u sekciji Blog ispod.
@@ -102,9 +92,8 @@ export default function Homepage() {
         href: `/hronika/${vest.slug}`,
         thumbnail: optimizedSrc(vest.thumbnail),
       }))
-    : allPosts
-        .filter((post) => !blogPreviewSlugs.includes(post.slug))
-        .slice(0, 5)
+    : getNajnovijiBlogPosts(blogPreviews.length + 5)
+        .slice(blogPreviews.length)
         .map((post) => ({
           key: post.slug,
           tag: post.tag,

@@ -206,6 +206,17 @@ export function getBlogPosts(tema?: BlogTema): BlogPost[] {
   return all
 }
 
+/**
+ * Najnoviji tekstovi po datumu objave, iz svih tema. Tekst koji još nema datum
+ * u data/blog-dates.json tek je dodat, pa ide na početak.
+ */
+export function getNajnovijiBlogPosts(broj: number): BlogPost[] {
+  const datum = (post: BlogPost) => post.published ?? '9999-12-31'
+  return getBlogPosts()
+    .sort((a, b) => datum(b).localeCompare(datum(a)))
+    .slice(0, broj)
+}
+
 export function getBlogPost(tema: BlogTema, slug: string): BlogPostWithContent | null {
   const files = collectFiles(path.join(BLOG_DIR, tema), null)
   const found = files.find((f) => f.slug === slug)
