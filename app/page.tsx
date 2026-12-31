@@ -3,11 +3,11 @@ import InflacijaMiniDemo from '@/components/InflacijaMiniDemo'
 import { TrzisteGrafikon } from '@/components/TrzisteGrafikon'
 import { HeroVesti, type HeroVestiStavka } from '@/components/HeroVesti'
 import { KalkulatorListItem } from '@/components/KalkulatorListItem'
-import { BlogCard } from '@/components/BlogCard'
+import { BlogPregled } from '@/components/BlogPregled'
 import { EditorialSectionHeader } from '@/components/EditorialSectionHeader'
 import { EditorialMetricBlock } from '@/components/EditorialMetricBlock'
 import { getVesti, formatDateShort } from '@/lib/hronika'
-import { getNajnovijiBlogPosts } from '@/lib/blog'
+import { getBlogPosts, getNajnovijiBlogPosts, type BlogPost } from '@/lib/blog'
 import { optimizedSrc } from '@/lib/slike'
 import { seoMeta } from '@/lib/seo'
 
@@ -77,8 +77,20 @@ const ostaliKalkulatori = [
   },
 ]
 
+// Osnovni vodiči u redu „Za početak“: ručno birani, ne zavise od datuma.
+const zaPocetakSlugs = [
+  'kako-poceti-investirati',
+  'stvarna-inflacija-srbija',
+  'stan-ili-kirija',
+  'kako-se-racuna-penzija-u-srbiji',
+]
+
 export default function Homepage() {
-  const blogPreviews = getNajnovijiBlogPosts(4)
+  const blogPreviews = getNajnovijiBlogPosts(5)
+  const sviTekstovi = getBlogPosts()
+  const zaPocetak = zaPocetakSlugs
+    .map((slug) => sviTekstovi.find((post) => post.slug === slug))
+    .filter((post): post is BlogPost => Boolean(post))
 
   // Kolona desno od grafikona: najnovije vesti iz Hronike. Dok Hronika nema
   // nijednu vest, prikazujemo blog tekstove koji nisu već u sekciji Blog ispod.
@@ -231,11 +243,7 @@ export default function Homepage() {
             link={{ href: '/blog/', label: 'Svi tekstovi →' }}
           />
 
-          <div className="blog-listing-grid">
-            {blogPreviews.map((post) => (
-              <BlogCard key={post.slug} post={post} href={`/${post.tema}/${post.slug}`} />
-            ))}
-          </div>
+          <BlogPregled najnoviji={blogPreviews} zaPocetak={zaPocetak} />
         </div>
       </section>
     </main>

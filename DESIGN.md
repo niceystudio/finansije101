@@ -339,6 +339,7 @@ Aktivne klase u CSS-u:
 - `.feed-item`
 - `.blog-tab`
 - `.blog-tab-active`
+- `.blog-pregled` (blog sekcija na početnoj)
 - `.reference-card`
 
 ---

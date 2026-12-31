@@ -145,25 +145,14 @@ Lista kalkulatora ispod mini-demo-a:
 
 ### Sekcija 5: Najnoviji blog tekstovi
 
-4 ručno birana teksta sa tag-om teme, naslovom i kratkim opisom.
+Komponenta `components/BlogPregled.tsx`. Tekstovi se biraju automatski po datumu objave iz `data/blog-dates.json`.
 
-1. Tag: Investiranje
-   "Kako početi investirati iz Srbije"
-   Praktičan vodič za prve korake: od otvaranja brokerskog računa do prvog ulaganja.
+- Dugmad tema: Investiranje | Inflacija i penzije | Nekretnine | Porezi i troškovi → `/blog?tab=...`
+- Najnoviji tekst: velika kartica sa slikom, tag-om teme, naslovom, opisom i datumom
+- Sledeća 4 teksta: lista sa sličicom, tag-om, naslovom i datumom
+- Red "Za početak": 4 ručno birana osnovna vodiča (`zaPocetakSlugs` u `app/page.tsx`)
 
-2. Tag: Inflacija
-   "Šta je inflacija i zašto vas se tiče"
-   Sve što treba da znate o inflaciji: kako nastaje, koliko iznosi u Srbiji i kako utiče na vaš novac.
-
-3. Tag: Nekretnine
-   "Stan ili kirija: šta se više isplati"
-   Detaljan proračun za srpsko tržište: kada je kupovina bolja opcija, a kada iznajmljivanje.
-
-4. Tag: Penzija
-   "Kako se računa penzija u Srbiji"
-   Razumite formulu, saznajte koliko možete da očekujete i šta možete da uradite danas.
-
-Ispod: link "Svi tekstovi →" → /blog/
+U zaglavlju sekcije: link "Svi tekstovi →" → /blog/
 
 ### Sekcija 6: Footer
 
@@ -250,9 +239,9 @@ Edukativni duži tekstovi. Odvojeno od Finansijske hronike koja pokriva kratke a
 
 - Heading: "Blog"
 - Opis: "Praktični vodiči i analize koji vam pomažu da donosite bolje finansijske odluke."
-- 3 taba: Investiranje | Inflacija i penzije | Nekretnine
-- Default aktivan tab: Investiranje
-- Svaki tab prikazuje blog tekstove koji pripadaju toj temi
+- 5 tabova: Svi | Investiranje | Inflacija i penzije | Nekretnine | Porezi i troškovi
+- Default aktivan tab: Svi (tekstovi iz svih tema, od najnovijeg)
+- Svaki od ostalih tabova prikazuje blog tekstove koji pripadaju toj temi
 
 ---
 

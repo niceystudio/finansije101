@@ -207,10 +207,10 @@ export function getBlogPosts(tema?: BlogTema): BlogPost[] {
 }
 
 /**
- * Najnoviji tekstovi po datumu objave, iz svih tema. Tekst koji još nema datum
+ * Tekstovi iz svih tema, od najnovijeg po datumu objave (svi, ili prvih `broj`). Tekst koji još nema datum
  * u data/blog-dates.json tek je dodat, pa ide na početak.
  */
-export function getNajnovijiBlogPosts(broj: number): BlogPost[] {
+export function getNajnovijiBlogPosts(broj?: number): BlogPost[] {
   const datum = (post: BlogPost) => post.published ?? '9999-12-31'
   return getBlogPosts()
     .sort((a, b) => datum(b).localeCompare(datum(a)))

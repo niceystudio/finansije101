@@ -5,7 +5,7 @@ import { optimizedSrc } from '@/lib/slike'
 import { Tag } from './Tag'
 import type { BlogPost } from '@/lib/blog'
 
-function heroExists(heroPath: string | null): boolean {
+export function heroExists(heroPath: string | null): boolean {
   if (!heroPath) return false
   const relativePath = decodeURIComponent(heroPath.replace(/^\/+/, ''))
   return fs.existsSync(path.join(process.cwd(), 'public', relativePath))

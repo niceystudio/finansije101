@@ -1,6 +1,6 @@
 import { JsonLd, breadcrumbSchema } from '@/components/JsonLd'
 import Link from 'next/link'
-import { getBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
+import { getBlogPosts, getNajnovijiBlogPosts, type BlogPost, type BlogTema } from '@/lib/blog'
 import { BlogCard } from '@/components/BlogCard'
 import { seoMeta } from '@/lib/seo'
 
@@ -11,7 +11,10 @@ export const metadata = seoMeta({
 })
 
 
-const TEME: { slug: BlogTema; label: string }[] = [
+type BlogTab = BlogTema | 'svi'
+
+const TABOVI: { slug: BlogTab; label: string }[] = [
+  { slug: 'svi', label: 'Svi' },
   { slug: 'investiranje', label: 'Investiranje' },
   { slug: 'inflacija', label: 'Inflacija i penzije' },
   { slug: 'nekretnine', label: 'Nekretnine' },
@@ -26,8 +29,8 @@ const microLabel: React.CSSProperties = {
   color: 'var(--text-muted)',
 }
 
-function getActiveTema(tab?: string): BlogTema {
-  return tab === 'inflacija' || tab === 'nekretnine' || tab === 'porezi' ? tab : 'investiranje'
+function getActiveTema(tab?: string): BlogTab {
+  return TABOVI.find((t) => t.slug === tab)?.slug ?? 'svi'
 }
 
 function orderPostsForBlogTab(posts: BlogPost[], tema: BlogTema): BlogPost[] {
@@ -49,7 +52,10 @@ export default async function BlogPage({
 }) {
   const { tab } = await searchParams
   const aktivnaTab = getActiveTema(tab)
-  const posts = orderPostsForBlogTab(getBlogPosts(aktivnaTab), aktivnaTab)
+  const posts =
+    aktivnaTab === 'svi'
+      ? getNajnovijiBlogPosts()
+      : orderPostsForBlogTab(getBlogPosts(aktivnaTab), aktivnaTab)
 
   return (
     <main>
@@ -101,10 +107,11 @@ export default async function BlogPage({
             </p>
 
             <div className="blog-filter-row" style={{ marginBottom: '14px' }}>
-              {TEME.map((t) => (
+              {TABOVI.map((t) => (
                 <Link
                   key={t.slug}
-                  href={`/blog?tab=${t.slug}`}
+                  href={t.slug === 'svi' ? '/blog' : `/blog?tab=${t.slug}`}
+                  aria-current={aktivnaTab === t.slug ? 'page' : undefined}
                   className={`blog-tab${aktivnaTab === t.slug ? ' blog-tab-active' : ''}`}
                 >
                   {t.label}
