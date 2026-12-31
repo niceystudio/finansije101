@@ -17,6 +17,7 @@ const KALKULATORI = [
   { path: '/kalkulatori/kada-u-penziju', name: 'Kada mogu u penziju', opis: 'najraniji datum odlaska u penziju u Srbiji prema polu, datumu rođenja i stažu, uz umanjenje za prevremenu penziju' },
   { path: '/kalkulatori/inflacija', name: 'Kalkulator inflacije', opis: 'koliko kupovne moći novac gubi tokom godina' },
   { path: '/inflacija/cene-nekad-i-sad', name: 'Cene nekad i sad', opis: 'cene 10 osnovnih namirnica u Srbiji 2011, 2016, 2021. i 2026, u dinarima i u minutima rada za minimalac' },
+  { path: '/porezi/budzet-srbije', name: 'Budžet Srbije', opis: 'prihodi i rashodi cele države u 2025. godini na grafikonu i u tabeli: porezi, doprinosi, penzije, plate, ulaganja i manjak' },
   { path: '/kalkulatori/investiranje', name: 'Investicioni kalkulator', opis: 'rast ulaganja uz složenu kamatu, poređenje štednje, S&P 500, globalnog ETF-a i bitcoina' },
   { path: '/kalkulatori/iznajmljivanje-vs-kupovina', name: 'Iznajmljivanje ili kupovina stana', opis: 'poređenje troškova i tačka preokreta' },
   { path: '/kalkulatori/progresivno-oporezivanje', name: 'Kalkulator progresivnog oporezivanja', opis: 'informativna simulacija predloga poreske reforme Studentske liste (porez na zaradu, nekretnine, nasledstvo); predlog nije usvojen' },

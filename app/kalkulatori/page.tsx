@@ -80,6 +80,11 @@ const GRUPE: {
         opis: 'Simulacija predloga poreske reforme: zarada, nekretnine i nasledstvo. Predlog nije usvojen.',
         href: '/kalkulatori/progresivno-oporezivanje/',
       },
+      {
+        naziv: 'Budžet Srbije',
+        opis: 'Pogledajte odakle državi dolazi novac i na šta ga troši, na jednom grafikonu.',
+        href: '/porezi/budzet-srbije/',
+      },
     ],
   },
 ]
