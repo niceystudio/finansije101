@@ -61,6 +61,11 @@ const ostaliKalkulatori = [
     href: '/kalkulatori/penzija/',
   },
   {
+    naslov: 'Kada mogu u penziju',
+    opis: 'Saznajte najraniji datum odlaska u penziju prema datumu rođenja i stažu.',
+    href: '/kalkulatori/kada-u-penziju/',
+  },
+  {
     naslov: 'Kalkulator stambenog kredita',
     opis: 'Izračunajte mesečnu ratu i ukupnu cenu stambenog kredita.',
     href: '/kalkulatori/stambeni-kredit/',

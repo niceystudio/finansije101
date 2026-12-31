@@ -123,7 +123,8 @@ export default function OdlazakKalkulator() {
     objasnjenje = (
       <>
         Prevremena penzija: tada imaš {trajanje(najranija.uzrastMeseci, 'akuz')} života i {trajanje(najranija.stazMeseci, 'akuz')} staža.
-        Umanjenje je trajno i ostaje i kad napuniš godine za punu penziju.
+        {' '}
+        <a href="#umanjenje">Šta znači umanjenje?</a>
       </>
     )
   } else if (najranija.vrsta === 'staz45') {
@@ -209,12 +210,13 @@ export default function OdlazakKalkulator() {
               najranija ? (
                 <>
                   <CalculatorBandStat
-                    label="Trajno umanjenje"
+                    label={najranija.umanjenje > 0 ? 'Penzija manja za' : 'Umanjenje penzije'}
                     vrednost={najranija.umanjenje > 0 ? fmtProcenat(najranija.umanjenje) : 'Nema'}
+                    opis={najranija.umanjenje > 0 ? 'doživotno, zbog ranijeg odlaska' : undefined}
                     boja={najranija.umanjenje > 0 ? 'var(--warning-text)' : 'var(--success-text)'}
                   />
                   {prevremena && bezUmanjenja && (
-                    <CalculatorBandStat label="Bez umanjenja" vrednost={`od ${fmtDatum(bezUmanjenja.datum)}`} />
+                    <CalculatorBandStat label="Puna penzija od" vrednost={fmtDatum(bezUmanjenja.datum)} opis="bez umanjenja" />
                   )}
                 </>
               ) : (
@@ -252,7 +254,7 @@ export default function OdlazakKalkulator() {
                           color: o.umanjenje > 0 ? 'var(--warning-text)' : 'var(--success-text)',
                         }}
                       >
-                        {o.umanjenje > 0 ? `umanjenje ${fmtProcenat(o.umanjenje)}` : 'bez umanjenja'}
+                        {o.umanjenje > 0 ? `manja za ${fmtProcenat(o.umanjenje)}` : 'bez umanjenja'}
                       </span>
                     </span>
                   </li>
@@ -263,8 +265,8 @@ export default function OdlazakKalkulator() {
 
           {prevremena && bezUmanjenja && (
             <p style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.55, margin: 0 }}>
-              Ako sačekaš još oko {trajanje(zapocetihMeseci(prevremena.datum, bezUmanjenja.datum), 'akuz')}, izbegavaš trajno
-              umanjenje{radi ? ' i skupljaš još staža' : ''}.
+              Ako sačekaš još oko {trajanje(zapocetihMeseci(prevremena.datum, bezUmanjenja.datum), 'akuz')}, dobijaš punu penziju,
+              bez umanjenja{radi ? ', i skupljaš još staža' : ''}.
             </p>
           )}
 

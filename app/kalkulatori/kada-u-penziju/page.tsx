@@ -22,6 +22,15 @@ const GRANICE_ZENE = [
   { godina: 'od 2032.', granica: '65 godina', rodjene: 'od 1. 3. 1967.' },
 ]
 
+// 0,34% po mesecu, najviše 20,4%; iznosi za penziju od 50.000 RSD pre umanjenja.
+const UMANJENJA = [
+  { ranije: '6 meseci', procenat: '2,04%', iznos: '48.980 RSD' },
+  { ranije: '1 godinu', procenat: '4,08%', iznos: '47.960 RSD' },
+  { ranije: '2 godine', procenat: '8,16%', iznos: '45.920 RSD' },
+  { ranije: '3 godine', procenat: '12,24%', iznos: '43.880 RSD' },
+  { ranije: '5 godina', procenat: '20,4%', iznos: '39.800 RSD' },
+]
+
 const FAQ = [
   {
     q: 'Sa koliko godina žene idu u penziju?',
@@ -34,6 +43,14 @@ const FAQ = [
   {
     q: 'Mogu li u penziju sa 40 godina staža?',
     a: 'Da, ako imaš najmanje 60 godina. To je prevremena starosna penzija i ona se trajno umanjuje za 0,34% za svaki mesec koji nedostaje do starosne granice, najviše za 20,4%.',
+  },
+  {
+    q: 'Šta znači trajno umanjenje penzije?',
+    a: 'To je procenat za koji je penzija manja do kraja života ako odeš u prevremenu penziju. Za svaki mesec ranijeg odlaska gubi se 0,34%. Na primer, ako odeš godinu dana ranije, umesto 50.000 RSD primaš 47.960 RSD, i to umanjenje ostaje stalno.',
+  },
+  {
+    q: 'Da li umanjenje prestaje kad napunim 65 godina?',
+    a: 'Ne. Umanjenje ostaje i posle 65. godine. Izbegava se samo ako sačekaš starosnu granicu ili skupiš 45 godina staža pre nego što odeš u penziju.',
   },
   {
     q: 'Mogu li u penziju sa 45 godina staža pre 60. godine?',
@@ -124,14 +141,36 @@ export default function Page() {
             15, 40 ili 45 godina staža potrebnih za odlazak.
           </p>
 
-          <h2>Koliko se gubi u prevremenoj penziji</h2>
+          <h2 id="umanjenje">Šta je trajno umanjenje penzije</h2>
           <p>
-            Za svaki mesec koji nedostaje do starosne granice penzija se trajno umanjuje za 0,34%, a najviše za 20,4%.
-            Muškarcima se meseci broje do 65. godine, a ženama do granice koja važi u godini odlaska. Zato žena koja
-            2027. ode sa tačno 60 godina gubi 17%, a muškarac istih godina 20,4%.
+            Trajno umanjenje je procenat za koji ti je penzija manja do kraja života ako odeš ranije, u prevremenu
+            penziju. Ne prestaje ni kad napuniš godine za punu penziju. Za svaki mesec ranijeg odlaska gubi se 0,34%,
+            a najviše 20,4%.
           </p>
           <p>
-            Umanjenje ne prestaje kad napuniš godine za punu penziju. Koliko to znači u dinarima možeš da proveriš u{' '}
+            <strong>Primer:</strong> po obračunu bi ti penzija bila 50.000 RSD, a odlaziš godinu dana ranije. Umanjenje
+            je 12 × 0,34% = 4,08%, odnosno 2.040 RSD mesečno, pa primaš 47.960 RSD. Redovna povećanja penzija i dalje
+            dobijaš, ali se računaju na taj manji iznos.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Koliko ranije odlaziš</th><th>Penzija manja za</th><th>Umesto 50.000 RSD primaš</th></tr>
+              </thead>
+              <tbody>
+                {UMANJENJA.map((red) => (
+                  <tr key={red.ranije}><td>{red.ranije}</td><td>{red.procenat}</td><td>{red.iznos}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Muškarcima se meseci broje do 65. godine, a ženama do granice koja važi u godini odlaska. Zato žena koja
+            2027. ode sa tačno 60 godina gubi 17%, a muškarac istih godina 20,4%. Umanjenja nema ako sačekaš starosnu
+            granicu ili skupiš 45 godina staža.
+          </p>
+          <p>
+            Koliko bi iznosila tvoja penzija možeš da proveriš u{' '}
             <Link href="/kalkulatori/penzija/">kalkulatoru penzije</Link>, a kako nastaje sam iznos objašnjava tekst{' '}
             <Link href="/inflacija/kako-se-racuna-penzija-u-srbiji/">Kako se računa penzija u Srbiji</Link>.
           </p>

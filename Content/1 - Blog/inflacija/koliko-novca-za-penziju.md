@@ -103,7 +103,7 @@ Ovo je momenat koji menja perspektivu za većinu ljudi.
 
 Prosečna penzija u Srbiji iznosi oko 56.800 RSD mesečno (oko 485 EUR). To je stopa zamene od oko 50% prosečne neto plate.
 
-Za nekoga ko je zarađivao ispod proseka, ili ko ima manje od 35–40 godina staža, penzija će biti znatno niža od proseka.
+Za nekoga ko je zarađivao ispod proseka, ili ko ima manje od 35–40 godina staža, penzija će biti znatno niža od proseka. Ni odlazak pre vremena nije bez cene: prevremena penzija ostaje umanjena do kraja života. Svoj datum i umanjenje možete proveriti u kalkulatoru [Kada mogu u penziju](/kalkulatori/kada-u-penziju/).
 
 Demografska realnost: odnos zaposlenih i penzionera u Srbiji postaje sve nepovoljniji. To stvara sistemski pritisak na visinu budućih penzija: i razlog je zašto se sve više govori o neophodnosti privatne štednje i investiranja.
 
