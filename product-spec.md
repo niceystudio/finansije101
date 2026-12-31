@@ -27,6 +27,7 @@ finansije101.rs/investiranje/                       → Hub: Investiranje
 finansije101.rs/inflacija/                          → Hub: Inflacija i penzije
 finansije101.rs/inflacija/cene-nekad-i-sad/         → Cene nekad i sad: igra pogađanja i poređenje sa minimalcem
 finansije101.rs/nekretnine/                         → Hub: Nekretnine
+finansije101.rs/porezi/budzet-srbije/               → Budžet Srbije: grafikon prihoda i rashoda države
 
 finansije101.rs/investiranje/kako-poceti-investirati/
 finansije101.rs/investiranje/sta-je-vwce/

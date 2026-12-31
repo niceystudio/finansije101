@@ -93,7 +93,7 @@ Prosečna bruto zarada u septembru 2026. bila je 164.746 dinara. Po pravilima ko
 | Porez na zaradu | 10% na deo iznad 37.369 RSD | 12.738 RSD |
 | **Neto plata** | | **119.224 RSD** |
 
-Najveći odbitak nije porez, nego doprinosi. Na prosečnoj plati doprinosi zaposlenog iznose 32.784 dinara, a porez 12.738 dinara. Najviše odlazi za penziju, a kako se od tih uplata dolazi do iznosa penzije objašnjeno je u tekstu [kako se računa penzija u Srbiji](/inflacija/kako-se-racuna-penzija-u-srbiji).
+Najveći odbitak nije porez, nego doprinosi. Na prosečnoj plati doprinosi zaposlenog iznose 32.784 dinara, a porez 12.738 dinara. Najviše odlazi za penziju, a kako se od tih uplata dolazi do iznosa penzije objašnjeno je u tekstu [kako se računa penzija u Srbiji](/inflacija/kako-se-racuna-penzija-u-srbiji). Na šta država zatim troši taj novac, pogledajte na stranici [Budžet Srbije](/porezi/budzet-srbije).
 
 Od 1. januara 2027. neoporezivi iznos raste sa 34.221 na 37.369 dinara. To je oko 315 dinara više mesečno za svakog ko zarađuje iznad tog iznosa, bez obzira na visinu plate.
 

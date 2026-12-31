@@ -29,6 +29,7 @@ finansije101.rs/inflacija/
 finansije101.rs/inflacija/cene-nekad-i-sad/ (podaci u lib/cene/podaci.ts, ažurirati jednom godišnje po izveštaju za novembar)
 finansije101.rs/nekretnine/
 finansije101.rs/porezi/[slug]/ (tema „Porezi i troškovi“, bez sopstvene stranice, /porezi vodi na /blog?tab=porezi)
+finansije101.rs/porezi/budzet-srbije/ (podaci u lib/budzet/podaci.ts, ažurirati jednom godišnje po Biltenu javnih finansija za decembar, izlazi oko aprila)
 finansije101.rs/blog/
 finansije101.rs/hronika/
 finansije101.rs/hronika/[slug]/
