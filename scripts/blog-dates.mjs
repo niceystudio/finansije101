@@ -1,7 +1,8 @@
 // Pravi data/blog-dates.json: datum objave (prvi commit) i poslednje izmene
 // (poslednji commit) za svaki blog tekst, iz git istorije.
 //
-// Pokreće se ručno posle dodavanja ili izmene teksta: npm run blog:dates
+// Pokreće se automatski (.github/workflows/blog-dates.yml) posle svake
+// izmene bloga na master grani; ručno: npm run blog:dates
 // Vercel klonira repo plitko (bez istorije), pa se datumi ne mogu računati
 // pri buildu: zato se čuvaju u repou kao JSON.
 import { execFileSync } from 'node:child_process'
