@@ -24,7 +24,7 @@ Treći stub nije rešenje za sve. Ali za određen tip osobe, to je najjednostavn
 
 Penzijski sistem u Srbiji zasniva se na PAYG modelu (pay-as-you-go): trenutno zaposleni uplaćuju doprinose iz kojih se isplaćuju penzije trenutnim penzionerima.
 
-Vaša buduća penzija ne zavisi samo od vas. Zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni problem koji nema jednostavno rešenje.
+Vaša buduća penzija ne zavisi samo od vas. Zavisi i od toga koliko zaposlenih će biti u Srbiji kada odete u penziju i od visine budućih zarada. Uz demografski trend starenja i smanjivanja broja zaposlenih u odnosu na penzionere, ovo je strukturalni problem koji nema jednostavno rešenje. Kada po današnjim pravilima stičete pravo na državnu penziju, pokazuje kalkulator [Kada mogu u penziju](/kalkulatori/kada-u-penziju/).
 
 ![Infografik PAYG modela penzijskog sistema: zaposleni uplaćuju doprinose u PIO fond iz kojeg se isplaćuju penzije, uz prikaz odnosa od tri radnika na jednog penzionera danas i 1,5 radnika na jednog penzionera u budućnosti.](/assets/penzioni%20sistem%20srbija%20infografik.png)
 

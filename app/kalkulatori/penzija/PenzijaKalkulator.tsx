@@ -1,8 +1,11 @@
 'use client'
 
 import { useState, useMemo, useId } from 'react'
+import Link from 'next/link'
 import { Chart } from 'react-chartjs-2'
-import { godine } from '@/lib/godine'
+import IzborPola from '@/components/calculators/IzborPola'
+import { useDanas } from '@/lib/danas'
+import { godine, mesecaRec } from '@/lib/godine'
 import {
   obracunaj,
   najranijiUzrast,
@@ -13,7 +16,8 @@ import {
   MIN_OSNOVICA,
   MAX_KOEFICIJENT,
   MIN_STAZ,
-  STAROSNA_GODINE,
+  granicaMeseci,
+  type Pol,
 } from '@/lib/penzija/obracun'
 import {
   calcEyebrowStyle,
@@ -154,6 +158,8 @@ export default function PenzijaKalkulator() {
   const pal = chartPalette(tema)
   const plataId = useId()
   const uzrastHintId = useId()
+  const godinaDanas = useDanas().g
+  const [pol, setPol] = useState<Pol>('zena')
   const [starost, setStarost] = useState(35)
   const [penzijaUzrast, setPenzijaUzrast] = useState(65)
 
@@ -172,11 +178,16 @@ export default function PenzijaKalkulator() {
   const unosNeispravan = uzrastError || stazError
 
   const calc = useMemo(
-    () => obracunaj({ starost, penzijaUzrast, staz, plata, rast, inflacija, godineUPenziji: GODINE_U_PENZIJI }),
-    [starost, penzijaUzrast, staz, plata, rast, inflacija]
+    () => obracunaj({ pol, godinaDanas, starost, penzijaUzrast, staz, plata, rast, inflacija, godineUPenziji: GODINE_U_PENZIJI }),
+    [pol, godinaDanas, starost, penzijaUzrast, staz, plata, rast, inflacija]
   )
   const imaPravo = calc.uslov.vrsta !== 'nema'
-  const najranije = imaPravo ? null : najranijiUzrast(starost, staz, penzijaUzrast)
+  const najranije = imaPravo ? null : najranijiUzrast(starost, staz, penzijaUzrast, pol, godinaDanas)
+  // Starosna granica u godini planiranog odlaska, npr. "64 godine i 4 meseca".
+  const granica = granicaMeseci(pol, godinaDanas + calc.godineDoPenzije)
+  const granicaTekst = granica % 12 === 0
+    ? godine(granica / 12)
+    : `${godine(Math.floor(granica / 12))} i ${granica % 12} ${mesecaRec(granica % 12)}`
 
   function potvrdiPlatu() {
     if (plataTekst === null) return
@@ -259,13 +270,13 @@ export default function PenzijaKalkulator() {
         Sa {godine(penzijaUzrast)} i {godine(calc.stazUkupno)} staža ne ispunjavaš uslov za penziju.
         {najranije !== null
           ? <> Ako radiš bez prekida, pravo stičeš sa {godine(najranije)}.</>
-          : <> Za starosnu penziju potrebno je {STAROSNA_GODINE} godina i najmanje {MIN_STAZ} godina staža.</>}
+          : <> Za starosnu penziju potrebno je {granicaTekst} i najmanje {MIN_STAZ} godina staža.</>}
       </>
     )
   } else if (calc.uslov.vrsta === 'prevremena') {
     footnote = (
       <>
-        Prevremena penzija: odlazak {calc.uslov.meseciRanije} meseci pre {STAROSNA_GODINE}. godine trajno
+        Prevremena penzija: odlazak {calc.uslov.meseciRanije} {mesecaRec(calc.uslov.meseciRanije)} pre starosne granice ({granicaTekst}) trajno
         umanjuje penziju za {fmtProcenat(calc.uslov.umanjenje * 100)} (bez umanjenja bi bila {fmtRSD(calc.poFormuli)}).
         {calc.primenjenaNajniza && <> Primenjen je najniži iznos penzije.</>}
       </>
@@ -288,6 +299,8 @@ export default function PenzijaKalkulator() {
           Tvoji podaci
         </p>
 
+        <IzborPola value={pol} onChange={setPol} />
+
         <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={64} suffix="god." />
 
         <div>
@@ -301,9 +314,9 @@ export default function PenzijaKalkulator() {
             {uzrastError ? 'Uzrast za penziju mora biti veći od trenutnih godina.' : ''}
           </p>
           <p id={uzrastHintId} style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
-            Starosna penzija: {STAROSNA_GODINE} godina i najmanje {MIN_STAZ} godina staža, ili 45 godina staža
-            u bilo kojim godinama. Ranije (od 60 godina, uz 40 godina staža) penzija se trajno umanjuje.
-            Za žene je granica u 2026. 64 godine i raste do 65 u 2032; kalkulator računa sa 65.
+            Za odlazak te godine granica je {granicaTekst}, uz najmanje {MIN_STAZ} godina staža. Ranije
+            (od 60 godina, uz 40 godina staža) penzija se trajno umanjuje.{' '}
+            <Link href="/kalkulatori/kada-u-penziju/">Izračunaj tačan datum</Link>
           </p>
         </div>
 
@@ -408,7 +421,7 @@ export default function PenzijaKalkulator() {
           {!imaPravo && (
             <div style={{ fontSize: '13px', color: 'var(--text-primary)', lineHeight: 1.55, margin: '0 0 16px' }}>
               <p style={{ margin: '0 0 12px' }}>
-                Pre {STAROSNA_GODINE}. godine u penziju se može sa najmanje 60 godina i 40 godina staža (uz trajno
+                Pre starosne granice u penziju se može sa najmanje 60 godina i 40 godina staža (uz trajno
                 umanjenje), ili sa 45 godina staža u bilo kojim godinama.
               </p>
               {najranije !== null && (
@@ -480,7 +493,7 @@ export default function PenzijaKalkulator() {
           <CalculatorDisclaimer>
             Rezultati su okvirna procena i ne predstavljaju finansijski savet. Ovo nije zvaničan
             obračun PIO fonda. Pretpostavka je da vrednost opšteg boda i najniža penzija do tvog
-            odlaska u penziju prate inflaciju.
+            odlaska u penziju prate inflaciju. Računa se sa punim godinama života.
           </CalculatorDisclaimer>
         </div>
       </div>

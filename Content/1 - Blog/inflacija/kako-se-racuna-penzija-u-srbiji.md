@@ -138,11 +138,13 @@ Drugo, EU prosek stope zamene iznosi 60–70%, a neke zemlje (Italija, Grčka) i
 
 ## Kada možete u penziju
 
-**Starosna penzija:** standardni uslov je 65 godina starosti i najmanje 15 godina staža. Minimalni staž od 15 godina daje izuzetno nisku penziju : za smislenu penziju potrebno je najmanje 35–40 godina staža.
+**Starosna penzija:** standardni uslov je 65 godina starosti (za žene do 2032. nešto manje) i najmanje 15 godina staža. Minimalni staž od 15 godina daje izuzetno nisku penziju : za smislenu penziju potrebno je najmanje 35–40 godina staža.
 
-**Prevremena penzija:** moguće je otići u penziju pre 65. godine, uz uslov od 40 godina staža (muškarci) ili 38 godina staža (žene) i starosti od najmanje 60 godina. Prevremena penzija nosi trajni umanjeni koeficijent od **0,34% za svaki mesec** pre ispunjenja uslova za starosnu penziju : na godišnjem nivou, smanjenje od oko 4%.
+**Prevremena penzija:** moguće je otići u penziju ranije, sa najmanje 60 godina života i 40 godina staža. Uslov je isti za žene i muškarce. Prevremena penzija nosi trajni umanjeni koeficijent od **0,34% za svaki mesec** pre ispunjenja uslova za starosnu penziju : na godišnjem nivou, smanjenje od oko 4%.
 
-**Razlike između žena i muškaraca:** zakon predviđa postepeno izjednačavanje uslova. Do 2032. godine, uslovi bi trebalo da budu potpuno izjednačeni na 65 godina za oba pola.
+**Razlike između žena i muškaraca:** zakon predviđa postepeno izjednačavanje uslova. Granica za žene je 64 godine u 2026. i raste za dva meseca godišnje, do 65 godina u 2032.
+
+Svoj najraniji datum možete izračunati u kalkulatoru [Kada mogu u penziju](/kalkulatori/kada-u-penziju/).
 
 ---
 
