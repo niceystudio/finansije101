@@ -51,6 +51,9 @@ function rokNapomena(meseci: number, period: number): string | null {
 }
 
 function granicaTekst(o: { minIznos?: number; maxIznos?: number }, valuta: Valuta): string {
+  if (o.minIznos !== undefined && o.maxIznos !== undefined) {
+    return `od ${fmtIznosKratko(o.minIznos, valuta)} do ${fmtIznosKratko(o.maxIznos, valuta)}`
+  }
   if (o.minIznos !== undefined) return `od ${fmtIznosKratko(o.minIznos, valuta)}`
   if (o.maxIznos !== undefined) return `do ${fmtIznosKratko(o.maxIznos, valuta)}`
   return ''

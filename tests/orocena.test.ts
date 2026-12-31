@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-import { kamata, obracunaj, istekla, procitajIznos, ogranici, type Ponuda } from '../lib/orocena/obracun.ts'
+import { kamata, obracunaj, istekla, najvisiPotvrdjenEks, procitajIznos, ogranici, type Ponuda } from '../lib/orocena/obracun.ts'
 
 const PONUDE: Ponuda[] = JSON.parse(readFileSync(new URL('../data/banke-ponude.json', import.meta.url), 'utf8')).ponude
 const zaokr = (n: number) => Math.round(n * 100) / 100
@@ -27,26 +27,48 @@ test('rok 24 umesto 25 meseci se računa sa stvarnim rokom', () => {
   assert.equal(Math.round(uc.mesecniProfit), Math.round(uc.profit / 24))
 })
 
-test('minimalni iznos: NLB EUR 6 meseci tek od 5.000 €', () => {
-  const malo = obracunaj(PONUDE, 'EUR', 6, 2_000, '2026-12-14')
-  assert.ok(!malo.rezultati.some((r) => r.banka === 'NLB'))
-  assert.ok(malo.vanIznosa.some((o) => o.banka === 'NLB' && o.minIznos === 5_000))
-  const dovoljno = obracunaj(PONUDE, 'EUR', 6, 5_000, '2026-12-14')
-  assert.equal(dovoljno.rezultati[0].banka, 'NLB')
+test('minimalni iznos: Erste EUR 6 meseci tek od 5.000 €', () => {
+  const malo = obracunaj(PONUDE, 'EUR', 6, 2_000, '2026-12-30')
+  assert.ok(!malo.rezultati.some((r) => r.banka === 'Erste'))
+  assert.ok(malo.vanIznosa.some((o) => o.banka === 'Erste' && o.minIznos === 5_000))
+  const dovoljno = obracunaj(PONUDE, 'EUR', 6, 5_000, '2026-12-30')
+  assert.ok(dovoljno.rezultati.some((r) => r.banka === 'Erste'))
+})
+
+test('akcijska i redovna ponuda iste banke: jedna, najbolja, pa redovna posle isteka', () => {
+  const nlb = (dan: string) => obracunaj(PONUDE, 'EUR', 12, 5_000, dan).rezultati.filter((r) => r.banka === 'NLB')
+  assert.deepEqual(nlb('2026-12-31').map((r) => r.eks), [3.32])
+  assert.deepEqual(nlb('2027-01-01').map((r) => r.eks), [2.38])
+  const tri = (iznos: number) => obracunaj(PONUDE, 'EUR', 25, iznos, '2027-01-01')
+  assert.equal(tri(10_000).rezultati.find((r) => r.banka === '3Bank')!.eks, 3.34)
+  assert.equal(tri(30_000).rezultati.find((r) => r.banka === '3Bank')!.eks, 2.1)
+  assert.equal(tri(1_000).vanIznosa.filter((o) => o.banka === '3Bank').length, 1)
+})
+
+test('početkom januara svaki rok i valuta imaju ponude', () => {
+  for (const v of ['EUR', 'RSD'] as const)
+    for (const p of [3, 6, 12, 25])
+      assert.ok(obracunaj(PONUDE, v, p, v === 'EUR' ? 5_000 : 500_000, '2027-01-02').rezultati.length >= 3, `${v} ${p}`)
+})
+
+test('najviši potvrđeni EKS preskače istekle i nepotvrđene', () => {
+  const p = (eks: number, provereno: boolean, vaziDo?: string): Ponuda => ({ banka: 'A', valuta: 'EUR', period: 12, eks, provereno, vaziDo })
+  assert.equal(najvisiPotvrdjenEks([p(5, false), p(4, true, '2026-12-31'), p(3, true)], 'EUR', '2027-01-01'), 3)
+  assert.equal(najvisiPotvrdjenEks([], 'EUR', '2027-01-01'), null)
 })
 
 test('istekle akcije se ne prikazuju', () => {
   assert.equal(istekla({ vaziDo: '2026-12-11' }, '2026-12-11'), false)
   assert.equal(istekla({ vaziDo: '2026-12-11' }, '2026-12-12'), true)
   assert.equal(istekla({ vaziDo: '2026-12-11' }, null), false)
-  const { rezultati } = obracunaj(PONUDE, 'RSD', 12, 500_000, '2026-12-14')
+  const { rezultati } = obracunaj(PONUDE, 'RSD', 12, 500_000, '2027-01-18')
   assert.ok(!rezultati.some((r) => r.banka === 'Intesa'))
 })
 
 test('rang po zaradi, najbolja ponuda prva', () => {
-  const { rezultati } = obracunaj(PONUDE, 'EUR', 12, 5_000, '2026-12-14')
+  const { rezultati } = obracunaj(PONUDE, 'EUR', 12, 5_000, '2026-12-30')
   for (let i = 1; i < rezultati.length; i++) assert.ok(rezultati[i - 1].profit >= rezultati[i].profit)
-  assert.equal(rezultati[0].banka, 'UniCredit')
+  assert.equal(rezultati[0].banka, 'Poštanska')
 })
 
 test('unos iznosa: tačke kao hiljade, prazno je null, svođenje u opseg', () => {

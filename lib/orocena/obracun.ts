@@ -74,7 +74,7 @@ export function obracunaj(
   danas: string | null
 ): Obracun {
   const kandidati = dostupne(ponude, valuta, period, danas)
-  const rezultati = kandidati
+  const sviRezultati = kandidati
     .filter((o) => uIznosu(o, iznos))
     .map((o): Rezultat => {
       const eks = o.eks as number
@@ -92,10 +92,20 @@ export function obracunaj(
     })
     // Rang po stvarnoj zaradi: kod istog EKS duži rok (25 prema 24 meseca) donosi više.
     .sort((a, b) => b.profit - a.profit || b.eks - a.eks)
+  // Banka može imati više ponuda za isti rok (akcijska i redovna): ostaje najbolja.
+  const rezultati = sviRezultati.filter((r, i) => sviRezultati.findIndex((x) => x.banka === r.banka) === i)
   const vanIznosa = kandidati
-    .filter((o) => !uIznosu(o, iznos))
+    .filter((o, i) => !rezultati.some((r) => r.banka === o.banka) && kandidati.findIndex((x) => x.banka === o.banka) === i)
     .map((o) => ({ banka: o.banka, minIznos: o.minIznos, maxIznos: o.maxIznos }))
   return { rezultati, vanIznosa }
+}
+
+/** Najviši EKS potvrđen kod banke za valutu, među ponudama koje važe na dan `danas`; null ako ih nema. */
+export function najvisiPotvrdjenEks(ponude: Ponuda[], valuta: Valuta, danas: string): number | null {
+  const stope = ponude
+    .filter((o) => o.valuta === valuta && o.provereno === true && o.eks !== null && !istekla(o, danas))
+    .map((o) => o.eks as number)
+  return stope.length > 0 ? Math.max(...stope) : null
 }
 
 /** Današnji datum u Beogradu kao YYYY-MM-DD. */
