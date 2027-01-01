@@ -172,7 +172,7 @@ export default function PenzijaKalkulator() {
   const [rast, setRast] = useState(5)
   const [inflacija, setInflacija] = useState(4.4)
 
-  const uzrastError = penzijaUzrast <= starost
+  const uzrastError = penzijaUzrast < starost
   // Staž ne može biti duži od godina provedenih u radu (najranije od 15. godine).
   const stazError = staz > Math.max(0, starost - 15)
   const unosNeispravan = uzrastError || stazError
@@ -188,6 +188,9 @@ export default function PenzijaKalkulator() {
   const granicaTekst = granica % 12 === 0
     ? godine(granica / 12)
     : `${godine(Math.floor(granica / 12))} i ${granica % 12} ${mesecaRec(granica % 12)}`
+  // Granica pada između dva rođendana (npr. 64 i 2 meseca), a staža ima dovoljno.
+  const granicaUTokuGodine =
+    penzijaUzrast === Math.floor(granica / 12) && granica % 12 !== 0 && calc.stazUkupno >= MIN_STAZ
 
   function potvrdiPlatu() {
     if (plataTekst === null) return
@@ -267,9 +270,10 @@ export default function PenzijaKalkulator() {
   if (!imaPravo) {
     footnote = (
       <>
-        Sa {godine(penzijaUzrast)} i {godine(calc.stazUkupno)} staža ne ispunjavaš uslov za penziju.
+        Sa {godine(penzijaUzrast, 'instr')} i {godine(calc.stazUkupno, 'instr')} staža ne ispunjavaš uslov za penziju.
+        {granicaUTokuGodine && <> Granica je {granicaTekst}, a ovde se računa sa punim godinama.</>}
         {najranije !== null
-          ? <> Ako radiš bez prekida, pravo stičeš sa {godine(najranije)}.</>
+          ? <> Ako radiš bez prekida, pravo stičeš sa {godine(najranije, 'instr')}.</>
           : <> Za starosnu penziju potrebno je {granicaTekst} i najmanje {MIN_STAZ} godina staža.</>}
       </>
     )
@@ -301,7 +305,7 @@ export default function PenzijaKalkulator() {
 
         <IzborPola value={pol} onChange={setPol} />
 
-        <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={64} suffix="god." />
+        <NumberInput label="Trenutna starost" value={starost} onChange={setStarost} min={18} max={75} suffix="god." />
 
         <div>
           <NumberInput
@@ -311,7 +315,7 @@ export default function PenzijaKalkulator() {
             describedBy={uzrastHintId}
           />
           <p role="alert" style={{ fontSize: '13px', color: 'var(--danger)', marginTop: uzrastError ? '6px' : 0 }}>
-            {uzrastError ? 'Uzrast za penziju mora biti veći od trenutnih godina.' : ''}
+            {uzrastError ? 'Uzrast za penziju ne može biti manji od trenutnih godina.' : ''}
           </p>
           <p id={uzrastHintId} style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
             Za odlazak te godine granica je {granicaTekst}, uz najmanje {MIN_STAZ} godina staža. Ranije
@@ -327,7 +331,9 @@ export default function PenzijaKalkulator() {
           </p>
           {!uzrastError && (
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
-              Do penzije dodajemo još {calc.godineDoPenzije} god. staža, uz rad bez prekida (u obračun ulazi najviše 45).
+              {calc.godineDoPenzije === 0
+                ? 'Za odlazak ove godine računa se samo dosadašnji staž (u obračun ulazi najviše 45).'
+                : `Do penzije dodajemo još ${calc.godineDoPenzije} god. staža, uz rad bez prekida (u obračun ulazi najviše 45).`}
             </p>
           )}
         </div>
@@ -395,7 +401,7 @@ export default function PenzijaKalkulator() {
             imaPravo ? (
               <>
                 <CalculatorBandStat
-                  label={`Nominalno za ${godine(calc.godineDoPenzije, 'akuz')}`}
+                  label={calc.godineDoPenzije === 0 ? 'Nominalno ove godine' : `Nominalno za ${godine(calc.godineDoPenzije, 'akuz')}`}
                   vrednost={fmtRSD(calc.nominalnaNaOdlasku)}
                   dot="var(--brand-navy)"
                 />
@@ -430,7 +436,7 @@ export default function PenzijaKalkulator() {
                   className="btn-secondary"
                   onClick={() => setPenzijaUzrast(najranije)}
                 >
-                  Izračunaj za odlazak sa {godine(najranije)}
+                  Izračunaj za odlazak sa {godine(najranije, 'instr')}
                 </button>
               )}
             </div>
@@ -464,8 +470,8 @@ export default function PenzijaKalkulator() {
                 </span>
               </div>
 
-              <div style={{ overflowX: 'auto' }}>
-                <div style={{ height: '240px', minWidth: '300px' }}>
+              <div className="penzija-grafikon">
+                <div>
                   <Chart type="line" data={chartData as ChartData<'line'>} options={chartOptions as ChartOptions<'line'>} />
                 </div>
               </div>
@@ -475,6 +481,7 @@ export default function PenzijaKalkulator() {
                   fontSize: '12px',
                   color: 'var(--text-muted)',
                   marginTop: '10px',
+                  marginBottom: '16px',
                   lineHeight: 1.55,
                 }}
               >

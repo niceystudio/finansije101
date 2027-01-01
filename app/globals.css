@@ -920,6 +920,33 @@ textarea:focus {
   padding: 24px 32px 28px;
 }
 
+.penzija-grafikon {
+  overflow-x: auto;
+}
+
+.penzija-grafikon > div {
+  position: relative;
+  height: 240px;
+  min-width: 300px;
+}
+
+/* Kad su kolone jedna pored druge, grafikon popunjava visinu leve kolone.
+   Apsolutni omotač sprečava da canvas zadrži veću visinu kad se kolona smanji. */
+@media (min-width: 861px) {
+  .penzija-grafikon {
+    position: relative;
+    flex: 1 1 240px;
+    min-height: 240px;
+    overflow: hidden;
+  }
+
+  .penzija-grafikon > div {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+}
+
 .calc-stack {
   display: flex;
   flex-direction: column;

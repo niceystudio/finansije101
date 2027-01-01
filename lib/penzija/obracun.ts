@@ -7,7 +7,7 @@
 // penzija po današnjim parametrima ujedno i realna penzija na dan odlaska.
 // Godišnje usklađivanje penzija (parametar "rast") važi tek kad se penzija prima.
 
-// Prosečna bruto zarada TEKUĆE godine (RZS, januar–septembar 2026 = 164.714 RSD).
+// Prosečna bruto zarada (RZS, januar–septembar 2026 = 164.714 RSD), poslednji objavljeni prosek.
 // Korisnik unosi današnju platu, pa se deli prosekom iste godine (tako radi i PIO).
 // NE koristiti decembarsku zaradu: decembar je zbog bonusa najviši mesec u godini
 // i precenjuje prosek, čime se svima potceni lični koeficijent.
@@ -21,9 +21,9 @@ export const VREDNOST_BODA = 1_800.27
 export const NAJNIZA_PENZIJA = 33_424
 // Prosečna penzija, PIO fond, posle usklađivanja od decembra 2026.
 export const PROSECNA_PENZIJA = 61_101
-// Najniža mesečna osnovica doprinosa za 2026. Doprinosi (pa i lični koeficijent)
+// Najniža mesečna osnovica doprinosa za 2027. (Sl. glasnik RS 123/26, prethodno 51.297). Doprinosi (pa i lični koeficijent)
 // računaju se najmanje na ovaj iznos.
-export const MIN_OSNOVICA = 51_297
+export const MIN_OSNOVICA = 57_172
 // Član 78 Zakona o PIO: lični koeficijent u obračunu penzije najviše 3,8.
 export const MAX_KOEFICIJENT = 3.8
 // Staž koji ulazi u obračun, najviše 45 godina.
@@ -58,8 +58,8 @@ export function granicaMeseci(pol: Pol, godinaOdlaska: number): number {
 // Doprinosi na teret zaposlenog: PIO 14% + zdravstvo 5,15% + nezaposlenost 0,75%.
 export const DOPRINOSI_STOPA = 0.199
 export const POREZ_STOPA = 0.1
-// Neoporezivi iznos zarade za 2026. (od 1.1.2026, prethodno 28.423).
-export const NEOPOREZIVI_IZNOS = 34_221
+// Neoporezivi iznos zarade za 2027. (od 1.1.2027, prethodno 34.221).
+export const NEOPOREZIVI_IZNOS = 37_369
 
 // Pojednostavljenje: ne modeliraju se najniža i najviša osnovica doprinosa
 // pri računanju neto plate; to menja neto samo na krajevima raspona.

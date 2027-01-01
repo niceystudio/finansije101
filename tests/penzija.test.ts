@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import { obracunaj, granicaMeseci, uslovPenzije, najranijiUzrast, netoOdBruto, procitajIznos, NAJNIZA_PENZIJA, type Ulaz } from '../lib/penzija/obracun.ts'
+import { godine } from '../lib/godine.ts'
 
 const osnovno: Ulaz = { starost: 35, penzijaUzrast: 65, staz: 15, plata: 100_000, rast: 5, inflacija: 4.4, godineUPenziji: 20 }
 
@@ -11,7 +12,7 @@ test('podrazumevani unos: 0,6071 × 45 × 1.800,27 = 49.184 RSD', () => {
   const r = obracunaj(osnovno)
   assert.equal(r.stazObracun, 45)
   assert.equal(Math.round(r.penzija), 49_184)
-  assert.equal(Math.round(r.netoPlata), 73_522)
+  assert.equal(Math.round(r.netoPlata), 73_837)
   assert.equal(Math.round(r.zamenskaStopa), 67)
 })
 
@@ -73,12 +74,12 @@ test('najniža penzija i najniža osnovica', () => {
   assert.ok(r.naMinOsnovicu)
   assert.ok(r.primenjenaNajniza)
   assert.equal(r.penzija, NAJNIZA_PENZIJA)
-  // 51.297 / 164.714 × 45 × 1.800,27 = 25.230, ispod najniže penzije.
-  assert.equal(Math.round(r.poFormuli), 25_230)
+  // 57.172 / 164.714 × 45 × 1.800,27 = 28.119, ispod najniže penzije.
+  assert.equal(Math.round(r.poFormuli), 28_119)
 })
 
 test('neto i čitanje iznosa', () => {
-  assert.equal(Math.round(netoOdBruto(164_714)), 118_887)
+  assert.equal(Math.round(netoOdBruto(164_714)), 119_201)
   assert.equal(procitajIznos('100.000'), 100_000)
   assert.equal(procitajIznos('12.345,67'), 12_345)
   assert.equal(procitajIznos(''), null)
@@ -102,4 +103,21 @@ test('žene: granica raste sa 64 (2026) na 65 (2032), umanjenje se računa do nj
   // Sa 64 u 2026. ima pravo, a sa 64 u 2028. još nema (granica 64 i 4 meseca).
   assert.equal(najranijiUzrast(63, 20, 64, 'zena', 2025), 64)
   assert.equal(najranijiUzrast(62, 20, 64, 'zena', 2026), 65)
+})
+
+test('odlazak iste godine: bez dodatnog staža i bez inflacije do odlaska', () => {
+  const r = obracunaj({ ...osnovno, pol: 'muskarac', godinaDanas: 2027, starost: 67, penzijaUzrast: 67, staz: 30 })
+  assert.equal(r.uslov.vrsta, 'starosna')
+  assert.equal(r.stazObracun, 30)
+  assert.equal(r.nominalnaNaOdlasku, r.penzija)
+  // Ženi sa tačno 64 u 2027. fali još dva meseca (granica 64 i 2).
+  const zena = obracunaj({ ...osnovno, pol: 'zena', godinaDanas: 2027, starost: 64, penzijaUzrast: 64, staz: 30 })
+  assert.equal(zena.uslov.vrsta, 'nema')
+})
+
+test('godine u instrumentalu', () => {
+  assert.equal(godine(21, 'instr'), '21 godinom')
+  assert.equal(godine(11, 'instr'), '11 godina')
+  assert.equal(godine(64, 'instr'), '64 godine')
+  assert.equal(godine(65, 'instr'), '65 godina')
 })
