@@ -138,10 +138,10 @@ export function extractHeroImage(raw: string): string | null {
   const inlineHero = extractFirstInlineImage(raw)
   if (assetExists(inlineHero)) return inlineHero
 
+  // Najavljena slika koja ne postoji se preskače, da kartica ne prikaže
+  // polomljenu sliku nego zamenski prikaz.
   const declaredHero = extractDeclaredHeroImage(raw)
-  if (assetExists(declaredHero)) return declaredHero
-
-  return declaredHero
+  return assetExists(declaredHero) ? declaredHero : null
 }
 
 const DATES = blogDates as Record<string, { published: string; modified: string }>

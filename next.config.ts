@@ -15,6 +15,19 @@ const BLOG_REDIRECTS: { from: string; to: string }[] = [
   { from: '/blog/nekretnine/:slug', to: '/nekretnine/:slug' },
 ];
 
+// Stare stranice kategorija (/blog/[kategorija], bez teksta) vode na
+// odgovarajući tab bloga. Nepoznate kategorije namerno ostaju 404.
+const BLOG_KATEGORIJE: Record<string, string> = {
+  investiranje: 'investiranje',
+  bitcoin: 'investiranje',
+  stednja: 'investiranje',
+  inflacija: 'inflacija',
+  penzija: 'inflacija',
+  penzije: 'inflacija',
+  nekretnine: 'nekretnine',
+  porezi: 'porezi',
+};
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
@@ -32,6 +45,11 @@ const nextConfig: NextConfig = {
       // Tekst kome se promenio i slug, ne samo kategorija: mora pre opštih pravila.
       {
         source: '/blog/ostalo/tednja-u-banci-vs-investicioni-fondovi',
+        destination: '/investiranje/stednja-u-banci-vs-investicioni-fondovi',
+        permanent: true,
+      },
+      {
+        source: '/blog/stednja/stednja-u-banci-vs-investiranje',
         destination: '/investiranje/stednja-u-banci-vs-investicioni-fondovi',
         permanent: true,
       },
@@ -53,6 +71,11 @@ const nextConfig: NextConfig = {
         destination: '/kalkulatori/orocena-stednja',
         permanent: true,
       },
+      ...Object.entries(BLOG_KATEGORIJE).map(([kategorija, tab]) => ({
+        source: `/blog/${kategorija}`,
+        destination: `/blog?tab=${tab}`,
+        permanent: true,
+      })),
       ...BLOG_REDIRECTS.map(({ from, to }) => ({
         source: from,
         destination: to,
