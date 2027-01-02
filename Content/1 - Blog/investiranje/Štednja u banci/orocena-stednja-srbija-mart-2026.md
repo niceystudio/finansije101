@@ -10,7 +10,7 @@
 
 ---
 
-<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /images/blog/stednja/orocena-stednja-hero.jpg -->
+<!-- DEV: Ovde ubaciti <HeroImage /> komponentu. Putanja: /assets/inflacija%20novcici%20prozor.png -->
 
 ---
 
